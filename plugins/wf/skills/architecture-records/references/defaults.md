@@ -1,6 +1,6 @@
 # Index Defaults
 
-Use when authoring or repairing an ADR or Concept index row. Keep the existing `**Trigger:** … **Default:** …` cell; no new columns or record-body sections.
+Use when authoring or repairing an ADR or Concept index row. The Default lives in the hidden `<!-- Trigger: …. Default: … -->` comment at the end of the row's Summary cell; no new columns or record-body sections. It never contains `|` or `-->`.
 
 ## Contract
 

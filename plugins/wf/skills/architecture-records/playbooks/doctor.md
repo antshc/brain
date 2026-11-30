@@ -43,7 +43,7 @@ Done when every in-scope claim has supporting evidence, contradicting evidence, 
 
 ## Check index consistency
 
-Compare every loaded row with its linked body and owning scope: title, summary, Trigger/Default, applicability conditions, exceptions, row counts, duplicate/missing entries, orphan records, links and anchors. Preserve valid unlinked ADR rows whose Summary contains the decision; assess that row as the record instead of demanding a file. Optional missing sections and hand-authored tables without count markers are valid.
+Compare every loaded row with its linked body and owning scope: title, visible summary, hidden Trigger/Default comment, applicability conditions, exceptions, row counts, duplicate/missing entries, orphan records, links and anchors. A row missing its Trigger comment, or whose visible Summary exceeds the Summary limits in the architecture format, is drift. Preserve valid unlinked rows (any index table) whose Summary carries the whole block, decision, or Concept; assess that row as the record instead of demanding a file. Optional missing sections and hand-authored tables without count markers are valid.
 
 ADRs and Concepts belong in one owning index: system-wide or the single block they govern. Respect self-documented block ownership and already-marked retirements. Report inconsistent retirement markers/body claims without inventing a new status format. Triggers must expose the existing default's scope without widening policy.
 

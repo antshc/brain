@@ -24,7 +24,7 @@ def test_doctor_keeps_report_only_writes_and_partial_coverage_visible():
     assert 'authorizes only writing that report' in doctor
     assert 'otherwise return inline' in doctor
     assert 'approved decision awaiting implementation remains valid' in doctor
-    assert 'unindexed record' in doctor and 'unlinked ADR rows' in doctor
+    assert 'unindexed record' in doctor and 'unlinked rows' in doctor
     assert 'truncated/unconsumed rows' in doctor
     assert 'optional absent sections' in doctor
     assert 'empty repository clean' in doctor

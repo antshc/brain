@@ -99,11 +99,11 @@ See [{{conceptOrDocTitle}}]({{relativePath}}) for how it is applied.
 
 An ADR that applies to exactly one building block is indexed in that block's `Architecture Decision Records` table inside `docs/building-blocks/{{slug}}.md` (or its repository's own ADR index when that repository documents itself). Every other ADR is indexed in `ARCHITECTURE.md`'s `Architecture Decision Records` table. Never both.
 
-1. Row shape: `| [{{decisionTitle}}]({{pathToAdr}}) | {{summary}} | **Trigger:** {{triggerCondition}}. **Default:** {{default}} |` — `{{decisionTitle}}` identical to the ADR heading; `{{pathToAdr}}` relative to the indexing file.
+1. Row shape: `| [{{decisionTitle}}]({{pathToAdr}}) | {{summary}} <!-- Trigger: {{triggerCondition}}. Default: {{default}} --> |` — `{{decisionTitle}}` identical to the ADR heading; `{{pathToAdr}}` relative to the indexing file. A simple project may keep the decision as an unlinked row (plain title, no record) while its Summary carries the whole decision.
 2. Use the already-loaded index defaults contract and author `default` under its contract, bounded by `@decisionScope` (`narrow` names the entity). Never restate a rejected option as the default. Several clauses cover only this ADR's localized decision, not unrelated choices.
 3. Derive the Trigger condition: Apply **Generate trigger condition**, passing the written ADR as `{{recordContent}}` and the authored default as `{{rowValues}}`. `narrow` → trigger phrases name the entity; `wide` → name the class property and its domain synonyms, never one member alone. Confirm every clause's applicability is discoverable.
-4. Author the Summary yourself — 1-2 agent-optimized sentences stating the decision.
-5. Apply **Ensure section exists** for `Architecture Decision Records`, then its **Sync index row** with `{{rowMetadata}}` = `pathToAdr` (the previous path when renamed), `decisionTitle`, `summary`, and the `Trigger condition & Default` cell `**Trigger:** {{triggerCondition}}. **Default:** {{default}}` — never edit the table directly.
+4. Author the Summary yourself — 1-4 human-readable sentences (≤ 600 characters linked, ≤ 1000 unlinked) stating the decision and the design information the record holds. Trigger and Default stay in the hidden comment, never in visible text.
+5. Apply **Ensure section exists** for `Architecture Decision Records`, then its **Sync index row** with `{{rowMetadata}}` = `pathToAdr` (the previous path when renamed), `decisionTitle`, and the `Summary` cell `{{summary}} <!-- Trigger: {{triggerCondition}}. Default: {{default}} -->` — never edit the table directly.
 
 ## Approval gate
 

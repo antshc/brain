@@ -96,7 +96,7 @@ A session-scoped record, persisted via the memory tool at `/memories/session/dom
 *Plugins_set*: wf
 
 **Trigger Indexer**:
-The mechanism that owns an index table end to end — abstract over any table with a Trigger condition column (Services, ADRs, Concepts, or custom tables): generates concise, domain-specific phrases natural to grilling, keeps caller-supplied row cells in sync on add/supersede/retire, and semantically matches clauses against the current change's touched surface and grilling context before opening linked records. Blank Trigger condition cells never match, and columns the caller did not name are preserved.
+The mechanism that owns an index table end to end — abstract over any `Title | Summary` index table whose Summary ends in a hidden Trigger/Default comment (Deployables, ADRs, Concepts, or custom tables): generates concise, domain-specific phrases natural to grilling, keeps caller-supplied row cells in sync on add/supersede/retire, and semantically matches clauses against the current change's touched surface and grilling context before opening linked records. Missing or blank Trigger comments never match, and values the caller did not name are preserved.
 *Avoid*: local RAG, index scanner, retrieval index
 *Plugins_set*: wf
 
