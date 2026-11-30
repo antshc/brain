@@ -34,4 +34,4 @@ Doctor is read-only; a supplied report path permits only that report write. Corr
 
 ## Resource ownership
 
-The router selects playbooks and directly lists every required resource with its loading condition. Templates own record/report shape; playbooks own procedures; the router owns shared rules and handoffs. Questioning and arc42 taxonomy are local. The index loader's CLI/JSON/counts contract is unchanged. Authored records retain their existing paths.
+The router selects playbooks and directly lists every required resource with its loading condition. Templates own record/report shape; playbooks own procedures; the router owns shared rules and handoffs. Questioning and arc42 taxonomy are local. Index tables are `{{Title}} | Summary`: visible Summary for humans, hidden `<!-- Trigger: …. Default: … -->` comment for the model. Simple projects may keep unlinked rows in ARCHITECTURE.md; records grow gradually. Authored records retain their existing paths.

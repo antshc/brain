@@ -20,7 +20,7 @@
 
 ## Source-folder structure
 
-<!-- A tree of the building block's source folders with a one-line description per folder, paths relative to this block's Location cell in the Deployables table. -->
+<!-- A tree of the building block's source folders with a one-line description per folder, paths relative to this block's `Location:` in its Deployables Summary. -->
 
 ### Layers (`{{location}}/` folder)
 
@@ -40,21 +40,21 @@
 
 ## Concepts
 
-<!-- `Concept | Summary | Trigger condition & Default` table, rows recorded through this skill's concept-record procedure into docs/concepts/ — this block's own Crosscutting Concepts. -->
+<!-- `Concept | Summary` index table, rows recorded through this skill's concept-record procedure — this block's own Crosscutting Concepts. Same row shape as ARCHITECTURE.md: human Summary plus trailing model-only `<!-- Trigger: …. Default: … -->` comment. -->
 
 <!-- rows: 0 -->
 
-| Concept | Summary | Trigger condition & Default |
-|---------|---------|-----------------------------|
+| Concept | Summary |
+|---------|---------|
 
 ## Architecture Decision Records
 
-<!-- `Decision | Summary | Trigger condition & Default` table, rows recorded through this skill's adr procedure into docs/adr/ — ADRs applying to this block only. A row may be unlinked (plain Decision title, no record) when its Summary carries the whole decision. -->
+<!-- `Decision | Summary` index table, rows recorded through this skill's adr procedure — ADRs applying to this block only. Same row shape as ARCHITECTURE.md. A row may be unlinked (plain Decision title, no record) when its Summary carries the whole decision. -->
 
 <!-- rows: 0 -->
 
-| Decision | Summary | Trigger condition & Default |
-|----------|---------|-----------------------------|
+| Decision | Summary |
+|----------|---------|
 
 ## Key features
 
