@@ -145,6 +145,7 @@ Agent: [Codey](plugins/wf/agents/codey.agent.md) implements requested coding tas
 
 Common everyday workflow automation skills. Expected to be useful to all developers.
 
+- [frontend-design](plugins/wf/skills/frontend-design/README.md): interview, reference-driven design system, component selection, optional prototype and approved React bootstrap.
 - [design](plugins/wf/skills/design/SKILL.md): `grill` for decision interviews, `sketch` for a single-pass usage-first code sketch, `spec` for GitHub or offline specs, and `tasks` for approved implementation breakdowns, `wayfinder` for decision maps, and `review` for technical design review.
 - [factory-mode Stories playbook](plugins/wf/install/assets/factory-mode/playbooks/stories.md): turn requirements, `/design spec` output, or feature design into an approved ordered story list, with numbered headings, dependencies, Jira metadata, and one `write story` run per row. Requires repo-level `factory-mode` installation.
 - [write](plugins/wf/skills/write/SKILL.md): one writing skill with three route families. Prose routes tighten any text and remove AI tells, refine guides, steps, findings, GitHub text and messages, and sharpen or rephrase prompts. Work item routes write stories, implementation tasks and bug reports. Document routes write specifications, HLDs, TOI documents, research reports, bottom lines, root-cause reports and docs pages. Owns the templates and requirements wording.
