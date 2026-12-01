@@ -182,6 +182,8 @@ swimlane-beta TB
 
 ## Skills
 
+[Frontend design](skills/frontend-design/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
+
 | Task | Entry |
 |---|---|
 | Architecture, behavior, or code diagrams | `/doc-diagram <diagram type>` with optional current or delta mode |
@@ -189,6 +191,7 @@ swimlane-beta TB
 | Define a Concept | `/architecture-records route: define-concept` |
 | Initialize docs | `/architecture-records route: initialize` |
 | Story, bug report, or TOI | `/write story`, `/write bug`, `/write toi` |
+| Frontend design and React bootstrap | `/frontend-design` |
 | High-level feature design | `/design hld` |
 | Jira work items, Confluence pages, and Atlassian setup | [`/atlassian`](skills/atlassian/SKILL.md) and `/atlassian install` |
 | Deepen a task prompt | `/write sharpen` |
