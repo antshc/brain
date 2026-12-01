@@ -1,7 +1,7 @@
 ---
 name: frontend-design
-description: >-
-  Design a React GUI, select a design system and reusable components, then bootstrap the approved frontend architecture. Use for 'design my GUI', 'bootstrap React frontend', or 'create a frontend design system'.
+description: Design a React GUI, select a design system and reusable components, then bootstrap the approved frontend architecture.
+disable-model-invocation: true
 ---
 
 # Frontend design
