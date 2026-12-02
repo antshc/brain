@@ -56,7 +56,7 @@ If an authoritative source was used, preserve its canonical URL.
 
 ## Summary of issue
 
-{{2-5 sentences|setup, what was reported vs what actually happened; business language}}
+{{fewest sentences needed|setup, what was reported vs what actually happened; business language}}
 
 **Current system behaviour.** {{one line|context of the rules below}}
 - **{{surface|page, tab, or state}}:** {{when it shows what; bold deciding qualifier}}
@@ -69,7 +69,7 @@ This reads as a **{{verdict|regression, bug, works as designed, feature request}
 
 ## Impact
 
-{{2-3 sentences|affected users/roles/tenants, pages, REST endpoints, cloud resources; triggering conditions; volume (users, requests, records) and frequency; business consequence (wrong data, blocked action, financial, SLA/SLO breach); what is not affected; since when; unsupported facts `Unknown`; business language; cite Evidence row ids}}
+{{fewest sentences needed|affected users/roles/tenants, pages, REST endpoints, cloud resources; triggering conditions; volume (users, requests, records) and frequency; business consequence (wrong data, blocked action, financial, SLA/SLO breach); what is not affected; since when; unsupported facts `Unknown`; business language; cite Evidence row ids}}
 
 ## Root cause & mechanism
 
