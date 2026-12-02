@@ -110,7 +110,7 @@ swimlane-beta TB
 
 ### Story to implementation
 
-Starts from one existing User story: `/write sharpen` hardens it, `/design architect` sketches the code, `/design spec` writes the spec, and `/implement` implements it.
+Starts from one existing User story: `/sharpen sharpen` hardens it, `/design architect` sketches the code, `/design spec` writes the spec, and `/implement` implements it.
 
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
@@ -142,7 +142,7 @@ swimlane-beta TB
 
 ### Story to direct implementation
 
-Starts from one existing User story with no spec: `/write sharpen` hardens it, `/design architect` sketches the code, and the **implement** reply makes `/design architect` build against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. Replying **accept** instead follows Story to implementation.
+Starts from one existing User story with no spec: `/sharpen sharpen` hardens it, `/design architect` sketches the code, and the **implement** reply makes `/design architect` build against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. Replying **accept** instead follows Story to implementation.
 
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
@@ -194,8 +194,8 @@ swimlane-beta TB
 | Frontend design and React bootstrap | `/frontend-design` |
 | High-level feature design | `/design hld` |
 | Jira work items, Confluence pages, and Atlassian setup | [`/atlassian`](skills/atlassian/SKILL.md) and `/atlassian install` |
-| Deepen a task prompt | `/write sharpen` |
-| Restate your ask in the agent's own words | `/write rephrase` |
+| Deepen a task prompt | `/sharpen sharpen` |
+| Restate your ask in the agent's own words | `/sharpen in your own words` |
 
 Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [behavior](skills/doc-diagram/examples/behavior.md), and [code](skills/doc-diagram/examples/code.md).
 
@@ -210,4 +210,4 @@ Research Wayfinder confirms the destination, then interviews breadth-first one q
 
 ## Artifact authoring
 
-[`write`](skills/write/SKILL.md) owns prose, work item and document routes; its prose routes are `tighten` (alias `unslop`), `guide`, `steps`, `findings`, `github` and `message`. Its work item routes are `story`, `task` and `bug`; its document routes are `spec`, `hld`, `toi`, `research`, `bottom-line`, `root-cause` and `doc`. Users type `/write <route> [draft|update|normalize]`; callers name the route. The separate [`sharpen`](skills/sharpen/SKILL.md) skill has `rephrase` and `sharpen` routes for prompt work, triggered by "in your own words" and "sharpen". `doc` selects a tutorial, how-to, reference or explanation template block, with conditional sections and optional troubleshooting. It applies the `guide` route to page prose and the `steps` route to procedural blocks in the same session, without reloading the skill. Research report rendering reuses the bottom-line procedure internally. Research and Diagnosing Bugs retain investigation and confirmation; the document writer consumes supplied evidence. `write` owns the templates and requirements instructions, including normalization. Design and Implement supply decisions, task scope and evidence, then invoke the authoring route. They retain workflow approvals, dependencies, integration and publishing. GitHub issues and Jira work items are destinations for the same artifact types.
+[`write`](skills/write/SKILL.md) owns prose, work item and document routes; its prose routes are `tighten` (alias `unslop`), `guide`, `steps`, `findings`, `github` and `message`. Its work item routes are `story`, `task` and `bug`; its document routes are `spec`, `hld`, `toi`, `research`, `bottom-line`, `root-cause` and `doc`. Users type `/write <route> [draft|update|normalize]`; callers name the route. The separate [`sharpen`](skills/sharpen/SKILL.md) skill has `in your own words` and `sharpen` routes for prompt work, triggered by "in your own words" and "sharpen". `doc` selects a tutorial, how-to, reference or explanation template block, with conditional sections and optional troubleshooting. It applies the `guide` route to page prose and the `steps` route to procedural blocks in the same session, without reloading the skill. Research report rendering reuses the bottom-line procedure internally. Research and Diagnosing Bugs retain investigation and confirmation; the document writer consumes supplied evidence. `write` owns the templates and requirements instructions, including normalization. Design and Implement supply decisions, task scope and evidence, then invoke the authoring route. They retain workflow approvals, dependencies, integration and publishing. GitHub issues and Jira work items are destinations for the same artifact types.
