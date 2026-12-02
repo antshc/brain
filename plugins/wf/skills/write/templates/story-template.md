@@ -9,12 +9,14 @@ Write the body for Product Owners and QA in plain business language, without cod
 **Title:** {{[initiativeTag]|optional}}{{deployableKind|[FE] or [BE]}} {{stakeholderRequirement|verbatim Stakeholder requirement}}
 
 **Requirements:**
+<!-- @: what must change; 1–3 bullets unless source supplies more -->
 - {{functionalRequirement|verbatim reference or statement}}
 - {{functionalRequirement|verbatim reference or statement}}
 
 **Acceptance Criteria**
+<!-- @: typically 3–6; one obligation each; never restate Requirements; no `The system`/`The service` prefix -->
 - {{outcome}} when {{condition}}.
-- If {{condition}}, {{actor}} must {{outcome}}.
+- If {{condition}}, {{outcome}}.
 - ...
 
 ---
