@@ -1,6 +1,6 @@
 # Trigger-indexer is resource-agnostic
 
-`trigger-indexer` carries no hardcoded knowledge of which file, section, record type, directory, or column set it operates on. The caller supplies table metadata (including the Trigger condition column and row locator rules) and row metadata (including explicit cell values) at skill-invoke time. This lets Service, ADR, Concept, and custom tables reuse trigger generation, semantic **Scan and match**, and **Keeping the indexes in sync** without a skill change, while preserving columns the caller did not name.
+`trigger-indexer` carries no hardcoded knowledge of which file, section, record type, directory, or column set it operates on. The caller supplies table metadata (section boundary and row locator rules) and row metadata (including explicit cell values) at skill-invoke time. This lets Service, ADR, Concept, and custom tables reuse trigger generation, semantic **Scan and match**, and **Keeping the indexes in sync** without a skill change, while preserving values the caller did not name.
 
 ## Considered Options
 

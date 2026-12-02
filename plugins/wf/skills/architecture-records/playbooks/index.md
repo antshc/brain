@@ -30,13 +30,13 @@ Inputs: `{{recordContent}}`, `{{rowValues}}`, `{{domainGlossary}}`, `{{grillingC
 3. Generate concise, comma-separated phrases in domain-specific language likely to arise during questioning.
 4. Prefer high-signal phrases and real domain synonyms. Cover each default's applicability without widening its policy scope; exceptions remain discoverable candidates too. Exclude generic phrases, title-only phrases, and the generation requirement itself.
 
-Return one Trigger condition value and report any default condition missing from an authoritative unchanged trigger; refinement needs the caller's explicit request. The caller writes it into the row via **Sync index row**.
+Return one Trigger condition value — no `|` or `-->`, since it lives in the hidden Summary comment — and report any default condition missing from an authoritative unchanged trigger; refinement needs the caller's explicit request. The caller writes it into the row via **Sync index row**.
 
 ## Load index
 
 Input: `{{path}}` — the caller-supplied Markdown index (`ARCHITECTURE.md` or a building-block record); optionally `{{omitColumns}}`, `{{tableNames}}`.
 
-1. **MUST run `python3 <resolved-skill-base>/scripts/load_index.py {{path}} [--omit-column "{{column}}"]... [--table "{{tableName}}"]...`**, resolving the script from this skill's base directory and keeping the caller's repo root as CWD. Stdout is one JSON payload: `counts` per table, `totalRows`, `errors`, and `tables[].rows[]` with `title`, `link`, `trigger`, `default`, and remaining `cells`. Every table whose header contains `Trigger condition` is parsed; fenced examples are skipped. MUST NOT replace execution with manual reads or search, even if simpler; script validation establishes index completeness.
+1. **MUST run `python3 <resolved-skill-base>/scripts/load_index.py {{path}} [--omit-column "{{column}}"]... [--table "{{tableName}}"]...`**, resolving the script from this skill's base directory and keeping the caller's repo root as CWD. Stdout is one JSON payload: `counts` per table, `totalRows`, `errors`, and `tables[].rows[]` with `title`, `link`, `trigger`, `default` (from the hidden `<!-- Trigger: … Default: … -->` comment), and `cells.Summary` (visible text). Every two-column `{{Title}} | Summary` table is parsed; fenced examples are skipped. `--omit-column Summary` drops only visible text; trigger and default remain. MUST NOT replace execution with manual reads or search, even if simpler; script validation establishes index completeness.
 2. Consume every requested table's rows in full. Output truncated or too large → re-run per table with `--table`; if one table still exceeds the output limit, save the script JSON and read it in bounded ranges until every row is consumed. Track consumed rows separately from script-reported totals; `--table` leaves `counts` covering all tables, not just emitted rows. `--counts-only` may inspect totals but never satisfies **Load index**.
 3. Non-empty `errors` (exit 1: rows marker mismatch, malformed row, unknown table), exit 2 (unreadable file), or unavailable Python/script → index load failed; report the errors, never partial rows as complete. Unread/truncated rows remain incomplete; no manual fallback.
 
@@ -44,21 +44,21 @@ Return source, per-table total/loaded counts, and every requested row, or explic
 
 ## Scan and match
 
-Inputs: `{{tableMetadata}}`, `{{touchedSurface}}`, `{{questioningContext}}`, `{{domainGlossary}}`. `{{tableMetadata}}` is the file/section boundary, headers, Trigger condition column, and row locator rules; for this file's own three tables it is implied — the caller passes only the table name (`Deployables`, `Architecture Decision Records`, `Crosscutting Concepts`). Callers supply the touched surface, questioning context, and glossary — never the table shape. `{{touchedSurface}}` may carry domain terms, file paths, or both; a caller that knows which files a change touches passes them, and one that only has terms passes terms.
+Inputs: `{{tableMetadata}}`, `{{touchedSurface}}`, `{{questioningContext}}`, `{{domainGlossary}}`. `{{tableMetadata}}` is the file/section boundary, headers, and row locator rules; for this file's own three tables it is implied — the caller passes only the table name (`Deployables`, `Architecture Decision Records`, `Crosscutting Concepts`). Callers supply the touched surface, questioning context, and glossary — never the table shape. `{{touchedSurface}}` may carry domain terms, file paths, or both; a caller that knows which files a change touches passes them, and one that only has terms passes terms.
 
 1. Absent or empty table: no matches.
-2. Absent Trigger condition column (any header containing `Trigger condition`): table-contract error.
-3. Read each row's Trigger condition cell; a blank cell never matches. A cell split into `**Trigger:** … **Default:** …` matches on its Trigger part only; the Default part is never matched.
+2. Header not `{{Title}} | Summary`: table-contract error.
+3. Read each row's Trigger condition from the hidden `<!-- Trigger: … -->` comment at the end of its Summary cell; a missing or blank trigger never matches. Match on Trigger only; never the visible Summary or the Default.
 4. Split non-blank cells on commas; match each clause semantically against the touched surface and questioning context, using the glossary for domain terms and paraphrases.
 5. Open the linked record's body only when its locator is supplied and resolvable. Having opened one, treat its cross-references (where the body names another record) as candidates and scan their rows too.
 6. Report matched clauses and rationale for matches; checked clauses and rationale for non-matches.
 
 ## Sync index row
 
-Inputs: `{{tableMetadata}}`, `{{rowMetadata}}`, `{{rowAction}}` (`add`, `supersede`, `retire`; legacy `action` accepted when not a route action). `{{tableMetadata}}` supplies the table boundary, headers, Trigger condition column, row locator rules. `{{rowMetadata}}` supplies row identity and explicit cell values, always caller-supplied — this skill never derives them from the record file itself.
+Inputs: `{{tableMetadata}}`, `{{rowMetadata}}`, `{{rowAction}}` (`add`, `supersede`, `retire`; legacy `action` accepted when not a route action). `{{tableMetadata}}` supplies the table boundary, headers, row locator rules. `{{rowMetadata}}` supplies row identity and explicit cell values, always caller-supplied — this skill never derives them from the record file itself.
 
-1. `add`: append a row using the supplied headers and cell values.
-2. `supersede`: update only the named cells in the located row.
+1. `add`: append a row `| {{title}} | {{summary}} <!-- Trigger: {{triggerCondition}}[. Default: {{default}}] --> |`.
+2. `supersede`: update only the named values in the located row — title, visible summary, trigger, or default — preserving the rest of the Summary cell.
 3. `retire`: apply the caller's retirement marker to the located row.
 4. Preserve unspecified cells, unknown columns, existing rows.
 5. Set the `<!-- rows: N -->` marker above the table to its data-row count; add it if absent. Skip hand-authored tables.

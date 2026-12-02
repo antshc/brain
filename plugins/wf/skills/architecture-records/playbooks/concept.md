@@ -197,10 +197,10 @@ A Concept governing multiple building blocks is indexed in `ARCHITECTURE.md`'s `
 The `ARCHITECTURE.md` row (or the block's row) is authored directly by this skill, not projected from the record — the record carries nothing to project.
 
 1. `title` is the `#` heading text, used as the record-name column linked to the record path.
-2. Author `summary` — 1-2 plain-text sentences describing what the Concept covers; no link.
+2. Author `summary` — 1-3 human-readable sentences (≤ 300 characters linked, ≤ 1000 unlinked) describing what the Concept covers and the design information it holds; links only to other resources, never to the record itself. Trigger and Default stay in the hidden comment.
 3. Use the already-loaded index defaults contract and author `default` under its contract. A caller-supplied, user-confirmed `default` (from `architecture-records`, route `define-concept`) is used verbatim after the contract check; report a mismatch rather than silently rewriting it.
 4. Derive the Trigger condition: Apply **Generate trigger condition**, passing the rendered body as `{{recordContent}}` and the authored default as `{{rowValues}}`. Confirm every clause's applicability is discoverable.
-5. Apply **Ensure section exists** for `Crosscutting Concepts`, then its **Sync index row** with `{{rowMetadata}}` = `title`, `summary`, and the `Trigger condition & Default` cell `**Trigger:** {{triggerCondition}}. **Default:** {{default}}` — never edit the table in `ARCHITECTURE.md` directly.
+5. Apply **Ensure section exists** for `Crosscutting Concepts`, then its **Sync index row** with `{{rowMetadata}}` = `title` and the `Summary` cell `{{summary}} <!-- Trigger: {{triggerCondition}}. Default: {{default}} -->` — never edit the table in `ARCHITECTURE.md` directly.
 
 Superseding or retiring a Concept applies the marker to its index row via the same **Sync index row** call; the record itself carries no status field.
 

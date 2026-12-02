@@ -24,7 +24,7 @@ If the user corrects an answer after an ADR was written, reopen the linked quest
 
 ## 3. Trigger-condition refinement
 
-Run after repairs so newly synced rows are included. Check each relevant row for a missed clause or blank Trigger condition exposed this session, including discoverability of every repaired default's scope, branch conditions, and exceptions. Do not broaden policy to broaden matching. Supply an evidenced refinement through *Load and follow the `architecture-records` skill to load an index and maintain architecture indexes*, route `index`, action `sync-row`, `rowAction` = `supersede`, with the owning index/section, row locator, and evidenced cell values. Preserve unaffected cells; pending sync remains open.
+Run after repairs so newly synced rows are included. Check each relevant row for a missed clause or blank Trigger condition exposed this session, including discoverability of every repaired default's scope, branch conditions, and exceptions. Do not broaden policy to broaden matching. Supply an evidenced refinement through *Load and follow the `architecture-records` skill to load an index and maintain architecture indexes*, route `index`, action `sync-row`, `rowAction` = `supersede`, with the owning index/section, row locator, and the evidenced trigger value for the row's hidden Summary comment. Preserve the visible Summary and Default; pending sync remains open.
 
 ## Final reconciliation and handoff
 

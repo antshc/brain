@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Load every row of each Trigger condition table in a Markdown index as one JSON payload on stdout."""
+"""Load every row of each index table (`Title | Summary`) in a Markdown index as one JSON payload on stdout.
+
+Trigger condition and Default live in a hidden `<!-- Trigger: ... Default: ... -->` comment at the end of the Summary cell.
+"""
 from __future__ import annotations
 
 import argparse
@@ -14,7 +17,10 @@ OPTIONAL_SUFFIX = re.compile(r"\s*\*\([^)]*\)\*\s*$")
 ROW_MARKER = re.compile(r"^<!--\s*rows:\s*(\d+)\s*-->$")
 SEPARATOR_CELL = re.compile(r"^:?-+:?$")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
-TRIGGER_DEFAULT = re.compile(r"^\*\*Trigger:\*\*\s*(.*?)\s*(?:\*\*Default:\*\*\s*(.*))?$", re.DOTALL)
+SUMMARY_COLUMN = "summary"
+TRIGGER_COMMENT = re.compile(
+    r"<!--\s*Trigger:\s*(?P<trigger>.*?)\s*(?:Default:\s*(?P<default>.*?))?\s*-->\s*$", re.DOTALL
+)
 
 
 @dataclass(frozen=True)
@@ -32,7 +38,6 @@ class IndexTable:
     name: str
     line: int
     headers: list[str]
-    trigger_column: str
     marker_count: int | None
     rows: list[IndexRow] = field(default_factory=list)
 
@@ -80,26 +85,25 @@ def parse_title(cell: str) -> tuple[str, str | None]:
     return cell.replace("**", "").strip(), None
 
 
-def parse_trigger(cell: str) -> tuple[str, str | None]:
-    match = TRIGGER_DEFAULT.match(cell.strip())
+def parse_summary(cell: str) -> tuple[str, str, str | None]:
+    """Split a Summary cell into visible text, hidden trigger, and hidden default."""
+    match = TRIGGER_COMMENT.search(cell)
     if not match:
-        return cell.strip(), None
-    trigger = match.group(1).strip().rstrip(".").strip()
-    default = match.group(2).strip() if match.group(2) else None
-    return trigger, default
+        return cell.strip(), "", None
+    visible = cell[: match.start()].strip()
+    trigger = match.group("trigger").strip().rstrip(".").strip()
+    default = match.group("default").strip() if match.group("default") else None
+    return visible, trigger, default
 
 
-def build_row(
-    line_number: int, headers: list[str], cells: list[str], trigger_column: str, omit: set[str]
-) -> IndexRow:
-    values = dict(zip(headers, cells))
+def is_index_header(headers: list[str]) -> bool:
+    return len(headers) == 2 and headers[1].strip().lower() == SUMMARY_COLUMN
+
+
+def build_row(line_number: int, headers: list[str], cells: list[str], omit: set[str]) -> IndexRow:
     title, link = parse_title(cells[0])
-    trigger, default = parse_trigger(values[trigger_column])
-    extra = {
-        header: value
-        for header, value in values.items()
-        if header not in (headers[0], trigger_column) and header.lower() not in omit
-    }
+    summary, trigger, default = parse_summary(cells[1])
+    extra = {} if headers[1].lower() in omit else {headers[1]: summary}
     return IndexRow(line=line_number, title=title, link=link, trigger=trigger, default=default, cells=extra)
 
 
@@ -130,12 +134,11 @@ def load_index(text: str, omit_columns: list[str] | None = None) -> tuple[list[I
             continue
 
         headers = split_cells(line)
-        trigger_column = next((header for header in headers if "trigger condition" in header.lower()), None)
         body_start = index + 2
         body_end = body_start
         while body_end < len(lines) and is_table_line(lines[body_end]):
             body_end += 1
-        if trigger_column is None:
+        if not is_index_header(headers):
             index = body_end
             continue
 
@@ -143,7 +146,6 @@ def load_index(text: str, omit_columns: list[str] | None = None) -> tuple[list[I
             name=heading,
             line=index + 1,
             headers=headers,
-            trigger_column=trigger_column,
             marker_count=preceding_marker(lines, index),
         )
         for row_index in range(body_start, body_end):
@@ -153,7 +155,7 @@ def load_index(text: str, omit_columns: list[str] | None = None) -> tuple[list[I
                     f"{heading} line {row_index + 1}: expected {len(headers)} cells, found {len(cells)}"
                 )
                 continue
-            table.rows.append(build_row(row_index + 1, headers, cells, trigger_column, omit))
+            table.rows.append(build_row(row_index + 1, headers, cells, omit))
         if table.marker_count is not None and table.marker_count != table.row_count:
             errors.append(
                 f"{heading} line {table.line}: rows marker says {table.marker_count}, table has {table.row_count}"
@@ -168,7 +170,6 @@ def table_payload(table: IndexTable) -> dict[str, object]:
         "name": table.name,
         "line": table.line,
         "headers": table.headers,
-        "triggerColumn": table.trigger_column,
         "rowCount": table.row_count,
         "markerCount": table.marker_count,
         "rows": [asdict(row) for row in table.rows],
@@ -198,7 +199,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
         "--omit-column",
         action="append",
         default=[],
-        help="Drop this column from row cells (repeatable, case-insensitive), e.g. Summary.",
+        help="Drop this column's visible text from row cells (repeatable, case-insensitive), e.g. Summary; trigger and default stay.",
     )
     parser.add_argument("--counts-only", action="store_true", help="Omit rows; emit counts and errors.")
     return parser.parse_args(argv)

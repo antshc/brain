@@ -39,6 +39,7 @@ Define a Concept, record settled knowledge, maintain architecture indexes, or di
 - Both Concept routes share body rules. `concept-record` reuses a compliant supplied body without rendering or interviewing again.
 - Persist one record at a time, when settled. Grouping adds no approval, publication, execution, or discovery steps.
 - A Deployable describes what a block is; topology describes where it runs. Load both only when both artifacts are requested or topology requires a missing Deployable. Apply each prerequisite's gate before continuing.
+- Index tables are `{{Title}} | Summary`: Summary is human-facing (responsibility, location, references); Trigger and Default live only in its trailing `<!-- Trigger: …. Default: … -->` comment. Docs grow gradually — an unlinked row in `ARCHITECTURE.md` is a valid record until its content outgrows the row.
 - Record routes author body-grounded index values; index actions perform mechanics. Record and index changes belong in the same change; never invent policy to fill a row.
 - *Load and follow the `doc-diagram` skill to create Mermaid flowchart, swimlane, or sequence diagrams* for diagrams. For code inspection, spawn a built-in `explore` subagent with a bounded, read-only question and `path:line` evidence return. Access other skills through invocation, never their private resources.
 
