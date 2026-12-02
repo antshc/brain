@@ -8,16 +8,54 @@ REPO = Path(__file__).resolve().parents[3]
 SKILLS = REPO / "plugins/wf/skills"
 
 
-def test_subagents_owns_model_selection_and_arena():
+def test_subagents_owns_model_selection_and_every_role_row():
     skill = (SKILLS / "subagents/SKILL.md").read_text()
-    assert "](models.md)" in skill and "](arena.md)" in skill
-    assert {path.name for path in (SKILLS / "subagents").iterdir() if path.suffix == ".md"} == {"SKILL.md", "models.md", "arena.md"}
-    for retired in ("## Dispatch", "Swarm", "## Fresh subagents"):
+    assert {path.name for path in (SKILLS / "subagents").iterdir() if path.suffix == ".md"} == {"SKILL.md"}
+    for retired in ("Arena", "## Dispatch", "Swarm", "## Fresh subagents"):
         assert retired not in skill, retired
-    assert "Dispatch" not in (SKILLS / "subagents/arena.md").read_text()
-    for owner, playbook in (("design", "playbooks/architect.md"), ("review", "playbooks/blast-radius.md")):
-        assert not (SKILLS / owner / "references/arena.md").exists()
-        assert "`subagents` skill to run an Arena comparison" in (SKILLS / owner / playbook).read_text()
+    assert "| codebase |" in skill
+    consumers = {
+        "prove/SKILL.md": "prover",
+        "research/SKILL.md": "whyy",
+        "challenge-this/SKILL.md": "challenge-this reviewers",
+        "design/playbooks/architect.md": "architect runner",
+        "design/references/design-it-twice.md": "deep-module designers",
+    }
+    for path, role in consumers.items():
+        assert f"| {role} |" in skill, role
+        text = (SKILLS / path).read_text()
+        assert "| Role | Value |" not in text, path
+        assert "`subagents` skill" in text, path
+    for path in (REPO / "plugins/wf").rglob("*.md"):
+        text = path.read_text()
+        assert "models.md" not in text, path
+        assert not re.search(r"\bArena\b|arena-agents|cross-judge", text), path
+
+
+def test_challenge_this_adversaries_prove_their_own_findings():
+    skill = (SKILLS / "challenge-this/SKILL.md").read_text()
+    prompt = (SKILLS / "challenge-this/references/adversary-prompt.md").read_text()
+    assert "Load and follow the `prove` skill" not in skill
+    assert "`git` skill to create one detached worktree per seat" in skill
+    assert "Rerun each finding's exact command" in skill
+    assert "keep every verified finding" in skill
+    assert "Prove each finding with a run against the real code" in prompt
+
+
+def test_architect_spawns_exactly_one_runner_without_judge():
+    playbook = (SKILLS / "design/playbooks/architect.md").read_text()
+    assert "Exactly one runner subagent creates the design" in playbook
+    assert "judge" not in playbook.lower()
+    assert "](deep-module.md)" not in playbook
+    assert "`principles` skill to load `Deep modules`" not in playbook
+    assert "`principles` skill to load `Redesign from first principles`, `Fix root causes`" in playbook
+    phase_b = playbook.split("## Phase B: Sketch")[1].split("## Phase C")[0]
+    runner = (SKILLS / "design/references/runner-prompt.md").read_text()
+    assert "`principles` skill to load the selected design principles" in phase_b
+    for name in ("Deep modules", "Exhaust the design space", "Model the domain", "Type system discipline"):
+        assert f"`{name}`" in phase_b, name
+    assert "`principles` skill to load every supplied design principle" in runner
+    assert "Principles applied" in runner
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():
@@ -59,9 +97,9 @@ def test_review_impact_and_tests_keep_their_analysis_contracts():
     impact = (root / "blast-radius.md").read_text()
     assessment = (root / "tests-gap.md").read_text()
     assert re.findall(r"\*Load and follow the `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
-        "research", "research", "prove", "research", "subagents", "write",
+        "research", "research", "prove", "research", "challenge-this", "write",
     ]
-    for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "**Arena**", "`write` skill to tighten the assembled blast-radius report"):
+    for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`adversaries=2` or `3`", "`write` skill to tighten the assembled blast-radius report"):
         assert action in impact
     assert "Prove every claim" in impact
     for name in ("blast-radius-proof-framing.md", "blast-radius-report.md"):

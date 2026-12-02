@@ -5,4 +5,4 @@
 - `Stress test this code against its retry contract; adversaries=3.`
 - `Find blind spots in this design using the existing integration environment.`
 
-Returns reproduced failures, command/output evidence, dropped candidates, scope/blockers and cleanup ownership. No fixes applied. No findings does not establish universal correctness.
+Returns reproduced failures with rerun command/output evidence, dropped findings, scope/blockers and cleanup ownership. No fixes applied. No findings does not establish universal correctness.

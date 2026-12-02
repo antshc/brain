@@ -1,28 +1,35 @@
 ---
 name: subagents
 description: >-
-  Select the model and reasoning effort for a named subagent role or ordered model panel, or run an Arena comparison of independent candidates. Use for 'which model for this role', 'pick the panel models', 'compare independent designs'.
+  Select the model, reasoning effort and context tier for a named subagent role or ordered model panel. Use for 'which model for this role', 'pick the panel models'.
 ---
 
 # Subagents
 
-| Action | Use | Load |
-|---|---|---|
-| **Model selection** | Model, effort, and optional context tier for a named role or ordered panel; the caller spawns the worker | [models.md](models.md) |
-| **Arena** | Same task to independent runners, cross-judge, pick a base, graft, verify | [arena.md](arena.md), [models.md](models.md) |
+Resolve spawn settings for a role; the caller spawns the worker. The Role table below is the user's persistent model configuration. Explicit caller values take precedence. Unknown role and no explicit model → omit model and effort for harness defaults.
 
-Read the listed files in full before acting. [models.md](models.md) is the user's persistent model configuration: pass its resolved model and effort as `model` and `reasoning_effort`, and its context tier as `context_tier` when set. Explicit caller values take precedence. Unknown role and no explicit model → omit model and effort for harness defaults. Only Arena launches workers.
+## Role rows
 
-## Load and follow skills
+Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback** hold `<model> <effort>` entries; a panel lists entries in seat order, comma-separated. Pass the model as `model`, the effort as `reasoning_effort`, and a set tier (`default` | `long_context`) as `context_tier`; blank tier → omit it. `inherit-parent` or `auto` runs on the parent chat model: omit `model` and `reasoning_effort`; panel aliases still count as seats. Use **Fallback** when **Value** is empty or rejected. Edit **Value** to retune. Panel roles list seats in order; the caller supplies the seat count.
 
-For every call to the `principles` skill, load and follow its skill content in full, then read each selected principle file through EOF before applying it. Reuse complete content already loaded for the same revision.
+| Role | Value | Fallback | Context tier |
+|---|---|---|---|
+| architect runner | claude-opus-5.5 high | claude-opus-5 high | |
+| deep-module designers | claude-opus-5.5 high, gpt-6.1-sol high, grok-4.7 high | claude-opus-5 high, gpt-6-sol high, grok-4.7 high | |
+| challenge-this reviewers | claude-opus-5.5 high, gpt-6-sol high, grok-4.7 high | claude-opus-5 medium, gpt-6-sol medium, grok-4.7 medium | |
+| prover | claude-opus-5.5 medium | gpt-6-sol medium | |
+| whyy | claude-sonnet-5.5 high | claude-sonnet-5 high | |
+| weby | gpt-6-luna low | claude-haiku-5.5 high | |
+| codebase | claude-haiku-5.5 high | gemini-3.8-flash high | long_context |
+
+Only the named skill spawns each role: `architect runner` (`design` architect), `deep-module designers` (`design` deep-module), `challenge-this reviewers` (`challenge-this`), `prover` (`prove`), `whyy`/`weby` (`research`). Any caller spawning the registered `codebase` agent resolves its row; the runtime ignores that agent's frontmatter `model`.
 
 ## Model selection
 
-Before spawning a named role, start with its configured value or fallback and adjust reasoning effort to the job. Raise one step for the hardest work, lower one for judgment and two or more for routine work. Keep the model family and use its nearest supported effort. Pass the configured context tier unchanged. For `auto` or `inherit-parent`, omit model and effort.
+Start with the row's value or fallback and adjust reasoning effort to the job. Raise one step for the hardest work, lower one for judgment and two or more for routine work. Keep the model family and use its nearest supported effort. Pass the configured context tier unchanged.
 
-If the adjusted model or effort is rejected, retry the role's original value if still valid and report the change. If rejected again, follow the caller's fallback. Skip models already rejected as invalid. Without a specified fallback, use the closest valid model of that family from the tool's error or omit model and effort for the parent defaults. Report fallback use and any remaining blocker.
+If the adjusted model or effort is rejected, retry the row's original value if still valid and report the change. If rejected again, use the row's fallback. Skip models already rejected as invalid. Without a fallback, use the closest valid model of that family from the tool's error or omit model and effort for the parent defaults. Report fallback use and any remaining blocker.
 
 ## Ordered panels
 
-For an ordered panel, choose the first N pool entries. Use the fallback pool when the value is absent. Fill missing seats with the last entry or parent defaults when the pool is empty, and report it. On rejection, try the role fallback for that model family, then the closest valid model of the same family from the tool error. Drop and report the seat if none is available. Families use the `claude-*`, `grok-*`, `gpt-*`, and `gemini-*` prefixes. Keep fallbacks within the requested seats.
+Choose the first N entries of the row's value. Use the fallback list when the value is absent. Fill missing seats with the last entry, or parent defaults when the list is empty, and report it. On rejection, try the fallback entry of that model family, then the closest valid model of the same family from the tool error. Drop and report the seat if none is available. Families use the `claude-*`, `grok-*`, `gpt-*`, and `gemini-*` prefixes. Keep fallbacks within the requested seats.

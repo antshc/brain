@@ -56,7 +56,7 @@ def test_execution_calls_are_one_way() -> None:
     assert re.search(r'Load and follow the `testing-integrations` skill[^\n]*using route `Select`', integration)
     assert re.search(r'Load and follow the `testing-integrations` skill[^\n]*using route `Run selected`', integration)
     assert 'Execute' not in adversary
-    assert re.search(r'`prove` skill.*Claim', (SKILLS / 'challenge-this/SKILL.md').read_text())
+    assert not re.search(r'Load and follow the `prove` skill', (SKILLS / 'challenge-this/SKILL.md').read_text())
     for resource in TESTING.rglob('*.md'):
         assert not re.search(r'\b(?:run|invoke|load|use)\s+`prove`\s+skill', resource.read_text(), re.I), resource
     assert not re.search(r'\b(?:run|invoke|load|use)\s+`challenge-this`\s+skill', (SKILLS / 'prove/SKILL.md').read_text(), re.I)

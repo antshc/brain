@@ -21,7 +21,7 @@ Read the router's Spec template and local requirements resources. For `normalize
 
 ## Accepted design content
 
-Map the selected `rationale.md` into the body; for an Architect Arena package, fall back to the base candidate's `rationale.md` only for sections the synthesis leaves empty:
+Map the selected `rationale.md` into the body:
 
 - Problem and caller usage → **Problem Statement** and **Solution**, user-facing.
 - Behavior the design commits to → **Requirements**, solution agnostic.
@@ -29,7 +29,7 @@ Map the selected `rationale.md` into the body; for an Architect Arena package, f
 - Open questions and risks → **Further Notes**.
 - Contracts touched → seed list for the Contracts gate; never copied into the body as a delta.
 
-The caller supplies only the selected accepted package and manifest; never select Arena candidates or package artifacts here. Include the binding Design sketch decision only when such a package exists, listing Sketch index first. The body MUST NOT name design routes, candidate labels or local run paths. Only its `{{artifactUrl}}` placeholders may remain while the caller attaches artifacts.
+The caller supplies only the selected accepted package and manifest; never select Deep Module options or package artifacts here. Include the binding Design sketch decision only when such a package exists, listing Sketch index first. The body MUST NOT name design routes, candidate labels or local run paths. Only its `{{artifactUrl}}` placeholders may remain while the caller attaches artifacts.
 
 ## Update behavior
 

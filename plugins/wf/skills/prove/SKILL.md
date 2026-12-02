@@ -6,7 +6,7 @@ description: >-
 
 # Prove
 
-Router. Read the request, frame each claim, isolate proof checkouts, select one route per claim, spawn one `prover` worker per claim in parallel, verify, and deliver one saved report per claim. Test each uncertainty with the smallest executable artifact exercising the actual mechanism. A failed assumption is a valid result; passing cases establish only their exercised conditions. The router reads only framing facts; probing, code reading and execution happen in `prover` workers, keeping the caller's context clean. Only this skill spawns `prover`; workers never spawn subagents. Callers load this skill in their own session, never inside a wrapper subagent; a caller with many claims (`challenge-this`, `review` blast radius) collects them first and passes them in one batch.
+Router. Read the request, frame each claim, isolate proof checkouts, select one route per claim, spawn one `prover` worker per claim in parallel, verify, and deliver one saved report per claim. Test each uncertainty with the smallest executable artifact exercising the actual mechanism. A failed assumption is a valid result; passing cases establish only their exercised conditions. The router reads only framing facts; probing, code reading and execution happen in `prover` workers, keeping the caller's context clean. Only this skill spawns `prover`; workers never spawn subagents. Callers load this skill in their own session, never inside a wrapper subagent; a caller with many claims (`review` blast radius) collects them first and passes them in one batch.
 
 ## Request
 

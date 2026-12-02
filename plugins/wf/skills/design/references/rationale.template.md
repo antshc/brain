@@ -15,7 +15,7 @@
 
 {{shape|The recommended architecture. Data structures first, then how data flows through the signatures. State which invariants are encoded in types, where validation lives, and what the system deliberately does not do. Judge interface depth: what complexity the public surface hides, what stays exposed to callers, and why the interface is no larger than needed.}}
 
-<!-- @: Accepted Architect synthesis only: insert "## Synthesis decision" here with local/Arena execution choice, base candidate, rejected alternative and selection reason; add actual grafts and run details when Arena ran. Omit in standalone Sketch and candidate rationale. -->
+<!-- @: Architect runner only: insert "## Synthesis decision" here with selected shape, rejected alternative, selection reason and Principles applied (principle → where followed or deviation reason). Omit in standalone Sketch and Deep Module options. -->
 
 <!-- @: Unselected Deep Module option: render heading Tradeoffs proposed; do not assert user acceptance. -->
 ## Tradeoffs accepted
