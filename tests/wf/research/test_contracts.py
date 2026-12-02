@@ -82,7 +82,7 @@ def test_router_maps_each_route_to_its_playbook_and_agent_prompts():
 
 
 def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
-    models = (SKILLS / 'subagents/models.md').read_text()
+    models = (SKILLS / 'subagents/SKILL.md').read_text()
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
     assert not (ROOT / 'agents').exists()
     assert 'Research route worker: never load the research or prove skill or spawn subagents' in spawning
@@ -96,7 +96,7 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     for retired in ('composy', 'cloudy'):
         assert f'| {retired} |' not in models, retired
     assert 'Only this skill spawns route workers' in ENTRY
-    assert '| codebase |' in models
+    assert '| codebase |' in (SKILLS / 'subagents/SKILL.md').read_text()
     assert 'select the model, effort, and context tier for a named subagent role' in spawning
     assert 'select the model, effort, and configured context tier for a named subagent role' in spawning
     assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in spawning

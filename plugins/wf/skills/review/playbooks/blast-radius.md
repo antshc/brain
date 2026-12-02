@@ -56,13 +56,13 @@ Prove's workers own proof principles; retain the ladder, original-target attribu
    - New or reopened IDs → run step 5 with only those claims.
 
    Stop when a round adds no new claim or after 3 extra rounds; report what remains as unresolved with its next check. *Done when* the last round added no claim or the cap is reached with leftovers listed.
-7. For a big or wide change, *Load and follow the `subagents` skill to run an Arena comparison of independent candidates* using **Arena** with two or three distinct model perspectives. Pass the same diff, safety question, grounding, and loaded report contract to each reviewer, with isolated outputs under the absolute run directory. Request an evidence union of every distinct supported finding from all candidates, with claim IDs, candidate provenance, and dropouts; do not retain only the winning report. Require evidence and no recursive Arena. Treat Arena synthesis and candidate evidence as input to aggregation, not the final verdict.
+7. For a big or wide change, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* with `adversaries=2` or `3`. Pass the diff scope and pinned revision or recorded dirty state, the safety question as intent, `grounding-how.md` and Prove reports as facts, limits, `@outputPath=<absolute run directory>/challenge-this.md` and the run directory as `@outputBase`. Read the returned report in full. Add every verified finding as a new claim ID with adversary provenance; its rerun command/output is that claim's evidence. Treat the findings as input to aggregation, not the final verdict.
 
 ## Aggregate and deliver
 
 The coordinator owns risk judgment and the final result; no separate synthesizer is required.
 
-1. Reconcile every claim ID with a Prove report or named blocker. Verify target/patch identity, decisive citations, assertions, executed test names, observed results, and evidence paths. Missing reports or invalid evidence leave claims unresolved.
+1. Reconcile every claim ID with a Prove report, a verified Challenge this finding, or a named blocker. Verify target/patch identity, decisive citations, assertions, executed test names, observed results, and evidence paths. Missing reports or invalid evidence leave claims unresolved.
 2. Merge findings describing the same failure mechanism; preserve original IDs, report provenance, and distinct affected behaviors. Keep supported findings outside the original groups and label their scope.
 3. Resolve conflicting verdicts with focused evidence checks, never majority vote or a higher ladder number alone. Bound each conflict follow-up to the missing fact and run it as a step 5 batch; if unavailable or inconclusive, retain the conflict, consequence, and exact next check.
 4. Run completeness verification below. Inspect returned diffs and confirm reusable patches and evidence are in the run directory; report worktrees and external resources Prove retained.
