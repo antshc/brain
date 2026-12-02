@@ -22,7 +22,7 @@
 
 ## Overview
 
-<What the feature is, in 2–4 sentences. What changes for the user/system. Before vs. after behavior.>
+<What the feature is, in the fewest sentences needed. What changes for the user/system. Before vs. after behavior.>
 
 ## Motivation
 
@@ -48,7 +48,7 @@
 
 ## How does it work?
 
-<Brief description of how the feature works: 3–6 sentences covering the trigger, the main steps across user-visible deployables, and the visible result. No classes, methods, or internal modules.>
+<Brief description of how the feature works: fewest sentences covering the trigger, the main steps across user-visible deployables, and the visible result. No classes, methods, or internal modules.>
 
 <!-- @: OPTIONAL diagram. Add only when it helps (for example handoffs between 2 or more deployables); otherwise delete this comment and the whole `<details>` block below. When added: *Load and follow the `doc-diagram` skill to create a Mermaid swimlane diagram of responsibility handoffs and who owns each step*: Swimlane Diagram, current mode, solution responsibility, TB, one lane per user-visible deployable plus the user, high level, 4–10 user-visible steps, no internals; Flowchart only when one deployable owns the flow; replace the scaffold below. -->
 
@@ -90,7 +90,7 @@ swimlane-beta TB
 
 #### `<user-visible scenario name>`
 
-<What the user wants, what the user does, and the visible result; one paragraph, 2–4 sentences.>
+<What the user wants, what the user does, and the visible result; one paragraph, fewest sentences needed.>
 
 1. Open the **`<page name>`** page.
 2. Click **`<element title>`**.
@@ -100,7 +100,7 @@ swimlane-beta TB
 
 #### `<user-visible scenario name>`
 
-<What the API client wants, which operation it calls, and the result; one paragraph, 2–4 sentences.>
+<What the API client wants, which operation it calls, and the result; one paragraph, fewest sentences needed.>
 
 **`<operation name>`** — `<METHOD> <host>/<path>`
 
@@ -152,7 +152,7 @@ Try it in Swagger UI: `<host>/<swagger UI route>#/<tag>/<operationId>`
 
 #### `<user-visible scenario name>` (`<client name>`)
 
-<What the user wants, which client and command or request it uses, and the result; one paragraph, 2–4 sentences.>
+<What the user wants, which client and command or request it uses, and the result; one paragraph, fewest sentences needed.>
 
 1. `<step>`
 2. `<visible result>`

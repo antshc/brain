@@ -93,10 +93,10 @@ For `normalize`, apply Requirements rules only to supplied required-behavior sta
 ## How does it work rules
 
 - Stay high level, at user-visible deployable level. No classes, methods, or internal modules.
-- Open with one paragraph of 3–6 sentences: trigger, main steps across user-visible deployables, visible result.
+- Open with one paragraph of the fewest sentences needed: trigger, main steps across user-visible deployables, visible result.
 - Add a diagram only when useful, such as handoffs between 2 or more deployables. For simple flows, keep description/scenarios and delete the diagram instruction and scaffold.
 - When a diagram is added: *Load and follow the `doc-diagram` skill to create a Mermaid swimlane diagram of responsibility handoffs and who owns each step*, using Swimlane Diagram, solution responsibility, one lane per user-visible deployable (and the user). Use Flowchart instead only when one deployable owns the whole flow. Labels follow Plain language.
-- Swimlane stays high level: user-visible steps and handoffs only, about 3–7 lanes and 4–10 steps; no internal components, calls, retries, or data stores; collapse internal work into one step or a subprocess.
+- Swimlane stays high level: user-visible steps and handoffs only, fewest lanes and steps needed; no internal components, calls, retries, or data stores; collapse internal work into one step or a subprocess.
 - Wrap every diagram in `<details>` with a `<summary>` naming the flow and view, for example `<summary>Guest checkout — Solution Responsibility</summary>`.
 - Group scenarios by client, ordered GUI, REST API, Other clients (CLI, Postman collection, scripts). Give each supported scenario (for example "Place an order as a guest", "Refund an order") a subsection; client steps/options/results may differ. Delete clients without scenarios; state when a scenario is unavailable in a client.
 - Start every scenario with its own paragraph: user goal, action, visible result.

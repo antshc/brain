@@ -18,9 +18,9 @@ INDEX = """# System Overview
 
 <!-- rows: 1 -->
 
-| Building block | Trigger condition | Summary | Location |
-|---|---|---|---|
-| **[Api](docs/building-blocks/api.md)** (api) | http endpoints, auth | Serves requests | `src/api` |
+| Building block | Summary |
+|---|---|
+| **[Api](docs/building-blocks/api.md)** (api) | Serves requests. Location: `src/api` <!-- Trigger: http endpoints, auth --> |
 
 #### Terminal infrastructure boundaries *(optional, hand-authored)*
 
@@ -32,21 +32,22 @@ INDEX = """# System Overview
 
 <!-- rows: 2 -->
 
-| Decision | Summary | Trigger condition & Default |
-|----------|---------|-----------------------------|
-| [Use DynamoDB](docs/adr/use-dynamodb.md) | Store state in DynamoDB. | **Trigger:** persistence, partition keys. **Default:** single-table design |
-| Keep history | Append-only history \\| no deletes. | **Trigger:** audit trail. **Default:** append-only |
+| Decision | Summary |
+|----------|---------|
+| [Use DynamoDB](docs/adr/use-dynamodb.md) | Store state in DynamoDB. <!-- Trigger: persistence, partition keys. Default: single-table design --> |
+| Keep history | Append-only history \\| no deletes. <!-- Trigger: audit trail. Default: append-only --> |
 
 ## Crosscutting Concepts *(optional)*
 
-| Concept | Summary | Trigger condition & Default |
-|---------|---------|-----------------------------|
-| **[Ledger](docs/concepts/structure-ledger.md)** | Session state. | **Trigger:** resumable session |
+| Concept | Summary |
+|---------|---------|
+| **[Ledger](docs/concepts/structure-ledger.md)** | Session state. <!-- Trigger: resumable session --> |
+| **[Draft](docs/concepts/draft.md)** | No trigger yet. |
 
 ```md
-| Concept | Summary | Trigger condition & Default |
-|---------|---------|-----------------------------|
-| **[Fenced](docs/concepts/fenced.md)** | Ignored. | **Trigger:** never |
+| Concept | Summary |
+|---------|---------|
+| **[Fenced](docs/concepts/fenced.md)** | Ignored. <!-- Trigger: never --> |
 ```
 """
 
@@ -67,21 +68,21 @@ class LoadIndexTest(unittest.TestCase):
                 code = self.module["main"]([str(path), *args])
         return code, json.loads(stdout.getvalue())
 
-    def test_loads_every_trigger_condition_table_and_row(self) -> None:
+    def test_loads_every_index_table_and_row(self) -> None:
         tables, errors = self.load()
         self.assertEqual(errors, [])
         self.assertEqual(
             [(table.name, table.row_count) for table in tables],
-            [("Deployables", 1), ("Architecture Decision Records", 2), ("Crosscutting Concepts", 1)],
+            [("Deployables", 1), ("Architecture Decision Records", 2), ("Crosscutting Concepts", 2)],
         )
 
-    def test_skips_tables_without_trigger_column_and_fenced_examples(self) -> None:
+    def test_skips_non_index_tables_and_fenced_examples(self) -> None:
         tables, _ = self.load()
         titles = [row.title for table in tables for row in table.rows]
         self.assertNotIn("S3", titles)
         self.assertNotIn("Fenced", titles)
 
-    def test_splits_trigger_and_default(self) -> None:
+    def test_splits_hidden_trigger_and_default_from_summary(self) -> None:
         tables, _ = self.load()
         adr = tables[1].rows[0]
         self.assertEqual(adr.title, "Use DynamoDB")
@@ -92,15 +93,16 @@ class LoadIndexTest(unittest.TestCase):
 
     def test_omits_caller_named_columns(self) -> None:
         tables, _ = self.module["load_index"](INDEX, ["summary"])
-        self.assertEqual(tables[1].rows[0].cells, {})
-        self.assertEqual(tables[0].rows[0].cells, {"Location": "`src/api`"})
+        adr = tables[1].rows[0]
+        self.assertEqual(adr.cells, {})
+        self.assertEqual((adr.trigger, adr.default), ("persistence, partition keys", "single-table design"))
 
     def test_keeps_other_cells_and_unlinked_titles(self) -> None:
         tables, _ = self.load()
         deployable = tables[0].rows[0]
         self.assertEqual(deployable.trigger, "http endpoints, auth")
         self.assertIsNone(deployable.default)
-        self.assertEqual(deployable.cells, {"Summary": "Serves requests", "Location": "`src/api`"})
+        self.assertEqual(deployable.cells, {"Summary": "Serves requests. Location: `src/api`"})
         unlinked = tables[1].rows[1]
         self.assertEqual(unlinked.title, "Keep history")
         self.assertIsNone(unlinked.link)
@@ -111,6 +113,12 @@ class LoadIndexTest(unittest.TestCase):
         concept = tables[2].rows[0]
         self.assertEqual(concept.trigger, "resumable session")
         self.assertIsNone(concept.default)
+
+    def test_summary_without_comment_has_blank_trigger(self) -> None:
+        tables, _ = self.load()
+        draft = tables[2].rows[1]
+        self.assertEqual(draft.trigger, "")
+        self.assertEqual(draft.cells, {"Summary": "No trigger yet."})
 
     def test_reads_row_markers(self) -> None:
         tables, _ = self.load()
@@ -124,15 +132,15 @@ class LoadIndexTest(unittest.TestCase):
         self.assertIn("rows marker says 3, table has 2", payload["errors"][0])
 
     def test_malformed_row_is_an_error(self) -> None:
-        text = INDEX.replace("| **Trigger:** audit trail.", "| extra | **Trigger:** audit trail.")
+        text = INDEX.replace("| Append-only history", "| extra | Append-only history")
         tables, errors = self.load(text)
         self.assertEqual(tables[1].row_count, 1)
-        self.assertTrue(any("expected 3 cells, found 4" in error for error in errors))
+        self.assertTrue(any("expected 2 cells, found 3" in error for error in errors))
 
     def test_cli_emits_counts_and_rows(self) -> None:
         code, payload = self.run_cli(INDEX)
         self.assertEqual(code, 0)
-        self.assertEqual(payload["totalRows"], 4)
+        self.assertEqual(payload["totalRows"], 5)
         self.assertEqual(payload["counts"]["Architecture Decision Records"], 2)
         self.assertEqual(len(payload["tables"]), 3)
 
@@ -140,7 +148,7 @@ class LoadIndexTest(unittest.TestCase):
         code, payload = self.run_cli(INDEX, "--counts-only")
         self.assertEqual(code, 0)
         self.assertEqual(payload["tables"], [])
-        self.assertEqual(payload["totalRows"], 4)
+        self.assertEqual(payload["totalRows"], 5)
 
     def test_cli_omit_column(self) -> None:
         code, payload = self.run_cli(INDEX, "--omit-column", "Summary")
