@@ -4,7 +4,7 @@ import re
 
 SKILLS = Path(__file__).resolve().parents[3] / 'plugins/wf/skills'
 ROOT = SKILLS / 'write'
-PROSE_ROUTES = ('tighten', 'guide', 'steps', 'findings', 'github', 'message', 'sharpen', 'rephrase')
+PROSE_ROUTES = ('tighten', 'guide', 'steps', 'findings', 'github', 'message')
 ARTIFACT_ROUTES = ('story', 'task', 'bug', 'spec', 'hld', 'toi', 'research', 'bottom-line', 'root-cause', 'doc')
 
 
@@ -15,8 +15,7 @@ def test_every_route_is_in_the_routing_table_and_its_references_exist():
     for retired in ('how-to', 'report', 'documentation', 'unslop'):
         assert f'| `{retired}` |' not in entry
     for link in ('references/github-text.md', 'references/messages.md',
-                 'references/sharpen.md', 'references/rephrase.md', 'references/artifacts.md',
-                 'references/tighten.md'):
+                 'references/artifacts.md', 'references/tighten.md'):
         assert f']({link})' in entry
         assert (ROOT / link).is_file()
     assert not (ROOT / 'references/docs-and-prs.md').exists()
@@ -43,14 +42,15 @@ def test_resources_are_local_and_directly_disclosed():
     assert {path.stem for path in (ROOT / 'playbooks').glob('*.md')} == set(ARTIFACT_ROUTES)
 
 
-def test_sharpen_and_rephrase_are_separate_routes():
-    sharpen = (ROOT / 'references/sharpen.md').read_text()
-    rephrase = (ROOT / 'references/rephrase.md').read_text()
+def test_sharpen_and_in_your_own_words_are_separate_routes():
+    sharpen_root = SKILLS / 'sharpen'
+    sharpen = (sharpen_root / 'references/sharpen.md').read_text()
+    in_your_own_words = (sharpen_root / 'references/in-your-own-words.md').read_text()
     assert 'Make the task deeper, not bigger.' in sharpen
     assert 'prototype any choice an experiment can settle' in sharpen
     assert '| **Restate** |' not in sharpen
-    assert 'Restate in your own words' in rephrase
-    assert not (SKILLS / 'sharpen').exists()
+    assert 'Restate in your own words' in in_your_own_words
+    assert not (sharpen_root / 'references/rephrase.md').exists()
 
 
 def test_artifact_routes_refine_prose_without_reloading_the_skill():

@@ -34,7 +34,6 @@ Unknown name, unavailable skill or unreadable file → report the exact gap; blo
 | Fix root causes | debugging | [principles/fix-root-causes.md](principles/fix-root-causes.md) |
 | Foundational thinking | before writing logic; choosing core types, scaffold vs feature order, shared state | [principles/foundational-thinking.md](principles/foundational-thinking.md) |
 | Guard the context window | large outputs, long files, repeated reads or fan-out planning | [principles/guard-the-context-window.md](principles/guard-the-context-window.md) |
-| In your own words | stating intent before review or design | [principles/in-your-own-words.md](principles/in-your-own-words.md) |
 | Laziness protocol | refactoring, judging diff size, or tempted to add abstractions or layers | [principles/laziness-protocol.md](principles/laziness-protocol.md) |
 | Make operations idempotent | commands, lifecycle steps, or loops amid crashes, restarts, retries | [principles/make-operations-idempotent.md](principles/make-operations-idempotent.md) |
 | Migrate callers, then delete legacy APIs | replacing an internal API; coordinated migration is possible and external compatibility is not required | [principles/migrate-callers-then-delete-legacy-apis.md](principles/migrate-callers-then-delete-legacy-apis.md) |
