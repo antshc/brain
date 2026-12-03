@@ -8,7 +8,7 @@ Infer from context; ask only when required input is missing.
 
 - **summary** — required; terse one-line title.
 - **issueType** — required for create; e.g. `Story`, `Task`, `Bug`, `Epic`.
-- **description** — required for create; Markdown, verbatim.
+- **description** — required for create; Markdown body, verbatim; never the summary or field metadata (see Rules).
 - **workItemKey** — optional; named → update, never create.
 - **projectKey** — optional; resolved in Step 4.
 - **parent** — optional parent/epic key.
@@ -21,7 +21,7 @@ Infer from context; ask only when required input is missing.
 
 **2 — Detect ADF-only constructs** on the re-read source as-is, before composing or re-levelling anything: `python3 <skillDir>/scripts/atl.py map-markdown detect-adf-only < <source.md>` → `constructs` for Step 6.
 
-**3 — Prepare.** Mirror the source (see Rules) into `<source>.tmp/description.md` (gitignored via `*.tmp`). `additionalFields` supplied → write `<source>.tmp/fields.json`.
+**3 — Prepare.** Mirror the source (see Rules) into `<source>.tmp/description.md` (gitignored via `*.tmp`), dropping metadata per Rules. `additionalFields` supplied → write `<source>.tmp/fields.json`.
 
 **4 — Update or create.**
 
@@ -64,6 +64,7 @@ Stdout `{"key":..., "url":..., "attached":[...], "attachFailed":[{"file","error"
 ## Rules
 
 - **Do not rephrase.** Preserve wording, structure, tables, code, quotes verbatim; only encoding changes.
+- **Body only.** Description excludes title and field metadata: drop a leading `# ...` or `**Title:**` line restating the summary, a Fetch work header (`# <key> — <summary>`, `**Status:** · **Type:** · **Assignee:**`), and Fetch work `## Attachments` / `## Comments` sections. Status, type, assignee, priority, severity, parent, sprint, labels, components, versions go only through `--summary`, `--parent`, `--fields-json`, or twg flags.
 - **Mirror source headings**: exact text, level, order. Add none (e.g. `### Story` wrapper, `<summary>` promoted to heading).
 - **Keep ADF-only constructs whole**: never flatten `<details>`, panels, lozenges into headings or paragraphs. Source of truth: Step 2's `constructs`; do not re-derive.
 - One physical line per bullet or paragraph.
