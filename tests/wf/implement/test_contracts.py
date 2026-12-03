@@ -140,10 +140,12 @@ def test_codey_infers_task_context_and_keeps_the_session_plan_fallback():
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
     boundary = agent.split('### Integration boundary', 1)[1].split('### Failure handling', 1)[0]
-    assert 'If there is no material integration gap, skip the skill' in boundary
+    assert 'If there is no material integration gap, skip boundary tests' in boundary
     fallback = MAIN.split('## Implementer fallback', 1)[1].split('## Subagent launch contract', 1)[0]
+    for body in (agent, fallback):
+        assert '*Load and follow the `testing` skill to select and run focused unit tests*' in body
     for body in (boundary, fallback):
-        assert '*Load and follow the `testing-integrations` skill to pick the minimal seam for a DB or cloud component test or a functional slice*' in body
+        assert '*Load and follow the `testing` skill to pick the minimal seam for a DB or cloud integration test or a service-level component test*' in body
         assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in body
         assert "repository's documented equivalent and safety rules" in body
 
@@ -176,7 +178,7 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     for value in ('task snapshot with comments', 'required references in full',
                   'read-only', 'unreadable', 'Never launch subagents'):
         assert value in agent
-    for value in ('validated model/effort', 'assigned worktree', 'unstaged and uncommitted', 'testing-integrations'):
+    for value in ('validated model/effort', 'assigned worktree', 'unstaged and uncommitted', 'testing'):
         assert value in fallback
 
     agent_results = re.findall(r"```json\n(.*?)\n```", agent, re.S)

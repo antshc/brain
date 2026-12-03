@@ -11,7 +11,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[3]
 SKILLS = REPO / 'plugins/wf/skills'
-TESTING = REPO / 'plugins/wf/install/assets/testing-integrations'
+TESTING = REPO / 'plugins/wf/install/assets/testing'
 
 
 def bundled_links(path: Path) -> Iterator[Path]:
@@ -53,8 +53,8 @@ def test_removed_entry_points_and_testing_kind_have_no_live_consumers() -> None:
 def test_execution_calls_are_one_way() -> None:
     integration = (SKILLS / 'prove/playbooks/integration.md').read_text()
     adversary = (SKILLS / 'challenge-this/references/adversary-prompt.md').read_text()
-    assert re.search(r'Load and follow the `testing-integrations` skill[^\n]*using route `Select`', integration)
-    assert re.search(r'Load and follow the `testing-integrations` skill[^\n]*using route `Run selected`', integration)
+    assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Select`', integration)
+    assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Run selected`', integration)
     assert 'Execute' not in adversary
     assert not re.search(r'Load and follow the `prove` skill', (SKILLS / 'challenge-this/SKILL.md').read_text())
     for resource in TESTING.rglob('*.md'):
@@ -65,10 +65,54 @@ def test_execution_calls_are_one_way() -> None:
 def test_testing_selection_and_execution_are_distinct_public_actions() -> None:
     entry = (TESTING / 'SKILL.md').read_text()
     headings = re.findall(r'^## (.+)$', entry, re.M)
-    assert {'Select', 'Run selected', 'Cloud Safety', 'Report'} <= set(headings)
-    routes = set(re.findall(r'^\| ([a-z-]+) \|', entry, re.M))
-    assert {'component', 'functional-slice', 'local-runtime'} <= routes
-    assert 'experiment' not in routes
+    assert {'Select output', 'Run', 'Cloud Safety', 'Report'} <= set(headings)
+    actions = entry.split('## Actions', 1)[1].split('## Discover', 1)[0]
+    assert re.search(r'^\| Select \|', actions, re.M)
+    assert re.search(r'^\| Run selected \|', actions, re.M)
+
+
+def test_testing_is_a_single_file_seam_selector() -> None:
+    assert {p.name for p in TESTING.rglob('*') if p.is_file()} == {'SKILL.md'}
+    entry = (TESTING / 'SKILL.md').read_text()
+    assert len(entry.splitlines()) < 300
+    assert 'run-tests' not in entry
+
+
+def test_testing_ladder_orders_types_by_seam() -> None:
+    entry = (TESTING / 'SKILL.md').read_text()
+    front = yaml.safe_load(entry.split('---', 2)[1])
+    assert front['name'] == 'testing'
+    for word in ('unit', 'integration', 'component', 'e2e'):
+        assert re.search(rf'\b{word}\b', front['description'], re.I)
+    ladder = entry.split('## Choose the type', 1)[1].split('## Select output', 1)[0]
+    types = re.findall(r'(?m)^\| \d+ \| ([a-z0-9]+)', ladder)
+    assert types[0] == 'unit'
+    order = [t for i, t in enumerate(types) if t not in types[:i]]
+    assert order == ['unit', 'integration', 'component', 'e2e']
+    component = ' '.join(l for l in ladder.splitlines() if '| component' in l).lower()
+    assert 'in-process' in component and 'wiremock' in component and 'docker' in component
+
+
+def test_testing_strategies_never_change_type_selection() -> None:
+    entry = (TESTING / 'SKILL.md').read_text()
+    strategies = entry.split('## Strategies', 1)[1].split('## Autonomy', 1)[0]
+    assert 'never which type' in strategies
+    assert '**reproduce**' in strategies and '**regression**' in strategies
+
+
+def test_testing_preserves_requested_scope() -> None:
+    entry = (TESTING / 'SKILL.md').read_text()
+    assert re.search(r'integration request cannot become a unit or component', entry, re.I)
+    assert 'full suite cannot become a filtered subset' in entry
+
+
+def test_cloud_exception_remains_narrow() -> None:
+    entry = (TESTING / 'SKILL.md').read_text()
+    autonomy = entry.split('## Autonomy', 1)[1].split('## Cloud Safety', 1)[0]
+    assert re.search(r'self.cleaning.*narrow', autonomy, re.I)
+    assert re.search(r'\b(?:SDK|proxy)\b', autonomy, re.I)
+    assert 'CleanUp' in autonomy
+    assert re.search(r'confirm first.*other real.cloud', autonomy, re.I)
 
 
 def test_prove_owns_parallel_prover_spawns_for_claim_batches() -> None:
