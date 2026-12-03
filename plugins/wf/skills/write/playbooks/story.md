@@ -46,4 +46,4 @@ Preserve unaffected content, source wording and existing decisions. Derive only 
 
 ## Output
 
-Return one template body without wrapper prose. Report source conflicts to the caller separately.
+Return one template body without wrapper prose. The `**Title:**` line is the work item summary; publishers send only the lines below it as the description. Report source conflicts to the caller separately.
