@@ -75,11 +75,13 @@ copilot plugin install verify@brain
 
 ```sh
 gh skill install antshc/brain engineering/be-terse --agent github-copilot --scope user -f
-gh skill install antshc/brain plugins/wf/install/assets/testing-integrations/SKILL.md --agent github-copilot --scope user -f
+gh skill install antshc/brain plugins/wf/install/assets/testing/SKILL.md --agent github-copilot --scope user -f
 gh skill install antshc/brain engineering/render-mermaid-png --agent github-copilot --scope user -f
 gh skill install antshc/brain engineering/remove-zone-identifiers --agent github-copilot --scope user -f
 gh skill install antshc/brain engineering/architecture-drift --agent github-copilot --scope user -f
 ```
+
+Existing user- or project-scoped installs named `testing-integrations` remain separate; migrate local customizations, then remove the old copy after installing `testing`.
 
 Repo-level (run from the target repo; the WF installer offers it), then edit the copy to match the repo's conventions:
 
@@ -225,7 +227,7 @@ Agent-driven proof of app behavior for TypeScript (pnpm) or Python repos: a `mol
 General-purpose skills not tied to a specific platform.
 
 - [be-terse](skills/engineering/be-terse/SKILL.md): rephrase or tighten a selection into terse, agent-optimized text.
-- [testing-integrations](plugins/wf/install/assets/testing-integrations/SKILL.md): select and run focused integration, functional-slice, and regression tests with evidence.
+- [testing](plugins/wf/install/assets/testing/SKILL.md): select the minimal seam (unit, integration, component, e2e) and run it with evidence, including reproduce and regression runs.
 - [render-mermaid-png](skills/engineering/render-mermaid-png/SKILL.md): render Mermaid diagrams as high-resolution PNGs.
 - [ask-dev](skills/engineering/ask-dev/SKILL.md): answer a manual tester's question about a codebase in black-box terms.
 - [sync-skill](skills/productivity/sync-skill/SKILL.md): merge upstream skill improvements into a customized local copy.

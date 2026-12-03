@@ -44,6 +44,7 @@ If observed evidence proves the task is already satisfied, return the verified n
    - Run the repository's existing analyzers, linters, and architecture tests for affected projects; fix findings instead of suppressing them.
    - Design sketch quoted → apply Design sketch.
 5. Implement a focused change and run incremental builds and relevant tests after meaningful increments.
+   - If the changed behavior needs a unit check, *Load and follow the `testing` skill to select and run focused unit tests* when available; otherwise use repository test tooling. Reuse its discovery for **Integration boundary**.
    - Use each affected stack's own build and test tooling, scoped to affected projects (e.g. .NET: filtered `dotnet test`; `dotnet build` on the affected `.csproj` only when tests do not compile it or non-test artifacts changed).
    - Confirm each filtered run executed the expected tests (count > 0, new and changed tests included).
    - Errors → apply Failure handling.
@@ -65,8 +66,8 @@ Applies when the task includes or references a design sketch.
 
 ### Integration boundary
 
-- Identify the changed behavior at the boundary, the public entry point and the risk that narrower checks leave open (for example, serialization, persistence, or message delivery). If there is no material integration gap, skip the skill and record why.
-- For each remaining material gap, *Load and follow the `testing-integrations` skill to pick the minimal seam for a DB or cloud component test or a functional slice*. Pass changed behavior, boundary, gap, and launch workspace. Follow its fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates. Preserve test-first ordering when applicable.
+- Identify the changed behavior at the boundary, the public entry point and the risk that narrower checks leave open (for example, serialization, persistence, or message delivery). If there is no material integration gap, skip boundary tests and record why.
+- For each remaining material gap, *Load and follow the `testing` skill to pick the minimal seam for a DB or cloud integration test or a service-level component test*. Pass changed behavior, boundary, gap, and launch workspace. Follow its fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates. Preserve test-first ordering when applicable.
 - If the skill is unavailable, use the repository's documented equivalent and safety rules. Apply **Failure handling** to remaining gaps. Record the environment, filter, command, actual test counts, and behavior proved.
 
 ### Failure handling
