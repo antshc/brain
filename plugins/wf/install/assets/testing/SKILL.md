@@ -10,7 +10,7 @@ Seam selector. Discover the repo's test types, pick the lowest seam that shows t
 
 ## Actions
 
-*Load and follow the `principles` skill to load the principles below and apply each to the current action's claim, boundary and runtime facts.* `Test behavior, not implementation` → seam selection, test fidelity and assertions; `Prove it works` → execution/reporting; `Explain the number` → speed claims.
+*Load and follow the `principles` skill to load the principles below and apply each to the current action's claim, boundary and runtime facts.* `Test behavior, not implementation` → assertions; `Prove it works` → execution/reporting; `Explain the number` → speed claims.
 
 | Action | Trigger | Does |
 |---|---|---|
@@ -71,18 +71,16 @@ Types ordered by seam; the order is the ladder. Stop at the first sufficient sea
 
 **Done when:** chosen type/rung + one-line reason per skipped lower rung written.
 
-## Seam placement
+## Testing strategy
 
-Apply when selecting, adding or updating a test. Keep explicit caller scope and the test-level ladder.
+Apply when selecting, adding or updating tests. Honor explicit caller scope and the project's supported test levels.
 
-- **Entry seam:** drive the public interface of the module that owns the behavior; keep internal collaborators real. Test a smaller module independently when it owns a distinct contract, complex logic or edge cases impractical to reach through the enclosing interface.
-- **Substitution seam:** replace dependencies at the outermost practical seam. Prefer real implementations, then fakes, then mocks. Substitute only for isolation, determinism, cost or execution speed. Use the real dependency when its behavior is part of the claim.
-- **Test design:** do not expose internal helpers or introduce ports solely to mock implementation details. Assert observable outcomes, not internal interactions.
-- **Coverage:** add higher-level tests for claims lower levels cannot prove (wiring, wire contracts, provider behavior, cross-module flows). Avoid repeating equivalent behavior assertions across levels.
+- **Test Pyramid:** Test at the lowest effective test level supported by the project.
+- **Test Seams:** Enter through the public interface that owns the behavior. Keep internal collaborators real; substitute dependencies at the outermost practical seams.
+- **FIRST:** Keep tests fast, independent, repeatable, self-validating and timely.
+- **Equivalence Partitioning:** Select representative inputs from behaviorally equivalent groups. Avoid redundant input combinations.
 
-Example: test order processing through its module interface with real validation and pricing; substitute the payment gateway at its port. Test the gateway adapter separately against the provider when its contract is the claim.
-
-**Done when:** entry seam, dependency modes and any additional test levels are justified by the claim.
+**Done when:** entry seam and dependency modes are justified by the claim.
 
 ## Select output
 
