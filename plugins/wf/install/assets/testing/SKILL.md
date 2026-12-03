@@ -1,7 +1,7 @@
 ---
 name: testing
 description: >-
-  Select the minimal test seam (unit, integration, component, e2e) for the current repo and run it with evidence. Use for 'unit test', 'integration test', 'component test', 'reproduce a bug', 'flaky test', or 'regression run'.
+  Select the minimal test seam (unit, integration, component, e2e) and run it with evidence. Use when an agent or user runs or verifies tests, for 'run the tests', 'run unit tests', 'run integration tests', 'test my change', or 'regression run'. Use diagnosing-bugs to root-cause a failure.
 ---
 
 # testing
