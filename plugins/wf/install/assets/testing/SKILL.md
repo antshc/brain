@@ -10,7 +10,7 @@ Discover the project's test levels, select effective seams for each behavior, an
 
 ## Actions
 
-*Load and follow the `principles` skill to load the principles below and apply each to the current action's claim, boundary and runtime facts.* `Test behavior, not implementation` → test level, input selection and assertions; `Prove it works` → execution/reporting; `Explain the number` → speed claims.
+*Load and follow the `principles` skill to apply `Test behavior, not implementation` to test selection, design and assertions; `Prove it works` when executing or verifying tests; `Explain the number` when measuring or comparing test results; `Fix root causes` when reproducing or diagnosing failures; `Make operations idempotent` when designing restartable test setup or cleanup; and `Build the lever` when nontrivial verification needs a rerunnable check.* Load conditional principles only when their triggers apply.
 
 | Action | Trigger | Does |
 |---|---|---|
@@ -86,7 +86,7 @@ Apply when selecting, adding or updating tests. Honor explicit caller scope and 
 
 ## Design tests
 
-Before writing tests, map each behavior to a discovered test level, entry seam, substitution seams and existing suite or fixture. Apply Testing strategy and the loaded behavioral principle. Identify gaps not covered by existing tests; avoid duplicating equivalent evidence across levels.
+Before writing tests, map each behavior to a discovered test level, entry seam, substitution seams and existing suite or fixture. Apply Testing strategy and `Test behavior, not implementation`. Identify gaps not covered by existing tests; avoid duplicating equivalent evidence across levels.
 
 Return a concise mapping: behavior → level/suite → entry seam → dependency modes → scenarios and expected outcomes. Report missing seams or unsupported levels explicitly. Design stops here without edits or execution.
 
