@@ -10,7 +10,7 @@ Discover the project's test levels, select effective seams for each behavior, an
 
 ## Actions
 
-*Load and follow the `principles` skill to load the principles below and apply each to the current action's claim, boundary and runtime facts.* `Test behavior, not implementation` → assertions; `Prove it works` → execution/reporting; `Explain the number` → speed claims.
+*Load and follow the `principles` skill to load the principles below and apply each to the current action's claim, boundary and runtime facts.* `Test behavior, not implementation` → test level, input selection and assertions; `Prove it works` → execution/reporting; `Explain the number` → speed claims.
 
 | Action | Trigger | Does |
 |---|---|---|
@@ -79,10 +79,8 @@ Use the project's discovered test levels and ordering. The table is a reference 
 
 Apply when selecting, adding or updating tests. Honor explicit caller scope and the project's supported test levels.
 
-- **Test Pyramid:** Test at the lowest effective test level supported by the project.
 - **Test Seams:** Enter through the public interface that owns the behavior. Keep internal collaborators real; substitute dependencies at the outermost practical seams.
 - **FIRST:** Keep tests fast, independent, repeatable, self-validating and timely.
-- **Equivalence Partitioning:** Select representative inputs from behaviorally equivalent groups. Avoid redundant input combinations.
 
 **Done when:** entry seam and dependency modes are justified by the claim.
 
