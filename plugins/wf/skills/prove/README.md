@@ -1,8 +1,8 @@
 # Prove examples
 
-Example prompts that should trigger Prove when the answer requires executing a check against the actual mechanism, grouped by route.
+Example prompts that should trigger Prove when the answer requires executing a check against the actual mechanism, grouped by kind of mechanism.
 
-Source-only requests such as "find the guard that prevents this transition", "trace this retry flow", or "analyze this IAM policy" belong to Research. Writing a test or prototype without running it does not complete Prove.
+Source-only requests such as "find the guard that prevents this transition", "trace this retry flow", or "analyze this IAM policy" belong to Research. Writing a test or throwaway proof code without running it does not complete Prove.
 
 ## Logic
 

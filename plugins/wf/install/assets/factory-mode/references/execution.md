@@ -15,7 +15,7 @@
 
 Prefer the smallest change that satisfies the task. Apply YAGNI. Reuse suitable models and utilities. Follow the repository's iDesign layering and implementation patterns. Preserve intentional repo-local overrides.
 
-Before writing code, name the data shape and the structure that organizes it. If code crosses a function boundary, *Load and follow the `design` skill to sketch types, signatures, and module boundaries, using route `architect`.* For a module interface, seam, or testability decision, *Load and follow the `design` skill to compare module boundaries, using route `deep-module`.* Use the Design playbook for unresolved or contested design when the current route does not own the design loop.
+Before writing code, name the data shape and the structure that organizes it. If code crosses a function boundary, *Load and follow the `design` skill to sketch types, signatures, and module boundaries, using route `architect`.* For a module interface, seam, or testability decision, *Load and follow the `prototype` skill to build radically different runnable interface options and recommend one, using route `code`.* Use the Design playbook for unresolved or contested design when the current route does not own the design loop.
 
 ## Autonomy
 

@@ -28,7 +28,7 @@ Reject an adversary count outside the documented values before dispatch. Resolve
 
 1. **Seats.** *Load and follow the `subagents` skill to select the model and effort for an ordered model panel* with the `challenge-this reviewers` role and the resolved adversary count. No seat available → report blocked coverage and stop. *Done when* every seat has a model or a reported drop.
 2. **Worktrees.** *Load and follow the `git` skill to create one detached worktree per seat from the pinned target, using route `Worktrees`;* copy the scope's uncommitted changes into each. Keep ownership records and evidence folders (`<@outputBase>/adversary-<n>/` when saving) outside the worktrees. Isolation unavailable → that seat is blocked. *Done when* every seat has its own worktree or a blocker.
-3. **Spawn.** Read [Adversary prompt](references/adversary-prompt.md) in full; fill every placeholder per seat. Spawn one skill-capable `general-purpose` adversary per seat, together in the background, with its completed prompt, resolved model and effort, `name` `adversary-<n>`; writes limited to its worktree and evidence folder. No output from a seat → continue with the rest and note the dropout. *Done when* every adversary returned findings or a named blocker.
+3. **Spawn.** Read [Adversary prompt](adversary-prompt.md) in full; fill every placeholder per seat. Spawn one skill-capable `general-purpose` adversary per seat, together in the background, with its completed prompt, resolved model and effort, `name` `adversary-<n>`; writes limited to its worktree and evidence folder. No output from a seat → continue with the rest and note the dropout. *Done when* every adversary returned findings or a named blocker.
 
 ## Verify
 

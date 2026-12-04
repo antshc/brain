@@ -34,7 +34,7 @@ Skip subsystem grounding only when the work is genuinely greenfield with no surr
 
 Exactly one runner subagent creates the design; this session screens it. Both apply the design principles below; the design **MUST** follow every loaded principle or record each deviation and its reason in `rationale.md`.
 
-**Design principles.** Always: `Deep modules`, `Exhaust the design space`, `Model the domain`, `Type system discipline`, `Foundational thinking`, `Boundary discipline`, `Experience first`, `Laziness protocol`. Add when its trigger holds: `Separate before serializing shared state` (concurrent writers to shared state), `Redesign from first principles` (new requirement in an existing design), `Make operations idempotent` (retries, restarts, lifecycle loops), `Migrate callers, then delete legacy APIs` (replacing an internal API). Record the selected names in `review-log.md`.
+**Design principles.** Always: `Exhaust the design space`, `Model the domain`, `Type system discipline`, `Foundational thinking`, `Boundary discipline`, `Experience first`, `Laziness protocol`. Add when its trigger holds: `Separate before serializing shared state` (concurrent writers to shared state), `Redesign from first principles` (new requirement in an existing design), `Make operations idempotent` (retries, restarts, lifecycle loops), `Migrate callers, then delete legacy APIs` (replacing an internal API). Record the selected names in `review-log.md`.
 
 1. *Load and follow the `principles` skill to load the selected design principles and apply them to screening this design.* Unloadable principle → report the gap and block screening on it. *Done when* every selected principle file is fully read.
 2. *Load and follow the `subagents` skill to select the model and effort for a named subagent role* with the `architect runner` role. *Done when* model and effort are resolved or the parent default is reported.
@@ -56,7 +56,6 @@ Before continuing, run [Evidence routing](../references/evidence-routing.md) on 
    Reply with one:
    - **corrections**: `Q2 → keep per-tenant tables` (edits sketch, design, rationale)
    - **challenge-this**: `risk 1; intent: ...; target: DynamoDB Local` (adversaries try to prove it)
-   - **prove**: `GSI backfill; target: DynamoDB Local` (real evidence via the smallest run: command, test, script, or throwaway prototype in a worktree; add `; challenge-this` to also have adversaries attack it)
    - **ask**: `why does X own Y?` (grounds the answer, then corrections)
    - **accept**: continue implementation (or the caller's design-only handoff)
    - **implement**: build against the sketch in this working tree (overrides a design-only handoff)
@@ -65,12 +64,11 @@ Before continuing, run [Evidence routing](../references/evidence-routing.md) on 
 3. Act on the reply:
    - **Corrections** → apply them directly. Rewrite `synthesis/sketch/` in place under the [shared sketch contract](../references/sketch-contract.md), then update `synthesis/module-map.md` and `synthesis/rationale.md` (usage sketch, affected sections, synthesis decision, alternatives, open questions) so all three agree. Screen the rewrite against the loaded design principles, [red flags](../references/red-flags.md) and the Repo docs rules; surface hits as questions. Append the correction and resulting changes to `review-log.md` in the artifact root. Start the next round.
    - **Challenge this** → *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* on the current sketch, using the Phase C handoff. Shape each verified finding's correction with the loaded design principles. Present findings as proposed corrections; apply only those the user accepts, as above. Start the next round.
-   - **Prove** → *Load and follow the `prove` skill to confirm or refute technical claims by executing tests, runnable prototypes, GUI E2E checks, or cloud experiments* on the question, passing sketch/grounding, limits and an exact report destination under `<artifact-root>/prove/`; read the returned report in full. For `; challenge-this`, request retained runnable state, then Design invokes Challenge this with that evidence before releasing owned resources. Present evidence-backed proposed corrections; apply only those the user accepts, citing evidence in the rationale. Start the next round.
    - **Ask** → answer from Phase A grounding, using Phase A’s default Research or **Why** call when needed, with a distinct grounding output for the new question; present the answer, then start the next round.
    - **Accept** → go to Phase D for a design-only handoff; otherwise Phase E.
    - **Implement** → go to Phase E.
 
-Before each subsequent checkpoint review round, rerun [Evidence routing](../references/evidence-routing.md) only for changed questions or claims. Ambiguous reply → ask which of the six it is; never treat it as acceptance or implement.
+Before each subsequent checkpoint review round, rerun [Evidence routing](../references/evidence-routing.md) only for changed questions or claims. Ambiguous reply → ask which of the five it is; never treat it as acceptance or implement.
 
 ## Phase D: Hand off
 

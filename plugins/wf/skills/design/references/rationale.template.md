@@ -15,9 +15,8 @@
 
 {{shape|The recommended architecture. Data structures first, then how data flows through the signatures. State which invariants are encoded in types, where validation lives, and what the system deliberately does not do. Judge interface depth: what complexity the public surface hides, what stays exposed to callers, and why the interface is no larger than needed.}}
 
-<!-- @: Architect runner only: insert "## Synthesis decision" here with selected shape, rejected alternative, selection reason and Principles applied (principle → where followed or deviation reason). Omit in standalone Sketch and Deep Module options. -->
+<!-- @: Architect runner only: insert "## Synthesis decision" here with selected shape, rejected alternative, selection reason and Principles applied (principle → where followed or deviation reason). Omit in standalone Sketch. -->
 
-<!-- @: Unselected Deep Module option: render heading Tradeoffs proposed; do not assert user acceptance. -->
 ## Tradeoffs accepted
 
 - {{tradeoff|"we accept X in exchange for Y." Name anything a future reader might mistake for an oversight, including apparent premature optimization or premature simplification.}}

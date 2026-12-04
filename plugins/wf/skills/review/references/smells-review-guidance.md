@@ -24,13 +24,13 @@ Each smell states the pattern and a candidate refactor. Preserve intentional bou
 - **Middle Man**: a class or function mostly delegates without a useful boundary or policy. Inline it when direct calls preserve intended isolation.
 - **Refused Bequest**: a subclass or implementer ignores or overrides most of what it inherits. Replace inheritance with composition.
 
-## Deep modules
+## Interface depth
 
 **Shallow Module**: a boundary imposes caller burden without hiding meaningful complexity, not merely a short implementation. Evidence may include redundant entry points, pass-through layers, leaked resource ownership, or exposed implementation dependencies. Narrow the surface, merge twins, internalize obligations, or remove the layer when the boundary serves no useful purpose.
 
 ## Investigation guidance
 
-*Load and follow the `principles` skill to load the principles below whose triggers match the changed shape and concern, and apply them to smell judgment.* Candidates: `Laziness protocol`, `Minimize reader load`, `Deep modules`, `Model the domain`, `Type system discipline`; `Migrate callers, then delete legacy APIs` only for eligible internal migrations. Principles guide judgment; findings still require demonstrated maintenance cost.
+*Load and follow the `principles` skill to load the principles below whose triggers match the changed shape and concern, and apply them to smell judgment.* Candidates: `Laziness protocol`, `Minimize reader load`, `Model the domain`, `Type system discipline`; `Migrate callers, then delete legacy APIs` only for eligible internal migrations. Principles guide judgment; findings still require demonstrated maintenance cost.
 
 Use the baseline to identify plausible design concerns, then select evidence that supports or rules them out. Inspect relevant implementations, callers, ownership, and maintenance points as needed. Counts, chain length, and superficial similarity alone are insufficient.
 

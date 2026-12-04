@@ -201,8 +201,8 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 
 | Group | Skills |
 |---|---|
-| Discovery and research | `architecture-records` (`define-concept`), `prove`, `challenge-this`, agent `codebase`, `research` (route roles `whyy`, `weby`; spawns `codebase`) |
-| Design and backlog | `design` (`architect`, `sketch`, `deep-module`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
+| Discovery and research | `architecture-records` (`define-concept`), `prove`, `prototype`, `challenge-this`, agent `codebase`, `research` (route roles `whyy`, `weby`; spawns `codebase`) |
+| Design and backlog | `design` (`architect`, `sketch`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
 | Documentation and drafting | `doc-contracts`, `doc-diagram`, `write`, `sharpen`, `architecture-records`, `suggest` |
 | Implementation and tooling | `diagnosing-bugs`, `github`, `implement`, `principles`, `show-me-your-work`, `subagents` |
 

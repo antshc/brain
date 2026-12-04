@@ -6,7 +6,7 @@ Screen the sketch before finishing. A red flag is a reason to revise or reject t
 
 A large interface hiding little complexity. Judge depth by the capability and policy hidden behind the public surface relative to its size; prefer a simple interface backed by substantial behavior.
 
-A deep call chain scatters understanding across layers; a deep module concentrates capability behind one interface.
+A long call chain scatters understanding across layers; one small interface over rich behaviour concentrates it.
 
 Signs:
 

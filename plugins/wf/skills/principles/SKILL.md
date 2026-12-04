@@ -8,7 +8,7 @@ description: >-
 
 Indexed engineering principles from [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). Fourteen leaves are adapted from [2f87c854](https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7): Attack the premise, Boundary discipline, Build the lever, Explain the number, Fix root causes, Foundational thinking, Make operations idempotent, Minimize reader load, Model the domain, Prove it works, Separate before serializing shared state, Sequence verifiable units, Test behavior, not implementation, and Type system discipline. Adaptations retain interface depth, domain ownership, restart diagnostics, contract-specific assertions and repository skill invocation/discovery rules. These bodies are not verbatim.
 
-Untouched pstack leaves retain their earlier source. Experience first, Guard the context window, Migrate callers, then delete legacy APIs and Never block on the human retain [5866df5](https://github.com/cursor/plugins/tree/5866df557357d005b3c0c9d3da0d9e739b4bdde3/pstack/skills); cross-links use canonical principle names. Deep modules retains its own attribution.
+Untouched pstack leaves retain their earlier source. Experience first, Guard the context window, Migrate callers, then delete legacy APIs and Never block on the human retain [5866df5](https://github.com/cursor/plugins/tree/5866df557357d005b3c0c9d3da0d9e739b4bdde3/pstack/skills); cross-links use canonical principle names. Design it twice retains its own attribution.
 
 ## Load
 
@@ -26,7 +26,7 @@ Unknown name, unavailable skill or unreadable file → report the exact gap; blo
 | Attack the premise | two or more fixes sharing one premise failed the same gate | [principles/attack-the-premise.md](principles/attack-the-premise.md) |
 | Boundary discipline | wiring validation, error handling, or framework adapters | [principles/boundary-discipline.md](principles/boundary-discipline.md) |
 | Build the lever | nontrivial edits, migrations, analyses or verification need a rerunnable artifact | [principles/build-the-lever.md](principles/build-the-lever.md) |
-| Deep modules | shaping or changing a contract, interface, seam, or adapter | [principles/deep-modules.md](principles/deep-modules.md) |
+| Design it twice | prototyping an interface, state model or UI shape with competing options | [principles/design-it-twice.md](principles/design-it-twice.md) |
 | Encode lessons in structure | writing the same instruction twice, or a recurring correction | [principles/encode-lessons-in-structure.md](principles/encode-lessons-in-structure.md) |
 | Exhaust the design space | novel UI interaction or architectural decision with no precedent | [principles/exhaust-the-design-space.md](principles/exhaust-the-design-space.md) |
 | Experience first | product, UX, scope or consumer/maintainer experience tradeoffs | [principles/experience-first.md](principles/experience-first.md) |
