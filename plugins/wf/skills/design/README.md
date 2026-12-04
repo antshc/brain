@@ -94,7 +94,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Solid edges are work within Wayfinder; dotted edges require a separately requested handoff. Repeat connectors resume the numbered step. User answers are explicit; only the user ends Grill. Prove/Experiment and sketch prototype artifacts enter integration/HLD after explicit payload approval; Challenge this evidence updates root fog/HLD automatically without approval. Contract design additionally requires Choice.
+Solid edges are work within Wayfinder; dotted edges require a separately requested handoff. Repeat connectors resume the numbered step. User answers are explicit; only the user ends Grill. Experiment and sketch prototype artifacts enter integration/HLD after explicit payload approval; Challenge this evidence updates root fog/HLD automatically without approval. Contract design additionally requires Choice.
 
 Wayfinder saves proposed map and topic bodies as temporary Markdown review drafts, then presents a clickable bullet list before asking for approval. Review files contain full bodies and metadata; opening them grants no approval. Drafts survive pauses and publication retries; changed proposals receive fresh revision links and require renewed approval. Tracker creation and topic evidence dispatch wait for approval of the exact proposal.
 
@@ -125,7 +125,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Research clarifies facts, Prove checks a claim, Challenge this seeks reproduced failures, Prototype/Code Sketch expose interface and code shapes, and Grill settles human choices. These are alternatives and follow-ups, not a mandatory sequence. Challenge this may target the whole HLD; record it on the existing issue/root, never its own tracking issue. A bounded passing check clears only its supported claim after required approval/integration; precise residual risks remain open on their owning topics/runs; unframeable remainder stays in fog. Prototype approval gates Prove/Experiment, Code Sketch and Contract payloads. Challenge this requires no approval: code changes or tests run in an owned result worktree, followed by automatic evidence integration and root fog/HLD updates. For approval-gated prototypes, retain the owned worktree and open issue/root state until the user approves the exact revision; Research and Challenge this integration remain automatic.
+Research clarifies facts, Challenge this works risks and unknowns into reproduced failures, Prototype/Code Sketch expose runnable and code shapes for user approval, and Grill settles human choices. These are alternatives and follow-ups, not a mandatory sequence. Challenge this may target the whole HLD; record it on the existing issue/root, never its own tracking issue. A bounded passing check clears only its supported claim after required approval/integration; precise residual risks remain open on their owning topics/runs; unframeable remainder stays in fog. Prototype approval gates Experiment, Code Sketch and Contract payloads. Challenge this requires no approval: code changes or tests run in an owned result worktree, followed by automatic evidence integration and root fog/HLD updates. For approval-gated prototypes, retain the owned worktree and open issue/root state until the user approves the exact revision; Research and Challenge this integration remain automatic.
 
 ### Contract design
 
@@ -159,7 +159,7 @@ Contract design keeps its `wayfinder:contract-design` topic across AFK Options a
 | Alternate human decisions and autonomous helpers | Answers and findings can reveal more work; Wayfinder keeps control |
 | Root Not yet specified is the fog of war | Only in-scope concerns too vague to frame as a topic; precise questions graduate to approved owners or durable pending drafts |
 | Child issues track concrete work | Progress, claims and dependencies stay distinct from design uncertainty |
-| Approve Prove/Experiment and sketch prototypes before integration | Retain its owned worktree, paths and reviewed revision; merge only the explicitly approved payload |
+| Approve Experiment and sketch prototypes before integration | Retain its owned worktree, paths and reviewed revision; merge only the explicitly approved payload |
 | Keep Contract design Options → Choice | Agent prepares options; user selects; only then merge chosen artifacts and considered-option notes |
 | Challenge this is embedded and automatic | Verify scoped design or whole HLD without approval; isolate code changes/tests, then update fog/HLD |
 | Helpers run in Wayfinder session | No wrapper subagent; each helper's own dispatch is the only worker level (Research → its route agents) |
@@ -177,9 +177,8 @@ Wayfinder runs every helper in its own session; helpers spawn their own workers 
 | Wayfinder | Fog, scheduling, claims, dispatch, human relay, verification, prototype approval relay, commits/local integration and HLD synchronization | Next investigation, human choice, readiness or precise blocker |
 | Grill | One human decision at a time, session ledger and closing sweep | Actual user answers and new unknowns |
 | Research | Facts from code, cloud, history and primary sources | Cited findings and limits |
-| Prove | Smallest meaningful check of one claim | Reproducible confirmed/refuted/inconclusive evidence |
 | Challenge this | Reproduce counterexamples; code changes/tests in owned worktree; no production fixes or own tracking issue | Automatic evidence integration and fog/HLD updates, no approval |
-| Prototype | Compare 3+ runnable interface options through the `prototype` skill's `code` route | Option packages, rationales and recommendation for human Choice |
+| Prototype | Throwaway runnable artifact (logic, code options, UI variants, cloud) through the `prototype` skill | Run output, options and recommendation for user approval or Choice |
 | Code Sketch | Usage-first code shapes, module map and individual rationale | Source sketch package, no implementation |
 | HLD authoring | Synthesize supported design conclusions, preserve user presentation questions | Updated design and remaining root gaps |
 | Git skill | Verified branches, worktrees, selected-result integration and cleanup | Paths/refs/SHAs or recovery blocker |
@@ -196,7 +195,7 @@ Wayfinder runs every helper in its own session; helpers spawn their own workers 
 | HLD `docs/ongoing/<initiative-slug>.md` | Supported current design and ignored local provenance; no evidence appendices |
 | HLD Open Questions | User-filled presentation questions; agents preserve entries and blank answers |
 
-Wayfinder runs Research, Prove, Challenge this, Prototype, Code Sketch and Grill in its own session, never inside a wrapper subagent; each uses its default worker dispatch, so Research spawns its own route agents. Every tracker issue the design skill creates (Spec, Tasks, Wayfinder map, child, sub-issue or follow-up) is first shown to the user and created only after explicit approval of that exact proposal; prototype topics also show their claim or sketch scope, artifact paths and worktree. Wayfinder research waits for the same approval. Research may reuse a pinned checkout. Prove/Experiment and sketch prototypes use Git-skill worktrees; Challenge this creates one per adversary from the pinned target. Producers do not commit/push. Wayfinder retains approval-gated prototypes without commit/merge until explicit approval of the exact reviewed payload, then integrates locally; Contract design also requires Choice. Challenge this evidence integrates automatically and updates fog/HLD without approval. Changes need renewed approval; silence or passing checks do not approve a prototype. Resume retains the same worktree and pending step; cleanup waits for verified integration, HLD/tracker synchronization and every consumer.
+Wayfinder runs Research, Challenge this, Prototype, Code Sketch and Grill in its own session, never inside a wrapper subagent; each uses its default worker dispatch, so Research spawns its own route agents. Every tracker issue the design skill creates (Spec, Tasks, Wayfinder map, child, sub-issue or follow-up) is first shown to the user and created only after explicit approval of that exact proposal; prototype topics also show their claim or sketch scope, artifact paths and worktree. Wayfinder research waits for the same approval. Research may reuse a pinned checkout. Experiment and sketch prototypes use Git-skill worktrees; Challenge this creates one per adversary from the pinned target. Producers do not commit/push. Wayfinder retains approval-gated prototypes without commit/merge until explicit approval of the exact reviewed payload, then integrates locally; Contract design also requires Choice. Challenge this evidence integrates automatically and updates fog/HLD without approval. Changes need renewed approval; silence or passing checks do not approve a prototype. Resume retains the same worktree and pending step; cleanup waits for verified integration, HLD/tracker synchronization and every consumer.
 
 Discovery creates no push/PR or publication. Explicit `/design publish-hld` publishes the HLD page only; reports, proof artifacts and sketch packages remain local, without appendices, subpages or artifact attachments. Existing remote artifacts are not automatically deleted. Architect is outside Wayfinder; Architecture first remains a separate flow. For that flow, request a **design-only handoff** explicitly; Architect otherwise implements by default.
 
@@ -219,9 +218,9 @@ Both `sketch` and `architect` use [one code-sketch contract](references/sketch-c
 
 See [Skill router](SKILL.md) and [Architect playbook](playbooks/architect.md). `design hld` owns of authoritative feature-design documents.
 
-Use `/prove <claim>` for empirical evidence and `/challenge-this <scope>` for reproduced adversarial findings. Architect verifies design claims through Challenge this only; Wayfinder may invoke both.
+Use `/prototype` for a runnable artifact the user approves and `/challenge-this <scope>` for reproduced findings on risks and unknowns. Architect and Wayfinder verify design claims through Challenge this only.
 
-Record precise questions/risks on their owning topics or pending proposals; keep only concerns too vague to frame as a topic in root Not yet specified. Select Prove for a claim or embedded Challenge this for blind spots; record actual method/result, mitigation evidence and residual risk/next action on the owner. Preserve HLD Open Questions for users during presentation.
+Record precise questions/risks on their owning topics or pending proposals; keep only concerns too vague to frame as a topic in root Not yet specified. Select embedded Challenge this for risks, unknowns and blind spots; record actual method/result, mitigation evidence and residual risk/next action on the owner. Preserve HLD Open Questions for users during presentation.
 
 ## Artifact authoring ownership
 

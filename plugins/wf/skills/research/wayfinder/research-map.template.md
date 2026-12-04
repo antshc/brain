@@ -59,7 +59,7 @@ Use `wayfinder:research` for a sharp factual question; `wayfinder:experiment` fo
 
 ## Work
 
-- Helper: research | prove
+- Helper: research | prototype
 - Scope/target: <bounded inputs, revision/environment and limits>
 - Output: <exact report path under owned result worktree>
 - Expected result: <deciding evidence and proof limits>

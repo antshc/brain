@@ -104,4 +104,4 @@ Give follow-ups to a fresh worker with the original brief, the prior report, and
 - Material factual claims carry in-place primary-source citations. Source-based, inferred, and observed evidence stay distinct; Why confidence language is preserved.
 - Conflicts are reconciled or reported with both sources. No findings → completed scope and checked sources stated. Incomplete → missing evidence and its consequence named.
 - Included Mermaid blocks render; template placeholders, Rules blocks, and unfilled sections are removed.
-- Every research evidence claim came from a spawned route agent; experiment conclusions come from retained Prove reports; no route agent spawned another.
+- Every research evidence claim came from a spawned route agent; experiment conclusions come from retained prototype reports and user verdicts; no route agent spawned another.

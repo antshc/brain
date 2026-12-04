@@ -56,7 +56,7 @@ def test_shared_mechanics_and_exact_proposal_approval():
 
 
 def test_owned_worktrees_pinned_dependencies_and_payload_gate():
-    for prefix in ('wayfinder/<slug>', 'research/<slug>', 'prove/<slug>'):
+    for prefix in ('wayfinder/<slug>', 'research/<slug>', 'prototype/<slug>'):
         assert prefix in WAYFINDER
     assert 'outside disposable worktrees' in WAYFINDER
     assert 'leave the caller\'s working branch untouched' in WAYFINDER
@@ -77,9 +77,9 @@ def test_evidence_pipeline_and_standalone_delivery_are_preserved():
     assert 'Save `codebase` lookup verdicts unabridged' in WAYFINDER
     assert 'Batch independent research' in WAYFINDER
     assert 'only the Research router writes reports' in WAYFINDER
-    for field in ('@question', '@criteria', '@repoFacts', '@outputPath', '@outputBase'):
-        assert field in WAYFINDER
-    assert 'retention through reproduction and human review' in WAYFINDER
+    assert re.search(r'Load and follow the `prototype` skill', WAYFINDER)
+    assert '`prove` skill' not in WAYFINDER
+    assert 'retention through human review' in WAYFINDER
     delivery = ENTRY.split('## Delivery')[1].split('\n## ')[0]
     assert '**How, Why, Web**' in delivery
     assert 'Return only report pointers, as clickable links, never findings inline' in delivery
