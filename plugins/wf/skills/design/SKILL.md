@@ -55,7 +55,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 
 ## Principles
 
-*Load and follow the `sharpen` skill using route `in your own words` for intent. Load and follow the `principles` skill for principles named in the request or matching the task, selected route and phase, and apply them before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes. Fresh runner and designer workers apply this rule in their own context.
+*Load and follow the `sharpen` skill to restate intent, using route `in your own words`.* *Load and follow the `principles` skill to apply principles named in the request or matching the task, selected route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes. Fresh runner and designer workers apply this rule in their own context.
 
 ## Architect options and behavior
 

@@ -4,7 +4,7 @@
 
 - Restate the goal and problem in your first message. If the task ships a change, state the smallest change expected to meet it. If evidence rules it out, show the evidence and stop.
 - Restate the goal in worker briefs, PR `## Why`, and the final reply. Skip the repeated restatement for a fully specified one-line edit.
-- If a request matches a route but is vague or layered, *Load and follow the `sharpen` skill, using route `sharpen`.*
+- If a request matches a route but is vague or layered, *Load and follow the `sharpen` skill to sharpen the task, using route `sharpen`.*
 - If a skill breaks mid-task, fix it in a separate change. Report the blocker and continue independent work.
 
 ## Principles
