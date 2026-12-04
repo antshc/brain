@@ -212,7 +212,7 @@ Discovery creates no push/PR or publication. Explicit `/design publish-hld` publ
 | `/design publish-hld` | `publish-hld` | Confluence HLD page only; evidence remains local |
 | `/design review` | `review` | Design-gap assessment |
 
-Architect spawns one runner subagent that compares two whole-shape alternatives and writes the selected package; Architect screens it. Selection favors one state owner, coherent responsibilities, little caller knowledge and deep interfaces. Verified contract findings are reshaped through the `prototype` skill's `code` route. Challenge this accepts `adversaries=1|2|3` (default 1). `checkpoint` requires explicit request. Explicit design-only handoff stops before implementation and returns the accepted `synthesis/` package to `design spec`.
+Architect spawns one runner subagent that compares two whole-shape alternatives and writes the selected package; Architect screens it. Selection favors one state owner, coherent responsibilities, little caller knowledge and deep interfaces. Verified contract findings are reshaped through the `prototype` skill's `code` route. `checkpoint` requires explicit request. Explicit design-only handoff stops before implementation and returns the accepted `synthesis/` package to `design spec`.
 
 Both `sketch` and `architect` use [one code-sketch contract](references/sketch-contract.md). The former makes one package; the latter runs that procedure in its single runner. Artifacts live under `<repo-root>/tmp/design-<slug>/` and the accepted package is always `synthesis/{sketch/,module-map.md,rationale.md}`.
 

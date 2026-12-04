@@ -18,7 +18,7 @@ Seam selector. Discover the repo's test types, pick the lowest seam that shows t
 | Select | `select <claim>` or caller route `Select` | Discover + Choose the type read-only; return the selection |
 | Run selected | caller route `Run selected` + a selection | check it still applies (claim, target, suite, environment), run it, report; stale → Select again and return, never substitute |
 
-Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Select and Run selected never add tests, fix code, or run Prove; unknown behavior → return the missing observation and next check.
+Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Select and Run selected never add tests, fix code, or run Challenge this; unknown behavior → return the missing observation and next check.
 
 **Caller inputs:** claim/criteria and boundary; target revision and `@repoRoot`; supplied discovery; limits, output destination and cleanup owner. Preserve caller-owned runnable state until coordinator verification finishes.
 

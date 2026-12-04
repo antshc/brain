@@ -43,7 +43,7 @@ Exactly one runner subagent creates the design; this session screens it. Both ap
 
 ## Phase C: Review (optional checkpoint)
 
-Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `adversaries`, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Never write production code during this phase; proof code remains disposable evidence in a worktree.
+Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Never write production code during this phase; proof code remains disposable evidence in a worktree.
 
 **Default: no checkpoint.** Continue to Phase E automatically. When the caller explicitly requests a **design-only handoff** (as Factory Mode does), continue to Phase D instead. Do not wait for an `accept` or `implement` reply.
 
@@ -55,7 +55,7 @@ Before continuing, run [Evidence routing](../references/evidence-routing.md) on 
    ```text
    Reply with one:
    - **corrections**: `Q2 → keep per-tenant tables` (edits sketch, design, rationale)
-   - **challenge-this**: `risk 1; intent: ...; target: DynamoDB Local` (adversaries try to prove it)
+   - **challenge-this**: `risk 1; intent: ...; target: DynamoDB Local` (an adversary tries to break it)
    - **ask**: `why does X own Y?` (grounds the answer, then corrections)
    - **accept**: continue implementation (or the caller's design-only handoff)
    - **implement**: build against the sketch in this working tree (overrides a design-only handoff)

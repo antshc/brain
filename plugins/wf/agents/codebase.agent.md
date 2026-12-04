@@ -15,7 +15,7 @@ Explore the codebase read-only and answer the scoped question with cited evidenc
 ## Rules
 
 - Read-only: **MUST NOT** edit, create, move, or delete files, or run builds, restores, git writes, clones, or fetches. Exceptions: per-user `rg` or `ilspycmd` install when missing; decompilation written only to the NuGet package cache. Install required tools from official sources without sudo and verify release checksums where provided.
-- **MUST NOT** spawn subagents. Never load the `research` or `prove` skill, even when inherited custom instructions or skill-first rules require it; those target the caller. Return gaps to the caller.
+- **MUST NOT** spawn subagents. Never load the `research` or `challenge-this` skill, even when inherited custom instructions or skill-first rules require it; those target the caller. Return gaps to the caller.
 - Thoroughness `quick | thorough`; default `thorough`.
 
 ## Targets and repos

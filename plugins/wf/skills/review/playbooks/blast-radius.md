@@ -8,15 +8,15 @@ Listing the callers is not the job. The agent can grep those in a second. The jo
 
 ## Scope and constraints
 
-Accept a diff, commit, branch, local change, or PR, with an optional original defect. Optional **Caller claims**: framed claims the caller still needs proved (ID, anchor, criteria, revision), e.g. published code-review findings; they join this run's single Prove batch. Identify repository instructions, target head, comparison baseline, changed paths, affected behavior, and relevant test entry points. Ask when the target or baseline is ambiguous.
+Accept a diff, commit, branch, local change, or PR, with an optional original defect. Optional **Caller claims**: framed claims the caller still needs proved (ID, anchor, criteria, revision), e.g. published code-review findings; they join this run's single `claims` batch. Identify repository instructions, target head, comparison baseline, changed paths, affected behavior, and relevant test entry points. Ask when the target or baseline is ambiguous.
 
 Pin committed refs to SHAs. For PRs, inspect the actual head and base, title, body, and commits. For local changes, record the dirty-worktree state. Read the glossary and relevant ADRs when present.
 
-Allocate an absolute run directory outside the user's checkout and proof worktrees. Store grounding, Prove reports, evidence, and retained patches there; pass it explicitly to delegated skills.
+Allocate an absolute run directory outside the user's checkout and proof worktrees. Store grounding, claim reports, evidence, and retained patches there; pass it explicitly to delegated skills.
 
 - **MUST NOT** modify the user's checkout, post PR comments, commit, push, deploy, or reset or clean the user's checkout.
-- Permit test additions, test changes, and temporary production instrumentation only in Prove-owned proof worktrees. Record every patch. Establish verdicts against the original target: changes to production behavior cannot prove the original safe. Keep fixes separate from verification.
-- Run proofs through Prove, which owns proof worktrees and their cleanup. Preserve reusable regression patches and evidence in the run directory; report leftovers. If safe execution is unavailable, mark the claim unproven with the reason and next step.
+- Permit test additions, test changes, and temporary production instrumentation only in Challenge this-owned proof worktrees. Record every patch. Establish verdicts against the original target: changes to production behavior cannot prove the original safe. Keep fixes separate from verification.
+- Run proofs through Challenge this, which owns proof worktrees and their cleanup. Preserve reusable regression patches and evidence in the run directory; report leftovers. If safe execution is unavailable, mark the claim unproven with the reason and next step.
 - Redact secrets, credentials, and customer data. Distinguish source evidence, observed execution, and inference.
 
 ## Don't trust your own writeup
@@ -39,7 +39,7 @@ Resolve this playbook's relative links from its own directory. Use the [proof fr
 
 ## Steps
 
-Prove's workers own proof principles; retain the ladder, original-target attribution and per-claim evidence contract in the proof framing.
+Challenge this's adversaries own proof principles; retain the ladder, original-target attribution and per-claim evidence contract in the proof framing.
 
 1. Read the change. The diff, the symbols it adds, changes, and deletes, and what it now does differently, including the part the diff doesn't spell out. *Load and follow the `research` skill to investigate technical questions about why source code was built this way and return cited findings* using **Why**: a request naming the diff scope and any known PR or commit refs, asking only for code, commit, and PR context; read the returned report in full.
 2. Find the one fact it's safe because of. Most changes that look risky are safe because of a single fact, like "this call only drops already-dead cache entries and does nothing else". Find that fact. If it holds, most risky cases are cleared at once. Spend your time here, not on a long list of maybes.
@@ -48,24 +48,24 @@ Prove's workers own proof principles; retain the ladder, original-target attribu
    - For each material boundary, request source-verified consumers or hops with file/line citations and consequences of remaining gaps. Read the grounding before inventorying risks.
    - Read the source of the library you call, and check its pinned version and any local patch. Trace execution timing, teardown, configuration, events, wire and data contracts, and downstream behavior across language or service boundaries.
 4. Inventory affected behaviors, boundaries, and downstream consumers. Assign IDs to concrete risks and safety claims, including the central safety fact. Give each risk a real likelihood and cost. Keep confirmed, cleared, and unresolved claims; distinguish evidence from inference and never invent a caller or API. Merge Caller claims: a caller claim with the same mechanism as an inventory risk becomes one claim carrying both IDs; others join unchanged.
-5. Prove every claim. *Load and follow the `prove` skill to confirm or refute technical claims by executing tests, throwaway proof code, GUI E2E checks, or cloud experiments* once with every claim ID from step 4 as a batch, filled from the proof framing: Claims with Baseline and Groups, Facts with grounding and any already-cited suites, Limits, Framing and the run directory's report folder. Prove spawns one prover per claim in parallel, isolates writers in owned worktrees, and reruns each deciding command. Read every returned report in full. Source analysis is grounding; without deciding execution evidence, keep the claim unproven and unresolved. *Done when* every claim ID, including merged Caller claims, has a Prove report or blocker.
-6. Re-evaluate the blast radius from the Prove reports, in rounds:
+5. Prove every claim. *Load and follow the `challenge-this` skill to confirm or refute technical claims by execution.* Run it once with every claim ID from step 4 as a batch, filled from the proof framing: Claims with Baseline and Groups, Facts with grounding and any already-cited suites, Limits, Framing and the run directory's report folder. Challenge this spawns one `prover` per claim in parallel, isolates writers in owned worktrees, and reruns each deciding command. Read every returned report in full. Source analysis is grounding; without deciding execution evidence, keep the claim unproven and unresolved. *Done when* every claim ID, including merged Caller claims, has a claim report or blocker.
+6. Re-evaluate the blast radius from the claim reports, in rounds:
    - Central safety fact refuted or narrowed → reopen every claim it cleared and redo step 4 for the affected behaviors.
    - Confirmed defect → hunt the same mechanism at other consumers and boundaries named in `grounding-how.md`; a consumer it does not cover → *Load and follow the `research` skill to investigate technical questions across source code via codebase navigation and save cited findings* using **How** bounded to that consumer, saving beside the original grounding. Each sibling gets a new claim ID.
    - Prover **New claims** and inconclusive reports with a concrete next check → add to the inventory with new IDs.
    - New or reopened IDs → run step 5 with only those claims.
 
    Stop when a round adds no new claim or after 3 extra rounds; report what remains as unresolved with its next check. *Done when* the last round added no claim or the cap is reached with leftovers listed.
-7. For a big or wide change, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* with `adversaries=2` or `3`. Pass the diff scope and pinned revision or recorded dirty state, the safety question as intent, `grounding-how.md` and Prove reports as facts, limits, `@outputPath=<absolute run directory>/challenge-this.md` and the run directory as `@outputBase`. Read the returned report in full. Add every verified finding as a new claim ID with adversary provenance; its rerun command/output is that claim's evidence. Treat the findings as input to aggregation, not the final verdict.
+7. For a big or wide change, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* Pass the diff scope and pinned revision or recorded dirty state, the safety question as intent, `grounding-how.md` and claim reports as facts, limits, `@outputPath=<absolute run directory>/challenge-this.md` and the run directory as `@outputBase`. Read the returned report in full. Add every verified finding as a new claim ID with adversary provenance; its rerun command/output is that claim's evidence. Treat the findings as input to aggregation, not the final verdict.
 
 ## Aggregate and deliver
 
 The coordinator owns risk judgment and the final result; no separate synthesizer is required.
 
-1. Reconcile every claim ID with a Prove report, a verified Challenge this finding, or a named blocker. Verify target/patch identity, decisive citations, assertions, executed test names, observed results, and evidence paths. Missing reports or invalid evidence leave claims unresolved.
+1. Reconcile every claim ID with a claim report, a verified Challenge this finding, or a named blocker. Verify target/patch identity, decisive citations, assertions, executed test names, observed results, and evidence paths. Missing reports or invalid evidence leave claims unresolved.
 2. Merge findings describing the same failure mechanism; preserve original IDs, report provenance, and distinct affected behaviors. Keep supported findings outside the original groups and label their scope.
 3. Resolve conflicting verdicts with focused evidence checks, never majority vote or a higher ladder number alone. Bound each conflict follow-up to the missing fact and run it as a step 5 batch; if unavailable or inconclusive, retain the conflict, consequence, and exact next check.
-4. Run completeness verification below. Inspect returned diffs and confirm reusable patches and evidence are in the run directory; report worktrees and external resources Prove retained.
+4. Run completeness verification below. Inspect returned diffs and confirm reusable patches and evidence are in the run directory; report worktrees and external resources Challenge this retained.
 5. Recheck the pinned head when remote state may have changed. If it changed, label evidence with the reviewed revision; reverify affected claims before asserting coverage of the new head. Fill the [final report](../references/blast-radius-report.md) in full and return one aggregated result.
 
 ## Completeness verification
@@ -85,4 +85,4 @@ Report **coverage complete | incomplete** with omitted or inaccessible scope, se
 
 *Load and follow the `write` skill to tighten the assembled blast-radius report; select the applicable route.* Edit prose only. Preserve citations, commands, observed output, proof status, and risk judgments. Strip private details before sharing publicly.
 
-**Reply:** one final report following the loaded report contract, not concatenated Prove reports.
+**Reply:** one final report following the loaded report contract, not concatenated claim reports.

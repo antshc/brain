@@ -1,8 +1,8 @@
 # Challenge this examples
 
-- `/challenge-this this PR; intent: preserve acknowledged writes; target: local stack`
-- `Challenge this cache change for concurrent readers.`
-- `Stress test this code against its retry contract; adversaries=3.`
-- `Find blind spots in this design using the existing integration environment.`
-
-Returns reproduced failures with rerun command/output evidence, dropped findings, scope/blockers and cleanup ownership. No fixes applied. No findings does not establish universal correctness.
+- `/challenge-this this PR; intent: preserve acknowledged writes`
+- Challenge this cache change for concurrent readers.
+- Find blind spots in this design using the existing integration environment.
+- Test whether this state machine can move from `Failed` directly to `Running`.
+- Test whether the AWS SDK paginator repeats items when the token changes.
+- Run a browser check that an invalid form shows the field error and sends no request.

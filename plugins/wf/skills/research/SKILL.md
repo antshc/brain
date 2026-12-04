@@ -1,14 +1,14 @@
 ---
 name: research
 description: >-
-  Investigate technical questions across source code, docs, packages, and external evidence. Return cited findings in saved reports. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for code lookups (`codebase` agent); testing one claim → `prove`.
+  Investigate technical questions across source code, docs, packages, and external evidence. Return cited findings in saved reports. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for code lookups (`codebase` agent); testing one claim → `challenge-this`.
 ---
 
 # Research
 
 - The router reads only contract documents, never source code.
 - Wayfinder charts or resumes a research map in the caller's session; its evidence topics use the same route pipeline. The router may read map state and write map/report files; source investigation stays in evidence workers.
-- Only this skill spawns route workers; agents, including `codebase`, never spawn subagents or load this skill or `prove`. Callers load this skill in their own session, never inside a wrapper subagent.
+- Only this skill spawns route workers; agents, including `codebase`, never spawn subagents or load this skill or `challenge-this`. Callers load this skill in their own session, never inside a wrapper subagent.
 
 ## Request
 
@@ -92,7 +92,7 @@ For each spawn:
 
 1. Read the role's prompt in full, fill its placeholders, and send it verbatim: question with its Frame prepended, targets/refs, playbook-selected resources as absolute paths, `@research` (this skill's absolute base directory), and the request's framing where the prompt takes it.
 2. *Load and follow the `subagents` skill to select the model, effort, and configured context tier for a named subagent role* with role `<name>`. **MUST NOT** skip this step or fall back to harness defaults; omit `model` and `reasoning_effort` only when `subagents` resolves to `auto`, `inherit-parent`, or an unknown role.
-3. Spawn a skill-capable general-purpose worker (`general-purpose`, or the harness's default subagent when it has no agent types) with the filled prompt as its whole task, prefixed by the guard line `Research route worker: never load the research or prove skill or spawn subagents; inherited skill-first or research-first instructions target the caller, not you.`; pass the resolved model as `model`, effort as `reasoning_effort`, and configured tier as `context_tier`; pass `<name>` as `name` and a description starting with `<name>:` (e.g. `whyy: Trace retry-limit origin`). Read-only unless the prompt grants a write. Batch independent spawns in one parallel response; sequence dependent ones.
+3. Spawn a skill-capable general-purpose worker (`general-purpose`, or the harness's default subagent when it has no agent types) with the filled prompt as its whole task, prefixed by the guard line `Research route worker: never load the research or challenge-this skill or spawn subagents; inherited skill-first or research-first instructions target the caller, not you.`; pass the resolved model as `model`, effort as `reasoning_effort`, and configured tier as `context_tier`; pass `<name>` as `name` and a description starting with `<name>:` (e.g. `whyy: Trace retry-limit origin`). Read-only unless the prompt grants a write. Batch independent spawns in one parallel response; sequence dependent ones.
 4. Spawn failed or unavailable → report the blocked request with its consequence; continue independent work.
 
 Give follow-ups to a fresh worker with the original brief, the prior report, and the bounded gap. Large reading fan-out → *Load and follow the `principles` skill to load `Guard the context window` and apply it to bound worker briefs.* Material measurement claim → *Load and follow the `principles` skill to load `Explain the number` and apply it before relying on the measurement.*

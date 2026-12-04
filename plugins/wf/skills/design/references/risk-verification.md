@@ -8,7 +8,7 @@ Choose the cheapest sufficient evidence for the actual failure boundary; record 
 
 | Risk uncertainty | Action |
 |---|---|
-| Behavior or mitigation claims, unknowns, design blind spots, interacting assumptions, or ways a mitigation could fail | *Load and follow the `challenge-this` skill to adversarially test a design and report reproducible counterexamples*. Supply scoped design/mitigation, intent, pinned target/baseline, runnable boundary, prior evidence, limits, exact output path/base and retention/cleanup ownership. Use its default adversary count unless distinct risk surfaces justify more. |
+| Behavior or mitigation claims, unknowns, design blind spots, interacting assumptions, or ways a mitigation could fail | *Load and follow the `challenge-this` skill to adversarially test a design and report reproducible counterexamples*. Supply scoped design/mitigation, intent, pinned target/baseline, runnable boundary, prior evidence, limits, exact output path/base and retention/cleanup ownership. |
 | Missing facts needed to frame a runnable claim | Gather existing source evidence through the owner's Research routing first; label source-based/inferred conclusions, not observed proof. |
 | No safe runnable target, access, prerequisite or human decision | Keep risk unresolved; state the exact blocker and next check/decision owner. Continue independent risks. |
 

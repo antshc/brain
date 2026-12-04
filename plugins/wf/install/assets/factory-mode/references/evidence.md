@@ -3,7 +3,7 @@
 ## Select the evidence
 
 - For current behavior, code location, design rationale, or read-only investigation, run Research.
-- If reading cannot settle an observable uncertainty, *Load and follow the `prove` skill to confirm or refute the claim by executing a test, runnable prototype, GUI E2E check, or cloud experiment.* State the deciding observation and use the result to decide.
+- If reading cannot settle an observable uncertainty, *Load and follow the `challenge-this` skill to confirm or refute the claim by execution.* State the deciding observation and use the result to decide.
 - For competing designs, follow the current route's design loop or hand off to the Design playbook. Ask about product or preference choices only when evidence cannot decide and the route calls for a human choice. Use the question tool with a recommended default when the owning route permits it.
 
 ## Research

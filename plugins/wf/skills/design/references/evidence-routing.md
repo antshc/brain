@@ -29,7 +29,7 @@ Read final artifacts; check cited conclusions and applicable versions. Add findi
 
 ## Challenge this
 
-*Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples*. Pass intent, scope/material claim, pinned revision, runnable target, prior reproductions, known suites, original launch/harness root, explicit checkout, safety limits, `adversaries` when supplied, exact `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`. For per-claim runs, select distinct report/worker destinations before dispatch and aggregate coverage in the review log. Challenge this owns its adversaries and independent reruns; no duplicated procedure or internal resource access.
+*Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples*. Pass intent, scope/material claim, pinned revision, runnable target, prior reproductions, known suites, original launch/harness root, explicit checkout, safety limits, exact `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`. For per-claim runs, select distinct report/worker destinations before dispatch and aggregate coverage in the review log. Challenge this owns its adversary and independent reruns; no duplicated procedure or internal resource access.
 
 Design interprets returned findings. Resolve verified contract findings through the `prototype` skill's `code` route. No verified findings is valid; blocked coverage remains explicit.
 

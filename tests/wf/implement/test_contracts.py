@@ -454,7 +454,7 @@ def test_factory_routes_help_and_discloses_review_dependencies():
     assert '| Fallback |' not in table
     assert '](https://' not in router.split('## Routes')[1]
     review_row = next(row for row in table.splitlines() if row.startswith('| `review` |'))
-    for dependency in ('(playbooks/review.md)', '(references/automated-review.md)', '`review` `code`', '`review` `blast-radius`', '`review` `hitl`', '`github`', '`prove`'):
+    for dependency in ('(playbooks/review.md)', '(references/automated-review.md)', '`review` `code`', '`review` `blast-radius`', '`review` `hitl`', '`github`', '`challenge-this` `claims`'):
         assert dependency in review_row
     assert '/factory-mode review https://' in help_text
 
@@ -464,10 +464,10 @@ def test_factory_proof_summary_precedes_human_review():
     review = (FACTORY / 'references/automated-review.md').read_text()
     code = review.index('using route `code`')
     read_back = review.index('Read back the actual published comments')
-    prove = review.index('`prove` skill')
+    prove = review.index('`challenge-this` skill')
     proof_summary = review.index('**Proof report**')
     assert code < read_back < prove < proof_summary
-    assert review.count('`prove` skill') == 1
+    assert review.count('`challenge-this` skill') == 1
 
     playbook = (FACTORY / 'playbooks/review.md').read_text()
     order = ('triage.md', '(../references/automated-review.md)', 'Decide blast radius after code review', 'using route `blast-radius`', 'Prove gap sweep', '**Proof report**', 'using route `hitl`', '**Changes brief**')

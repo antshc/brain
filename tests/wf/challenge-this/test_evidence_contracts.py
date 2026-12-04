@@ -21,7 +21,7 @@ def bundled_links(path: Path) -> Iterator[Path]:
             yield (path.parent / unquote(parts.path)).resolve()
 
 
-@pytest.mark.parametrize('name', ['prove', 'challenge-this', 'prototype'])
+@pytest.mark.parametrize('name', ['challenge-this', 'prototype'])
 def test_standalone_skill_resources_are_discoverable_and_local(name: str) -> None:
     root = SKILLS / name
     entry = root / 'SKILL.md'
@@ -51,17 +51,15 @@ def test_removed_entry_points_and_testing_kind_have_no_live_consumers() -> None:
 
 
 def test_execution_calls_are_one_way() -> None:
-    integration = (SKILLS / 'prove/SKILL.md').read_text() + (SKILLS / 'prove/playbooks/existing-test.md').read_text()
     adversary = (SKILLS / 'challenge-this/adversary-prompt.md').read_text()
-    assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Select`', integration)
-    assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Run selected`', integration)
+    assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Select`', adversary)
     assert 'Execute' not in adversary
-    assert not re.search(r'Load and follow the `prove` skill', (SKILLS / 'challenge-this/SKILL.md').read_text())
+    assert not (SKILLS / 'prove').exists()
     for resource in TESTING.rglob('*.md'):
-        assert not re.search(r'\b(?:run|invoke|load|use)\s+`prove`\s+skill', resource.read_text(), re.I), resource
-    assert not re.search(r'\b(?:run|invoke|load|use)\s+`challenge-this`\s+skill', (SKILLS / 'prove/SKILL.md').read_text(), re.I)
-    for resource in (SKILLS / 'prove').rglob('*.md'):
-        assert 'prototype' not in resource.read_text().lower(), resource
+        assert not re.search(r'\b(?:run|invoke|load|use)\s+`challenge-this`\s+skill', resource.read_text(), re.I), resource
+    for resource in (SKILLS / 'challenge-this').rglob('*.md'):
+        if resource.name != 'SKILL.md':
+            assert 'prototype' not in resource.read_text().lower(), resource
 
 
 def test_testing_selection_and_execution_are_distinct_public_actions() -> None:
@@ -117,15 +115,11 @@ def test_cloud_exception_remains_narrow() -> None:
     assert re.search(r'confirm first.*other real.cloud', autonomy, re.I)
 
 
-def test_prove_owns_parallel_prover_spawns_for_claim_batches() -> None:
-    root = SKILLS / 'prove'
+def test_one_adversary_per_target_in_parallel() -> None:
+    root = SKILLS / 'challenge-this'
     entry = (root / 'SKILL.md').read_text()
-    assert not (root / 'agents').exists()
-    assert re.search(r'`testing` skill.*route `Select`', entry)
-    assert not (root / 'tactics').exists()
-    assert '**Execute**' not in entry
-    assert re.search(r'`subagents` skill.*role `prover`', entry)
+    assert {p.name for p in root.rglob('*') if p.is_file()} == {'SKILL.md', 'README.md', 'adversary-prompt.md'}
+    assert re.search(r'`subagents` skill.*role `adversary`', entry)
     assert re.search(r'`git` skill.*Worktrees', entry)
-    assert 'Spawn: none' not in entry
     assert re.search(r'one parallel response', entry)
-    assert re.search(r'`prove` skill.*batch', (SKILLS / 'review/playbooks/blast-radius.md').read_text())
+    assert re.search(r'`challenge-this` skill[^\n]*batch', (SKILLS / 'review/playbooks/blast-radius.md').read_text())

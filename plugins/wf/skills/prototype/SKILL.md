@@ -1,7 +1,7 @@
 ---
 name: prototype
 description: >-
-  Build throwaway runnable prototypes for a design question, as a logic driver, interface options in code, UI variants, or a cloud console app. Use for /prototype, 'prototype this', 'compare interface options', 'show me UI variants'. Not for proving a claim → `prove`; source analysis → `research`.
+  Build throwaway runnable prototypes for a design question, as a logic driver, interface options in code, UI variants, or a cloud console app. Use for /prototype, 'prototype this', 'compare interface options', 'show me UI variants'. Not for claims → `challenge-this`; source analysis → `research`.
 ---
 
 # Prototype
