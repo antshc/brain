@@ -17,13 +17,13 @@ Vocabulary and rules for designing **deep modules**: much behaviour behind a sma
 
 ## Principle
 
-Apply when shaping or changing a contract: interface, invariant, error mode, seam, or adapter.
+Apply in the `code` route when shaping or changing a contract: interface, invariant, error mode, seam, or adapter.
 
 Put much behaviour behind a small interface. Callers and tests cross the same seam. Add a seam only when two adapters vary across it. Delete-test every module: if complexity just moves to callers, it was earning its keep; if it vanishes, it was a pass-through.
 
 **Why:** depth gives callers leverage and maintainers locality; shallow contracts leak complexity into every call site.
 
-A broken contract is resolved through a deep-module redesign, not patched in place.
+A broken contract found by Challenge this is resolved through a `code` route redesign, not patched in place.
 
 ## Vocabulary
 
@@ -113,4 +113,4 @@ Replace, don't layer.
 
 - **Depth as implementation-lines / interface-lines ratio** (Ousterhout): rewards padding. Use depth-as-leverage.
 - **Interface as a language `interface` keyword or a class's public methods**: too narrow; interface includes every fact a caller must know.
-- **"Boundary" for a seam**: overloaded with DDD bounded context; say **seam** or **interface**. System boundary in *Boundary discipline* keeps its meaning.
+- **"Boundary" for a seam**: overloaded with DDD bounded context; say **seam** or **interface**. System boundary in the `Boundary discipline` principle keeps its meaning.

@@ -1,6 +1,6 @@
 # Design skill
 
-One discoverable entry point for code architecture, standalone code sketches, deep-module interfaces, decision interviews, high-level designs, specifications and tasks.
+One discoverable entry point for code architecture, standalone code sketches, decision interviews, high-level designs, specifications and tasks.
 
 ## Flows
 
@@ -125,7 +125,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Research clarifies facts, Prove checks a claim, Challenge this seeks reproduced failures, Deep Module/Code Sketch expose interface and code shapes, and Grill settles human choices. These are alternatives and follow-ups, not a mandatory sequence. Challenge this may target the whole HLD; record it on the existing issue/root, never its own tracking issue. A bounded passing check clears only its supported claim after required approval/integration; precise residual risks remain open on their owning topics/runs; unframeable remainder stays in fog. Prototype approval gates Prove/Experiment, Code Sketch and Contract payloads. Challenge this requires no approval: code changes or tests run in an owned result worktree, followed by automatic evidence integration and root fog/HLD updates. For approval-gated prototypes, retain the owned worktree and open issue/root state until the user approves the exact revision; Research and Challenge this integration remain automatic.
+Research clarifies facts, Prove checks a claim, Challenge this seeks reproduced failures, Prototype/Code Sketch expose interface and code shapes, and Grill settles human choices. These are alternatives and follow-ups, not a mandatory sequence. Challenge this may target the whole HLD; record it on the existing issue/root, never its own tracking issue. A bounded passing check clears only its supported claim after required approval/integration; precise residual risks remain open on their owning topics/runs; unframeable remainder stays in fog. Prototype approval gates Prove/Experiment, Code Sketch and Contract payloads. Challenge this requires no approval: code changes or tests run in an owned result worktree, followed by automatic evidence integration and root fog/HLD updates. For approval-gated prototypes, retain the owned worktree and open issue/root state until the user approves the exact revision; Research and Challenge this integration remain automatic.
 
 ### Contract design
 
@@ -133,9 +133,9 @@ Research clarifies facts, Prove checks a claim, Challenge this seeks reproduced 
 %% diagram-id: design-wayfinder-contract-choice-flow
 flowchart TD
     start(["Contract design"])
-    options[["1 - Deep Module through Code Sketch"]]
+    options[["1 - Prototype code route options"]]
     retain["2 - Retain 3+ options and individual rationales in worktree"]
-    present["3 - Present sketches, comparison and recommendation"]
+    present["3 - Present option packages, comparison and recommendation"]
     choice{"4 - User selects option or agreed hybrid?"}
     wait(["Await user; retain worktree, no merge"])
     payload["4a.1 - Prepare selected package and considered-option notes"]
@@ -179,7 +179,7 @@ Wayfinder runs every helper in its own session; helpers spawn their own workers 
 | Research | Facts from code, cloud, history and primary sources | Cited findings and limits |
 | Prove | Smallest meaningful check of one claim | Reproducible confirmed/refuted/inconclusive evidence |
 | Challenge this | Reproduce counterexamples; code changes/tests in owned worktree; no production fixes or own tracking issue | Automatic evidence integration and fog/HLD updates, no approval |
-| Deep Module | Compare 3+ interface options through Code Sketch | Option packages, rationales and recommendation for human Choice |
+| Prototype | Compare 3+ runnable interface options through the `prototype` skill's `code` route | Option packages, rationales and recommendation for human Choice |
 | Code Sketch | Usage-first code shapes, module map and individual rationale | Source sketch package, no implementation |
 | HLD authoring | Synthesize supported design conclusions, preserve user presentation questions | Updated design and remaining root gaps |
 | Git skill | Verified branches, worktrees, selected-result integration and cleanup | Paths/refs/SHAs or recovery blocker |
@@ -196,7 +196,7 @@ Wayfinder runs every helper in its own session; helpers spawn their own workers 
 | HLD `docs/ongoing/<initiative-slug>.md` | Supported current design and ignored local provenance; no evidence appendices |
 | HLD Open Questions | User-filled presentation questions; agents preserve entries and blank answers |
 
-Wayfinder runs Research, Prove, Challenge this, Deep Module, Code Sketch and Grill in its own session, never inside a wrapper subagent; each uses its default worker dispatch, so Research spawns its own route agents. Every tracker issue the design skill creates (Spec, Tasks, Wayfinder map, child, sub-issue or follow-up) is first shown to the user and created only after explicit approval of that exact proposal; prototype topics also show their claim or sketch scope, artifact paths and worktree. Wayfinder research waits for the same approval. Research may reuse a pinned checkout. Prove/Experiment and sketch prototypes use Git-skill worktrees; Challenge this creates one per adversary from the pinned target. Producers do not commit/push. Wayfinder retains approval-gated prototypes without commit/merge until explicit approval of the exact reviewed payload, then integrates locally; Contract design also requires Choice. Challenge this evidence integrates automatically and updates fog/HLD without approval. Changes need renewed approval; silence or passing checks do not approve a prototype. Resume retains the same worktree and pending step; cleanup waits for verified integration, HLD/tracker synchronization and every consumer.
+Wayfinder runs Research, Prove, Challenge this, Prototype, Code Sketch and Grill in its own session, never inside a wrapper subagent; each uses its default worker dispatch, so Research spawns its own route agents. Every tracker issue the design skill creates (Spec, Tasks, Wayfinder map, child, sub-issue or follow-up) is first shown to the user and created only after explicit approval of that exact proposal; prototype topics also show their claim or sketch scope, artifact paths and worktree. Wayfinder research waits for the same approval. Research may reuse a pinned checkout. Prove/Experiment and sketch prototypes use Git-skill worktrees; Challenge this creates one per adversary from the pinned target. Producers do not commit/push. Wayfinder retains approval-gated prototypes without commit/merge until explicit approval of the exact reviewed payload, then integrates locally; Contract design also requires Choice. Challenge this evidence integrates automatically and updates fog/HLD without approval. Changes need renewed approval; silence or passing checks do not approve a prototype. Resume retains the same worktree and pending step; cleanup waits for verified integration, HLD/tracker synchronization and every consumer.
 
 Discovery creates no push/PR or publication. Explicit `/design publish-hld` publishes the HLD page only; reports, proof artifacts and sketch packages remain local, without appendices, subpages or artifact attachments. Existing remote artifacts are not automatically deleted. Architect is outside Wayfinder; Architecture first remains a separate flow. For that flow, request a **design-only handoff** explicitly; Architect otherwise implements by default.
 
@@ -207,20 +207,19 @@ Discovery creates no push/PR or publication. Explicit `/design publish-hld` publ
 | `/design architect design retries` | `architect` | Research, one runner sketch, evidence and verification, then implementation by default |
 | `/design architect checkpoint design retries` | `architect` | Review the sketch before implementing or handing off |
 | `/design sketch add pagination to orders` | `sketch` | One usage-first design package, no production edits |
-| `/design deep-module order pricing seam` | `deep-module` | Three or more interface options, comparison, recommendation |
 | `/design hld` | `hld` | Authoritative high-level feature design, synthesized or merged in `docs/ongoing/` |
 | `/design grill` / `/design spec` / `/design tasks` | Corresponding route | Decisions, spec or approved task breakdown |
 | `/design wayfinder` | `wayfinder` | Living HLD and local evidence merges into its integration branch; no push or PR |
 | `/design publish-hld` | `publish-hld` | Confluence HLD page only; evidence remains local |
 | `/design review` | `review` | Design-gap assessment |
 
-Architect spawns one runner subagent that compares two whole-shape alternatives and writes the selected package; Architect screens it. Selection favors one state owner, coherent responsibilities, little caller knowledge and deep interfaces. Verified contract findings are reshaped with the `Deep modules` principle. Challenge this accepts `adversaries=1|2|3` (default 1). `checkpoint` requires explicit request. Explicit design-only handoff stops before implementation and returns the accepted `synthesis/` package to `design spec`.
+Architect spawns one runner subagent that compares two whole-shape alternatives and writes the selected package; Architect screens it. Selection favors one state owner, coherent responsibilities, little caller knowledge and deep interfaces. Verified contract findings are reshaped through the `prototype` skill's `code` route. Challenge this accepts `adversaries=1|2|3` (default 1). `checkpoint` requires explicit request. Explicit design-only handoff stops before implementation and returns the accepted `synthesis/` package to `design spec`.
 
 Both `sketch` and `architect` use [one code-sketch contract](references/sketch-contract.md). The former makes one package; the latter runs that procedure in its single runner. Artifacts live under `<repo-root>/tmp/design-<slug>/` and the accepted package is always `synthesis/{sketch/,module-map.md,rationale.md}`.
 
 See [Skill router](SKILL.md) and [Architect playbook](playbooks/architect.md). `design hld` owns of authoritative feature-design documents.
 
-Use `/prove <claim>` for empirical evidence and `/challenge-this <scope>` for reproduced adversarial findings. Architect invokes these standalone skills as needed.
+Use `/prove <claim>` for empirical evidence and `/challenge-this <scope>` for reproduced adversarial findings. Architect verifies design claims through Challenge this only; Wayfinder may invoke both.
 
 Record precise questions/risks on their owning topics or pending proposals; keep only concerns too vague to frame as a topic in root Not yet specified. Select Prove for a claim or embedded Challenge this for blind spots; record actual method/result, mitigation evidence and residual risk/next action on the owner. Preserve HLD Open Questions for users during presentation.
 

@@ -18,7 +18,7 @@ One Claim per risk or safety claim from the behavior inventory:
 - Target identity: head SHA or recorded local-state identity — {TARGET_IDENTITY}
 - Original launch/harness root and source checkout — {ROOTS}
 - Research grounding paths and central safety assumptions — {GROUNDING}
-- Suite commands and prerequisites already cited in grounding, or none; provers select seams themselves — {KNOWN_SUITES}
+- Suite commands and prerequisites already cited in grounding, or none; Prove selects the test seam itself — {KNOWN_SUITES}
 
 ## Limits
 

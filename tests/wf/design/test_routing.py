@@ -11,7 +11,7 @@ def test_design_is_the_only_entry_point_for_its_routes():
     assert router.split("---", 2)[1].startswith("\nname: design\n")
     assert "disable-model-invocation: true" not in router
     assert list(DESIGN.rglob("SKILL.md")) == [DESIGN / "SKILL.md"]
-    for mode in ("architect", "sketch", "deep-module", "grill", "hld", "publish-hld", "spec", "tasks", "wayfinder", "review"):
+    for mode in ("architect", "sketch", "grill", "hld", "publish-hld", "spec", "tasks", "wayfinder", "review"):
         assert f"](playbooks/{mode}.md)" in router
         assert not (DESIGN / f"playbooks/{mode}.md").read_text().startswith("---")
     for old_name in ("architect", "grill-design", "to-spec", "to-tickets", "wayfinder", "review-design"):
@@ -89,5 +89,5 @@ def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
     assert "- **Create a sub-issue**: only after Work item approval." in wayfinder
     assert "**MUST NOT** wrap a helper in a subagent." in execution
     assert "wide lookups via the `codebase` agent" in execution
-    for helper in ("Research", "Prove", "Challenge this", "Deep Module", "Code Sketch", "Grill"):
+    for helper in ("Research", "Prove", "Challenge this", "Prototype", "Code Sketch", "Grill"):
         assert f"| {helper} |" in execution

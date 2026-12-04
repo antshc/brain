@@ -21,7 +21,7 @@ def bundled_links(path: Path) -> Iterator[Path]:
             yield (path.parent / unquote(parts.path)).resolve()
 
 
-@pytest.mark.parametrize('name', ['prove', 'challenge-this'])
+@pytest.mark.parametrize('name', ['prove', 'challenge-this', 'prototype'])
 def test_standalone_skill_resources_are_discoverable_and_local(name: str) -> None:
     root = SKILLS / name
     entry = root / 'SKILL.md'
@@ -51,8 +51,8 @@ def test_removed_entry_points_and_testing_kind_have_no_live_consumers() -> None:
 
 
 def test_execution_calls_are_one_way() -> None:
-    integration = (SKILLS / 'prove/playbooks/integration.md').read_text()
-    adversary = (SKILLS / 'challenge-this/references/adversary-prompt.md').read_text()
+    integration = (SKILLS / 'prove/SKILL.md').read_text() + (SKILLS / 'prove/playbooks/existing-test.md').read_text()
+    adversary = (SKILLS / 'challenge-this/adversary-prompt.md').read_text()
     assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Select`', integration)
     assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Run selected`', integration)
     assert 'Execute' not in adversary
@@ -60,6 +60,8 @@ def test_execution_calls_are_one_way() -> None:
     for resource in TESTING.rglob('*.md'):
         assert not re.search(r'\b(?:run|invoke|load|use)\s+`prove`\s+skill', resource.read_text(), re.I), resource
     assert not re.search(r'\b(?:run|invoke|load|use)\s+`challenge-this`\s+skill', (SKILLS / 'prove/SKILL.md').read_text(), re.I)
+    for resource in (SKILLS / 'prove').rglob('*.md'):
+        assert 'prototype' not in resource.read_text().lower(), resource
 
 
 def test_testing_selection_and_execution_are_distinct_public_actions() -> None:
@@ -118,7 +120,8 @@ def test_cloud_exception_remains_narrow() -> None:
 def test_prove_owns_parallel_prover_spawns_for_claim_batches() -> None:
     root = SKILLS / 'prove'
     entry = (root / 'SKILL.md').read_text()
-    assert (root / 'agents/prover.md').is_file()
+    assert not (root / 'agents').exists()
+    assert re.search(r'`testing` skill.*route `Select`', entry)
     assert not (root / 'tactics').exists()
     assert '**Execute**' not in entry
     assert re.search(r'`subagents` skill.*role `prover`', entry)

@@ -19,7 +19,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
         "research/SKILL.md": "whyy",
         "challenge-this/SKILL.md": "challenge-this reviewers",
         "design/playbooks/architect.md": "architect runner",
-        "design/references/design-it-twice.md": "deep-module designers",
+        "prototype/playbooks/code.md": "prototype designers",
     }
     for path, role in consumers.items():
         assert f"| {role} |" in skill, role
@@ -34,7 +34,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
 
 def test_challenge_this_adversaries_prove_their_own_findings():
     skill = (SKILLS / "challenge-this/SKILL.md").read_text()
-    prompt = (SKILLS / "challenge-this/references/adversary-prompt.md").read_text()
+    prompt = (SKILLS / "challenge-this/adversary-prompt.md").read_text()
     assert "Load and follow the `prove` skill" not in skill
     assert "`git` skill to create one detached worktree per seat" in skill
     assert "Rerun each finding's exact command" in skill
@@ -46,13 +46,12 @@ def test_architect_spawns_exactly_one_runner_without_judge():
     playbook = (SKILLS / "design/playbooks/architect.md").read_text()
     assert "Exactly one runner subagent creates the design" in playbook
     assert "judge" not in playbook.lower()
-    assert "](deep-module.md)" not in playbook
-    assert "`principles` skill to load `Deep modules`" not in playbook
+    assert "Deep modules" not in playbook
     assert "`principles` skill to load `Redesign from first principles`, `Fix root causes`" in playbook
     phase_b = playbook.split("## Phase B: Sketch")[1].split("## Phase C")[0]
     runner = (SKILLS / "design/references/runner-prompt.md").read_text()
     assert "`principles` skill to load the selected design principles" in phase_b
-    for name in ("Deep modules", "Exhaust the design space", "Model the domain", "Type system discipline"):
+    for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
         assert f"`{name}`" in phase_b, name
     assert "`principles` skill to load every supplied design principle" in runner
     assert "Principles applied" in runner
