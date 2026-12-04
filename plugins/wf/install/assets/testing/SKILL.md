@@ -1,12 +1,12 @@
 ---
 name: testing
 description: >-
-  Select the minimal test seam (unit, integration, component, e2e) and run it with evidence. Use when an agent or user runs or verifies tests, for 'run the tests', 'run unit tests', 'run integration tests', 'test my change', or 'regression run'. Use diagnosing-bugs to root-cause a failure.
+  Discover project test levels and seams, design or write tests, and run tests with evidence. Use for 'write tests', 'test design', 'run the tests', 'test my change', or 'regression run'. Use diagnosing-bugs to root-cause a failure.
 ---
 
 # testing
 
-Seam selector. Discover the repo's test types, pick the lowest seam that shows the behavior, run it, report evidence. Installed per repo; repo facts live in the repo, never here.
+Discover the project's test levels, select effective seams for each behavior, and design, write or run tests as requested. Installed per repo; repo facts live in the repo, never here.
 
 ## Actions
 
@@ -14,11 +14,13 @@ Seam selector. Discover the repo's test types, pick the lowest seam that shows t
 
 | Action | Trigger | Does |
 |---|---|---|
-| Default | any test request | Discover → Choose the type → Run → Report |
+| Design | designing tests or planning test coverage | Discover → Choose the type → Design tests; read-only |
+| Write | adding or changing tests, including during implementation | Discover → Choose the type → Design tests → Write tests → Run → Report |
+| Default | running or verifying tests | Discover → Choose the type → Run → Report |
 | Select | `select <claim>` or caller route `Select` | Discover + Choose the type read-only; return the selection |
 | Run selected | caller route `Run selected` + a selection | check it still applies (claim, target, suite, environment), run it, report; stale → Select again and return, never substitute |
 
-Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Select and Run selected never add tests, fix code, or run Challenge this; unknown behavior → return the missing observation and next check.
+Choose by requested outcome; combined requests follow Design → Write → Run as applicable. Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Design, Select and Run selected never add tests, fix code, or run Challenge this; unknown behavior → return the missing observation and next check.
 
 **Caller inputs:** claim/criteria and boundary; target revision and `@repoRoot`; supplied discovery; limits, output destination and cleanup owner. Preserve caller-owned runnable state until coordinator verification finishes.
 
@@ -35,7 +37,9 @@ Reuse caller-supplied discovery for the same checkout/revision/environment; insp
 | Field | Meaning |
 |---|---|
 | `suite` | test project / scope |
-| `type` | unit / integration-db / integration-cloud / component-in-process / component-out-of-process / component-real / e2e |
+| `type` | project-defined test level; map to the reference ladder where applicable |
+| `seams` | available entry interfaces, substitution seams and dependency modes |
+| `fixtures` | existing test locations, builders, fixtures and conventions |
 | `environments` | variants and selector (env var, flag, config) |
 | `runFrom` | working directory |
 | `preflight` | readiness checks (docker, creds, artifacts) |
@@ -51,7 +55,7 @@ Reuse caller-supplied discovery for the same checkout/revision/environment; insp
 
 ## Choose the type
 
-Types ordered by seam; the order is the ladder. Stop at the first sufficient seam; Select may pick a higher ready seam when total time to deciding evidence (build, startup, repeats) is demonstrably lower, labelled measured or estimated.
+Use the project's discovered test levels and ordering. The table is a reference ladder, not a required set of suites; map project-specific levels by scope and fidelity. Stop at the first sufficient supported level; Select may pick a higher ready seam when total time to deciding evidence (build, startup, repeats) is demonstrably lower, labelled measured or estimated. If no supported level can prove the claim, report the gap; do not silently invent a new layer.
 
 | # | Type | Seam | Proves | Cannot prove | Typical form |
 |---|---|---|---|---|---|
@@ -81,6 +85,18 @@ Apply when selecting, adding or updating tests. Honor explicit caller scope and 
 - **Equivalence Partitioning:** Select representative inputs from behaviorally equivalent groups. Avoid redundant input combinations.
 
 **Done when:** entry seam and dependency modes are justified by the claim.
+
+## Design tests
+
+Before writing tests, map each behavior to a discovered test level, entry seam, substitution seams and existing suite or fixture. Apply Testing strategy and the loaded behavioral principle. Identify gaps not covered by existing tests; avoid duplicating equivalent evidence across levels.
+
+Return a concise mapping: behavior → level/suite → entry seam → dependency modes → scenarios and expected outcomes. Report missing seams or unsupported levels explicitly. Design stops here without edits or execution.
+
+## Write tests
+
+Implement the mapped scenarios using the selected suite's conventions and fixtures. Derive assertions from the contract. Do not introduce a new test layer or production seam without caller authorization; report blockers. Run and Report using the chosen scope unless the caller explicitly requests writing only.
+
+**Done when:** each selected behavior has a test at its justified seam or a reported blocker, and execution evidence or unrun scope is reported.
 
 ## Select output
 
