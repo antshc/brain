@@ -3,7 +3,7 @@ name: sharpen
 description: >-
   Restate a prompt in your own words or sharpen it by deepening the task without
   expanding its scope. Use when the user says "in your own words" or "sharpen".
-  Not for general prose editing; use `write`.
+  `write` owns general prose editing.
 argument-hint: "in your own words|sharpen [prompt]"
 ---
 

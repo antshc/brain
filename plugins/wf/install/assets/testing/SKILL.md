@@ -55,7 +55,7 @@ Types ordered by seam; the order is the ladder. Stop at the first sufficient sea
 
 | # | Type | Seam | Proves | Cannot prove | Typical form |
 |---|---|---|---|---|---|
-| 0 | unit | one class or collaborating classes; in-memory mocks, fakes, stubs | logic, branching, mapping | any real dependency behavior | `*.UnitTests` / `test_*.py` / `*.spec.ts`, filtered to exclude integration categories |
+| 0 | unit | one class or collaborating classes; real in-process collaborators; doubles as needed | logic, branching, mapping | any real dependency behavior | `*.UnitTests` / `test_*.py` / `*.spec.ts`, filtered to exclude integration categories |
 | 1 | integration — db | one accessor/repository vs local DB emulator or container | queries, persistence, serialization | provider behavior the emulator lacks | `*.IntegrationTests` vs DB emulator or Testcontainers |
 | 2 | integration — cloud | one SDK/proxy adapter vs dev/test cloud account | IAM, quota, SDK errors, eventual consistency | cross-service flow | cloud proxy/client tests with dev-account settings |
 | 3 | component — in-process | whole service via its public API; test project hosts it in-process with mocked dependencies or fake config | end-to-end flow inside the service | wire format, real dependency behavior | `WebApplicationFactory`-style host, mock platform selected by env var |
@@ -71,9 +71,20 @@ Types ordered by seam; the order is the ladder. Stop at the first sufficient sea
 
 **Done when:** chosen type/rung + one-line reason per skipped lower rung written.
 
+## Testing strategy
+
+Apply when selecting, adding or updating tests. Honor explicit caller scope and the project's supported test levels.
+
+- **Test Pyramid:** Test at the lowest effective test level supported by the project.
+- **Test Seams:** Enter through the public interface that owns the behavior. Keep internal collaborators real; substitute dependencies at the outermost practical seams.
+- **FIRST:** Keep tests fast, independent, repeatable, self-validating and timely.
+- **Equivalence Partitioning:** Select representative inputs from behaviorally equivalent groups. Avoid redundant input combinations.
+
+**Done when:** entry seam and dependency modes are justified by the claim.
+
 ## Select output
 
-Per item: status (`selected | no suitable test | blocked`), type/rung, suite/test or scenario, exact command + working directory, filter (`none` for full suite), environment, prerequisites, cited source, speed rationale, dependency modes (real / mocked / faked / emulated / unknown) and limits, target identity, reusable discovery. Multi-item → `selected` only if all are. Select makes no changes, installs, provisioning or cleanup.
+Per item: status (`selected | no suitable test | blocked`), type/rung, entry seam, suite/test or scenario, exact command + working directory, filter (`none` for full suite), environment, prerequisites, cited source, speed rationale, dependency modes (real / mocked / faked / emulated / unknown) and limits, target identity, reusable discovery. Multi-item → `selected` only if all are. Select makes no changes, installs, provisioning or cleanup.
 
 ## Run
 
@@ -113,7 +124,7 @@ Optional; change how the chosen type runs, never which type.
 ## Report
 
 - Type/rung + strategy, environment, filter, command (cited source); reason per skipped rung.
-- Dependency modes and interactions actually exercised.
+- Entry seam, dependency modes and interactions actually exercised.
 - Test runs: total / passed / failed / skipped, failing names + first error, results path. E2E: evidence paths or quotes, stack state.
 - Cloud: account + leftovers or `none`.
 - Blocked or incomplete: missing evidence, prerequisites, every unrun part of the scope; never claim success. Exit code alone, environment startup or appliance creation is not completion.
