@@ -15,9 +15,8 @@ def test_subagents_owns_model_selection_and_every_role_row():
         assert retired not in skill, retired
     assert "| codebase |" in skill
     consumers = {
-        "prove/SKILL.md": "prover",
         "research/SKILL.md": "whyy",
-        "challenge-this/SKILL.md": "challenge-this reviewers",
+        "challenge-this/SKILL.md": "adversary",
         "design/playbooks/architect.md": "architect runner",
         "prototype/playbooks/code.md": "prototype designers",
     }
@@ -35,10 +34,11 @@ def test_subagents_owns_model_selection_and_every_role_row():
 def test_challenge_this_adversaries_prove_their_own_findings():
     skill = (SKILLS / "challenge-this/SKILL.md").read_text()
     prompt = (SKILLS / "challenge-this/adversary-prompt.md").read_text()
-    assert "Load and follow the `prove` skill" not in skill
-    assert "`git` skill to create one detached worktree per seat" in skill
-    assert "Rerun each finding's exact command" in skill
-    assert "keep every verified finding" in skill
+    assert "Load and follow the `challenge-this` skill" not in skill
+    assert "`git` skill to create one detached worktree per target" in skill
+    assert "Rerun each finding's command" in skill
+    assert "one adversary per target" in skill.lower()
+    assert "adversaries=" not in skill
     assert "Prove each finding with a run against the real code" in prompt
 
 
@@ -96,9 +96,9 @@ def test_review_impact_and_tests_keep_their_analysis_contracts():
     impact = (root / "blast-radius.md").read_text()
     assessment = (root / "tests-gap.md").read_text()
     assert re.findall(r"\*Load and follow the `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
-        "research", "research", "prove", "research", "challenge-this", "write",
+        "research", "research", "challenge-this", "research", "challenge-this", "write",
     ]
-    for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`adversaries=2` or `3`", "`write` skill to tighten the assembled blast-radius report"):
+    for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`write` skill to tighten the assembled blast-radius report"):
         assert action in impact
     assert "Prove every claim" in impact
     for name in ("blast-radius-proof-framing.md", "blast-radius-report.md"):

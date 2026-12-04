@@ -1,53 +1,34 @@
 ---
 name: challenge-this
 description: >-
-  Adversarially test a change or design and report reproducible counterexamples. Use for 'challenge this', 'break this design', 'find blind spots', or 'stress test this change'. Not for ordinary PR review → `review`.
+  Try to break a change, design or claim with one adversary per target in its own worktree; keep only what a rerun reproduces. Use for 'challenge this', 'find blind spots', 'stress test this', 'prove this', 'try it and see'. Not for PR review → `review`; showing a shape → `prototype`.
 ---
 
 # Challenge this
 
-Adversaries try to break a change or design in their own worktrees. A finding survives only when its run reproduces. Report findings; do not apply fixes. No verified findings means no counterexample found within the reported coverage, not proof of correctness.
-
-For example requests, read [Examples](README.md) in full.
-
-## Inputs
-
-- Scope/diff/PR/design and intent; default scope is branch merge-base through working tree, including scoped dirty inputs.
-- Pinned target/baseline, safe runnable target, repository facts, prior evidence and runtime/safety limits.
-- `adversaries=1|2|3`, default `1`; independent of design candidate counts.
-- `@outputPath`, `@outputBase` for a saved report and its evidence folder; no save requested → inline. Missing requested destination → return findings inline and report the blocker.
-- Retention when a follow-up needs runnable state.
+One adversary per target tries to break it in its own worktree. A finding survives only when a rerun reproduces it. Report findings; do not apply fixes. No findings means no counterexample within coverage, not proof of correctness. Example requests: [Examples](README.md).
 
 ## Frame
 
-Read relevant repository architecture, ADRs/Concepts and glossary. Derive intent from the user, commits and PR description. *Load and follow the `sharpen` skill to restate the change's intent, using route `in your own words`.* Ask when intent is unclear. Pin committed refs and record dirty inputs; for CLI-only evidence scope the claim, command and observation instead of requiring a diff. Done when intent, scope/revision, safe target and limits are explicit.
-
-Reject an adversary count outside the documented values before dispatch. Resolve relative report paths only against the supplied absolute base; an absent/ambiguous base blocks saving, not independent investigation.
+A target is what the caller names: a change (default: branch diff from merge base through the working tree), a design, or a claim. Split compound claims; give each an ID and confirm/refute criteria. *Load and follow the `sharpen` skill to restate each target's intent, using route `in your own words`.* Ask when intent is unclear. Record pinned revision, dirty inputs, limits, optional baseline ref, `@outputPath`/`@outputBase` and retention. *Done when* every target has intent or criteria.
 
 ## Fan out
 
-1. **Seats.** *Load and follow the `subagents` skill to select the model and effort for an ordered model panel* with the `challenge-this reviewers` role and the resolved adversary count. No seat available → report blocked coverage and stop. *Done when* every seat has a model or a reported drop.
-2. **Worktrees.** *Load and follow the `git` skill to create one detached worktree per seat from the pinned target, using route `Worktrees`;* copy the scope's uncommitted changes into each. Keep ownership records and evidence folders (`<@outputBase>/adversary-<n>/` when saving) outside the worktrees. Isolation unavailable → that seat is blocked. *Done when* every seat has its own worktree or a blocker.
-3. **Spawn.** Read [Adversary prompt](adversary-prompt.md) in full; fill every placeholder per seat. Spawn one skill-capable `general-purpose` adversary per seat, together in the background, with its completed prompt, resolved model and effort, `name` `adversary-<n>`; writes limited to its worktree and evidence folder. No output from a seat → continue with the rest and note the dropout. *Done when* every adversary returned findings or a named blocker.
+1. *Load and follow the `subagents` skill to resolve the model and reasoning effort for role `adversary`, using route `Model selection`.*
+2. *Load and follow the `git` skill to create one detached worktree per target, plus one per baseline ref, from the pinned revision with the scope's uncommitted changes, using route `Worktrees`.* Keep evidence folders outside the worktrees. No isolation → that target is blocked.
+3. Read [Adversary prompt](adversary-prompt.md); fill it per target. Spawn one `general-purpose` adversary per target in one parallel response, `name` `adversary-<id>`, writes limited to its worktree and evidence folder. Targets sharing a mutable resource run one after another. *Done when* every adversary returned or is blocked.
 
 ## Verify
 
-*Load and follow the `principles` skill to load `Prove it works` and apply it to each finding.* Rerun each finding's exact command in its adversary's worktree against the pinned target. Keep a finding when the rerun output shows the failure and the failure breaks intent. Source-only conclusions, an unrelated failure, missing assertion, zero tests, unreproducible output or modified behavior outside scope cannot establish the defect; drop with reasons. Merge findings sharing a root cause; keep distinct affected behaviors and adversary provenance. Reuse prior reproductions only for unchanged scope/revision/dependencies/environment.
-
-Adversaries find different failures: keep every verified finding, never pick one adversary's list, judge between adversaries, or graft. Done when every finding is verified, dropped or explicitly blocked.
+*Load and follow the `principles` skill to load `Prove it works` and apply it to each result.* Rerun each finding's command in its worktree. Keep it when the output shows the failure and breaks the intent, or decides the claim's criteria. Drop the rest with a reason. Merge findings sharing a root cause. A claim is `confirmed` or `refuted` only from a reproduced run; otherwise `inconclusive`, or `blocked` when nothing ran.
 
 ## Output
 
-- **Intent** — restatement and expected behavior.
-- **Scope** — target/baseline, dirty inputs, environment, tested/excluded areas and blockers, including dropped seats and models used.
-- **Findings** — each verified failure: title, root cause/location, exact command/working directory, expected/actual output, violated intent, evidence/patch paths and adversaries. Say `no verified findings` when empty; report incomplete coverage separately.
-- **Dropped** — per adversary, the count of dropped findings and why.
-- **Handoff** — retained evidence, resource/worktree ownership and cleanup outcome. Contract findings return to their caller; Wayfinder retains its Contract design Choice/selected-only integration gate; Challenge this supplies no interface redesign or fixes.
+Save to `@outputPath` when given (a folder gets `<id>-<slug>.md` per target); otherwise return inline.
 
-Copy repro scripts and patches to the evidence folder, then *Load and follow the `git` skill to remove each owned worktree, using route `Worktrees`,* unless Retention was requested; hand retained worktrees back with ownership records. Done when every resource is removed or explicitly handed back.
+- **Intent** — restatement or claim criteria.
+- **Findings** — per verified finding or claim verdict: command, output, how it breaks the intent or decides the claim, evidence paths.
+- **Dropped** — count and reason.
+- **Coverage** — checked, excluded, blockers.
 
-## Completion criteria
-
-- Every seat/finding is accounted for; an unavailable worker/runtime is incomplete coverage, not a clean review.
-- Every retained finding has a rerun reproducing a failure that violates intent; every dropped finding has a reason.
-- Requested reports and reusable patches survive cleanup at the caller-selected destinations, or missing artifacts are reported.
+Copy repros and patches to the evidence folder. Unless retention was requested, *Load and follow the `git` skill to remove each owned worktree, using route `Worktrees`.*

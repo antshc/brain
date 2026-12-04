@@ -1,7 +1,7 @@
 ---
 name: diagnosing-bugs
 description: >-
-  Diagnose observed failures and regressions through reproduction, root-cause isolation, and verification. Use for 'debug X', 'X crashes', 'investigate this failing test', or 'performance regression'. Not for checking one assumption → `prove`.
+  Diagnose observed failures and regressions through reproduction, root-cause isolation, and verification. Use for 'debug X', 'X crashes', 'investigate this failing test', or 'performance regression'. Not for checking one assumption → `challenge-this`.
 ---
 
 <!-- Prompt XML and literal placeholders are intentional. -->

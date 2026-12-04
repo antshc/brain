@@ -93,7 +93,7 @@ Separate concern validity from remedy selection:
 - Reviewer-pasted code is a candidate remedy: verify referenced symbols exist and the logic is not redundant. Apply it verbatim when it checks out; otherwise apply the corrected form and state the deviation and why.
 - Changes to alert or notification text, alert severity, new alerts, API contracts, or any other user-facing attribute require product-owner confirmation. Make no change; reply in the spirit of "Thanks, I'll confirm this with the PO before changing it" and leave the thread open as `unclear`.
 - A follow-up rejecting an earlier fix whose explanation is still insufficient: state the reviewer's goal in one sentence, check the remedy achieves that goal rather than only touching the anchored line, and carry the sentence into the reply.
-- Offer an alternative remedy or follow-up only after *Load and follow the `prove` skill to run an experiment and prove the claim* shows it is feasible.
+- Offer an alternative remedy or follow-up after feasibility is shown: *Load and follow the `challenge-this` skill to confirm the remedy is feasible by execution.*
 - Code scanning alerts close by code change or dismissal in code scanning, never by thread reply; without a code fix, report the alert for human dismissal.
 
 Done when every `substantive` issue holds a `verdict` backed by at least one `path:line` citation and either a selected remedy, evidence that no change is needed, or a specific blocking question.

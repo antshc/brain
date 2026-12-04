@@ -85,7 +85,7 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     models = (SKILLS / 'subagents/SKILL.md').read_text()
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
     assert not (ROOT / 'agents').exists()
-    assert 'Research route worker: never load the research or prove skill or spawn subagents' in spawning
+    assert 'Research route worker: never load the research or challenge-this skill or spawn subagents' in spawning
     for role, (path, heading) in ROLES.items():
         prompt = role_prompt(role)
         assert '{QUESTION}' in prompt, role

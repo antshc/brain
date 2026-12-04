@@ -16,13 +16,12 @@ Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback**
 |---|---|---|---|
 | architect runner | claude-opus-5.5 high | claude-opus-5 high | |
 | prototype designers | claude-opus-5.5 high, gpt-6.1-sol high, grok-4.7 high | claude-opus-5 high, gpt-6-sol high, grok-4.7 high | |
-| challenge-this reviewers | claude-opus-5.5 high, gpt-6-sol high, grok-4.7 high | claude-opus-5 medium, gpt-6-sol medium, grok-4.7 medium | |
-| prover | claude-opus-5.5 medium | gpt-6-sol medium | |
+| adversary | claude-opus-5.5 high | gpt-6-sol high | |
 | whyy | claude-sonnet-5.5 high | claude-sonnet-5 high | |
 | weby | gpt-6-luna low | claude-haiku-5.5 high | |
 | codebase | claude-haiku-5.5 high | gemini-3.8-flash high | long_context |
 
-Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `challenge-this reviewers` (`challenge-this`), `prover` (`prove`), `whyy`/`weby` (`research`). Any caller spawning the registered `codebase` agent resolves its row; the runtime ignores that agent's frontmatter `model`.
+Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `whyy`/`weby` (`research`). Any caller spawning the registered `codebase` agent resolves its row; the runtime ignores that agent's frontmatter `model`.
 
 ## Model selection
 

@@ -1,6 +1,6 @@
 # Prototype examples
 
-Example prompts that should trigger Prototype, grouped by route. A prototype answers a design question with a runnable artifact the user reacts to. A true/false technical claim belongs to Prove; source-only tracing belongs to Research.
+Example prompts that should trigger Prototype, grouped by route. A prototype answers a design question with a runnable artifact the user reacts to. A true/false technical claim belongs to Challenge this; source-only tracing belongs to Research.
 
 ## Logic
 
