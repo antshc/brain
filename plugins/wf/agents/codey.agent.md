@@ -2,6 +2,10 @@
 name: codey
 description: >-
   Implement and verify code in any programming language or technology stack. Use for requests to write, build, or modify code, implement features, tasks, or plans, fix bugs, refactor code, or add tests.
+model:
+  - mai-code-2
+  - claude-sonnet-5.5
+reasoningEffort: high
 include-custom-instructions: true
 ---
 # Codey
