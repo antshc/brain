@@ -17,7 +17,7 @@ Judge outputs against the raw requirements, not an exact task count or golden wo
 
 For every runnable task, assess requirement coverage, unnecessary fragmentation, context cohesion, dependency correctness, feasible verification, and model-selection rationale. Record task counts and misses rather than optimizing a numeric score. Re-run after material prompt changes; keep prompts separate from scored outputs.
 
-CLI regression tests exercise edge preservation, native-edge union, HITL propagation, cycles, malformed/stale results, explicit edge revision, and tracker-write isolation. They do not evaluate language-model planning quality. A fresh-agent draft run is a smoke evaluation, not a comparison of Sonnet/high against Opus/medium. Calibrate model defaults using representative completed tasks and actual recorded rework, validation, elapsed time, and cost.
+CLI regression tests exercise edge preservation, native-edge union, HITL propagation, cycles, malformed/stale results, explicit edge revision, and tracker-write isolation. They do not evaluate language-model planning quality. A fresh-agent draft run is a smoke evaluation, not a comparative model evaluation. Calibrate model defaults using representative completed tasks and actual recorded rework, validation, elapsed time, and cost.
 
 ## Smoke run, 2026-10-31
 

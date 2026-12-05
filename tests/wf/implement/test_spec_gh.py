@@ -181,6 +181,8 @@ class TestGraphRead:
         graph = spec_gh.cmd_graph_read(Gh(runner), args)
         assert (tmp_path / "run" / "spec.json").exists()
         assert Path(graph["tickets"][0]["file"]).is_file()
+        assert json.loads(Path(graph["tickets"][0]["file"]).read_text())["comments"] == []
+        assert json.loads((tmp_path / "run" / "artifacts" / "index.json").read_text()) == []
         assert graph["frontier"]["ready"] == []
         assert graph["frontier"]["needs_resolution"][0]["reason"] == "unverified-closed"
         assert "conflicts" in graph["problems"][0]
@@ -233,6 +235,7 @@ class TestSpecArtifacts:
         graph, _ = self.read(tmp_path, {"issues/1/artifacts": (1, "", "gh: Not Found (HTTP 404)")})
         assert graph["spec"]["artifacts"] == []
         assert "unavailable" in graph["spec"]["artifacts_note"]
+        assert json.loads((tmp_path / "run" / "artifacts" / "index.json").read_text()) == []
 
     def test_other_artifact_errors_fail(self, tmp_path):
         with pytest.raises(GhError):
