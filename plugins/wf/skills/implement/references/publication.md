@@ -1,6 +1,6 @@
 # Publication
 
-Both modes publish each task after the orchestrator validates its commit on the integration branch. Read back every write before claiming success.
+Orchestrator-only publication, handoff, and resume procedures. Both modes publish each task after the orchestrator validates its commit on the integration branch. Read back every write before claiming success.
 
 ## Publication checkpoint
 
@@ -17,7 +17,7 @@ The orchestrator is the sole writer of `RUN_DIR/publication-checkpoint.json`, ou
 2. **Pushed.** Inspect the remote head. Already at the verified integration SHA → record it without pushing. Absent or at the expected prior head with a fast-forward update → `GIT_TOOL branch push --checkout WORKTREE_PATH --repo SOURCE_REPOSITORY --remote REMOTE --name INTEGRATION_BRANCH --expected INTEGRATION_SHA --previous PRIOR_SHA_OR_ABSENT --set-upstream`. Confirm and record the remote head. Unexpected head → preserve and block.
 3. **Draft PR verified.** Apply *Pull request* with the pushed SHA; record the verified PR number and URL.
 4. **Evidence verified.** `GH_TOOL issue comment REF --body-file F --run-id ID` in the task's owning repository, with a body recording the integration SHA, validation, and PR URL. Keep its exact text for retries. The helper reuses the matching marked comment and reads back new comments; duplicate markers or changed text require reconciliation. Record the comment ID.
-5. **Closure verified.** Apply *Closure*; update the checkpoint and make the verified completion available to the frontier. Publication fails → preserve the checkpoint and return the failure to the [graph loop](../SKILL.md#execute-the-task-graph).
+5. **Closure verified.** Apply *Closure*; update the checkpoint and make the verified completion available to the frontier. Publication fails → preserve the checkpoint and return the failure to the graph loop.
 
 ## Pull request
 
@@ -41,3 +41,31 @@ After the integration SHA, pushed head, PR, and evidence comment are verified, r
 2. `GH_TOOL pr read` with `--initiative-id` and `--expect-refs` for every integrated task; confirm the draft PR points to the exact pushed head and covers the spec and implemented tasks.
 3. Refresh `GH_TOOL graph read`. Preserve each qualified task identity, validation and evidence pointers, observed closure, and blocker in the handoff. Report verified no-change separately in mixed runs; keep an open no-change task visible for the caller's spec closure gate. If tracker changes invalidate completion, return a blocked handoff.
 4. Preserve the source, PR, final pushed SHA, worktree, checkpoint, and run/evidence pointers. Missing push, coverage, metadata, or unreadable evidence → fix and read back, or return a blocked handoff with the spec open.
+
+## Implementation handoff
+
+Write data-only `RUN_DIR/implementation-handoff.json`; pass its absolute path, never internal scripts/references. Use `null` for unavailable scalar data and `[]` for no entries; missing required state makes `status` `blocked`. An `already-satisfied` handoff has null PR and pushed-head fields, no publication verification, and no chore.
+
+| Field | Content |
+|---|---|
+| `status`, `blockers` | `ready` after integrated changes and verified publication/chore; `already-satisfied` for a verified zero-change run on base; otherwise `blocked` plus reasons. |
+| `specRef`, `specUrl`, `sourceRepository`, `trackerRepository`, `prUrl` | Qualified spec identity and URLs; explicit source/tracker `owner/repo`. |
+| `initiativeId`, `remote`, `integrationBranch`, `baseBranch`, `baseCommit`, `headCommit` | Validated routing, verified source remote, base SHA, final pushed SHA. |
+| `harnessRoot`, `sourceRoot`, `worktreesRoot`, `worktreePath`, `runDir`, `evidenceRoot` | Absolute paths resolved once; roots outside the integration worktree. |
+| `specFile`, `graphFile`, `plannerFile`, `modelOutcomesFile` | Refreshed absolute data pointers; `graphFile` is `effective-graph.json`. Keep the planner envelope, model outcomes, and spec/task titles, bodies, and comments. |
+| `tickets` | Every graph task: qualified `ref`, `file`, integrated `commit` or null, `status` (`integrated`, `base-verified`, `no-change-verified`, `deferred`, `blocked`), `verifiedAt` exact evidence SHA or null, `evidence` pointers, `evidenceCommentId`, observed `closure` (`completed`, `open`, or `closed-other`); empty only with an explicit blocker. |
+| `chore` | `status` (`verified`, `none-needed`, `failed`), `commits`, actual `model`, `effort`, validation `evidence` pointers (including skipped checks/errors). |
+| `publication` | Read-back `verified` boolean, `draft` boolean, `checks` (`passed`, `pending`, `failed`, `absent`), metadata/coverage and posting failures in `problems`. |
+
+```json
+{"status":"ready","blockers":[],"specRef":"tracker/repo#1","specUrl":"https://github.com/tracker/repo/issues/1","sourceRepository":"owner/repo","trackerRepository":"tracker/repo","prUrl":"https://github.com/owner/repo/pull/2","initiativeId":"PAY-12","remote":"origin","integrationBranch":"feat/refunds","baseBranch":"main","baseCommit":"<base SHA>","headCommit":"<pushed SHA>","harnessRoot":"/harness","sourceRoot":"/harness/workspace/repo","worktreesRoot":"/harness/.worktrees/repo","worktreePath":"/harness/.worktrees/repo/refunds","runDir":"/harness/workspace/runs/PAY-12","evidenceRoot":"/harness/workspace/evidence","specFile":"/harness/workspace/runs/PAY-12/spec.json","graphFile":"/harness/workspace/runs/PAY-12/effective-graph.json","plannerFile":"/harness/workspace/runs/PAY-12/planner.json","modelOutcomesFile":"/harness/workspace/runs/PAY-12/model-outcomes.json","tickets":[{"ref":"tracker/repo#3","file":"/harness/workspace/runs/PAY-12/tickets/tracker_repo_3.json","commit":"<ticket SHA>","status":"integrated","verifiedAt":"<ticket SHA>","evidence":["/harness/workspace/runs/PAY-12/ticket-3.md"],"evidenceCommentId":123,"closure":"completed"}],"chore":{"status":"none-needed","commits":[],"model":"<actual model>","effort":"medium","evidence":["/harness/workspace/runs/PAY-12/chore.md"]},"publication":{"verified":true,"draft":true,"checks":"pending","problems":[]}}
+```
+
+Failure: same shape, `status: blocked`, concrete `blockers`, partial values preserved, unavailable values `null`; claim publication/closure only after read-back.
+
+## Resume publication
+
+1. **Match the run.** Read the checkpoint from the explicit `RUN_DIR`; match its spec and routing to current read-only preflight. Use the recorded mode, worker cap, and branch (a verified run suffix is part of its identity); reconcile the branch against Git state. Verify the pinned SHA is locally available and the recorded worktree is registered on the recorded branch. Do not repin the base. A legacy run resumes only when the same facts can be reconstructed from handoff, Git, and tracker evidence; validate legacy snapshot refs and branch/worktree ownership before reusing a legacy path, and preserve and report legacy worktrees without a managed ownership record at cleanup.
+2. **Reconcile state.** Compare local and remote integration heads against the recorded base and verified SHAs. Inspect every unsettled result and its evidence before counting it as done. Unexpected commits, dirty or ambiguous state, or missing proof → preserve work and return the exact blocker. Reconcile pending publications before new launches. Resume unfinished local work only when its identity and recorded starting state can be established. Managed worktree → *Load and follow the `git` skill to reuse the worktree using the Worktrees tactic* with `RUN_DIR/worktrees/integration.json` and the reconciled expected HEAD before launching workers; a missing caller record blocks reuse.
+3. **Resume publication** from the first *Task publication* step without verified read-back. Lost push response → compare the remote head before retrying. Lost PR response → query by recorded number or qualified source/head and validate metadata before any retry. Evidence or closure → reuse the same run ID, input body, and comment ID; read back the exact evidence body again before retrying closure. Checkpoint each recovered step; recheck task labels and terminal state before writes. A previously verified closure changed → preserve tracker state and report the mismatch.
+4. Return to *Prepare the run* for a fresh graph read, then revalidate completion evidence in the graph loop. Retain the checkpoint, worktree, and all evidence on a blocked exit. Resume chore only from verified recorded state; preserve any unverified local changes.

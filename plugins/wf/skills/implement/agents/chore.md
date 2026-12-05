@@ -2,9 +2,9 @@
 
 Orchestrator only: read this section to launch and validate; never send it. The agent body starts at *Reference loading*; fill every placeholder and send only the body.
 
-**Agent:** `general-purpose` in `WORKTREE_PATH` · refs `chore-diff` · `claude-opus-5.5` medium reasoning, fallback `gpt-6.1-sol` medium when rejected · rework none.
+**Agent:** `general-purpose` in `WORKTREE_PATH` · refs none · `claude-opus-5.5` medium reasoning, fallback `gpt-6.1-sol` medium when rejected · rework none.
 
-**Before:** *Load and follow the `git` skill to get a conventional `chore` subject using the Commits tactic*. Follow [Fetch PR diff](../references/chore-diff.md) to create `@diffDir`; record `@prevHead` from the integration worktree. Instruct Chore to enter and verify that worktree before repository work; explicitly authorize one local cleanup commit after verification.
+**Before:** *Load and follow the `git` skill to get a conventional `chore` subject using the Commits tactic*. Run *Fetch PR diff* to create `@diffDir`; record `@prevHead` from the integration worktree. Instruct Chore to enter and verify that worktree before repository work; explicitly authorize one local cleanup commit after verification.
 
 | Placeholder | Value |
 |---|---|
@@ -16,15 +16,17 @@ Orchestrator only: read this section to launch and validate; never send it. The 
 | `{{historyTip}}` | `@prevHead` |
 | `{{commitSubjectPrefix}}` | `chore:` |
 
+**Fetch PR diff:** run fresh before each launch; the diff changes after every push. *Load and follow the `github` skill to snapshot and split the PR diff using the Pull requests tactic for chore acquisition*. Read `GH_TOOL pr snapshot REF` immediately before acquisition; bind HEAD and BASE to the returned SHAs, then run `GH_TOOL pr diff-split --pr PR_URL --expected HEAD --base BASE`. It writes to a fresh temp directory outside `HARNESS_ROOT`, `SOURCE_ROOT`, and `WORKTREE_PATH` (the worktree must stay clean for subagent commits) and prints JSON `{"diff_dir", "manifest", "files"}`. Set `@diffDir` to `diff_dir`; `@diffDir/_manifest.tsv` (`REAL_PATH<TAB>SANITIZED_FILENAME`) is the only source of real repo-relative paths, never a diff filename. Non-zero exit (provider diff failure, empty diff) → never launch the chore; take the failure branch below.
+
 **Verify:** `result.commit` equals `HEAD`, exactly one commit since `@prevHead`, subject match, clean worktree, checks reported. Verified no-change reports null and leaves `HEAD` at `@prevHead`. Record the actual model/effort or unavailable-model failure.
 → Verified: checkpoint the chore result and SHA before pushing (or reconcile an already verified chore on resume); push, confirm the pushed head, remove `@diffDir`, and report out-of-scope findings without acting.
 → Missing, failed, or invalid: record the chore blocker, preserve the worktree, remove `@diffDir`, and continue to a blocked handoff without pushing.
 
 # Reference loading
 
-Before task actions, read fully every absolute path in caller-supplied `requiredReferences`; this role requires `chore-diff` (for *Fetch PR diff*) from the `referenceManifest`. Confirm each path is absolute, readable, and under caller-supplied absolute `referencesRoot`; read it directly, never from CWD-relative paths or inline contents. Continue truncated reads by range; never preview. Missing, unreadable, or incomplete handoff → stop and return `{"status":"failed","result":{"reason":"<missing or unreadable reference path and error>"}}`. Read references before entering the worktree.
+Before task actions, read fully every absolute path in caller-supplied `requiredReferences` (an empty list is valid). Confirm each path is absolute, readable, and under caller-supplied absolute `referencesRoot`; read it directly, never from CWD-relative paths or inline contents. Continue truncated reads by range; never preview. Missing, unreadable, or incomplete handoff → stop and return `{"status":"failed","result":{"reason":"<missing or unreadable reference path and error>"}}`. Read references before entering the worktree.
 
-Follow only the chore sections of references. You run with all available tools; use them only within this task. Never launch subagents.
+You run with all available tools; use them only within this task. Never launch subagents.
 
 # TASK
 

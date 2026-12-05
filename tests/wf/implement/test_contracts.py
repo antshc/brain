@@ -19,8 +19,12 @@ BREAKDOWN = (ROOT / 'references/breakdown.md').read_text()
 PREPARE = MAIN.split('## Prepare the run\n')[1].split('## Execute the task graph\n')[0]
 GRAPH = MAIN.split('## Execute the task graph\n')[1].split('## Finalize and hand off\n')[0]
 FINALIZE = MAIN.split('## Finalize and hand off\n')[1].split('## Helpers and gotchas\n')[0]
-FALLBACK = (ROOT / 'agents/implementer-fallback.md').read_text()
-HANDOFF = (ROOT / 'references/handoff.md').read_text()
+PUBLICATION = (ROOT / 'references/publication.md').read_text()
+EXECUTION = (ROOT / 'references/execution.md').read_text()
+FALLBACK = '# Reference loading' + (ROOT / 'agents/implementer.md').read_text().split('\n# Reference loading', 1)[1]
+HANDOFF = PUBLICATION.split('## Implementation handoff\n', 1)[1].split('\n## ', 1)[0]
+SEQUENTIAL = EXECUTION.split('## Sequential\n', 1)[1].split('\n## ', 1)[0]
+PARALLEL = EXECUTION.split('## Parallel\n', 1)[1].split('\n## Preserve', 1)[0]
 
 
 def launch_section(role):
@@ -29,16 +33,13 @@ def launch_section(role):
 
 PLANNER_LAUNCH = launch_section('planner')
 IMPLEMENTER_LAUNCH = launch_section('implementer')
-GITHUB = '\n'.join((ROOT / path).read_text() for path in ('SKILL.md', 'references/github.md', 'references/publication.md', 'references/breakdown.md'))
+GITHUB = '\n'.join((ROOT / path).read_text() for path in ('SKILL.md', 'references/publication.md', 'references/breakdown.md'))
 
 
 def test_exact_layout_and_local_links():
     assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts} == {
-        'SKILL.md', *(f'agents/{role}.md' for role in ('planner', 'chore', 'implementer', 'implementer-fallback')),
-        *(f'references/{name}.md' for name in (
-            'breakdown', 'chore-diff', 'completion-evidence', 'github', 'graph-report', 'handoff',
-            'model-routing', 'parallel', 'publication', 'replanning', 'resume', 'sequential', 'worktrees',
-        )),
+        'SKILL.md', *(f'agents/{role}.md' for role in ('planner', 'chore', 'implementer')),
+        *(f'references/{name}.md' for name in ('breakdown', 'execution', 'publication')),
     }
     for path in ROOT.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
@@ -49,17 +50,15 @@ def test_exact_layout_and_local_links():
 
 def test_input_detection_modes_and_read_only_existing_graph_analysis():
     assert 'mode=plan' not in MAIN
-    assert PREPARE.index('validate the input, mode, worker cap') < PREPARE.index('[Prepare Plan]')
+    assert PREPARE.index('validate the input, mode, worker cap') < PREPARE.index('*Prepare Plan*')
     assert '`sequential` by default' in MAIN and '`parallel` is experimental' in MAIN
     assert 'Existing tasks → launch the planner in read-only `analyze` mode' in PREPARE
-    assert 'Zero tasks → follow [Breakdown Initiative]' in PREPARE
-    assert 'Load only the chosen mode' in GRAPH
-    for mode in ('sequential', 'parallel'):
-        assert f'(./references/{mode}.md)' in GRAPH
-        assert f'(./references/{mode}.md)' not in PREPARE
-    for ref in ('chore-diff', 'handoff', 'publication', 'replanning'):
-        assert f'(./references/{ref}.md' not in PREPARE
-    assert '(./references/resume.md)' in PREPARE
+    assert 'Zero tasks → follow *Breakdown Initiative*' in PREPARE
+    assert "Follow only the chosen mode's section" in GRAPH
+    assert '(./references/execution.md)' in GRAPH and '(./references/execution.md)' not in PREPARE
+    for mode in ('*Sequential*', '*Parallel*'):
+        assert mode in GRAPH and f'## {mode.strip("*")}' in EXECUTION
+    assert '*Resume publication* in [publication.md](./references/publication.md)' in PREPARE
 
 
 def test_plan_branch_is_answered_validated_persisted_and_read_back():
@@ -75,7 +74,7 @@ def test_plan_branch_is_answered_validated_persisted_and_read_back():
 @pytest.mark.parametrize('role,old,required', [
     ('planner', 'plan', ('breakdown',)),
     ('verifier', 'verify', ()),
-    ('chore', 'chore', ('chore-diff',)),
+    ('chore', 'chore', ()),
     ('implementer', 'implement', ()),
 ])
 def test_agent_migration_and_absolute_load_contract(role, old, required):
@@ -127,17 +126,15 @@ def test_agent_migration_and_absolute_load_contract(role, old, required):
 
 def test_launch_manifest_has_every_reference_and_role():
     handoff = MAIN.split('### Subagent launch contract')[1].split('### Worker authority')[0]
-    assert '## GitHub operations' not in MAIN
     for role in ('planner', 'chore', 'implementer'):
         assert f'(./agents/{role}.md)' in MAIN
     for phrase in ('absolute `AGENTS_ROOT` and `REFERENCES_ROOT`', 'from the skill directory',
                    'before changing into a worktree', 'all reference Markdown paths keyed relative to the root',
                    '`requiredReferences` to the absolute paths for the launch', 'fill its placeholders'):
         assert phrase in handoff
-    for role, expected in (('planner', 'breakdown'), ('chore', 'chore-diff')):
-        refs = launch_section(role).split(' · refs ', 1)[1].split(' · ', 1)[0]
-        assert refs.startswith(f'`{expected}`')
-        assert (ROOT / f'references/{expected}.md').is_file()
+    refs = {role: launch_section(role).split(' · refs ', 1)[1].split(' · ', 1)[0] for role in ('planner', 'chore', 'implementer')}
+    assert refs['planner'].startswith('`breakdown`') and (ROOT / 'references/breakdown.md').is_file()
+    assert refs['chore'] == refs['implementer'] == 'none'
     assert 'none in `analyze`' in PLANNER_LAUNCH
 
 
@@ -202,8 +199,7 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     for value in ('task snapshot with comments', 'required references in full',
                   'read-only', 'unreadable', 'Never launch subagents'):
         assert value in agent
-    assert launch.index('cannot resolve the named agent') < launch.index('(./implementer-fallback.md)')
-    assert 'implementer-fallback.md' not in MAIN + PLANNER_LAUNCH
+    assert launch.index('cannot resolve the named agent') < launch.index('launch `general-purpose` with the body below')
     assert '## Implementer fallback' not in MAIN
 
     agent_results = re.findall(r"```json\n(.*?)\n```", agent, re.S)
@@ -226,8 +222,8 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
 
 
 def test_planner_uses_opus_and_implementation_uses_mai_code_2_high():
-    routing = (ROOT / 'references/model-routing.md').read_text()
-    assert '(../references/model-routing.md)' in PLANNER_LAUNCH
+    routing = MAIN.split('### Model routing\n', 1)[1].split('\n### ', 1)[0]
+    assert '*Model routing*' in PLANNER_LAUNCH
     assert '(./implementer.md)' not in PLANNER_LAUNCH
     assert '## Implementer model routing' not in MAIN
     planner = (ROOT / 'agents/planner.md').read_text()
@@ -252,7 +248,7 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
     chore = (ROOT / 'agents/chore.md').read_text()
     fallback = FALLBACK
-    assert '| `historyTip` | captured integration HEAD | same |' in IMPLEMENTER_LAUNCH
+    assert '| `{{historyTip}}` | captured integration HEAD | same |' in IMPLEMENTER_LAUNCH
     assert '`{{baseCommit}}..{{historyTip}}`' in chore
     assert '`{{baseCommit}}..{{historyTip}}`' in fallback
     for body in (agent, chore, fallback):
@@ -265,10 +261,10 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
 
 def test_implementer_fallback_preserves_task_handoff_and_commit_modes():
     fallback = FALLBACK
-    handoff = IMPLEMENTER_LAUNCH.split('| Handoff field | Sequential | Parallel |', 1)[1].split('\n\n', 1)[0]
-    fields = set(re.findall(r'^\s*\| `([^`]+)` \|', handoff, re.M))
+    handoff = IMPLEMENTER_LAUNCH.split('| Placeholder | Sequential | Parallel |', 1)[1].split('\n\n', 1)[0]
+    fields = set(re.findall(r'^\s*\| `\{\{([^}]+)\}\}` \|', handoff, re.M))
     assert set(re.findall(r'\{\{([^}]+)\}\}', fallback)) <= fields
-    assert '| `worktreePath` | `WORKTREE_PATH` | `TICKET_WORKTREE(key)` |' in IMPLEMENTER_LAUNCH
+    assert '| `{{worktreePath}}` | `WORKTREE_PATH` | `TICKET_WORKTREE(key)` |' in IMPLEMENTER_LAUNCH
     for value in ('{{ticketFile}}', '{{specArtifactsDir}}/index.json', 'comments',
                   'Never launch subagents', 'GitHub', 'pre-existing staged changes',
                   'edit-only', 'Amend only', 'same material risk', 'no empty commit'):
@@ -276,8 +272,7 @@ def test_implementer_fallback_preserves_task_handoff_and_commit_modes():
 
 
 def test_worker_commits_and_caller_owns_parallel_integration():
-    sequential = (ROOT / 'references/sequential.md').read_text()
-    parallel = (ROOT / 'references/parallel.md').read_text()
+    sequential, parallel = SEQUENTIAL, PARALLEL
     assert 'verifies a task commit already on the integration branch' in sequential
     assert 'verifies the local commit against the recorded task base' in parallel
     assert parallel.index('`git cherry-pick --no-commit') < parallel.index('cheapest affected build/test')
@@ -329,8 +324,8 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     assert '{{specArtifactsDir}}' in (ROOT / 'agents/planner.md').read_text()
     assert 'specArtifactsDir' not in (ROOT / 'agents/chore.md').read_text()
     assert '| `{{specArtifactsDir}}` | `RUN_DIR/artifacts`' in PLANNER_LAUNCH
-    assert '| `specArtifactsDir` | `RUN_DIR/artifacts` | same |' in IMPLEMENTER_LAUNCH
-    assert 'deviations' not in MAIN + (ROOT / 'references/publication.md').read_text()
+    assert '| `{{specArtifactsDir}}` | `RUN_DIR/artifacts` | same |' in IMPLEMENTER_LAUNCH
+    assert 'deviations' not in MAIN + PUBLICATION
 
 
 def test_task_authoring_has_one_owner_without_changing_planner_authority():
@@ -360,14 +355,13 @@ def test_implementation_stops_at_handoff_and_factory_owns_completion():
     assert 'Launch verifier' not in MAIN
     assert 'Run code review' not in MAIN
     assert './agents/verifier.md' not in MAIN
-    publication = (ROOT / 'references/publication.md').read_text()
+    publication = PUBLICATION
     assert '## Verification evidence' not in publication
     assert '## Closure gates' not in publication
     for text in ('exactly one task commit', 'at most two rounds', 'Keep the PR draft'):
         assert text in MAIN + IMPLEMENTER_LAUNCH
     assert 'one quick confirmation' in FALLBACK
-    for name in ('sequential', 'parallel'):
-        mode = (ROOT / f'references/{name}.md').read_text()
+    for mode in (SEQUENTIAL, PARALLEL):
         assert 'graph loop' in mode
         assert 'graph frontier' not in mode and 'mode=plan' not in mode
 
@@ -398,7 +392,7 @@ def test_graph_only_outputs_and_scheduler_guards():
         REPO / 'plugins/wf/skills/write/templates/task-template.md',
     ):
         assert not re.search(r'\bwaves?\b', path.read_text(), re.I), path
-    parallel = (ROOT / 'references/parallel.md').read_text()
+    parallel = PARALLEL
     for text in ('before each task selection', 'after each verified publication or no-change result',
                  'Use only `effective-graph.json` for readiness', 'Select from the ready frontier',
                  'up to `MAX_PARALLEL`', 'Soft conflicts are advisory',
@@ -410,7 +404,7 @@ def test_graph_only_outputs_and_scheduler_guards():
     for text in ('a `file` conflict against a reserved task', 'largest set', 'critical path',
                  'most direct dependants unblocked', 'longest wait', 'skipped in two selection rounds'):
         assert text in parallel
-    assert 'Table of task, blocked by' in (ROOT / 'references/graph-report.md').read_text()
+    assert 'Table of task, blocked by' in MAIN.split('### Graph report\n', 1)[1]
     assert 'default 3' in MAIN
 
 

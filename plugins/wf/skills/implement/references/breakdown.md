@@ -25,7 +25,7 @@ Orchestrator: Prepare Plan, Breakdown Initiative. Planner: Planner procedure, Ar
 
 1. Return control to the orchestrator for *Launch planner*. Done when its JSON result is returned.
 2. Only the planner writes tasks; never create them inline. Done when publication, artifact coverage, and native links are verified.
-3. Re-run `GH_TOOL graph read`; validate task bodies, artifact mappings, parents, and blockers. Return to [Execute the task graph](../SKILL.md#execute-the-task-graph) with the verified native snapshot and planner envelope.
+3. Re-run `GH_TOOL graph read`; validate task bodies, artifact mappings, parents, and blockers. Return to *Execute the task graph* with the verified native snapshot and planner envelope.
 
 ## Planner procedure
 
