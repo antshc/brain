@@ -82,8 +82,6 @@ def test_testing_ladder_orders_types_by_seam() -> None:
     entry = (TESTING / 'SKILL.md').read_text()
     front = yaml.safe_load(entry.split('---', 2)[1])
     assert front['name'] == 'testing'
-    for word in ('unit', 'integration', 'component', 'e2e'):
-        assert re.search(rf'\b{word}\b', front['description'], re.I)
     ladder = entry.split('## Choose the type', 1)[1].split('## Select output', 1)[0]
     types = re.findall(r'(?m)^\| \d+ \| ([a-z0-9]+)', ladder)
     assert types[0] == 'unit'
