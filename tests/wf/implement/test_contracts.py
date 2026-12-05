@@ -21,7 +21,7 @@ GITHUB = '\n'.join((ROOT / path).read_text() for path in ('SKILL.md', 'reference
 
 def test_exact_layout_and_local_links():
     assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts} == {
-        'SKILL.md', *(f'agents/{role}.md' for role in ('planner', 'chore')),
+        'SKILL.md', *(f'agents/{role}.md' for role in ('planner', 'chore', 'implementer')),
         *(f'references/{name}.md' for name in ('breakdown', 'sequential', 'parallel', 'fetch-diff', 'worktrees', 'publication')),
     }
     for path in ROOT.rglob('*.md'):
@@ -60,6 +60,7 @@ def test_plan_branch_is_answered_validated_persisted_and_read_back():
     ('planner', 'plan', ('breakdown',)),
     ('verifier', 'verify', ()),
     ('chore', 'chore', ('fetch-diff',)),
+    ('implementer', 'implement', ()),
 ])
 def test_agent_migration_and_absolute_load_contract(role, old, required):
     owner = FACTORY if role == 'verifier' else ROOT
@@ -98,7 +99,9 @@ def test_agent_migration_and_absolute_load_contract(role, old, required):
                 'historyTip',
                 'pullRequestUrl',
                 'worktreePath'],
-               '467273bacfabbe4a0bb79676a0892d379d49791e5dce52ff5988ef5b3d803dcc')}
+               '467273bacfabbe4a0bb79676a0892d379d49791e5dce52ff5988ef5b3d803dcc'),
+     'implementer': (['baseCommit', 'historyTip', 'specArtifactsDir', 'ticketFile', 'ticketRef', 'worktreePath'],
+                     None)}
     placeholders, response_hash = expected[role]
     assert set(placeholders) <= set(re.findall(r"\{\{([^}|]+)(?:\|[^}]*)?\}\}", body))
     responses = "\n".join(re.findall(r"```json\n(.*?)\n```", body, re.S))
@@ -110,7 +113,7 @@ def test_launch_manifest_has_every_reference_and_role():
     handoff = MAIN.split('## Subagent launch contract')[1]
     assert 'REFERENCES_ROOT/breakdown.md' in handoff
     assert 'REFERENCES_ROOT/fetch-diff.md' in handoff
-    for role in ('planner', 'chore'):
+    for role in ('planner', 'chore', 'implementer'):
         assert f'(./agents/{role}.md)' in MAIN
     for phrase in ('`AGENTS_ROOT=<skill base directory>/agents`', 'before changing into a worktree',
                    'never from caller CWD', 'every `.md` file under `REFERENCES_ROOT`', 'absolute `requiredReferences`',
@@ -141,22 +144,25 @@ def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
     boundary = agent.split('### Integration boundary', 1)[1].split('### Failure handling', 1)[0]
     assert 'If there is no material integration gap, skip boundary tests' in boundary
-    fallback = MAIN.split('## Implementer fallback', 1)[1].split('## Subagent launch contract', 1)[0]
-    for body in (agent, fallback):
-        assert '*Load and follow the `testing` skill to select and run focused unit tests*' in body
-    for body in (boundary, fallback):
-        assert '*Load and follow the `testing` skill to pick the minimal seam for a DB or cloud integration test or a service-level component test*' in body
-        assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in body
-        assert "repository's documented equivalent and safety rules" in body
+    assert '*Load and follow the `testing` skill to select and run focused unit tests*' in agent
+    assert '*Load and follow the `testing` skill to pick the minimal seam for a DB or cloud integration test or a service-level component test*' in boundary
+    assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in boundary
+    assert "repository's documented equivalent and safety rules" in boundary
 
 
 def test_named_worker_and_fallback_share_the_ticket_contract():
     agent = CODEY.read_text()
     launch = MAIN.split('Launch implementer →', 1)[1].split('6. **Frontier check.**', 1)[0]
-    assert launch.index('`wf:codey`') < launch.index('`general-purpose`')
+    assert '`wf:codey`' not in MAIN
+    assert launch.index('`codey`') < launch.index('`general-purpose`')
+    assert '**MUST** invoke `codey` to implement and verify code' in launch
+    assert 'select its exact runtime identifier as the agent type' in launch
+    assert 'Mentioning its name or model in a prompt is not an agent invocation' in launch
     assert 'cannot resolve the named agent' in launch
     assert 'failed or invalid result goes through rework' in launch
     assert 'return the workflow task JSON result' in launch
+    for mode in ('sequential', 'parallel'):
+        assert '*Launch implementer*' in (ROOT / f'references/{mode}.md').read_text()
     assert 'taskSource' not in launch + agent
     assert 'enter and verify the absolute assigned worktree' in launch
     for field in ('worktreePath', 'featureBranch', 'commitSubjectPrefix', 'ticket-commit'):
@@ -178,33 +184,72 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     for value in ('task snapshot with comments', 'required references in full',
                   'read-only', 'unreadable', 'Never launch subagents'):
         assert value in agent
-    for value in ('validated model/effort', 'assigned worktree', 'unstaged and uncommitted', 'testing'):
-        assert value in fallback
+    assert fallback.strip() == '**MUST** launch `general-purpose` with the filled [implementer.md](./agents/implementer.md) body to implement and verify the assigned task.'
 
     agent_results = re.findall(r"```json\n(.*?)\n```", agent, re.S)
-    fallback_results = re.findall(r"```json\n(.*?)\n```", fallback, re.S)
-    assert agent_results == fallback_results
-    agent_table = re.findall(r'^\|.*\|$', agent, re.M)
-    assert agent_table == re.findall(r'^\|.*\|$', fallback, re.M)
     outcomes = {result['status']: result['result'] for result in map(json.loads, agent_results)}
+    fallback_agent = (ROOT / 'agents/implementer.md').read_text()
+    fallback_results = re.findall(r"```json\n(.*?)\n```", fallback_agent, re.S)
+    fallback_outcomes = {result['status']: result['result'] for result in map(json.loads, fallback_results)}
     assert set(outcomes['completed']) == {'summary', 'files', 'verification', 'gotchas'}
     assert set(outcomes['failed']) == {'reason', 'gotchas'}
+    assert set(fallback_outcomes['completed']) == set(outcomes['completed']) | {'commit'}
+    assert set(fallback_outcomes['failed']) == set(outcomes['failed'])
+    fields = r'^\| `(status|result\.[a-z]+)` \|'
+    assert set(re.findall(fields, fallback_agent, re.M)) == set(re.findall(fields, agent, re.M))
     assert '| `result.commit` |' in agent and 'Omit in edit-only mode' in agent
+    assert '| `result.commit` |' in fallback_agent and 'Omit in edit-only mode' in fallback_agent
     assert len(outcomes['completed']['gotchas']) == 1
     assert outcomes['failed']['gotchas'] == []
+    assert fallback_outcomes['completed']['gotchas'] == []
+    assert fallback_outcomes['failed']['gotchas'] == []
+
+
+def test_planner_uses_opus_and_implementation_uses_mai_code_2_high():
+    routing = MAIN.split('## Implementer model routing\n', 1)[1].split('\n## Workflow', 1)[0]
+    planner = (ROOT / 'agents/planner.md').read_text()
+    inputs = planner.split('## Inputs\n', 1)[1].split('\n## Breakdown Initiative', 1)[0]
+    selection = planner.split('## Implementer model selection\n', 1)[1].split('\n## Rules', 1)[0]
+    handoff = MAIN.split('| `{{implementerModels}}` |', 1)[1].splitlines()[0]
+    planner_launch = MAIN.split('Launch planner (', 1)[1].split('Before:', 1)[0]
+
+    assert '`mai-code-2` with **high** reasoning' in routing
+    assert '`mai-code-2`' in inputs and 'high' in inputs
+    assert '`mai-code-2` with **high** reasoning' in selection
+    assert 'every task' in selection
+    assert '`mai-code-2`/high' in handoff
+    assert '`claude-opus-5.5` high reasoning' in planner_launch
+    assert 'never substitute another model' in routing
+    assert 'affected scope in `notes` for the orchestrator to block' in selection
+    assert 'Opus' not in routing + inputs + selection + handoff
+    assert 'Sonnet' not in routing + inputs + selection + handoff
 
 
 def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
     chore = (ROOT / 'agents/chore.md').read_text()
+    fallback = (ROOT / 'agents/implementer.md').read_text()
     assert '| `historyTip` | captured integration HEAD | same |' in MAIN
     assert '`{{baseCommit}}..{{historyTip}}`' in chore
-    for body in (agent, chore, MAIN.split('## Implementer fallback', 1)[1]):
+    assert '`{{baseCommit}}..{{historyTip}}`' in fallback
+    for body in (agent, chore, fallback):
         for value in ('Commits tactic', '`ccode(...):`', 'subjects', 'oldest first'):
             assert value in body
     assert 'commitsFile' not in agent + MAIN + chore
     post = (FACTORY / 'references/post-implementation.md').read_text()
     assert 'write `git -C WORKTREE_PATH log' in post
+
+
+def test_implementer_fallback_preserves_task_handoff_and_commit_modes():
+    fallback = (ROOT / 'agents/implementer.md').read_text()
+    handoff = MAIN.split('| Handoff field | Sequential | Parallel |', 1)[1].split('\n\n', 1)[0]
+    fields = set(re.findall(r'^\s*\| `([^`]+)` \|', handoff, re.M))
+    assert set(re.findall(r'\{\{([^}]+)\}\}', fallback)) <= fields
+    assert '| `worktreePath` | `WORKTREE_PATH` | `TICKET_WORKTREE(key)` |' in MAIN
+    for value in ('{{ticketFile}}', '{{specArtifactsDir}}/index.json', 'comments',
+                  'Never launch subagents', 'GitHub', 'pre-existing staged changes',
+                  'edit-only', 'Amend only', 'same material risk', 'no empty commit'):
+        assert value in fallback
 
 
 def test_worker_commits_and_caller_owns_parallel_integration():
@@ -360,8 +405,8 @@ def test_planner_emits_complete_graph_without_batches_or_worker_cap():
     assert set(result['created']) | deferred <= tickets.keys()
     for ticket in tickets.values():
         assert set(ticket) == {'ref', 'blockers', 'paths', 'hot', 'implementer'}
-        assert ticket['implementer']['model'] in {'claude-sonnet-5.5', 'claude-opus-5.5'}
-        assert ticket['implementer']['effort'] == {'claude-sonnet-5.5': 'high', 'claude-opus-5.5': 'medium'}[ticket['implementer']['model']]
+        assert ticket['implementer']['model'] == 'mai-code-2'
+        assert ticket['implementer']['effort'] == 'high'
         assert ticket['implementer']['reason']
         assert set(ticket['blockers']) <= tickets.keys()
     assert set(result['ready']) == {

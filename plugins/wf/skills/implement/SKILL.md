@@ -46,11 +46,11 @@ Orchestrate a routed task graph into one integration branch and a draft PR when 
 
 ## Implementer model routing
 
-Resolve the newest available, runtime-supported Claude Sonnet model with **high** reasoning and Claude Opus model with **medium** reasoning to exact identifiers before agent launches (currently `claude-sonnet-5.5` and `claude-opus-5.5`). `latest` is a preference, not a model alias; do not invent identifiers. Pass valid candidate pairs to the planner.
+Verify runtime support for `mai-code-2` with **high** reasoning before agent launches. Pass this exact model/effort pair to the planner for every task.
 
-Validate this run's planner `tickets[].implementer` pair against supplied candidates before launch; preserve it for ordinary rework. Evidence of capability mismatch → *Targeted replanning*, never silent substitution or changing a running agent. Missing, malformed, or unavailable selection → stop/report.
+Validate every planner `tickets[].implementer` pair is `mai-code-2`/high before launch; preserve it for rework. Evidence of capability mismatch → *Targeted replanning*; never substitute another model or change a running agent. Missing, malformed, or unavailable selection → stop/report.
 
-Evaluate Sonnet/high and Opus/medium defaults on comparable tasks; do not treat them as universal rankings. Save every task attempt's actual model/effort, selection/reassignment reason, rework, and validation outcome in `RUN_DIR/model-outcomes.json`; record time/cost only when observed. Reassignment preserves the rework cap.
+Save every task attempt's actual model/effort, selection/replacement reason, rework, and validation outcome in `RUN_DIR/model-outcomes.json`; record time/cost only when observed. Replacement preserves the rework cap.
 
 ## Workflow
 
@@ -77,7 +77,7 @@ Evaluate Sonnet/high and Opus/medium defaults on comparable tasks; do not treat 
    | `{{baseCommit}}` | `BASE_COMMIT` initially; recorded integration tip for targeted reanalysis |
    | `{{notesDir}}` | `NOTES_DIR` |
    | `{{specArtifactsDir}}` | `RUN_DIR/artifacts` (spec issue artifacts and `index.json` from `graph read`) |
-   | `{{implementerModels}}` | Exact available Sonnet/high and Opus/medium model/effort candidates |
+   | `{{implementerModels}}` | `mai-code-2`/high model/effort candidate for every task |
    | `{{analysisContext}}` | `None` initially; absolute evidence/context pointer under `NOTES_DIR` for targeted reanalysis |
 
    Verify: in `breakdown` mode follow *Breakdown Initiative* publication checks; in `analyze` mode require `created: []` and no task writes. For both, require matching `result.specRef`, validate each `tickets[].implementer` against supplied candidates, and save the full completed JSON envelope as `RUN_DIR/planner.json`; retain recommendations in the run-local map. Record actual planner model/effort or unavailable-model failure.
@@ -96,8 +96,8 @@ Evaluate Sonnet/high and Opus/medium defaults on comparable tasks; do not treat 
      → C: Sequential → Run [Sequential Implementation](./references/sequential.md#sequential-implementation).
      → D: Parallel → Run [Parallel Implementation](./references/parallel.md#parallel-implementation); isolate tasks per [Task worktrees](./references/worktrees.md#task-worktrees).
 
-   Launch implementer → installed `wf:codey` as a named subagent per task in its assigned worktree. If the runtime cannot resolve the named agent, launch `general-purpose` with *Implementer fallback*. A failed or invalid result goes through rework, not fallback. If delegation is unavailable, report the blocker.
-   refs none · validated per-task preferred model/effort from *Implementer model routing* · one fresh per task; C foreground, settle before next; D background, ≤ `MAX_PARALLEL` in flight · rework same agent and model/effort, ≤2 rounds across any explicit reassignment per *Targeted replanning*.
+   Launch implementer → **MUST** invoke `codey` to implement and verify code for each task in its assigned worktree. Resolve `codey` from the installed agent roster and select its exact runtime identifier as the agent type (or equivalent named-agent selector). Mentioning its name or model in a prompt is not an agent invocation. If the runtime cannot resolve the named agent, launch `general-purpose` with *Implementer fallback*. A failed or invalid result goes through rework, not fallback. If delegation is unavailable, report the blocker.
+   refs none · validated per-task preferred model/effort from *Implementer model routing* · one fresh per task; C foreground, settle before next; D background, ≤ `MAX_PARALLEL` in flight · rework same agent and model/effort, ≤2 rounds across any replacement per *Targeted replanning*.
 
    Before each initial launch or rework in either mode, **MUST** confirm concrete acceptance outcomes, required producer contracts, and feasible verification from task/source evidence. Material requirement/contract gaps or missing verification criteria → block the task and dependants in the run-local map, record the exact gap, and withhold launch even if dependency-ready. Resolve evidence gaps through *Targeted replanning*; resolve requirement/contract decisions explicitly. Continue independent eligible work. Leave routine implementation choices to the implementer; handle infrastructure-only gaps per *Implementation focus*. Rationale: dependency-ready does not mean ready to implement.
 
@@ -105,6 +105,7 @@ Evaluate Sonnet/high and Opus/medium defaults on comparable tasks; do not treat 
 
    | Handoff field | Sequential | Parallel |
    |---|---|---|
+   | `worktreePath` | `WORKTREE_PATH` | `TICKET_WORKTREE(key)` |
    | `ticketRef` | `OWNER/REPO#NUMBER` | same |
    | `ticketFile` | the task’s `file` from the effective graph | same |
    | `baseCommit` | `BASE_COMMIT` | same |
@@ -163,47 +164,21 @@ Reanalyze only evidence-invalidated dependencies, contracts, footprints, verific
 
 Merge affected recommendations into the full persisted planner envelope; retain unaffected entries and valid inferred edges, and remove inferred edges only with explicit invalidating evidence. Rerun *Effective graph*, conflicts, coverage, model validation, and HITL propagation before resuming. Preserve task identities, native blockers, completed work, and approved scope; task rewrites, new scope, or unknown external blockers require explicit resolution. A cycle or unresolved gap blocks affected work. Done when every affected unfinished task has validated prerequisites and a feasible verification contract.
 
-Reassign a model only with settled-agent evidence, the planner's validated choice/reason, preserved work pointers, and remaining original rework budget. Launch a fresh replacement for that task with its preserved state and original `@prevHead`. Never replace a running agent, discard changes to obtain a clean checkout, or restart the rework count.
+If capability remains insufficient after replanning, block the task; never substitute another model. Launch a fresh `mai-code-2`/high replacement only with settled-agent evidence, the planner's validated reason, preserved work pointers, and remaining original rework budget. Preserve its original `@prevHead`; never replace a running agent, discard changes to obtain a clean checkout, or restart the rework count.
 
 ## Implementer fallback
 
-For `general-purpose`, give the same assigned worktree, Git range, commit instructions, and validated model/effort. Include this worker contract in the delegation:
-
-- *Load and follow the `principles` skill to load the principles matching this task's phase, scope and constraints, and apply them at their decision points.* Index matches cover data/type shape, abstractions, nontrivial mechanical work, eligible internal migration and tests. Apply `Foundational thinking` and `Model the domain` before logic, `Test behavior, not implementation` for assertions and `Prove it works` before completion; re-evaluate when the phase changes. Existing scope, no-subagent and commit limits still apply.
-- Enter and verify the assigned worktree before repository work. Infer scope and acceptance criteria from the supplied task snapshot and comments. Read required references in full and use the artifact index for relevant attachments. Report missing required sources with their path and error. Keep handoff files read-only. Never launch subagents, switch branches, manage worktrees, run a rebase, publish, or interact with GitHub.
-- Before edits, *Load and follow the `git` skill to run verified Git mechanics; read commit history* using the Commits tactic on the pinned `baseCommit..historyTip` to read SHAs, subjects, and bodies, oldest first. Keep only subjects matching `^ccode\([^)]*\):` (`ccode(...):`). Empty matches are valid. An unreadable range → return `failed` with the refs and error.
-- Implement only this task. Use repository conventions and focused risk-based checks, including a failing reproduction before a bug fix and test-first checks for complex logic or a changed public contract. Preserve work and return `failed` with `planning invalidated:` and evidence when acceptance, dependency, scope, or verification assumptions no longer hold.
-- If the changed behavior needs a unit check, *Load and follow the `testing` skill to select and run focused unit tests* when available; otherwise use repository test tooling. Reuse its discovery for integration gaps.
-- For each remaining material integration gap, *Load and follow the `testing` skill to pick the minimal seam for a DB or cloud integration test or a service-level component test*. Pass changed behavior, boundary, gap, and launch workspace. Follow its fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates. If unavailable, use the repository's documented equivalent and safety rules.
-- Follow the *Implementation focus* evidence gate. Rerun affected checks on the final tree and report commands, executed counts, outcomes, and risks. Leave edits unstaged and uncommitted in edit-only mode. In commit mode, stop before edits if there are pre-existing staged changes. After verification, stage only task-owned changes and make one local commit with the supplied subject and body instructions. Amend only the explicitly authorized unpublished SHA at HEAD, with no active rebase or merge. If fresh verification confirms that commit and no edits are needed, return its SHA without amending. Create no empty commit. Preserve work and report failures. Return exactly one JSON object:
-
-| Field | Content |
-|---|---|
-| `status` | `completed` when the evidence gate passes, otherwise `failed`. |
-| `result.summary` | `completed` only. One-line outcome. |
-| `result.files` | `completed` only. Changed paths relative to the assigned workspace. In commit mode, report the paths in the full task commit. `[]` for verified no change. |
-| `result.commit` | `completed` in commit mode only. Full commit SHA, or `null` for verified no change. Omit in edit-only mode. |
-| `result.verification` | `completed` only. Criteria mapped to observed evidence, commands and counts where run, per-check status, and remaining risks. |
-| `result.reason` | `failed` only. Blocker or failure with any observed evidence. |
-| `result.gotchas` | Both outcomes. Array of observed reusable findings. `[]` when none. |
-
-```json
-{"status":"completed","result":{"summary":"<one line>","files":["<changed path relative to launch directory>"],"verification":"<strategy, criterion-to-check evidence, exact commands and counts, outcomes and risks>","gotchas":["<observed reusable finding>"]}}
-```
-
-```json
-{"status":"failed","result":{"reason":"<why it failed and any observed evidence>","gotchas":[]}}
-```
+**MUST** launch `general-purpose` with the filled [implementer.md](./agents/implementer.md) body to implement and verify the assigned task.
 
 ## Subagent launch contract
 
 **Only this skill launches agents**, including background calls and rework, and controls scheduling, integration, publication, and task closure; every launch and rework follows this contract. Agent bodies and references return control here; they never create subagents.
 
 - Resolve `AGENTS_ROOT=<skill base directory>/agents` and `REFERENCES_ROOT=<skill base directory>/references` as absolute paths before changing into a worktree; never from caller CWD.
-- Validate every manifest file and any local planner or chore body are readable. Missing/unreadable → stop/report exact path. Fill every placeholder in the local bodies. Resolve the named implementer via the runtime, not `AGENTS_ROOT`.
+- Validate every manifest file and each selected local agent body are readable. Missing/unreadable → stop/report exact path. Fill every placeholder in the selected local body. Resolve the named implementer via the runtime, not `AGENTS_ROOT`.
 - Attach `referencesRoot`, `referenceManifest`, and the step's `refs` as absolute `requiredReferences` to every launch, including the named implementer and fallback. Pass pointers only per *Pointer handoff*.
 - Supply tools, permissions, and model settings at launch, never in agent frontmatter. Agents never gain scheduling, publishing, closure, merging, or cross-task authority.
-- Apply worker-only runtime restrictions to `wf:codey` and `general-purpose` on every launch and rework where supported. Limit writes to the selected workspace, its Git metadata needed for the authorized local commit, and approved test scratch. Keep handoff files read-only. Allow needed build/test and read-only inspection commands. Allow staging and a local commit only in commit mode, and amendment only when explicitly authorized. Deny other Git mutations, GitHub access, publication, and delegation. If the runtime cannot scope a restriction to the worker, record the missing control and retain the worker instructions and post-run Git-state checks.
+- Apply worker-only runtime restrictions to `codey` and `general-purpose` on every launch and rework where supported. Limit writes to the selected workspace, its Git metadata needed for the authorized local commit, and approved test scratch. Keep handoff files read-only. Allow needed build/test and read-only inspection commands. Allow staging and a local commit only in commit mode, and amendment only when explicitly authorized. Deny other Git mutations, GitHub access, publication, and delegation. If the runtime cannot scope a restriction to the worker, record the missing control and retain the worker instructions and post-run Git-state checks.
 
 `referenceManifest` lists every `.md` file under `REFERENCES_ROOT`, keyed by its relative path without `.md`: `breakdown` → `REFERENCES_ROOT/breakdown.md`, `fetch-diff` → `REFERENCES_ROOT/fetch-diff.md`.
 
@@ -214,7 +189,7 @@ Launch line legend: `refs` = `requiredReferences` (manifest keys); pass only the
 - **GitHub:** **MUST** perform every GitHub issue, PR, label, and graph operation through `GH_TOOL` per *GitHub operations*, never raw `gh`; load [publication.md](./references/publication.md) at step 5. Missing/unreadable reference or `GH_TOOL` → stop/report.
 - **Repository identity:** preserve each issue's `OWNER/REPO#NUMBER`; route issue reads/comments/closures to its owning repository, and Git/implementation/PR operations only to the resolved source repository. Resolve ambiguity before writes; **MUST NOT** infer ownership from checkout, PR repository, or matching issue number.
 - **HITL:** re-read labels at selection. Skip `hitl` tasks without implementation, delegation, comments, or closure. An open skipped task never satisfies dependants; only closed tasks with results verified in the integration base do. Record skipped tasks separately from implemented coverage; keep the spec open while any remain open.
-- **One task = one subagent:** fresh implementer per task; sequential waits for each result, parallel caps concurrency. Ordinary rework uses that task's existing agent, at most two rounds; an explicit settled-agent capability reassignment follows *Targeted replanning* within the same total cap. **MUST NOT** implement inline, batch tasks, or reuse agents across tasks. Missing subagents → stop/report.
+- **One task = one subagent:** fresh implementer per task; sequential waits for each result, parallel caps concurrency. Ordinary rework uses that task's existing agent, at most two rounds; an explicit replacement after settled-agent capability evidence follows *Targeted replanning* within the same total cap. **MUST NOT** implement inline, batch tasks, or reuse agents across tasks. Missing subagents → stop/report.
 - **Implementation focus:** `completed` requires passing evidence on the final tree or observed proof of existing behavior for every material requirement. For environment/network/Docker/port/registry/external-service failure, make at most one quick confirmation. Record the unavailable check and error. A substitute check counts only if it passes and exercises the same material risk. An uncovered material requirement or code-caused failure blocks completion. **MUST NOT** troubleshoot infrastructure during implementation.
 - **Draft-only:** PR stays draft; **MUST NOT** merge or mark ready (`gh pr ready`). User controls readiness.
 - **Pointer handoff:** save reusable spec, task, and comment reads under `RUN_DIR` (`graph read` writes spec and task files). Refresh files before each launch that uses them. Pass paths, `OWNER/REPO#NUMBER` refs, and pinned Git ranges. Workers read commit history directly from their worktree. **MUST NOT** inline bodies, comments, or logs into prompts. Missing/unreadable input → agents return `failed` with the path or refs and error. The orchestrator restores the required input before rework.
@@ -249,7 +224,7 @@ Failure: same shape, `status: blocked`, concrete `blockers`, partial values pres
 
 - Breakdown Initiative or parallel mode → first: *Graph report*.
 - Spec URL, created tasks, planner model/effort; PR URL/state.
-- Per task: chosen/actual implementer model/effort, reassignment reasons, attempts/rework, validation outcomes and gotchas by agent/attempt, integrated commit, evidence, closure or blocker; skipped `hitl` tasks and dependants.
+- Per task: chosen/actual implementer model/effort, replacement reasons, attempts/rework, validation outcomes and gotchas by agent/attempt, integrated commit, evidence, closure or blocker; skipped `hitl` tasks and dependants.
 - Chore commits and model/effort; skipped infrastructure checks; preserved worktree status; *Implementation handoff* path and status.
 - No runnable tasks: report graph and blockers or the verified `already-satisfied` outcome.
 - Incomplete: name missing evidence, partial GitHub writes, preserved work; distinguish unverified state from read-back success.
