@@ -16,13 +16,21 @@ CODEY = REPO / 'plugins/wf/agents/codey.agent.md'
 
 
 BREAKDOWN = (ROOT / 'references/breakdown.md').read_text()
-GITHUB = '\n'.join((ROOT / path).read_text() for path in ('SKILL.md', 'references/publication.md', 'references/breakdown.md'))
+
+
+def launch_section(role):
+    return (ROOT / f'agents/{role}.md').read_text().split('\n# Reference loading', 1)[0]
+
+
+PLANNER_LAUNCH = launch_section('planner')
+IMPLEMENTER_LAUNCH = launch_section('implementer')
+GITHUB = '\n'.join((ROOT / path).read_text() for path in ('SKILL.md', 'references/github.md', 'references/publication.md', 'references/breakdown.md'))
 
 
 def test_exact_layout_and_local_links():
     assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts} == {
         'SKILL.md', *(f'agents/{role}.md' for role in ('planner', 'chore', 'implementer')),
-        *(f'references/{name}.md' for name in ('breakdown', 'sequential', 'parallel', 'fetch-diff', 'worktrees', 'publication')),
+        *(f'references/{name}.md' for name in ('breakdown', 'sequential', 'parallel', 'github', 'worktrees', 'publication')),
     }
     for path in ROOT.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
@@ -59,7 +67,7 @@ def test_plan_branch_is_answered_validated_persisted_and_read_back():
 @pytest.mark.parametrize('role,old,required', [
     ('planner', 'plan', ('breakdown',)),
     ('verifier', 'verify', ()),
-    ('chore', 'chore', ('fetch-diff',)),
+    ('chore', 'chore', ('github',)),
     ('implementer', 'implement', ()),
 ])
 def test_agent_migration_and_absolute_load_contract(role, old, required):
@@ -112,7 +120,8 @@ def test_agent_migration_and_absolute_load_contract(role, old, required):
 def test_launch_manifest_has_every_reference_and_role():
     handoff = MAIN.split('## Subagent launch contract')[1]
     assert 'REFERENCES_ROOT/breakdown.md' in handoff
-    assert 'REFERENCES_ROOT/fetch-diff.md' in handoff
+    assert 'REFERENCES_ROOT/github.md' in handoff
+    assert '## GitHub operations' not in MAIN
     for role in ('planner', 'chore', 'implementer'):
         assert f'(./agents/{role}.md)' in MAIN
     for phrase in ('`AGENTS_ROOT=<skill base directory>/agents`', 'before changing into a worktree',
@@ -152,11 +161,12 @@ def test_codey_selects_focused_integration_tests_by_risk():
 
 def test_named_worker_and_fallback_share_the_ticket_contract():
     agent = CODEY.read_text()
-    launch = MAIN.split('Launch implementer →', 1)[1].split('6. **Frontier check.**', 1)[0]
+    launch = IMPLEMENTER_LAUNCH
+    assert 'load [implementer.md](./agents/implementer.md) if not loaded and follow its *Launch implementer*' in MAIN
     assert '`wf:codey`' not in MAIN
     assert launch.index('`codey`') < launch.index('`general-purpose`')
     assert '**MUST** invoke `codey` to implement and verify code' in launch
-    assert 'select its exact runtime identifier as the agent type' in launch
+    assert 'select its exact runtime identifier from the installed agent roster as the agent type' in launch
     assert 'Mentioning its name or model in a prompt is not an agent invocation' in launch
     assert 'cannot resolve the named agent' in launch
     assert 'failed or invalid result goes through rework' in launch
@@ -177,14 +187,15 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     assert '`result.commit` is null' in launch
     assert 'never publish' in launch
     assert 'validated per-task preferred model/effort' in launch
-    assert launch.index('*Implementation focus* evidence gate to `result.verification`') < launch.index('Integrate verified commits')
-    assert 'same material risk' in agent and 'same material risk' in MAIN
+    assert 'evidence gate on `result.verification`' in launch
+    assert 'Integrate verified commits' in MAIN
+    assert 'same material risk' in agent and 'same material risk' in launch
 
-    fallback = MAIN.split('## Implementer fallback', 1)[1].split('## Subagent launch contract', 1)[0]
     for value in ('task snapshot with comments', 'required references in full',
                   'read-only', 'unreadable', 'Never launch subagents'):
         assert value in agent
-    assert fallback.strip() == '**MUST** launch `general-purpose` with the filled [implementer.md](./agents/implementer.md) body to implement and verify the assigned task.'
+    assert 'fallback: launch `general-purpose` with the filled agent body below' in launch
+    assert '## Implementer fallback' not in MAIN
 
     agent_results = re.findall(r"```json\n(.*?)\n```", agent, re.S)
     outcomes = {result['status']: result['result'] for result in map(json.loads, agent_results)}
@@ -206,12 +217,13 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
 
 
 def test_planner_uses_opus_and_implementation_uses_mai_code_2_high():
-    routing = MAIN.split('## Implementer model routing\n', 1)[1].split('\n## Workflow', 1)[0]
+    routing = IMPLEMENTER_LAUNCH.split('## Implementer model routing\n', 1)[1]
+    assert '## Implementer model routing' not in MAIN
     planner = (ROOT / 'agents/planner.md').read_text()
     inputs = planner.split('## Inputs\n', 1)[1].split('\n## Breakdown Initiative', 1)[0]
     selection = planner.split('## Implementer model selection\n', 1)[1].split('\n## Rules', 1)[0]
-    handoff = MAIN.split('| `{{implementerModels}}` |', 1)[1].splitlines()[0]
-    planner_launch = MAIN.split('Launch planner (', 1)[1].split('Before:', 1)[0]
+    handoff = PLANNER_LAUNCH.split('| `{{implementerModels}}` |', 1)[1].splitlines()[0]
+    planner_launch = PLANNER_LAUNCH.split('**Agent:**', 1)[1].split('**Before:**', 1)[0]
 
     assert '`mai-code-2` with **high** reasoning' in routing
     assert '`mai-code-2`' in inputs and 'high' in inputs
@@ -229,7 +241,7 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
     chore = (ROOT / 'agents/chore.md').read_text()
     fallback = (ROOT / 'agents/implementer.md').read_text()
-    assert '| `historyTip` | captured integration HEAD | same |' in MAIN
+    assert '| `historyTip` | captured integration HEAD | same |' in IMPLEMENTER_LAUNCH
     assert '`{{baseCommit}}..{{historyTip}}`' in chore
     assert '`{{baseCommit}}..{{historyTip}}`' in fallback
     for body in (agent, chore, fallback):
@@ -242,10 +254,10 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
 
 def test_implementer_fallback_preserves_task_handoff_and_commit_modes():
     fallback = (ROOT / 'agents/implementer.md').read_text()
-    handoff = MAIN.split('| Handoff field | Sequential | Parallel |', 1)[1].split('\n\n', 1)[0]
+    handoff = IMPLEMENTER_LAUNCH.split('| Handoff field | Sequential | Parallel |', 1)[1].split('\n\n', 1)[0]
     fields = set(re.findall(r'^\s*\| `([^`]+)` \|', handoff, re.M))
     assert set(re.findall(r'\{\{([^}]+)\}\}', fallback)) <= fields
-    assert '| `worktreePath` | `WORKTREE_PATH` | `TICKET_WORKTREE(key)` |' in MAIN
+    assert '| `worktreePath` | `WORKTREE_PATH` | `TICKET_WORKTREE(key)` |' in IMPLEMENTER_LAUNCH
     for value in ('{{ticketFile}}', '{{specArtifactsDir}}/index.json', 'comments',
                   'Never launch subagents', 'GitHub', 'pre-existing staged changes',
                   'edit-only', 'Amend only', 'same material risk', 'no empty commit'):
@@ -305,8 +317,8 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     assert 'deviations' not in implementer
     assert '{{specArtifactsDir}}' in (ROOT / 'agents/planner.md').read_text()
     assert 'specArtifactsDir' not in (ROOT / 'agents/chore.md').read_text()
-    assert '| `{{specArtifactsDir}}` | `RUN_DIR/artifacts`' in MAIN
-    assert '| `specArtifactsDir` | `RUN_DIR/artifacts` | same |' in MAIN
+    assert '| `{{specArtifactsDir}}` | `RUN_DIR/artifacts`' in PLANNER_LAUNCH
+    assert '| `specArtifactsDir` | `RUN_DIR/artifacts` | same |' in IMPLEMENTER_LAUNCH
     assert 'deviations' not in MAIN + (ROOT / 'references/publication.md').read_text()
 
 
@@ -332,7 +344,7 @@ def test_task_authoring_has_one_owner_without_changing_planner_authority():
 
 def test_implementation_stops_at_handoff_and_factory_owns_completion():
     workflow = MAIN.split('## Workflow')[1].split('## Subagent launch contract')[0]
-    assert workflow.index('6. **Frontier check.**') < workflow.index('7. Launch chore')
+    assert workflow.index('6. **Frontier check.**') < workflow.index('7. **Launch chore.**')
     assert 'Launch verifier' not in workflow
     assert 'Run code review' not in workflow
     assert './agents/verifier.md' not in MAIN
@@ -340,8 +352,9 @@ def test_implementation_stops_at_handoff_and_factory_owns_completion():
     publication = (ROOT / 'references/publication.md').read_text()
     assert '## Verification evidence' not in publication
     assert '## Closure gates' not in publication
-    for text in ('exactly one task commit', 'at most two rounds', 'PR stays draft', 'one quick confirmation'):
-        assert text in MAIN
+    for text in ('exactly one task commit', 'at most two rounds', 'PR stays draft'):
+        assert text in MAIN + IMPLEMENTER_LAUNCH
+    assert 'one quick confirmation' in (ROOT / 'agents/implementer.md').read_text()
     parallel = (ROOT / 'references/parallel.md').read_text()
     assert 'no `conflicts`, paths `-`' not in parallel
     assert '*Effective graph*' in parallel
@@ -360,7 +373,7 @@ def test_planner_has_no_empty_ticket_or_breakdown_switch_input():
     assert 'reconciles only the prior run' in planner
     assert 'internal `ticketGraph`' in planner
     assert 'Build blocker edges from `ticketGraph`' in planner
-    caller = MAIN.split('Launch planner')[1].split('2. Re-run')[0]
+    caller = PLANNER_LAUNCH
     assert '{{ticketsJson}}' not in caller
     assert '{{breakdown}}' not in caller
     assert '{{ticketFiles}}' in (FACTORY / 'agents/verifier.md').read_text()
@@ -538,7 +551,8 @@ def test_review_code_runs_selected_axes_with_all_by_default():
 
 
 def test_implementation_handoff_contains_routing_and_durable_data_pointers():
-    handoff = MAIN.split('## Implementation handoff\n')[1].split('\n## ')[0]
+    assert '## Implementation handoff' not in MAIN
+    handoff = (ROOT / 'references/publication.md').read_text().split('## Implementation handoff\n')[1].split('\n## ')[0]
     data = json.loads(re.search(r'```json\n(.*?)\n```', handoff, re.S)[1])
     assert data['status'] == 'ready'
     assert data['blockers'] == []
@@ -552,13 +566,13 @@ def test_implementation_handoff_contains_routing_and_durable_data_pointers():
     assert not Path(data['evidenceRoot']).is_relative_to(data['worktreePath'])
     ticket = data['tickets'][0]
     assert {'ref', 'file', 'commit', 'status', 'evidence', 'evidenceCommentId', 'closure'} <= ticket.keys()
-    frontier = MAIN.split('6. **Frontier check.**')[1].split('7. Launch chore')[0]
+    frontier = MAIN.split('6. **Frontier check.**')[1].split('7. **Launch chore.**')[0]
     assert 'blocked' in frontier and 'handoff' in frontier.lower()
     assert 'keep the spec open' in MAIN
 
 
 def test_no_change_handoff_bypasses_pr_and_preserves_closure_gate_for_mixed_runs():
-    frontier = MAIN.split('6. **Frontier check.**')[1].split('7. Launch chore')[0]
+    frontier = MAIN.split('6. **Frontier check.**')[1].split('7. **Launch chore.**')[0]
     assert '`already-satisfied`' in frontier
     assert 'verified on `BASE_COMMIT`' in frontier
     assert 'without chore or PR operations' in frontier

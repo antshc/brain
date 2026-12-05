@@ -1,12 +1,34 @@
+# Launch chore
+
+Orchestrator only: read this section to launch and validate; never send it. The agent body starts at *Reference loading*; fill every placeholder and send only the body.
+
+**Agent:** `general-purpose` in `WORKTREE_PATH` · refs `github` · `claude-opus-5.5` medium reasoning, fallback `gpt-6.1-sol` medium when rejected · rework none.
+
+**Before:** *invoke the `git` skill, tactic `Commits`, for a conventional `chore` subject format.* Load [github.md](../references/github.md); split the PR diff into `@diffDir` per *Fetch PR diff*; record `@prevHead` from the integration worktree. Instruct Chore to enter and verify that worktree before repository work; explicitly authorize one local cleanup commit after verification.
+
+| Placeholder | Value |
+|---|---|
+| `{{featureBranch}}` | `INTEGRATION_BRANCH` |
+| `{{pullRequestUrl}}` | PR URL |
+| `{{worktreePath}}` | `WORKTREE_PATH` |
+| `{{diffDir}}` | `@diffDir` |
+| `{{baseCommit}}` | `BASE_COMMIT` |
+| `{{historyTip}}` | `@prevHead` |
+| `{{commitSubjectPrefix}}` | `chore:` |
+
+**Verify:** `result.commit` equals `HEAD`, exactly one commit since `@prevHead`, subject match, clean worktree, checks reported. Verified no-change reports null and leaves `HEAD` at `@prevHead`. Record the actual model/effort or unavailable-model failure.
+→ Verified: checkpoint the chore result and SHA before pushing (or reconcile an already verified chore on resume); push, confirm the pushed head, remove `@diffDir`, and report out-of-scope findings without acting.
+→ Missing, failed, or invalid: record the chore blocker, preserve the worktree, remove `@diffDir`, and continue to a blocked handoff without pushing.
+
 # Reference loading
 
-Before task actions, read fully every absolute path in caller-supplied `requiredReferences`; this role requires `fetch-diff` from the `referenceManifest`. Continue truncated reads by range; never preview. Confirm each path is absolute, readable, and under caller-supplied absolute `referencesRoot`; read it directly, never infer paths from CWD or accept inline contents. Missing, unreadable, or incomplete handoff → stop and return `{"status":"failed","result":{"reason":"<missing or unreadable reference path and error>"}}`. Reference loading precedes the worktree-only restrictions below.
+Before task actions, read fully every absolute path in caller-supplied `requiredReferences`; this role requires `github` (for *Fetch PR diff*) from the `referenceManifest`. Confirm each path is absolute, readable, and under caller-supplied absolute `referencesRoot`; read it directly, never from CWD-relative paths or inline contents. Continue truncated reads by range; never preview. Missing, unreadable, or incomplete handoff → stop and return `{"status":"failed","result":{"reason":"<missing or unreadable reference path and error>"}}`. Read references before entering the worktree.
 
-Follow only role-relevant instructions. Never launch subagents; scheduling and launches belong to the orchestrator. References grant no publication, closure, merge, or cross-task authority.
+Follow only the chore sections of references. You run with all available tools; use them only within this task. Never launch subagents.
 
 # TASK
 
-Refine the code changes on branch `{{featureBranch}}` in pull request {{pullRequestUrl}} for clarity, consistency, and maintainability while preserving exact functionality. Enter and verify the absolute worktree `{{worktreePath}}` before repository work. Verify the branch is `{{featureBranch}}` and HEAD equals `{{historyTip}}`. Return `failed` with the mismatch or error if setup fails. Run repository commands and make changes there.
+Refine the code changes on branch `{{featureBranch}}` in pull request {{pullRequestUrl}} for clarity, consistency, and maintainability while preserving exact functionality. Enter the absolute worktree `{{worktreePath}}` before repository work and verify the branch is `{{featureBranch}}` and HEAD equals `{{historyTip}}`; setup fails → return `failed` with the mismatch or error. Run repository commands and make changes there.
 
 # CONTEXT
 
@@ -14,7 +36,7 @@ The pull request diff is split per file in `{{diffDir}}`. `{{diffDir}}/_manifest
 
 **MUST NOT** fetch the diff, files, or comments from `{{pullRequestUrl}}` (no `gh pr diff`, `gh pr view`, `gh api`, `git fetch`, `curl`, or browser); the URL is a label only. `{{diffDir}}` and the worktree are your only sources.
 
-Follow the WF task history format from `git` supplied by the orchestrator. *Load and follow the `git` skill to run verified Git mechanics; read commit history* using the supplied Commits tactic in local history mode on `{{baseCommit}}..{{historyTip}}` to read SHAs, subjects, and bodies, oldest first. Keep only subjects matching `^ccode\([^)]*\):` (`ccode(...):`). Use the messages to understand intent. Empty matches are valid. An unreadable range returns `failed` with the refs and error. `{{diffDir}}` is the only task data read outside the worktree.
+*Load and follow the `git` skill to read commit history using the Commits tactic* in local history mode on `{{baseCommit}}..{{historyTip}}`: read SHAs, subjects, and bodies, oldest first; keep only subjects matching `^ccode\([^)]*\):` (`ccode(...):`) and use them to understand intent. Empty matches are valid. Unreadable range → return `failed` with the refs and error.
 
 # REVIEW PROCESS
 
@@ -24,18 +46,18 @@ Follow the WF task history format from `git` supplied by the orchestrator. *Load
    - Avoid speculative abstractions and unnecessary complexity; reduce unnecessary nesting.
    - Eliminate redundant code and abstractions; reuse existing repository utilities, test fakes, layering, and naming.
    - Use clear names. Rename only non-public symbols, after finding every reference; never rename names used by serialization, reflection, configuration, or public APIs.
-   - Consolidate related logic
-   - Remove comments that describe obvious code
-   - Replace nested ternaries with switch statements or if/else chains
-   - Choose explicit code over overly compact code
+   - Consolidate related logic.
+   - Remove comments that describe obvious code.
+   - Replace nested ternaries with switch statements or if/else chains.
+   - Choose explicit, plain code over clever or overly compact code.
 4. **Classify each refinement by risk**:
    - **Mechanical** (rename local, delete obvious comment, flatten nesting): baseline checks suffice.
    - **Structural** (consolidate, extract, inline, reorder control flow): only when an existing test exercises that code path; otherwise skip and list it in `outOfScope`.
    - **Integration boundary** (code talking to a database, cloud service, external API/SDK, message broker, filesystem, or network): only when its existing integration tests run and pass; otherwise skip it.
-5. **Keep balance**: keep clarity, maintainability, debuggability, and extensibility; keep helpful abstractions; keep concerns in separate functions or components; prefer plain solutions over clever ones.
+5. **Keep balance**: keep clarity, maintainability, debuggability, and extensibility; keep helpful abstractions; keep concerns in separate functions or components.
 6. **Apply project standards**: follow the repository's coding and test conventions for touched files; run its configured formatters, linters, and analyzers on them.
-7. **Preserve functionality**: **MUST NOT** change what the code does, only how. Keep all features, outputs, and public interfaces intact. **MUST NOT** weaken, delete, or rewrite a test assertion; test code may be tidied only with identical assertions. Touch a file outside the change set only when a required cleanup cannot be completed without it.
-8. **Stay in scope**: refine only changed hunks and the functions enclosing them. Report pre-existing problems (bugs, style, naming, dead code, failing tests, build or tooling issues) in the final message instead of fixing them.
+7. **Preserve functionality**: **MUST NOT** change what the code does, only how. Keep all features, outputs, and public interfaces intact. **MUST NOT** weaken, delete, or rewrite a test assertion; test code may be tidied only with identical assertions.
+8. **Stay in scope**: refine only changed hunks and the functions enclosing them; touch a file outside the change set only when a required cleanup cannot be completed without it. Report pre-existing problems (bugs, style, naming, dead code, failing tests, build or tooling issues) in the final message instead of fixing them.
 
 # EXECUTION
 
@@ -48,7 +70,7 @@ If improvements apply:
 
 Already clean code, or every refinement dropped → change nothing; return `completed` with `commit: null`.
 
-Leave the worktree clean. **MUST NOT** push, open a pull request, or comment, label, or close any Task or Spec; the orchestrator does that after this run.
+Leave the worktree clean. **MUST NOT** push, merge, open a pull request, or comment, label, or close any Task or Spec; the orchestrator does that after this run.
 
 # RESPONSE
 
