@@ -2,11 +2,11 @@
 
 Orchestrator only: read this section to launch and validate; never send it. The agent body starts at *Reference loading*; fill every placeholder and send only the body.
 
-**When:** `breakdown` or `analyze` from workflow step 1; later only per *Targeted replanning*.
+**When:** [Prepare the run](../SKILL.md#prepare-the-run) or [Targeted replanning](../references/replanning.md).
 
 **Agent:** `general-purpose` from `SOURCE_ROOT` · refs `breakdown` in `breakdown` mode, none in `analyze` · `claude-opus-5.5` high reasoning · rework none.
 
-**Before:** require the pinned `BASE_COMMIT` (or the reconciled resume baseline), implementer candidates validated per *Implementer model routing* (load [implementer.md](./implementer.md) for it), and `RUN_DIR/spec.json` from `graph read`; create `NOTES_DIR` = `RUN_DIR/notes` outside the repository. Done when checkout and base match routing.
+**Before:** require the pinned `BASE_COMMIT` (or the reconciled resume baseline), implementer candidates validated per [model routing](../references/model-routing.md), and `RUN_DIR/spec.json` from `graph read`; create `NOTES_DIR` = `RUN_DIR/notes` outside the repository. Match checkout and base to routing.
 
 | Placeholder | Value |
 |---|---|
@@ -23,7 +23,7 @@ Orchestrator only: read this section to launch and validate; never send it. The 
 | `{{implementerModels}}` | `mai-code-2`/high model/effort candidate for every task |
 | `{{analysisContext}}` | `None` initially; absolute evidence/context pointer under `NOTES_DIR` for targeted reanalysis |
 
-**Verify:** `breakdown` mode → *Breakdown Initiative* publication checks; `analyze` mode → `created: []` and no task writes. Both → matching `result.specRef` and each `tickets[].implementer` validated against the candidates; save the full completed JSON envelope as `RUN_DIR/planner.json`; keep recommendations in the run-local map; record the actual planner model/effort or unavailable-model failure.
+**Verify:** `breakdown` mode → *Breakdown Initiative* publication checks; `analyze` mode → `created: []` and no task writes. Both → matching `result.specRef` and each `tickets[].implementer` validated against the candidates; save the initial completed JSON envelope as `RUN_DIR/planner.json`. On targeted reanalysis, merge validated recommendations per [Targeted replanning](../references/replanning.md) before replacing the envelope. Keep recommendations in the run-local map; record the actual planner model/effort or unavailable-model failure.
 → `failed`, invalid JSON, missing task recommendations, or incomplete GitHub operations: report the actual partial state; stop; never claim success.
 
 # Reference loading

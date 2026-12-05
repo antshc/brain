@@ -2,9 +2,9 @@
 
 Orchestrator only: read this section to launch and validate; never send it. The agent body starts at *Reference loading*; fill every placeholder and send only the body.
 
-**Agent:** `general-purpose` in `WORKTREE_PATH` · refs `github` · `claude-opus-5.5` medium reasoning, fallback `gpt-6.1-sol` medium when rejected · rework none.
+**Agent:** `general-purpose` in `WORKTREE_PATH` · refs `chore-diff` · `claude-opus-5.5` medium reasoning, fallback `gpt-6.1-sol` medium when rejected · rework none.
 
-**Before:** *invoke the `git` skill, tactic `Commits`, for a conventional `chore` subject format.* Load [github.md](../references/github.md); split the PR diff into `@diffDir` per *Fetch PR diff*; record `@prevHead` from the integration worktree. Instruct Chore to enter and verify that worktree before repository work; explicitly authorize one local cleanup commit after verification.
+**Before:** *Load and follow the `git` skill to get a conventional `chore` subject using the Commits tactic*. Follow [Fetch PR diff](../references/chore-diff.md) to create `@diffDir`; record `@prevHead` from the integration worktree. Instruct Chore to enter and verify that worktree before repository work; explicitly authorize one local cleanup commit after verification.
 
 | Placeholder | Value |
 |---|---|
@@ -22,7 +22,7 @@ Orchestrator only: read this section to launch and validate; never send it. The 
 
 # Reference loading
 
-Before task actions, read fully every absolute path in caller-supplied `requiredReferences`; this role requires `github` (for *Fetch PR diff*) from the `referenceManifest`. Confirm each path is absolute, readable, and under caller-supplied absolute `referencesRoot`; read it directly, never from CWD-relative paths or inline contents. Continue truncated reads by range; never preview. Missing, unreadable, or incomplete handoff → stop and return `{"status":"failed","result":{"reason":"<missing or unreadable reference path and error>"}}`. Read references before entering the worktree.
+Before task actions, read fully every absolute path in caller-supplied `requiredReferences`; this role requires `chore-diff` (for *Fetch PR diff*) from the `referenceManifest`. Confirm each path is absolute, readable, and under caller-supplied absolute `referencesRoot`; read it directly, never from CWD-relative paths or inline contents. Continue truncated reads by range; never preview. Missing, unreadable, or incomplete handoff → stop and return `{"status":"failed","result":{"reason":"<missing or unreadable reference path and error>"}}`. Read references before entering the worktree.
 
 Follow only the chore sections of references. You run with all available tools; use them only within this task. Never launch subagents.
 

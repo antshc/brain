@@ -1,0 +1,7 @@
+# Completion evidence
+
+- Tracker closure alone proves nothing; a closed issue may be cancelled or duplicate. For a task with a recorded verified implementation, match the SHA and evidence to the qualified task and confirm with `git merge-base --is-ancestor` that it is an ancestor of `BASE_COMMIT` or the validated integration tip. Reconcile any pending publication before counting a current-run commit as done. Without a reliable implementation SHA, prove the required behavior with acceptance checks on the pinned base or validated integration tip. Record the exact checked SHA and evidence pointers.
+- Supply only qualified refs with this evidence as `--done`, including verified external blockers; never bypass an unresolved external blocker. Keep cancelled/duplicate issues and open HITL tasks unresolved until tracker evidence changes. Closed HITL blockers require verified evidence in the base. Track unverified closed tasks without delegating them; continue independent eligible work.
+- Parallel no-change: compare the worker's starting SHA with the current validated integration tip; rerun affected acceptance checks on the current tip when intervening changes could affect them. Insufficient or stale evidence → withhold completion and report the exact gap.
+
+When a worker returns verified no-change, record the exact checked SHA and criterion-to-check evidence as `base-verified` on `BASE_COMMIT` or `no-change-verified` on a validated integration tip. Preserve tracker state and skip commit integration and publication.
