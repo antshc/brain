@@ -18,14 +18,14 @@ Orchestrator: Prepare Plan, Breakdown Initiative. Planner: Planner procedure, Ar
 ## Prepare Plan
 
 1. Resolve **target repository, target/base branch, and initiative ID** from the request. Ask only for missing values. **MUST NOT** silently substitute the repository default branch.
-2. After validating execution options and runtime capabilities, *invoke the `git` skill, tactic `Branches`, to name the integration branch* from the plan intent and summary. Run `GH_TOOL spec preflight --source-repository R --base-branch B --initiative-id I --mode MODE --pin-base --integration-branch H` with any supplied worker cap; check local and remote ref availability in the resolved source repository before any tracker write. Preflight records `BASE_COMMIT`; retain it and the returned branch.
+2. After validating execution options and runtime capabilities, *Load and follow the `git` skill to name the integration branch using the Branches tactic* from the plan intent and summary. Run `GH_TOOL spec preflight --source-repository R --base-branch B --initiative-id I --mode MODE --pin-base --integration-branch H` with any supplied worker cap; check local and remote ref availability in the resolved source repository before any tracker write. Preflight records `BASE_COMMIT`; retain it and the returned branch.
 3. Run `GH_TOOL spec create` (`--source-repository R --base-branch B --initiative-id I --summary S --body-file F --source-note N`) with the plan/description as the body file; it creates the routing labels and reads back title prefix and routing. Run `GH_TOOL spec preflight --spec REF --mode MODE` with the same execution options and `--integration-branch H`, without `--pin-base`, to bind the spec and run directory; require the same routing and checkout. Done when the remote spec matches the validated answers and the pinned base is retained.
 
 ## Breakdown Initiative
 
 1. Return control to the orchestrator for *Launch planner*. Done when its JSON result is returned.
 2. Only the planner writes tasks; never create them inline. Done when publication, artifact coverage, and native links are verified.
-3. Re-run `GH_TOOL graph read`; validate task bodies, artifact mappings, parents, and blockers. Return control to the orchestrator for *Effective graph* before the *Graph report*, then continue without waiting. Done when native publication matches remote state and the effective graph preserves planner-discovered blockers.
+3. Re-run `GH_TOOL graph read`; validate task bodies, artifact mappings, parents, and blockers. Return to *Execute the task graph* with the verified native snapshot and planner envelope.
 
 ## Planner procedure
 

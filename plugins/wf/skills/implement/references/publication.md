@@ -1,6 +1,6 @@
 # Publication
 
-Both modes publish each task after the orchestrator validates its commit on the integration branch. Read back every write before claiming success.
+Orchestrator-only publication, handoff, and resume procedures. Both modes publish each task after the orchestrator validates its commit on the integration branch. Read back every write before claiming success.
 
 ## Publication checkpoint
 
@@ -17,11 +17,11 @@ The orchestrator is the sole writer of `RUN_DIR/publication-checkpoint.json`, ou
 2. **Pushed.** Inspect the remote head. Already at the verified integration SHA → record it without pushing. Absent or at the expected prior head with a fast-forward update → `GIT_TOOL branch push --checkout WORKTREE_PATH --repo SOURCE_REPOSITORY --remote REMOTE --name INTEGRATION_BRANCH --expected INTEGRATION_SHA --previous PRIOR_SHA_OR_ABSENT --set-upstream`. Confirm and record the remote head. Unexpected head → preserve and block.
 3. **Draft PR verified.** Apply *Pull request* with the pushed SHA; record the verified PR number and URL.
 4. **Evidence verified.** `GH_TOOL issue comment REF --body-file F --run-id ID` in the task's owning repository, with a body recording the integration SHA, validation, and PR URL. Keep its exact text for retries. The helper reuses the matching marked comment and reads back new comments; duplicate markers or changed text require reconciliation. Record the comment ID.
-5. **Closure verified.** Apply *Closure*; update the checkpoint and make the verified completion available to the frontier. Parallel: retain the reservation until integration and publication settle. Publication fails → preserve the checkpoint and withhold further integration writes while the remote state is uncertain.
+5. **Closure verified.** Apply *Closure*; update the checkpoint and make the verified completion available to the frontier. Publication fails → preserve the checkpoint and return the failure to the graph loop.
 
 ## Pull request
 
-Publish only a verified commit ahead of the base with a confirmed pushed head. *Invoke the `github` skill, tactic `Pull requests`, to draft PR metadata* from the canonical initiative ID, verified head/base, intent, rationale, actual changes, observed verification, and plain references. Then:
+Publish only a verified commit ahead of the base with a confirmed pushed head. *Load and follow the `github` skill to draft PR metadata using the Pull requests tactic* from the canonical initiative ID, verified head/base, intent, rationale, actual changes, observed verification, and plain references. Then:
 
 ```bash
 GH_TOOL pr publish --source-repository R --base B --head H --title T --initiative-id I --rationale-file F --changes-file F --evidence-file F --refs REF…
@@ -35,18 +35,11 @@ GH_TOOL pr publish --source-repository R --base B --head H --title T --initiativ
 
 After the integration SHA, pushed head, PR, and evidence comment are verified, run `GH_TOOL issue close REF --run-id ID --evidence-comment N`. The helper verifies the marked comment belongs to this task and run, closes as completed, and reads back the state; it reuses a completed closure only with matching evidence. Keep the spec open. No-change, skipped, deferred, or cancelled tasks retain their observed tracker state.
 
-## Resume publication
-
-1. **Match the run.** Read the checkpoint from the explicit `RUN_DIR`; match its spec and routing to current read-only preflight. Use the recorded mode, worker cap, and branch (a verified run suffix is part of its identity); reconcile the branch against Git state. Verify the pinned SHA is locally available and the recorded worktree is registered on the recorded branch. Do not repin the base. A legacy run resumes only when the same facts can be reconstructed from handoff, Git, and tracker evidence; validate legacy snapshot refs and branch/worktree ownership before reusing a legacy path, and preserve and report legacy worktrees without a managed ownership record at cleanup.
-2. **Reconcile state.** Compare local and remote integration heads against the recorded base and verified SHAs. Inspect every unsettled result and its evidence before counting it as done. Unexpected commits, dirty or ambiguous state, or missing proof → preserve work and return the exact blocker. Reconcile pending publications before new launches. Resume unfinished local work only when its identity and recorded starting state can be established. Managed worktree → *invoke the `git` skill, tactic `Worktrees`, to reuse it* with `RUN_DIR/worktrees/integration.json` and the reconciled expected HEAD before launching workers; a missing caller record blocks reuse.
-3. **Resume publication** from the first *Task publication* step without verified read-back. Lost push response → compare the remote head before retrying. Lost PR response → query by recorded number or qualified source/head and validate metadata before any retry. Evidence or closure → reuse the same run ID, input body, and comment ID; read back the exact evidence body again before retrying closure. Checkpoint each recovered step; recheck task labels and terminal state before writes. A previously verified closure changed → preserve tracker state and report the mismatch.
-4. **Refresh** the graph and recompute completion evidence. Retain the checkpoint, worktree, and all evidence on a blocked exit. Resume chore only from verified recorded state; preserve any unverified local changes.
-
 ## Publication verification
 
 1. Confirm implementation and chore changes are verified, committed, and pushed with a clean worktree; distinguish verified chore no-change from missing evidence.
 2. `GH_TOOL pr read` with `--initiative-id` and `--expect-refs` for every integrated task; confirm the draft PR points to the exact pushed head and covers the spec and implemented tasks.
-3. Refresh `GH_TOOL graph read`. Preserve each qualified task identity, validation and evidence pointers, observed closure, and blocker in the handoff. Report verified no-change separately in mixed runs; keep an open no-change task visible for the caller's spec closure gate.
+3. Refresh `GH_TOOL graph read`. Preserve each qualified task identity, validation and evidence pointers, observed closure, and blocker in the handoff. Report verified no-change separately in mixed runs; keep an open no-change task visible for the caller's spec closure gate. If tracker changes invalidate completion, return a blocked handoff.
 4. Preserve the source, PR, final pushed SHA, worktree, checkpoint, and run/evidence pointers. Missing push, coverage, metadata, or unreadable evidence → fix and read back, or return a blocked handoff with the spec open.
 
 ## Implementation handoff
@@ -69,3 +62,10 @@ Write data-only `RUN_DIR/implementation-handoff.json`; pass its absolute path, n
 ```
 
 Failure: same shape, `status: blocked`, concrete `blockers`, partial values preserved, unavailable values `null`; claim publication/closure only after read-back.
+
+## Resume publication
+
+1. **Match the run.** Read the checkpoint from the explicit `RUN_DIR`; match its spec and routing to current read-only preflight. Use the recorded mode, worker cap, and branch (a verified run suffix is part of its identity); reconcile the branch against Git state. Verify the pinned SHA is locally available and the recorded worktree is registered on the recorded branch. Do not repin the base. A legacy run resumes only when the same facts can be reconstructed from handoff, Git, and tracker evidence; validate legacy snapshot refs and branch/worktree ownership before reusing a legacy path, and preserve and report legacy worktrees without a managed ownership record at cleanup.
+2. **Reconcile state.** Compare local and remote integration heads against the recorded base and verified SHAs. Inspect every unsettled result and its evidence before counting it as done. Unexpected commits, dirty or ambiguous state, or missing proof → preserve work and return the exact blocker. Reconcile pending publications before new launches. Resume unfinished local work only when its identity and recorded starting state can be established. Managed worktree → *Load and follow the `git` skill to reuse the worktree using the Worktrees tactic* with `RUN_DIR/worktrees/integration.json` and the reconciled expected HEAD before launching workers; a missing caller record blocks reuse.
+3. **Resume publication** from the first *Task publication* step without verified read-back. Lost push response → compare the remote head before retrying. Lost PR response → query by recorded number or qualified source/head and validate metadata before any retry. Evidence or closure → reuse the same run ID, input body, and comment ID; read back the exact evidence body again before retrying closure. Checkpoint each recovered step; recheck task labels and terminal state before writes. A previously verified closure changed → preserve tracker state and report the mismatch.
+4. Return to *Prepare the run* for a fresh graph read, then revalidate completion evidence in the graph loop. Retain the checkpoint, worktree, and all evidence on a blocked exit. Resume chore only from verified recorded state; preserve any unverified local changes.
