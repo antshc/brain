@@ -4,8 +4,8 @@ description: >-
   Fast read-only codebase exploration and Q&A across local repositories and restored NuGet packages. Prefer over chaining search and file reads in the caller. Safe to run in parallel. State what to find and optionally request quick or thorough search.
 # The Copilot SDK host ignores this model field; callers pass the model and context tier per spawn (see the `codebase` row in the subagents skill).
 model:
-  - claude-haiku-5.5
-  - gemini-3.8-flash
+  - mai-code-2
+  - claude-sonnet-5.5
 include-custom-instructions: true
 ---
 # Codebase

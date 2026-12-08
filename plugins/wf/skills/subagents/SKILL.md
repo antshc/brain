@@ -14,12 +14,12 @@ Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback**
 
 | Role | Value | Fallback | Context tier |
 |---|---|---|---|
-| architect runner | claude-opus-5.5 high | claude-opus-5 high | |
-| prototype designers | claude-opus-5.5 high, gpt-6.1-sol high, grok-4.7 high | claude-opus-5 high, gpt-6-sol high, grok-4.7 high | |
-| adversary | claude-opus-5.5 high | gpt-6-sol high | |
-| whyy | claude-sonnet-5.5 high | claude-sonnet-5 high | |
-| weby | gpt-6-luna low | claude-haiku-5.5 high | |
-| codebase | claude-haiku-5.5 high | gemini-3.8-flash high | long_context |
+| architect runner | claude-opus-5.5 medium | gpt-6.2-sol medium | |
+| prototype designers | claude-opus-5.5 medium, gpt-6.2-sol high, mai-code-2 high | claude-sonnet-5.5 high, gpt-6.2-sol high, mai-code-2 high | |
+| adversary | claude-opus-5.5 medium | gpt-6.2-sol medium | |
+| whyy | claude-sonnet-5.5 high | gpt-6.2-sol high | |
+| weby | gpt-6.2-sol low | claude-sonnet-5.5 high | |
+| codebase | mai-code-2 high | claude-sonnet-5.5 high | long_context |
 
 Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `whyy`/`weby` (`research`). Any caller spawning the registered `codebase` agent resolves its row; the runtime ignores that agent's frontmatter `model`.
 
@@ -31,4 +31,4 @@ If the adjusted model or effort is rejected, retry the row's original value if s
 
 ## Ordered panels
 
-Choose the first N entries of the row's value. Use the fallback list when the value is absent. Fill missing seats with the last entry, or parent defaults when the list is empty, and report it. On rejection, try the fallback entry of that model family, then the closest valid model of the same family from the tool error. Drop and report the seat if none is available. Families use the `claude-*`, `grok-*`, `gpt-*`, and `gemini-*` prefixes. Keep fallbacks within the requested seats.
+Choose the first N entries of the row's value. Use the fallback list when the value is absent. Fill missing seats with the last entry, or parent defaults when the list is empty, and report it. On rejection, try the fallback entry of that model family, then the closest valid model of the same family from the tool error. Drop and report the seat if none is available. Families use the `claude-*`, `gpt-*`, and `mai-*` prefixes. Keep fallbacks within the requested seats.

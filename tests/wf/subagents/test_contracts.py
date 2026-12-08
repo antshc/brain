@@ -25,8 +25,20 @@ def test_subagents_owns_model_selection_and_every_role_row():
         text = (SKILLS / path).read_text()
         assert "| Role | Value |" not in text, path
         assert "`subagents` skill" in text, path
+
+    role_rows = "\n".join(line for line in skill.splitlines() if line.startswith("| ") and line.split("|")[1].strip() not in {"Role"})
+    valid_models = {"claude-opus-5.5", "claude-sonnet-5.5", "gpt-6.2-sol", "mai-code-2"}
+    configured_models = {
+        model
+        for line in role_rows.splitlines()
+        for model in re.findall(r"(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+", line)
+    }
+    assert configured_models == valid_models
+    assert "gpt-6.1-sol" not in skill
     for path in (REPO / "plugins/wf").rglob("*.md"):
         text = path.read_text()
+        configured_models = set(re.findall(r"\b(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+\b", text))
+        assert configured_models <= valid_models, (path, configured_models - valid_models)
         assert "models.md" not in text, path
         assert not re.search(r"\bArena\b|arena-agents|cross-judge", text), path
 

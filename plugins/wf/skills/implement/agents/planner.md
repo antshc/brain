@@ -4,7 +4,7 @@ Orchestrator only: read this section to launch and validate; never send it. The 
 
 **When:** *Prepare the run* or *Targeted replanning*.
 
-**Agent:** `general-purpose` from `SOURCE_ROOT` · refs `breakdown` in `breakdown` mode, none in `analyze` · `claude-opus-5.5` high reasoning · rework none.
+**Agent:** `general-purpose` from `SOURCE_ROOT` · refs `breakdown` in `breakdown` mode, none in `analyze` · `claude-opus-5.5` medium reasoning · rework none.
 
 **Before:** require the pinned `BASE_COMMIT` (or the reconciled resume baseline), implementer candidates validated per *Model routing*, and `RUN_DIR/spec.json` from `graph read`; create `NOTES_DIR` = `RUN_DIR/notes` outside the repository. Match checkout and base to routing.
 
