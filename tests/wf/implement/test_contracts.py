@@ -237,7 +237,7 @@ def test_planner_uses_opus_and_implementation_uses_mai_code_2_high():
     assert '`mai-code-2` with **high** reasoning' in selection
     assert 'every task' in selection
     assert '`mai-code-2`/high' in handoff
-    assert '`claude-opus-5.5` high reasoning' in planner_launch
+    assert '`claude-opus-5.5` medium reasoning' in planner_launch
     assert 'never substitute another model' in routing
     assert 'affected scope in `notes` for the orchestrator to block' in selection
     assert 'Opus' not in routing + inputs + selection + handoff
@@ -248,6 +248,7 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
     chore = (ROOT / 'agents/chore.md').read_text()
     fallback = FALLBACK
+    assert 'fallback `gpt-6.2-sol` medium' in chore
     assert '| `{{historyTip}}` | captured integration HEAD | same |' in IMPLEMENTER_LAUNCH
     assert '`{{baseCommit}}..{{historyTip}}`' in chore
     assert '`{{baseCommit}}..{{historyTip}}`' in fallback
@@ -548,6 +549,9 @@ def test_review_code_runs_selected_axes_with_all_by_default():
     inputs = code.split('## Inputs\n')[1].split('\n## ')[0]
     assert '`--axes <list>`' in inputs and 'Omitted → select every axis' in inputs
     assert 'unknown name → stop' in inputs
+    assert '`gpt-6.2-sol` with `reasoning_effort: high`' in code
+    assert '`claude-opus-5.5` with `reasoning_effort: medium`' in code
+    assert 'gpt-6.1-sol' not in code
     assert '| Always |' not in code
     assert '`not selected`' in code.split('## Completion criteria\n')[1]
     automated = (FACTORY / 'references/automated-review.md').read_text()

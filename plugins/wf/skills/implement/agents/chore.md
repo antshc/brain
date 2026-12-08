@@ -2,7 +2,7 @@
 
 Orchestrator only: read this section to launch and validate; never send it. The agent body starts at *Reference loading*; fill every placeholder and send only the body.
 
-**Agent:** `general-purpose` in `WORKTREE_PATH` · refs none · `claude-opus-5.5` medium reasoning, fallback `gpt-6.1-sol` medium when rejected · rework none.
+**Agent:** `general-purpose` in `WORKTREE_PATH` · refs none · `claude-opus-5.5` medium reasoning, fallback `gpt-6.2-sol` medium when rejected · rework none.
 
 **Before:** *Load and follow the `git` skill to get a conventional `chore` subject using the Commits tactic*. Run *Fetch PR diff* to create `@diffDir`; record `@prevHead` from the integration worktree. Instruct Chore to enter and verify that worktree before repository work; explicitly authorize one local cleanup commit after verification.
 
