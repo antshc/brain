@@ -35,5 +35,5 @@ Resolve bundled files relative to this installed skill. Read each required file 
 
 - For investigation or executable uncertainty, load [Evidence](references/evidence.md). Load it before treating a technical gap as a user decision.
 - For nontrivial work or a worker launch, load [Delegation](references/delegation.md). For a direct worker launch, read it with the [Worker contract](worker.md) and pass the contract's absolute path.
-- Before branch preparation, a commit, PR opening, or pre-review checks on code produced by this run, load [Shipping](references/shipping.md). For Codey work, *Load and follow the `crew-commit` skill to commit the worker's changes*; for ordinary commits, *Load and follow the `git` skill to draft and create the commit*.
+- Before branch preparation, a commit, PR opening, or pre-review checks on code produced by this run, load [Shipping](references/shipping.md). *Load and follow the `git` skill to draft and create the commit*.
 - For a vague task within a selected route, *Load and follow the `sharpen` skill to sharpen the task, using route `sharpen`.* When preparing the route's reply, *Load and follow the `write` skill to tighten the reply, using route `tighten`.* Preserve approval prompts, evidence, and output requirements.
