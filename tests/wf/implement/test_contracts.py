@@ -244,8 +244,6 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
         for value in ('Commits tactic', '`ccode(...):`', 'subjects', 'oldest first'):
             assert value in body
     assert 'commitsFile' not in agent + MAIN + chore
-    post = (FACTORY / 'references/post-implementation.md').read_text()
-    assert 'write `git -C WORKTREE_PATH log' in post
 
 
 def test_implementer_fallback_preserves_task_handoff_and_commit_modes():
@@ -450,7 +448,8 @@ def test_planner_emits_complete_graph_without_batches_or_worker_cap():
 
 def test_factory_post_implementation_resources_and_local_links():
     factory_main = (FACTORY / 'SKILL.md').read_text()
-    assert '(references/post-implementation.md)' in factory_main
+    feature = (FACTORY / 'playbooks/feature.md').read_text()
+    assert '(../references/post-implementation.md)' in feature
     assert '(agents/verifier.md)' not in factory_main
     assert not (FACTORY / 'agents/verifier.md').exists()
     assert not (ROOT / 'agents/verifier.md').exists()
@@ -474,30 +473,32 @@ def test_factory_post_implementation_resources_and_local_links():
 def test_feature_workflow_verifies_and_reviews_after_implementation():
     playbook = (FACTORY / 'playbooks/feature.md').read_text()
     workflow = playbook.split('## Workflow\n')[1]
-    assert workflow.index('`implement` skill') < workflow.index('Integration tests.') < workflow.index('*Code review*') < workflow.index('*Finalize*')
+    phases = ('`implement` skill', '*Handoff and synchronization*', '**Integration tests.**', '*Code review*', '*Finalize*')
+    positions = [workflow.index(phase) for phase in phases]
+    assert positions == sorted(positions)
     assert '`ready`' in workflow and 'blocked/incomplete' in workflow
     post = (FACTORY / 'references/post-implementation.md').read_text()
     review = post.split('## Code review\n')[1].split('\n## ')[0]
     assert '[Automated review](automated-review.md)' in review
     assert review.index('[Automated review](automated-review.md)') < review.index('proof summary') < review.index('[Review](../playbooks/review.md)')
     assert 'explicitly requested human review' in review
-    assert 'fresh detached worktree' in review
-    assert 'This phase never fixes code' in review
+    assert 'fresh detached worktrees' in review
+    assert 'Keep this phase read-only for production code' in review
     assert 'corrective replies and applicable resolutions are verified' in review
     finalize = post.split('## Finalize\n')[1].split('\n## ')[0]
     assert 'App verification' not in workflow
     assert 'app verdict' not in finalize
-    for text in ('stale', 'pending', 'failed', '`git` skill', 'Worktrees', 'RUN_DIR/worktrees/integration.json'):
+    for text in ('stale', 'Pending', 'failed', '`git` skill', 'Worktrees', 'RUN_DIR/worktrees/integration.json'):
         assert text in finalize
-    assert 'do not restart Address' in finalize
+    assert 'Do not restart Address' in finalize
     assert 'Diagnose' not in finalize
     assert 'rerun affected tests' in finalize
 
 
-def test_factory_routes_help_and_discloses_review_dependencies():
+def test_factory_routes_help_and_loads_review_dependencies_from_playbook():
     router = (FACTORY / 'SKILL.md').read_text()
     selection = router.split('## Select a route\n')[1].split('## Routes')[0]
-    assert selection.index('Resume an active route') < selection.index('no clear match')
+    assert selection.index('Resume an active route') < selection.index('No clear match')
     assert 'original request' in selection and '`help <request>`' in selection
     help_text = (FACTORY / 'help.md').read_text()
     assert 'Wait for the user' in help_text
@@ -507,23 +508,27 @@ def test_factory_routes_help_and_discloses_review_dependencies():
     assert '| Fallback |' not in table
     assert '](https://' not in router.split('## Routes')[1]
     review_row = next(row for row in table.splitlines() if row.startswith('| `review` |'))
-    for dependency in ('(playbooks/review.md)', '(references/automated-review.md)', '`review` `code`', '`review` `blast-radius`', '`review` `hitl`', '`github`', '`challenge-this` `claims`'):
-        assert dependency in review_row
+    assert '(playbooks/review.md)' in review_row
+    playbook = (FACTORY / 'playbooks/review.md').read_text()
+    for dependency in ('(../references/automated-review.md)', 'route `blast-radius`', 'route `hitl`', '`github` skill'):
+        assert dependency in playbook
+    automated = (FACTORY / 'references/automated-review.md').read_text()
+    assert 'route `code`' in automated and '`challenge-this` skill' in automated
     assert '/factory-mode review https://' in help_text
 
 
 def test_factory_proof_summary_precedes_human_review():
     assert not (FACTORY / 'playbooks/hitl.md').exists()
     review = (FACTORY / 'references/automated-review.md').read_text()
-    code = review.index('using route `code`')
-    read_back = review.index('Read back the actual published comments')
+    code = review.index('route `code`')
+    read_back = review.index('read back published comments')
     prove = review.index('`challenge-this` skill')
     proof_summary = review.index('**Proof report**')
     assert code < read_back < prove < proof_summary
     assert review.count('`challenge-this` skill') == 1
 
     playbook = (FACTORY / 'playbooks/review.md').read_text()
-    order = ('triage.md', '(../references/automated-review.md)', 'Decide blast radius after code review', 'using route `blast-radius`', 'Prove gap sweep', '**Proof report**', 'using route `hitl`', '**Changes brief**')
+    order = ('triage.md', '(../references/automated-review.md)', 'Decide blast radius after code review', 'route `blast-radius`', 'Prove gap sweep', '**Proof report**', 'route `hitl`', '**Changes brief**')
     positions = [playbook.index(marker) for marker in order]
     assert positions == sorted(positions)
     assert '--axes' in playbook
@@ -576,7 +581,7 @@ def test_no_change_handoff_bypasses_pr_and_preserves_closure_gate_for_mixed_runs
     assert 'Skip chore and PR operations' in outcome
     assert '`already-satisfied`' in FINALIZE
     feature = (FACTORY / 'playbooks/feature.md').read_text()
-    assert feature.index('For `already-satisfied`') < feature.index('4. Integration tests.')
+    assert feature.index('For `already-satisfied`') < feature.index('**Integration tests.**')
     assert 'null PR/pushed head' in feature
     post = (FACTORY / 'references/post-implementation.md').read_text()
     assert 'open no-change task' in post and 'read-back completed closure' in post

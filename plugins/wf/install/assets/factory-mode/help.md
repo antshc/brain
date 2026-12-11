@@ -1,10 +1,10 @@
 # Help
 
-Use this procedure when the user asks for help or when a request has no clear route. Use the Routes table in the entry file as the source of available Factory Mode routes. Keep this procedure read-only. Load route dependencies after the user chooses a route.
+Read-only. Use the entry file's Routes table.
 
 ## Show usage
 
-For `help` without a request, list the routes and show one example for each. Include these invocation forms:
+For bare `help`, list routes with one example each and these forms:
 
 ```text
 /factory-mode <request>
@@ -14,11 +14,9 @@ For `help` without a request, list the routes and show one example for each. Inc
 /factory-mode review https://github.com/owner/repo/pull/123
 ```
 
-Done when the usage and examples are visible.
-
 ## Help with a request
 
-1. Keep the original request. Restate the goal, problem, and smallest change that would meet the request. Done when the user can check your understanding.
-2. If repo context would help select a route, use a read-only search for the owning module, tests, and relevant architecture or glossary entries. Done when you can name the area or identify what is missing.
-3. Show up to three applicable routes. Rank them and give the reason, expected output, skills, required inputs, and checkpoints for each. If no route fits, state what detail would make a route applicable and ask for clarification. Done when the user can choose an applicable route or clarify the request.
-4. Wait for the user's reply. On selection, return the chosen route and original request plus clarifications to the entry file. Load the chosen route only then.
+1. Preserve the request. Restate the goal, problem, and smallest change.
+2. If useful, search read-only for the owning module, tests, architecture, and glossary. Name the area or missing context.
+3. Rank up to three routes by fit. Give reason, output, skills, inputs, and checkpoints. If none fits, ask for the detail needed.
+4. Wait for the user. Return the choice, original request, and clarifications to the entry file. Load the chosen route only then.

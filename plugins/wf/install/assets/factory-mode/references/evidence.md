@@ -2,14 +2,14 @@
 
 ## Select the evidence
 
-- For current behavior, code location, design rationale, or read-only investigation, run Research.
-- If reading cannot settle an observable uncertainty, *Load and follow the `challenge-this` skill to confirm or refute the claim by execution.* State the deciding observation and use the result to decide.
-- For competing designs, follow the current route's design loop or hand off to the Design playbook. Ask about product or preference choices only when evidence cannot decide and the route calls for a human choice. Use the question tool with a recommended default when the owning route permits it.
+- Behavior, code location, rationale, or read-only investigation → Research.
+- Observable uncertainty reading cannot settle → *Load and follow the `challenge-this` skill to confirm or refute it by execution.* Name the deciding observation and apply the result.
+- Competing designs → use the owning design loop or [Design playbook](../playbooks/design.md). Ask about preferences only if evidence cannot decide and the route permits it. Use the question tool with a recommended default.
 
 ## Research
 
-*Load and follow the `research` skill to investigate the question and save cited findings.* Use How for current behavior and lookups, Why for rationale, and Web for outside evidence, including AWS/Azure.
+*Load and follow the `research` skill to save cited findings.* Follow its default routing, including How for current behavior/lookups, Why for rationale, and Web for outside evidence such as AWS/Azure.
 
-Pass the original request verbatim. Add a grounded question with the repository or external target, subsystem or symbol, exact unknown, and expected evidence. Preserve the requested output and framing. Research owns source selection, specialists, and delegation.
+Pass the original request verbatim and a separate grounded question naming the repo or external target, subsystem or symbol, exact unknown, and expected evidence. Preserve output and framing. Research owns sources, specialists, and delegation.
 
-Give each report an exact absolute path and base. Keep the user's explicit destination. Otherwise use `<repo-root>/tmp/factory-mode-<task-slug>/research/<question-slug>.md`. Name each report path when requesting several. Use the returned citations or report the concrete evidence gap.
+Name each report's absolute path and base. Honor the user's destination or use `<repo-root>/tmp/factory-mode-<task-slug>/research/<question-slug>.md`. Apply findings or report the evidence gap.
