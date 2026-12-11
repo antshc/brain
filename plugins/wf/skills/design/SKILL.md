@@ -38,6 +38,7 @@ Read triggered resources fully before use; resolve from this skill directory.
 | Explicit standalone sketch packaging outside HLD publication | [Sketch packager](scripts/package_sketch.py); execute with `--help` from this skill directory |
 | HLD or Wayfinder material risks | [Risk verification](references/risk-verification.md); use Challenge this before final synthesis or through the existing Wayfinder queue |
 | Sketch or Architect runner | [Code-sketch contract](references/sketch-contract.md), [Rationale template](references/rationale.template.md), [Design red flags](references/red-flags.md) |
+| Architect Ground; Scrap regrounding after repository docs changed | [Repo docs scan](references/repo-docs-scan.md); pass its absolute path to the `docs-scanner` subagent |
 | Grill session state | [Session ledger](references/track-ledger.md) |
 | Grill verification-scope trigger | [Verification](references/tactics-verification.md) |
 | Grill external-source trigger | [External source](references/tactics-external-source.md) |
@@ -68,6 +69,7 @@ For standalone Architect, Sketch and their evidence calls, use `<repo-root>/tmp/
 ```text
 <artifact-root>/
   task.md
+  grounding-docs.md              # Architect repo docs scan
   grounding-*.md
   synthesis/                     # Architect runner package; also standalone Sketch output
     rationale.md
@@ -78,6 +80,6 @@ For standalone Architect, Sketch and their evidence calls, use `<repo-root>/tmp/
 ```
 
 - `sketch/` contains language-native source files with `not implemented` bodies, not Markdown with embedded code; `module-map.md` maps them to repo-relative targets. `rationale.md` contains usage, decisions, alternatives, and open questions. The complete `synthesis/` package is the only accepted design handed to Spec; never publish prototype options or scratch.
-- Before grounding, read present repository architecture, relevant ADRs, Concepts, and glossary. Preserve their terms and boundaries; document conflicts as open questions and raise them during review. Pass source paths to the delegated runner.
+- Before grounding, read present repository architecture, relevant ADRs, Concepts, and glossary; Architect runs the Repo docs scan, which also covers deployment and contributor docs and writes `grounding-docs.md`. Preserve their terms and boundaries; document conflicts as open questions and raise them during review. Pass source paths to the delegated runner.
 - Wayfinder retains accepted sketches and proof evidence under `docs/prototype/<initiative-slug>/`, Research under `docs/research/<initiative-slug>/`; its playbook owns exact destinations, prototype approval and local integration. Experiment and sketch prototypes require owned worktrees and explicit payload approval before local merge. Challenge this requires no approval: isolate code changes/test execution in an owned worktree, then integrate evidence and update fog/HLD automatically. Standalone temporary roots remain unchanged.
 - `hld` coordinates Write authoring of authoritative feature-design documents in `docs/ongoing/{{initiativeSlug}}.md`; `factory-mode stories` owns story breakdown.

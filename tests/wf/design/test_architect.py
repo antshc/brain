@@ -18,6 +18,26 @@ def test_architect_checkpoint_is_opt_in_and_implementation_is_default():
     assert "stop and wait for the user" in design
 
 
+def test_architect_grounds_in_repo_docs_before_code_research():
+    skill = (DESIGN / "SKILL.md").read_text()
+    design = (DESIGN / "playbooks/architect.md").read_text()
+    runner = (DESIGN / "references/runner-prompt.md").read_text()
+    scan = (DESIGN / "references/repo-docs-scan.md").read_text()
+
+    assert "](references/repo-docs-scan.md)" in skill
+    phase_a = design.split("## Phase A", 1)[1].split("\n## ", 1)[0]
+    assert phase_a.index("repo-docs-scan.md") < phase_a.index("`research` skill")
+    assert "grounding-docs.md" in design.split("## Phase B", 1)[1].split("\n## ", 1)[0]
+    assert "grounding-docs.md" in runner
+    assert "**Docs vs code drift.**" in phase_a
+    assert "`docs-scanner`" in phase_a
+    assert "contradicts docs" in phase_a
+    assert "## Docs basis" in (DESIGN / "references/rationale.template.md").read_text()
+    assert "docs basis" in (DESIGN / "references/sketch-contract.md").read_text()
+    for kind in ("ARCHITECTURE", "GLOSSARY", "DEPLOY", "AGENTS.md", "docs/adr"):
+        assert kind in scan
+
+
 def test_evidence_corrections_do_not_require_approval_without_checkpoint():
     evidence = (DESIGN / "references/evidence-routing.md").read_text()
 

@@ -11,7 +11,7 @@ Take the first applicable route per question; reevaluate after each result.
 | Reliable evidence answers it for the same sketch revision and environment/version | Reuse; record the answer |
 | Needs facts from the codebase, installed NuGet packages, cloud/API, or web documentation | Research |
 | Needs observed behavior, or a material falsifiable design claim, with a safe runnable target | Challenge this |
-| Needs user intent, policy, tradeoff, or unavailable authority | Recommend and document a reversible choice; ask only when authority is required or a checkpoint was requested |
+| Needs user intent, policy, tradeoff, or unavailable authority, including a `grounding-docs.md` conflict the evidence cannot settle | Recommend and document a reversible choice; ask only when authority is required or a checkpoint was requested |
 
 After resolving questions, screen the synthesized sketch for falsifiable claims affecting correctness, security, reliability, compatibility, or expensive-to-reverse boundaries. Automatically challenge each uncovered material claim with a safe runnable target. Derive intent, scope, claim, and target from sketch/user brief. No safe target → record limitation; ask only for necessary permission or business choice.
 
