@@ -76,9 +76,9 @@ Inventory sources explicitly linked/attached in the spec body and all comments, 
 
 ## Design sketch contract
 
-Applies when the spec's Implementation Decisions hold a binding **Design sketch** decision or its artifacts include a **Sketch index**. The sketch is the structural map — where logic goes and how code is shaped; the Requirements stay the behavior contract.
+Applies when the spec's Implementation Decisions hold a binding **Design sketch** decision, its artifacts include a **Sketch index**, or its plan body includes a `## Design sketch` section. For an inline plan sketch, use its file inventory as the index and the spec body as the canonical source; map every listed file and module-map row to the relevant tasks using section anchors. Missing files block breakdown. The sketch is the structural map — where logic goes and how code is shaped; the Requirements stay the behavior contract.
 
-1. Read the Sketch index first; it maps each file to its artifact names. Read every listed artifact, including `module-map.md` when listed; a missing or unreadable one stops breakdown.
+1. For attached artifacts, read the Sketch index first; it maps each file to its artifact names. Read every listed artifact, including `module-map.md` when listed; a missing or unreadable one stops breakdown.
 2. Follow the sketch's module boundaries for task ownership; keep functional tasks end-to-end and structural tasks scoped to complete relocations. Prefactoring and scaffolding the sketch defines come first.
 3. Every sketch file maps to at least one task: an exact excerpt (or the whole file when short) under **Related Spec Artifacts**, with its sketch path, artifact name, and artifact URL. A sketch file mapped to no task blocks publication. `module-map.md` is not a sketch file; quote its rows for each task's files in the same section.
 4. Sketch files are grouped by module or concern, not by target location. Target repo paths come from `module-map.md` (new, modified, deleted files with their sketch file); without a module map, sketch paths are intended target locations. Quote them in Related Spec Artifacts even though Implementation Decisions avoid file paths. A sketch file holding hook-point snippets for several existing files may map to several tasks, each quoting only its excerpt.
