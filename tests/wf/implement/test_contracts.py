@@ -448,7 +448,7 @@ def test_planner_emits_complete_graph_without_batches_or_worker_cap():
     assert 'Failure: `{"status": "failed", "result": {"reason": "<why>"}}`' in planner
 
 
-def test_factory_owns_verifier_resources_and_local_links():
+def test_factory_post_implementation_resources_and_local_links():
     factory_main = (FACTORY / 'SKILL.md').read_text()
     assert '(references/post-implementation.md)' in factory_main
     assert '(agents/verifier.md)' not in factory_main
@@ -466,14 +466,15 @@ def test_factory_owns_verifier_resources_and_local_links():
     assert 'GH_TOOL' not in post
     publication = post.split('## Publication verification\n')[1].split('\n## ')[0]
     assert 'clean' in publication and 'HEAD' in publication
-    assert 'git revert --no-edit' in post
-    assert 'proof-framework' in post.lower()
+    assert '## App verification' not in post
+    assert '## Verification evidence' not in post
+    assert 'factory-mode:verdict' not in post
 
 
 def test_feature_workflow_verifies_and_reviews_after_implementation():
     playbook = (FACTORY / 'playbooks/feature.md').read_text()
     workflow = playbook.split('## Workflow\n')[1]
-    assert workflow.index('`implement` skill') < workflow.index('*App verification*') < workflow.index('*Code review*') < workflow.index('*Finalize*')
+    assert workflow.index('`implement` skill') < workflow.index('Integration tests.') < workflow.index('*Code review*') < workflow.index('*Finalize*')
     assert '`ready`' in workflow and 'blocked/incomplete' in workflow
     post = (FACTORY / 'references/post-implementation.md').read_text()
     review = post.split('## Code review\n')[1].split('\n## ')[0]
@@ -484,12 +485,13 @@ def test_feature_workflow_verifies_and_reviews_after_implementation():
     assert 'This phase never fixes code' in review
     assert 'corrective replies and applicable resolutions are verified' in review
     finalize = post.split('## Finalize\n')[1].split('\n## ')[0]
-    assert 'posting failure' in post.lower()
+    assert 'App verification' not in workflow
+    assert 'app verdict' not in finalize
     for text in ('stale', 'pending', 'failed', '`git` skill', 'Worktrees', 'RUN_DIR/worktrees/integration.json'):
         assert text in finalize
     assert 'do not restart Address' in finalize
     assert 'Diagnose' not in finalize
-    assert 'two verification fix attempts' in finalize
+    assert 'rerun affected tests' in finalize
 
 
 def test_factory_routes_help_and_discloses_review_dependencies():
