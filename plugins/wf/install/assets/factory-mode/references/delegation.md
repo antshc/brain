@@ -2,19 +2,17 @@
 
 ## Throughput checkpoint
 
-For nontrivial work, record four todo items before work starts. Mark an inapplicable item `n/a: {{reason}}`. Update the checkpoint at phase changes.
+Before nontrivial work, record four todos and update at phase changes. Use `n/a: {{reason}}` where inapplicable.
 
-- **Blocking first steps.** List gates before workers start.
-- **Independent workstreams.** Run disjoint work together. Serialize shared writes.
-- **Shared mutable state.** Split the target first (**Separate before serializing shared state**). Serialize only where an invariant requires it.
-- **Smallest safe decomposition.** If one worker is enough, state why.
-
-Give tightly coupled work to one owner who can delegate after the blockers clear. Dispatch independent artifacts at the parent level.
+- **Blockers** → list gates before dispatch.
+- **Parallel work** → dispatch disjoint artifacts at parent level.
+- **Shared state** → split first (**Separate before serializing shared state**). Serialize where invariants require it.
+- **Decomposition** → give tightly coupled work to one owner after gates clear. If one worker suffices, say why.
 
 ## Dispatch workers
 
-Keep the playbook in this chat. Delegate independent steps to skill-capable `general-purpose` workers with separate output paths. Use harness model and effort defaults unless the user specifies them.
+Factory mode owns orchestration. In this chat, run `research`, `challenge-this`, `design`, `implement`, and `review` (`code`, `blast-radius`, `tests-gap`, `hitl`). Pass constraints and let those skills dispatch their own workers. Combine claims from multiple steps into one Challenge this batch.
 
-Before a direct launch, read the [Worker contract](../worker.md) and resolve its absolute path before changing the working directory. Start the kickoff with `Read <absolute worker contract path> in full before task actions.` Pass the path as `workerContractPath`. Include the goal, scope, file paths, data shape, constraints, and success criteria. If the contract is unavailable, report the path and error and block the dependent launch.
+Delegate independent execution that calls none of those skills to skill-capable `general-purpose` workers with separate output paths and harness defaults unless overridden by the user.
 
-Factory mode is the only orchestrator: workers execute, never orchestrate. **MUST** run worker-owning skills in this session, never inside a worker: `research`, `challenge-this`, `design`, `review` (`code`, `blast-radius`, `tests-gap`, `hitl`), and `implement`. Brief workers only for work that loads none of them. Pass constraints in their request fields. Let each owner dispatch its workers. When two steps each need `challenge-this` for claims, merge their claims into one batch. Review returned diffs and evidence before reporting.
+Before a direct launch, read the [Worker contract](../worker.md) and resolve its absolute path before changing directories. Start with `Read <absolute worker contract path> in full before task actions.` Pass `workerContractPath`, goal, scope, paths, data shape, limits, and success criteria. Missing contract → report path and error and block launch. Review returned diffs and evidence.

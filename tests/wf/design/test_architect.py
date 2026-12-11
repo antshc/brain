@@ -57,11 +57,11 @@ def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():
     assert "arena" not in playbook.lower()
     assert "Request one overall `challenge-this`" in playbook
     assert "design-only handoff" in playbook
-    assert "forward `checkpoint` only when the user explicitly asks" in playbook
+    assert "Forward `checkpoint` only when explicitly requested" in playbook
     assert 'research the affected subsystem' not in playbook
     assert 'use `spec` mode' not in playbook
-    assert playbook.index('`architect` route') < playbook.index('`implement` skill')
-    assert 'Show absolute artifact paths after review and before any checkpoint' in playbook
+    assert playbook.index('route `architect`') < playbook.index('`implement` skill')
+    assert 'show absolute artifact paths after review and before any checkpoint' in playbook
     assert 'implementation-plan.md' in (DESIGN / 'playbooks/architect.md').read_text()
     assert "Auto adds" not in skill
     assert "architect auto" not in help_text
