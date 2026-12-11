@@ -73,12 +73,11 @@ def test_plan_branch_is_answered_validated_persisted_and_read_back():
 
 @pytest.mark.parametrize('role,old,required', [
     ('planner', 'plan', ('breakdown',)),
-    ('verifier', 'verify', ()),
     ('chore', 'chore', ()),
     ('implementer', 'implement', ()),
 ])
 def test_agent_migration_and_absolute_load_contract(role, old, required):
-    owner = FACTORY if role == 'verifier' else ROOT
+    owner = ROOT
     body = FALLBACK if role == 'implementer' else (owner / f'agents/{role}.md').read_text()
     assert not body.startswith('---')
     for value in ('Before task actions', 'requiredReferences',
@@ -96,17 +95,6 @@ def test_agent_migration_and_absolute_load_contract(role, old, required):
                   'specFile',
                   'specRef'],
                  None),
-     'verifier': (['commitsFile',
-                   'commitSubjectPrefix',
-                   'evidenceDir',
-                   'featureBranch',
-                   'pullRequestUrl',
-                   'specFile',
-                   'targetBranch',
-                   'ticketFiles',
-                   'verificationSkills',
-                   'worktreePath'],
-                  'bf82dd8421283a88d6a5f27a9ad31d4dfb259c5920b162b111832bbdaa58aaa9'),
      'chore': (['baseCommit',
                 'commitSubjectPrefix',
                 'diffDir',
@@ -379,8 +367,7 @@ def test_planner_has_no_empty_ticket_or_breakdown_switch_input():
     caller = PLANNER_LAUNCH
     assert '{{ticketsJson}}' not in caller
     assert '{{breakdown}}' not in caller
-    assert '{{ticketFiles}}' in (FACTORY / 'agents/verifier.md').read_text()
-    assert '| `{{ticketFiles}}` | integrated task file paths' in (FACTORY / 'references/post-implementation.md').read_text()
+    assert not (FACTORY / 'agents/verifier.md').exists()
     assert not re.search(r'\{\{\w*Json\}\}', MAIN)
 
 
@@ -461,10 +448,11 @@ def test_planner_emits_complete_graph_without_batches_or_worker_cap():
     assert 'Failure: `{"status": "failed", "result": {"reason": "<why>"}}`' in planner
 
 
-def test_factory_owns_verifier_resources_and_local_links():
+def test_factory_post_implementation_resources_and_local_links():
     factory_main = (FACTORY / 'SKILL.md').read_text()
     assert '(references/post-implementation.md)' in factory_main
-    assert '(agents/verifier.md)' in factory_main
+    assert '(agents/verifier.md)' not in factory_main
+    assert not (FACTORY / 'agents/verifier.md').exists()
     assert not (ROOT / 'agents/verifier.md').exists()
     for path in FACTORY.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
@@ -478,14 +466,15 @@ def test_factory_owns_verifier_resources_and_local_links():
     assert 'GH_TOOL' not in post
     publication = post.split('## Publication verification\n')[1].split('\n## ')[0]
     assert 'clean' in publication and 'HEAD' in publication
-    assert 'git revert --no-edit' in post
-    assert 'proof-framework' in post.lower()
+    assert '## App verification' not in post
+    assert '## Verification evidence' not in post
+    assert 'factory-mode:verdict' not in post
 
 
 def test_feature_workflow_verifies_and_reviews_after_implementation():
     playbook = (FACTORY / 'playbooks/feature.md').read_text()
     workflow = playbook.split('## Workflow\n')[1]
-    assert workflow.index('`implement` skill') < workflow.index('*App verification*') < workflow.index('*Code review*') < workflow.index('*Finalize*')
+    assert workflow.index('`implement` skill') < workflow.index('Integration tests.') < workflow.index('*Code review*') < workflow.index('*Finalize*')
     assert '`ready`' in workflow and 'blocked/incomplete' in workflow
     post = (FACTORY / 'references/post-implementation.md').read_text()
     review = post.split('## Code review\n')[1].split('\n## ')[0]
@@ -496,12 +485,13 @@ def test_feature_workflow_verifies_and_reviews_after_implementation():
     assert 'This phase never fixes code' in review
     assert 'corrective replies and applicable resolutions are verified' in review
     finalize = post.split('## Finalize\n')[1].split('\n## ')[0]
-    assert 'posting failure' in post.lower()
+    assert 'App verification' not in workflow
+    assert 'app verdict' not in finalize
     for text in ('stale', 'pending', 'failed', '`git` skill', 'Worktrees', 'RUN_DIR/worktrees/integration.json'):
         assert text in finalize
     assert 'do not restart Address' in finalize
     assert 'Diagnose' not in finalize
-    assert 'two verifier fix attempts' in finalize
+    assert 'rerun affected tests' in finalize
 
 
 def test_factory_routes_help_and_discloses_review_dependencies():
@@ -586,7 +576,7 @@ def test_no_change_handoff_bypasses_pr_and_preserves_closure_gate_for_mixed_runs
     assert 'Skip chore and PR operations' in outcome
     assert '`already-satisfied`' in FINALIZE
     feature = (FACTORY / 'playbooks/feature.md').read_text()
-    assert feature.index('For `already-satisfied`') < feature.index('6. Integration tests.')
+    assert feature.index('For `already-satisfied`') < feature.index('4. Integration tests.')
     assert 'null PR/pushed head' in feature
     post = (FACTORY / 'references/post-implementation.md').read_text()
     assert 'open no-change task' in post and 'read-back completed closure' in post

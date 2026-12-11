@@ -59,7 +59,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 ## Architect options and behavior
 
 - Architect spawns exactly one runner subagent to create the design; it takes no runner-count option.
-- `checkpoint` is opt-in, only when explicitly requested; preserve it through caller handoffs. Otherwise Architect implements after review by default. An explicit **design-only handoff** returns the sketch for `design spec` without implementing.
+- `checkpoint` is opt-in, only when explicitly requested; preserve it through caller handoffs. Otherwise Architect implements after review by default. An explicit **design-only handoff** returns the sketch without implementing; an implementation-plan handoff also writes a self-contained plan for `implement`.
 - `architect sketch` routes to `sketch` only, for intent compatibility. Prefer the direct `design <route>` spelling.
 
 ## Artifact and repository contract

@@ -49,7 +49,7 @@ Exactly one runner subagent creates the design; this session screens it. Both ap
 
 ## Phase C: Review (optional checkpoint)
 
-Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Never write production code during this phase; proof code remains disposable evidence in a worktree.
+Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Challenge newly discovered material risks. For an implementation-plan handoff, show absolute paths to the sketch, module map, rationale, and challenge report after review and before any checkpoint, including when no checkpoint is requested. Never write production code during this phase; proof code remains disposable evidence in a worktree.
 
 **Default: no checkpoint.** Continue to Phase E automatically. When the caller explicitly requests a **design-only handoff** (as Factory Mode does), continue to Phase D instead. Do not wait for an `accept` or `implement` reply.
 
@@ -78,7 +78,9 @@ Before each subsequent checkpoint review round, rerun [Evidence routing](../refe
 
 ## Phase D: Hand off
 
-Stop the Architect procedure and return the accepted sketch to the caller for `/design spec`. If standalone, tell the user to run `/design spec` with the target branch and Initiative ID; that skill turns `synthesis/` (rationale, module map, sketch) into a published spec issue. Do not draft the spec yourself.
+For an explicit implementation-plan handoff, write `<artifact-root>/implementation-plan.md` after acceptance (automatic without checkpoint). Include original requirements, business rules, edge cases, acceptance criteria, resolved decisions, limitations, and the complete accepted sketch and module map as inline fenced code or text with exact relative file names and target paths. Include selected rationale and evidence conclusions; distinguish requirements from design decisions. Use a `## Design sketch` section with a file inventory; preserve every sketch file without truncation. Show the absolute plan path and return it with the accepted package and routing inputs. Do not publish issues or implement code; the caller invokes Implement with the plan. Missing or incomplete artifacts block handoff.
+
+Otherwise return the accepted sketch to the caller for `/design spec`. If standalone, tell the user to run `/design spec` with the target branch and Initiative ID; that skill turns `synthesis/` (rationale, module map, sketch) into a published spec issue. Do not draft the spec yourself.
 
 ## Phase E: Implement against the sketch
 
