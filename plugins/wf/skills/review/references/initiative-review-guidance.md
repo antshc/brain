@@ -1,6 +1,6 @@
 # Initiative review
 
-Follow the parent's shared review contract. Review the complete change against the supplied resolved initiative description; return `AXIS: initiative`. Do not discover alternative spec sources. If no qualifying description was supplied, report the gate failure to the parent instead of reviewing.
+Follow the parent's shared review contract. Review every assigned file and assigned requirements against the supplied resolved initiative description; return `AXIS: initiative`. Do not discover alternative spec sources. If no qualifying description was supplied, report the gate failure to the parent instead of reviewing.
 
 ## What to report
 
@@ -13,9 +13,9 @@ Ground each finding in the initiative description and specific code evidence. Co
 
 ## Investigation guidance
 
-Account for every supplied requirement using implementation and wiring evidence. Check changed behavior against initiative requirements and stated PR scope; supporting code need not map directly to a requirement. Trace relevant entry points to effects where needed to establish reachability and behavior.
+Account for every assigned requirement using implementation and wiring evidence. Check changed behavior against initiative requirements and stated PR scope; supporting code need not map directly to a requirement. Trace relevant entry points to effects where needed to establish reachability and behavior.
 
-Conclude internally for each candidate: confirmed gap or no issue found. Emit only actionable findings under the shared contract; anchor comments on changed right-side lines, not on initiative text or off-diff evidence.
+Classify every candidate under the shared contract without a finding limit; report requirement coverage to the parent for cross-partition reconciliation. Post only actionable verified or suspected findings; anchor comments on changed right-side lines, not on initiative text or off-diff evidence.
 
 ## Finding content
 
