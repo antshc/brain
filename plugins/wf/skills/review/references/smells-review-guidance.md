@@ -1,6 +1,6 @@
 # Code-smells review
 
-Follow the parent's shared review contract. Match the complete change against the baseline below. Return `AXIS: code-smells`.
+Follow the parent's shared review contract. Match every assigned file and relevant surrounding change against the baseline below. Return `AXIS: code-smells`.
 
 ## Code smell baseline (Fowler)
 
@@ -37,8 +37,8 @@ Use the baseline to identify plausible design concerns, then select evidence tha
 ## Finding rules
 
 - Report only smells introduced or materially worsened by the change. Existing code may establish the pattern; anchor the finding to the changed contribution.
-- Emit only when code evidence shows a concrete maintenance cost and a proportionate, behavior-preserving refactor. Check intentional-boundary explanations before reporting; omit preference-only alternatives.
-- Use the shared contract's JSON shape, five-finding limit, diff anchors, deduplication, and explicit failure result.
+- Validate concrete maintenance cost and a proportionate, behavior-preserving refactor; classify evidence-backed potential costs under the shared contract. Check intentional-boundary explanations before reporting; omit preference-only alternatives.
+- Use the shared coverage and finding contract, diff anchors, and deduplication without a finding limit.
 
 ## Finding content
 

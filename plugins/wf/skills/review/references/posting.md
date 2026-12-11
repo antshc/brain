@@ -2,7 +2,7 @@
 
 ## Code
 
-Use the final agent-owned body returned by Git Conventions, including its terminal metadata. Set `COMMIT_ID` to `REVIEW_HEAD` and confirm the current PR head and base still match `REVIEW_HEAD` and `REVIEW_BASE`. Stop and report a stale review on a mismatch.
+Post only actionable `verified` or `suspected` findings; suspected comments must state uncertainty and the verification gap. Keep unverified and dismissed candidates out of inline comments. Use the final agent-owned body returned by Git Conventions, including its terminal metadata. Set `COMMIT_ID` to `REVIEW_HEAD` and confirm the current PR head and base still match `REVIEW_HEAD` and `REVIEW_BASE`. Stop and report a stale review on a mismatch.
 
 ## HITL
 
