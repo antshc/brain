@@ -12,7 +12,7 @@ Verify the pinned target and local and remote branch availability. Create from t
 
 ## Commit
 
-For Codey work, *Load and follow the `crew-commit` skill to commit the current work with a report- or diff-derived message.* For an ordinary commit, use Git's Draft commit tactic and commit the verified paths with authorization. Keep commits small and ordered. Amend only when the fix belongs in the last commit and repository policy permits it.
+Use Git's Draft commit tactic and commit the verified paths with authorization. Keep commits small and ordered. Amend only when the fix belongs in the last commit and repository policy permits it.
 
 ## Opening a PR
 
