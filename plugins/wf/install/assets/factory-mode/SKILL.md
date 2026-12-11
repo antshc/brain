@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Factory mode
 
-Installed by the [WF installer](https://github.com/antshc/brain/blob/main/plugins/wf/install/install.md). For updates, *Invoke the `sync-skill` skill to merge upstream changes while preserving repo-local edits.*
+Installed by the [WF installer](https://github.com/antshc/brain/blob/main/plugins/wf/install/install.md). For updates, *Load and follow the `sync-skill` skill to merge upstream changes while preserving repo-local edits.*
 
 ## Select a route
 
@@ -37,7 +37,3 @@ Read bundled files in full relative to the installed skill before their step. Mi
 - **Delegation** → load [Delegation](references/delegation.md) before nontrivial work or worker launches.
 - **Shipping** → load [Shipping](references/shipping.md) before branch prep, commits, PR opening, or pre-review checks on run-owned code.
 - **Post-implementation** → load [Post-implementation](references/post-implementation.md) after a complete Feature handoff.
-
-## Load and follow skills
-
-At each applicable call, resolve the installed skill by name and read and follow its full body, selected procedure, and required resources. Reuse complete content for the same revision. This applies to `sync-skill`, `sharpen`, `principles`, `design`, `prototype`, `research`, `challenge-this`, `testing`, `prototype-cloud-scenario`, `implement`, `git`, `github`, `review`, `write`, and `show-me-your-work`.
