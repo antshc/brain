@@ -121,30 +121,22 @@ def origin_matches(gh: Gh, root: Path, source_repo: str) -> bool:
     return bool(re.search(rf"[:/]{re.escape(source_repo)}(\.git)?/?$", origin, re.IGNORECASE))
 
 
-def is_ignored(gh: Gh, root: Path, path: Path) -> bool:
-    try:
-        gh.git("-C", str(root), "check-ignore", "-q", str(path))
-    except GhError:
-        return False
-    return True
-
-
 def resolve_checkout(gh: Gh, harness_root: Path, source_repo: str, spec_number: int | None) -> dict[str, str | None]:
     name = source_repo.split("/")[1]
     workspace = harness_root / "workspace"
     split_root = workspace / name
     if (split_root / ".git").is_dir():
-        source_root, base_dir = split_root, workspace
+        source_root = split_root
     elif (harness_root / ".git").is_dir() and origin_matches(gh, harness_root, source_repo):
         # Single-repo layout: the harness checkout is the source repository's primary checkout.
         source_root = harness_root
-        base_dir = workspace if is_ignored(gh, harness_root, workspace / f"{name}.runs") else harness_root.parent
     elif not workspace.is_dir():
         raise UsageError(f"{workspace} not found and {harness_root} is not a primary checkout of {source_repo}")
     else:
         raise UsageError(f"{split_root} is not a primary checkout")
     if not origin_matches(gh, source_root, source_repo):
         raise UsageError(f"origin of {source_root} does not match {source_repo}")
+    base_dir = harness_root / "tmp"
     runs = base_dir / f"{name}.runs"
     candidate = None
     if spec_number is not None:

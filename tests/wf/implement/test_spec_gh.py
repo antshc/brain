@@ -116,10 +116,11 @@ class TestPreflight:
         assert result["source_repository"] == "acme/shop" and result["base_branch"] == "release/1"
         assert result["initiative_id"] == "PAY-12"
         assert result["integration_branch"] is None
-        assert result["run_dir"].endswith("workspace/shop.runs/1")
+        assert result["run_dir"] == str(tmp_path / "tmp/shop.runs/1")
+        assert result["evidence_root"] == str(tmp_path / "tmp/shop.evidence")
         assert result["source_root"].endswith("workspace/shop")
 
-    def single_repo_runner(self, tmp_path, ignored):
+    def single_repo_runner(self, tmp_path):
         (tmp_path / ".git").mkdir(parents=True)
         return FakeRunner({
             "gh --version": "gh 2", "gh auth status": "ok",
@@ -128,26 +129,25 @@ class TestPreflight:
             "gh repo view acme/shop": json.dumps({"nameWithOwner": "acme/shop", "defaultBranchRef": {"name": "main"}}),
             "branches/main": "{}",
             "remote get-url origin": "https://github.com/acme/shop.git",
-            "check-ignore": (0 if ignored else 1, "", ""),
         })
 
     def test_single_repo_layout_uses_harness_as_source_root(self, tmp_path):
         args, _ = self.args(tmp_path)
-        result = spec_gh.cmd_preflight(Gh(self.single_repo_runner(tmp_path, ignored=True)), args)
+        result = spec_gh.cmd_preflight(Gh(self.single_repo_runner(tmp_path)), args)
         assert result["source_root"] == str(tmp_path)
-        assert result["run_dir"] == str(tmp_path / "workspace" / "shop.runs" / "1")
-        assert result["evidence_root"] == str(tmp_path / "workspace" / "shop.evidence")
+        assert result["run_dir"] == str(tmp_path / "tmp/shop.runs/1")
+        assert result["evidence_root"] == str(tmp_path / "tmp/shop.evidence")
 
-    def test_single_repo_layout_falls_back_outside_checkout_when_not_ignored(self, tmp_path):
+    def test_single_repo_layout_keeps_artifacts_under_harness_tmp(self, tmp_path):
         repo = tmp_path / "repo"
         repo.mkdir()
         args, _ = self.args(repo)
-        result = spec_gh.cmd_preflight(Gh(self.single_repo_runner(repo, ignored=False)), args)
-        assert result["run_dir"] == str(tmp_path / "shop.runs" / "1")
-        assert result["evidence_root"] == str(tmp_path / "shop.evidence")
+        result = spec_gh.cmd_preflight(Gh(self.single_repo_runner(repo)), args)
+        assert result["run_dir"] == str(repo / "tmp/shop.runs/1")
+        assert result["evidence_root"] == str(repo / "tmp/shop.evidence")
 
     def test_single_repo_layout_rejects_mismatched_origin(self, tmp_path):
-        runner = self.single_repo_runner(tmp_path, ignored=True)
+        runner = self.single_repo_runner(tmp_path)
         runner.responses["remote get-url origin"] = "git@github.com:other/repo.git"
         args, _ = self.args(tmp_path)
         with pytest.raises(UsageError, match="not a primary checkout"):
@@ -161,7 +161,7 @@ class TestPreflight:
 
     def test_run_dir_never_reuses_existing(self, tmp_path):
         runner = self.runner(tmp_path, ["repo:target:acme/shop", "repo:base:release/1"])
-        (tmp_path / "workspace" / "shop.runs" / "1").mkdir(parents=True)
+        (tmp_path / "tmp" / "shop.runs" / "1").mkdir(parents=True)
         args, _ = self.args(tmp_path)
         assert spec_gh.cmd_preflight(Gh(runner), args)["run_dir"].endswith("shop.runs/1-2")
 

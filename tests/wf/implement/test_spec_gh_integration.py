@@ -122,7 +122,9 @@ def test_full_run_lifecycle(sandbox: Sandbox):
     assert code == 0, err
     assert (pre["source_repository"], pre["base_branch"], pre["initiative_id"]) == ("acme/shop", "main", "PAY-12")
     assert pre["integration_branch"] == "feat/refunds"
-    assert pre["source_root"].endswith("workspace/shop") and pre["run_dir"].endswith("workspace/shop.runs/1")
+    assert pre["source_root"] == str(sandbox.harness / "workspace/shop")
+    assert pre["run_dir"] == str(sandbox.harness / "tmp/shop.runs/1")
+    assert pre["evidence_root"] == str(sandbox.harness / "tmp/shop.evidence")
 
     code, graph, err = sandbox.tool("graph", "read", "--spec", SPEC, "--out", str(sandbox.run_dir))
     assert code == 0, err
@@ -280,7 +282,7 @@ def test_exit_codes_for_routing_and_github_failures(tmp_path: Path):
 
 
 def test_preflight_defaults_harness_root_from_cwd_and_run_dir_never_collides(sandbox: Sandbox):
-    (sandbox.harness / "workspace" / "shop.runs" / "1").mkdir(parents=True)
+    (sandbox.harness / "tmp" / "shop.runs" / "1").mkdir(parents=True)
     code, pre, err = sandbox.tool("preflight", "--spec", "https://github.com/acme/specs/issues/1", cwd=sandbox.harness)
     assert code == 0, err
     assert pre["run_dir"].endswith("shop.runs/1-2") and pre["harness_root"] == str(sandbox.harness.resolve())
