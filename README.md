@@ -219,7 +219,7 @@ Agent-driven proof of app behavior for TypeScript (pnpm) or Python repos: a `mol
 
 ### productivity
 
-- [skill-author](skills/productivity/skill-author/SKILL.md): routes each request to a mode playbook. Grill interviews one question at a time to define purpose, triggers, contract, body blocks, and constraints, then hands the confirmed skill brief to write mode. Write drafts the skill (template with composable Workflow, Loop, Tactics, and Reference blocks) then shrinks it, each in a fresh subagent. Shrink only tightens existing skill, agent, or instructions files while preserving behavior. Agent writes or rewrites a custom coding agent, including planner agents. Manual-only.
+- [skill-author](skills/productivity/skill-author/SKILL.md): four modes. Grill interviews one question at a time and hands the confirmed brief to Write. Write creates, edits, or reviews skills and agent-facing docs; a new skill is then shrunk in a fresh subagent. Shrink tightens files on request. Agent writes or rewrites a custom coding agent, including planners.
 - [doc-flow](skills/productivity/doc-flow/SKILL.md): draft or revise a workflow as compact numbered pseudocode with named subflows.
 
 ### engineering
