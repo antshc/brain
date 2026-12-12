@@ -192,32 +192,37 @@ def harness(tmp_path: Path, layout: str, origin: str = f"git@github.com:{REPO}.g
     return root
 
 
-def test_resolve_checkout_split_layout_puts_runs_beside_the_checkout(fake, tmp_path):
+def test_resolve_checkout_split_layout_puts_artifacts_under_harness_tmp(fake, tmp_path):
     root = harness(tmp_path, "split")
     result = spec.resolve_checkout(Gh(fake), root, REPO, 7)
     assert result["source_root"] == str(root / "workspace/work")
-    assert result["run_dir"] == str(root / "workspace/work.runs/7")
-    assert result["evidence_root"] == str(root / "workspace/work.evidence")
+    assert result["run_dir"] == str(root / "tmp/work.runs/7")
+    assert result["evidence_root"] == str(root / "tmp/work.evidence")
 
 
-def test_resolve_checkout_single_repo_layout_places_runs_outside_the_checkout(fake, tmp_path):
+def test_resolve_checkout_single_repo_layout_puts_artifacts_under_harness_tmp(fake, tmp_path):
     root = harness(tmp_path, "single")
     result = spec.resolve_checkout(Gh(fake), root, REPO, 7)
-    assert result["source_root"] == str(root) and result["run_dir"] == str(tmp_path / "work.runs/7")
+    assert result["source_root"] == str(root) and result["run_dir"] == str(root / "tmp/work.runs/7")
+    assert result["evidence_root"] == str(root / "tmp/work.evidence")
 
 
-def test_resolve_checkout_uses_workspace_when_it_is_git_ignored(fake, tmp_path):
+def test_resolve_checkout_ignores_legacy_workspace_artifact_paths(fake, tmp_path):
     root = harness(tmp_path, "single")
     (root / "workspace").mkdir()
     (root / ".gitignore").write_text("workspace/\n")
-    assert spec.resolve_checkout(Gh(fake), root, REPO, 7)["run_dir"] == str(root / "workspace/work.runs/7")
+    legacy = root / "workspace/work.runs/7"
+    legacy.mkdir(parents=True)
+    result = spec.resolve_checkout(Gh(fake), root, REPO, 7)
+    assert result["run_dir"] == str(root / "tmp/work.runs/7")
+    assert legacy.is_dir()
 
 
 def test_resolve_checkout_never_reuses_an_existing_run_directory(fake, tmp_path):
     root = harness(tmp_path, "single")
-    (tmp_path / "work.runs/7").mkdir(parents=True)
-    (tmp_path / "work.runs/7-2").mkdir()
-    assert spec.resolve_checkout(Gh(fake), root, REPO, 7)["run_dir"] == str(tmp_path / "work.runs/7-3")
+    (root / "tmp/work.runs/7").mkdir(parents=True)
+    (root / "tmp/work.runs/7-2").mkdir()
+    assert spec.resolve_checkout(Gh(fake), root, REPO, 7)["run_dir"] == str(root / "tmp/work.runs/7-3")
     assert spec.resolve_checkout(Gh(fake), root, REPO, None)["run_dir"] is None
 
 
