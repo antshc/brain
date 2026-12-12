@@ -20,16 +20,16 @@ Triage one PR, prove review and blast-radius claims, and hand off to the user. R
 
 3. **Review axes.** If selected, run [Automated review](../references/automated-review.md) with PR URL, checkout, destination `REVIEW_RUN_DIR`, `--axes <selected list>`, and `proof: deferred`. Reuse any saved pass for this handoff. Retain read-back claims in `REVIEW_RUN_DIR/claims.md`.
 4. **Decide blast radius after code review.** Convert `decide-after` to `after` if a published mechanism may repeat at other consumers or evidence reaches a shared contract, persisted/wire format, configuration, or concurrency boundary. Otherwise use `none`. Append mode and reason to `triage.md`.
-5. **Prove once.**
-   - `only` or `after` → *Load and follow the `review` skill to assess downstream breakage, using route `blast-radius`.* Pass PR URL, pinned head/base, findings as known risks, and runnable **Caller claims** from `claims.md` for one `claims` batch. Copy or link the local report as `REVIEW_RUN_DIR/blast-radius.md`. Keep blast-radius findings local.
+5. **Prove once with `challenge-this`.**
+   - `only` or `after` → *Load and follow the `review` skill to assess downstream breakage, using route `blast-radius`.* Pass PR URL, pinned head/base, findings as known risks, and runnable **Caller claims** from `claims.md` for one `challenge-this` batch. Copy or link the local report as `REVIEW_RUN_DIR/blast-radius.md`. Keep blast-radius findings local.
    - `none` → use Automated review **Frame and prove published claims** for one runnable batch without deferral.
    - Resume **Classify proof** for code-review claims. Write only their thread dispositions.
-6. **Prove gap sweep.** Map published comments, unposted findings, and blast-radius claims to reports, blockers, or non-runnable reasons. Batch runnable gaps and stale reports through the same detached-worktree proof procedure. Save under `REVIEW_RUN_DIR/proof`. Reuse current reports.
+6. **Prove gap sweep.** Map published comments, unposted findings, and blast-radius claims to reports, blockers, or non-runnable reasons. Batch runnable gaps and stale reports into one `challenge-this` batch as in Automated review **Frame and prove published claims**. Save under `REVIEW_RUN_DIR/proof`. Reuse current reports.
 7. **Show artifacts.** Show clickable `triage.md` and blast-radius report links or skip reasons, and the proof summary with all claims, reviewed revision, and blockers. Publish no approval or review submission.
 8. **Handoff.** Run Human review handoff until the user ends it or setup is blocked.
 
 ## Human review handoff
 
 1. Show the proof summary and each clickable **Proof report** link or missing-report reason once per handoff.
-2. After proof worktree cleanup, from the source repository, *Load and follow the `review` skill to start human-led review, using route `hitl`* of the PR URL. Let it capture current revision/discussion and apply its dirty-checkout gate. Label older proof with its original revision. Show its **Changes brief** link before asking for the first change or question. If setup or the brief fails, report why.
+2. After `challenge-this` cleanup, from the source repository, *Load and follow the `review` skill to start human-led review, using route `hitl`* of the PR URL. Let it capture current revision/discussion and apply its dirty-checkout gate. Label older proof with its original revision. Show its **Changes brief** link before asking for the first change or question. If setup or the brief fails, report why.
 3. Keep the session active across replies. Let the user choose what to inspect and approve the exact text of every drafted comment before posting. On exit, resume the next authorized caller phase.

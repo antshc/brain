@@ -33,7 +33,7 @@ Read [Execution](references/execution.md) with the selected executable playbook.
 
 Read bundled files in full relative to the installed skill before their step. Missing file → report path and block dependent work.
 
-- **Evidence** → load [Evidence](references/evidence.md) for investigation or runnable uncertainty before treating a technical gap as a user decision.
+- **Evidence** → load [Evidence](references/evidence.md) for investigation or runnable uncertainty before treating a technical gap as a user decision, and before every `challenge-this` call.
 - **Delegation** → load [Delegation](references/delegation.md) before nontrivial work or worker launches.
 - **Shipping** → load [Shipping](references/shipping.md) before branch prep, commits, PR opening, or pre-review checks on run-owned code.
 - **Post-implementation** → load [Post-implementation](references/post-implementation.md) after a complete Feature handoff.

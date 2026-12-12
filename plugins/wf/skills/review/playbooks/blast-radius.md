@@ -8,7 +8,7 @@ Listing the callers is not the job. The agent can grep those in a second. The jo
 
 ## Scope and constraints
 
-Accept a diff, commit, branch, local change, or PR, with an optional original defect. Optional **Caller claims**: framed claims the caller still needs proved (ID, anchor, criteria, revision), e.g. published code-review findings; they join this run's single `claims` batch. Identify repository instructions, target head, comparison baseline, changed paths, affected behavior, and relevant test entry points. Ask when the target or baseline is ambiguous.
+Accept a diff, commit, branch, local change, or PR, with an optional original defect. Optional **Caller claims**: framed claims the caller still needs proved (ID, anchor, criteria, revision), e.g. published code-review findings; they join this run's single `challenge-this` batch. Identify repository instructions, target head, comparison baseline, changed paths, affected behavior, and relevant test entry points. Ask when the target or baseline is ambiguous.
 
 Pin committed refs to SHAs. For PRs, inspect the actual head and base, title, body, and commits. For local changes, record the dirty-worktree state. Read the glossary and relevant ADRs when present.
 
