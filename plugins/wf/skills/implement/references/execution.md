@@ -19,7 +19,7 @@ Orchestrator-only worktree and execution-mode procedures. Every run follows *Pat
 
 ## Integration writes
 
-- `WORKTREE_PATH` is the sole location for integrated task commits, publishing, and chore.
+- `WORKTREE_PATH` is the sole location for integrated task commits and publishing.
 - One writer at a time: start a writer only after the previous result is verified. No merger subagents.
 - Sequential: each verified task commit lands directly on `INTEGRATION_BRANCH`.
 - Parallel: implementers write only in their task worktrees, never here; the orchestrator applies verified task commits here one at a time and commits after the integration check.

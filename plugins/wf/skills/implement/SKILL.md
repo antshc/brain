@@ -15,7 +15,7 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 - **Mode:** `sequential` by default; `parallel` is experimental and requires an explicit request. Parallel only: `max-parallel=<positive integer>` (default 3). Resume takes an absolute prior `RUN_DIR` and reuses its verified routing, mode, cap, and base.
 - **GitHub:** use `GH_TOOL` for issue, PR, label, and graph operations. Missing or unreadable tool → stop. Qualify issues as `OWNER/REPO#NUMBER`; bare refs inherit the containing issue's repo. Read, comment on, and close tasks in their owning repos. Route Git, implementation, and PR work to the resolved source repo. Resolve ambiguous ownership before writes.
 - **Authority:** the orchestrator alone launches agents, schedules and integrates tasks, publishes, and closes tasks. Use one fresh implementer per task. Ordinary rework uses that agent, with at most two rounds total, including any replacement under *Targeted replanning*. Keep the PR draft and the spec open.
-- **Isolation:** follow [execution.md](./references/execution.md) for all worktree creation, writes, and removals. Preserve existing work. Apply *Worker authority* to every implementer and chore launch and rework.
+- **Isolation:** follow [execution.md](./references/execution.md) for all worktree creation, writes, and removals. Preserve existing work. Apply *Worker authority* to every implementer launch and rework.
 
 ## Prepare the run
 
@@ -43,12 +43,12 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 
 4. **Repeat or exit.** Recompute the frontier after settlement before dispatching more work. If nothing is eligible and workers can still make progress, wait for a result. Once no worker can make progress, choose one outcome:
    - **Blocked:** unresolved work, an empty graph, or failed or uncertain integration/publication. Preserve work and report exact blockers. Include the graph report if no task was runnable.
-   - **Already satisfied:** a nonempty graph with every in-scope task verified at `BASE_COMMIT`, no unresolved work, and no new changes. Skip chore and PR operations.
-   - **Changes complete:** all in-scope work accounted for and integrated changes in a verified draft PR. Continue to chore.
+   - **Already satisfied:** a nonempty graph with every in-scope task verified at `BASE_COMMIT`, no unresolved work, and no new changes. Skip PR operations.
+   - **Changes complete:** all in-scope work accounted for and integrated changes in a verified draft PR. Continue to publication verification.
 
 ## Finalize and hand off
 
-1. On the changes-complete path, follow [Launch chore](./agents/chore.md). Require a verified no-change result or one verified `chore:` commit, a clean integration worktree, and the remote head equal to `HEAD`. Run *Publication verification*. A failed or missing result or unverified publication makes the handoff `blocked`.
+1. On the changes-complete path, run *Publication verification*. Require a clean integration worktree and remote head equal to `HEAD`; unverified publication makes the handoff `blocked`.
 2. On every exit with a resolved run directory, write the *Implementation handoff*. Refresh spec and task pointers when readable and preserve the branch, worktree, draft PR, and run/evidence directories. Use `ready` for verified changes, `already-satisfied` for verified pinned-base coverage, or `blocked` with concrete gaps and partial state. If preflight failed before a run directory was resolved, report the failure directly.
 3. Before reporting completion, sweep spec requirements against code, tests, docs, configuration, and relevant failure or compatibility evidence. Resolve gaps or record explicit deferrals. Report using *Output*.
 
@@ -111,7 +111,7 @@ Resume affected dispatch only after validating prerequisites and a feasible veri
 
 ### Worker authority
 
-Implementer and chore workers write only to their assigned workspace, the Git metadata needed for their authorized local commit, and approved test scratch. Handoff files stay read-only. Stage and commit only in commit mode. Amend only the exact authorized unpublished commit. Other Git mutations, GitHub access, delegation, and cross-task actions stay with the orchestrator for these workers. Enforce the boundary with post-run Git-state checks.
+Implementer workers write only to their assigned workspace, the Git metadata needed for their authorized local commit, and approved test scratch. Handoff files stay read-only. Stage and commit only in commit mode. Amend only the exact authorized unpublished commit. Other Git mutations, GitHub access, delegation, and cross-task actions stay with the orchestrator for these workers. Enforce the boundary with post-run Git-state checks.
 
 ### Pointer handoff
 
@@ -121,7 +121,7 @@ Refresh reusable spec, task, and comment files under `RUN_DIR` before each launc
 
 - Spec URL, created tasks, planner model/effort, PR URL/state, skipped infrastructure checks, and handoff path/status.
 - Per task: chosen and actual model/effort, replacement reasons, attempts, validation and gotchas by agent/attempt, commit and evidence, observed closure or blocker. Include skipped HITL tasks and their dependants.
-- Chore commit and model/effort, preserved worktree status, and exact failures or partial writes. Report read-back outcomes and identify unverified state.
+- Preserved worktree status, and exact failures or partial writes. Report read-back outcomes and identify unverified state.
 
 ### Gotchas
 
