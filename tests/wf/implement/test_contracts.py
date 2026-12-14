@@ -38,7 +38,7 @@ GITHUB = '\n'.join((ROOT / path).read_text() for path in ('SKILL.md', 'reference
 
 def test_exact_layout_and_local_links():
     assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts} == {
-        'SKILL.md', *(f'agents/{role}.md' for role in ('planner', 'chore', 'implementer')),
+        'SKILL.md', *(f'agents/{role}.md' for role in ('planner', 'implementer')),
         *(f'references/{name}.md' for name in ('breakdown', 'execution', 'publication')),
     }
     for path in ROOT.rglob('*.md'):
@@ -73,7 +73,6 @@ def test_plan_branch_is_answered_validated_persisted_and_read_back():
 
 @pytest.mark.parametrize('role,old,required', [
     ('planner', 'plan', ('breakdown',)),
-    ('chore', 'chore', ()),
     ('implementer', 'implement', ()),
 ])
 def test_agent_migration_and_absolute_load_contract(role, old, required):
@@ -95,14 +94,6 @@ def test_agent_migration_and_absolute_load_contract(role, old, required):
                   'specFile',
                   'specRef'],
                  None),
-     'chore': (['baseCommit',
-                'commitSubjectPrefix',
-                'diffDir',
-                'featureBranch',
-                'historyTip',
-                'pullRequestUrl',
-                'worktreePath'],
-               '467273bacfabbe4a0bb79676a0892d379d49791e5dce52ff5988ef5b3d803dcc'),
      'implementer': (['baseCommit', 'historyTip', 'specArtifactsDir', 'ticketFile', 'ticketRef', 'worktreePath'],
                      None)}
     placeholders, response_hash = expected[role]
@@ -114,15 +105,15 @@ def test_agent_migration_and_absolute_load_contract(role, old, required):
 
 def test_launch_manifest_has_every_reference_and_role():
     handoff = MAIN.split('### Subagent launch contract')[1].split('### Worker authority')[0]
-    for role in ('planner', 'chore', 'implementer'):
+    for role in ('planner', 'implementer'):
         assert f'(./agents/{role}.md)' in MAIN
     for phrase in ('absolute `AGENTS_ROOT` and `REFERENCES_ROOT`', 'from the skill directory',
                    'before changing into a worktree', 'all reference Markdown paths keyed relative to the root',
                    '`requiredReferences` to the absolute paths for the launch', 'fill its placeholders'):
         assert phrase in handoff
-    refs = {role: launch_section(role).split(' · refs ', 1)[1].split(' · ', 1)[0] for role in ('planner', 'chore', 'implementer')}
+    refs = {role: launch_section(role).split(' · refs ', 1)[1].split(' · ', 1)[0] for role in ('planner', 'implementer')}
     assert refs['planner'].startswith('`breakdown`') and (ROOT / 'references/breakdown.md').is_file()
-    assert refs['chore'] == refs['implementer'] == 'none'
+    assert refs['implementer'] == 'none'
     assert 'none in `analyze`' in PLANNER_LAUNCH
 
 
@@ -234,16 +225,13 @@ def test_planner_uses_opus_and_implementation_uses_mai_code_2_high():
 
 def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
-    chore = (ROOT / 'agents/chore.md').read_text()
     fallback = FALLBACK
-    assert 'fallback `gpt-6.2-sol` medium' in chore
     assert '| `{{historyTip}}` | captured integration HEAD | same |' in IMPLEMENTER_LAUNCH
-    assert '`{{baseCommit}}..{{historyTip}}`' in chore
     assert '`{{baseCommit}}..{{historyTip}}`' in fallback
-    for body in (agent, chore, fallback):
+    for body in (agent, fallback):
         for value in ('Commits tactic', '`ccode(...):`', 'subjects', 'oldest first'):
             assert value in body
-    assert 'commitsFile' not in agent + MAIN + chore
+    assert 'commitsFile' not in agent + MAIN
 
 
 def test_implementer_fallback_preserves_task_handoff_and_commit_modes():
@@ -309,7 +297,6 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
         assert text in implementer
     assert 'deviations' not in implementer
     assert '{{specArtifactsDir}}' in (ROOT / 'agents/planner.md').read_text()
-    assert 'specArtifactsDir' not in (ROOT / 'agents/chore.md').read_text()
     assert '| `{{specArtifactsDir}}` | `RUN_DIR/artifacts`' in PLANNER_LAUNCH
     assert '| `{{specArtifactsDir}}` | `RUN_DIR/artifacts` | same |' in IMPLEMENTER_LAUNCH
     assert 'deviations' not in MAIN + PUBLICATION
@@ -338,7 +325,8 @@ def test_task_authoring_has_one_owner_without_changing_planner_authority():
 def test_implementation_stops_at_handoff_and_factory_owns_completion():
     assert 'Changes complete' in GRAPH
     assert 'On the changes-complete path' in FINALIZE
-    assert FINALIZE.index('Launch chore') < FINALIZE.index('Implementation handoff')
+    assert FINALIZE.index('Publication verification') < FINALIZE.index('Implementation handoff')
+    assert 'Launch chore' not in MAIN
     assert 'Launch verifier' not in MAIN
     assert 'Run code review' not in MAIN
     assert './agents/verifier.md' not in MAIN
@@ -578,10 +566,22 @@ def test_no_change_handoff_bypasses_pr_and_preserves_closure_gate_for_mixed_runs
     outcome = GRAPH.split('**Already satisfied:**')[1].split('**Changes complete:**')[0]
     assert 'nonempty graph' in outcome
     assert 'verified at `BASE_COMMIT`' in outcome
-    assert 'Skip chore and PR operations' in outcome
+    assert 'Skip PR operations' in outcome
     assert '`already-satisfied`' in FINALIZE
     feature = (FACTORY / 'playbooks/feature.md').read_text()
     assert feature.index('For `already-satisfied`') < feature.index('**Integration tests.**')
     assert 'null PR/pushed head' in feature
     post = (FACTORY / 'references/post-implementation.md').read_text()
     assert 'open no-change task' in post and 'read-back completed closure' in post
+
+
+def test_factory_owns_chore_sicko():
+    feature = (FACTORY / 'playbooks/feature.md').read_text()
+    assert feature.index('**Synchronize.**') < feature.index('**Chore Sicko.**') < feature.index('**Integration tests.**')
+    assert not (ROOT / 'agents/chore.md').exists()
+    assert '| `chore` |' not in PUBLICATION
+    agent = (FACTORY / 'agents/chore-sicko.md').read_text()
+    assert 'Only delete comments' in agent and 'MUST KILL' in agent
+    assert 'SuppressMessage' in agent and 'EF Core migrations' in agent
+    flow = (FACTORY / 'references/chore-sicko.md').read_text()
+    assert 'retry once' in flow and 'design architect' in flow
