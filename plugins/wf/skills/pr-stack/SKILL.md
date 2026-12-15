@@ -12,7 +12,7 @@ Split one source PR into ordered draft layer PRs. Each layer merges into the bas
 
 - **Input:** source PR URL. Optional: spec ref, toggle hint, `HARNESS_ROOT`, `SOURCE_ROOT`. Resolve the source checkout as the `swarm` skill does (`HARNESS_ROOT/workspace/<REPO>` or the harness repo itself).
 - **Tools:** before entering any worktree, *Load and follow the `github` skill to open, link, and read a stack of PRs using the Stacks tactic* (plus Pull requests for snapshots, diffs, and PR bodies) and *Load and follow the `git` skill to name a branch, push a branch, draft a commit, and create a worktree*; they resolve `GH_TOOL` and `GIT_TOOL`.
-- **Run dir:** `RUN_DIR` = `HARNESS_ROOT/tmp/pr-stack/<repo>-<number>`; keep plans, diffs, and evidence there, outside every worktree.
+- **Run dir:** `RUN_DIR` = `<session>/files/pr-stack/<repo>-<number>` in the host-provided session workspace; no session workspace → `HARNESS_ROOT/tmp/pr-stack/<repo>-<number>`. Keep plans, diffs, and evidence there, outside every worktree.
 - **Source branch:** never rewrite it. Toggle wiring lands as new commits on top, pushed fast-forward only.
 - **Layers:** new branches only, named per the `git` skill Branches tactic (`<head>-NN-<slug>`). A layer is never rewritten after its PR opens; replan before opening PRs instead.
 
