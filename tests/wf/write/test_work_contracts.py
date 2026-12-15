@@ -30,7 +30,8 @@ def test_work_normalization_preserves_sources_and_technical_evidence():
         assert "normalize" in (ROOT / f"playbooks/{route}.md").read_text()
 
 
-def test_design_and_implement_delegate_one_task_to_the_work_author():
-    design = SKILLS / "design"
-    assert "`write` skill" in (design / "playbooks/tasks.md").read_text()
-    assert "`write` skill" in (SKILLS / "implement/references/breakdown.md").read_text()
+def test_design_tasks_delegates_one_task_to_the_work_author():
+    tasks = (SKILLS / "design/playbooks/tasks.md").read_text()
+    publication = tasks.split("### 5. Publish tasks\n", 1)[1].split("\n## ", 1)[0]
+    assert "using route `task`*, once per slice" in publication
+    assert "`write` skill" in publication

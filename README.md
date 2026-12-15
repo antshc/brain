@@ -141,7 +141,7 @@ Plugins bundle related skills (and, for `crew`, agents). Follow a link to read a
 
 ### wf
 
-Agent: [Codey](plugins/wf/agents/codey.agent.md) implements requested coding tasks. `implement` delegates implementation tasks to `wf:codey`, with a `general-purpose` fallback.
+Agent: [Codey](plugins/wf/agents/codey.agent.md) implements requested coding tasks. Codey triggers on implement requests; `swarm` delegates its tasks to `wf:codey`, with a `general-purpose` fallback.
 
 - [diagnosing-bugs](plugins/wf/skills/diagnosing-bugs/SKILL.md): diagnose hard bugs or performance regressions, and fix them when explicitly requested.
 
@@ -152,7 +152,8 @@ Common everyday workflow automation skills. Expected to be useful to all develop
 - [factory-mode Stories playbook](plugins/wf/install/assets/factory-mode/playbooks/stories.md): turn requirements, `/design spec` output, or feature design into an approved ordered story list, with numbered headings, dependencies, Jira metadata, and one `write story` run per row. Requires repo-level `factory-mode` installation.
 - [write](plugins/wf/skills/write/SKILL.md): one writing skill with three route families. Prose routes tighten any text and remove AI tells, and refine guides, steps, findings, GitHub text and messages. Work item routes write stories, implementation tasks and bug reports. Document routes write specifications, HLDs, TOI documents, research reports, bottom lines, root-cause reports and docs pages. Owns the templates and requirements wording.
 - [github](plugins/wf/skills/github/SKILL.md): route Git conventions, branches, commits, owned worktrees, specs, issues, PRs, review discussions, and checks through one skill and CLI. Install WF for Factory Mode's GitHub routes.
-- [implement](plugins/wf/skills/implement/SKILL.md): integrate the task graph sequentially or through parallel worktrees into a draft PR; hand off app verification and code review to factory mode.
+- [swarm](plugins/wf/skills/swarm/SKILL.md): break a spec or plan into tasks through `design tasks` and integrate them sequentially or through parallel worktrees into one draft PR; hand off app verification, review, and stacking to the caller.
+- [pr-stack](plugins/wf/skills/pr-stack/SKILL.md): split one PR into safely mergeable stacked draft PRs linked with `gh stack`, adding default-off feature toggles when needed; the PR becomes the aggregate.
 - [doc-diagram](plugins/wf/skills/doc-diagram/SKILL.md): document architecture, behavior, or code structure as Mermaid diagrams and deltas.
 - [doc-contracts](plugins/wf/skills/doc-contracts/SKILL.md): document contract deltas.
 - [write](plugins/wf/skills/write/SKILL.md): write, edit, or tighten prose.

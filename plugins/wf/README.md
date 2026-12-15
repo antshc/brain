@@ -30,7 +30,7 @@ The [HLD route](skills/design/SKILL.md) renders slice decision bullets from its 
 %% diagram-id: wf-idea-to-implementation-swimlane
 swimlane-beta TB
   accTitle: Idea to implementation responsibility
-  accDescr: Shows discovery choosing a simple or complex path, each producing a spec that implement turns into an implementation.
+  accDescr: Shows discovery choosing a simple or complex path, each producing a spec that swarm turns into an implementation.
 
   subgraph discovery [Discovery]
     idea([Idea])
@@ -55,7 +55,7 @@ swimlane-beta TB
   end
 
   subgraph implementation [Implementation]
-    implementSpec[3 - implement<br/>sequential or parallel]
+    implementSpec[3 - swarm<br/>sequential or parallel]
     done([Implementation])
   end
 
@@ -110,14 +110,14 @@ swimlane-beta TB
 
 ### Story to implementation
 
-Starts from one existing User story: `/sharpen sharpen` hardens it, `/design architect` sketches the code, `/design spec` writes the spec, and `/implement` implements it.
+Starts from one existing User story: `/sharpen sharpen` hardens it, `/design architect` sketches the code, `/design spec` writes the spec, and `/swarm` implements it.
 
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
 %% diagram-id: wf-story-to-implementation-swimlane
 swimlane-beta TB
   accTitle: Story to implementation responsibility
-  accDescr: Shows one User story sharpened, sketched by architect, turned into a spec, and implemented by implement.
+  accDescr: Shows one User story sharpened, sketched by architect, turned into a spec, and implemented by swarm.
 
   subgraph story [Story hardening]
     userStory([User story])
@@ -131,7 +131,7 @@ swimlane-beta TB
   end
 
   subgraph implementation [Implementation]
-    implementSpec[5 - implement]
+    implementSpec[5 - swarm]
     done([Implementation])
   end
 
@@ -142,7 +142,7 @@ swimlane-beta TB
 
 ### Story to direct implementation
 
-Starts from one existing User story with no spec: `/sharpen sharpen` hardens it, `/design architect` sketches the code, and the **implement** reply makes `/design architect` build against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. Replying **accept** instead follows Story to implementation.
+Starts from one existing User story with no spec: `/sharpen sharpen` hardens it, `/design architect` sketches the code, and the **accept** reply makes `/design architect` build against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. Replying **handoff** instead creates the spec and follows Story to implementation.
 
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
@@ -172,9 +172,9 @@ swimlane-beta TB
   end
 
   userStory --> sharpen -->|sharpened story| sketch --> review
-  review -->|implement| scaffold --> fillIn --> friction
+  review -->|accept| scaffold --> fillIn --> friction
   friction -->|no| done
-  review -->|accept| specFlow
+  review -->|handoff| specFlow
   friction -->|yes| scrap --> loopBack
 
   classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
@@ -204,7 +204,7 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 | Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge-this`, agent `codebase`, `research` (route roles `whyy`, `weby`; spawns `codebase`) |
 | Design and backlog | `design` (`architect`, `sketch`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
 | Documentation and drafting | `doc-contracts`, `doc-diagram`, `write`, `sharpen`, `architecture-records`, `suggest` |
-| Implementation and tooling | `diagnosing-bugs`, `github`, `implement`, `principles`, `show-me-your-work`, `subagents` |
+| Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `pr-stack`, `principles`, `show-me-your-work`, `subagents` |
 
 Research Wayfinder confirms the destination, then interviews breadth-first one question at a time directly in session, without Decision topics. Clear one-session efforts can choose standalone research before map/worktree setup. Mapped efforts keep coarse fog in the GitHub root, precise questions/risks in explicitly approved sub-issues, and uncreated proposals in retained drafts/pending state. It maintains `docs/ongoing/<slug>-research.md` on `wayfinder/<slug>`, gathers reports in owned `research/<slug>` worktrees, and retains experiment prototypes in `prototype/<slug>` until exact-payload approval. Evidence routes retain their standalone delivery defaults. Results and the Bottom line update incrementally; no automatic push, PR, base merge or Confluence publication.
 

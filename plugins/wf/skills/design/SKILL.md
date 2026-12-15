@@ -10,7 +10,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 
 | Route | Select for | Playbook |
 |---|---|---|
-| `architect` | Design code shape across modules with one runner, then implement or hand off an accepted sketch. | [Architect](playbooks/architect.md) |
+| `architect` | Design code shape across modules with one runner, then implement in this session or hand off the accepted sketch to Spec. | [Architect](playbooks/architect.md) |
 | `sketch` | Explicit request for a usage-first code sketch only, without implementation. | [Sketch](playbooks/sketch.md) |
 | `grill` | Challenge a plan, interview domain decisions, or resolve a Wayfinder Decision topic. | [Grill](playbooks/grill.md) |
 | `hld` | Create or update an authoritative high-level feature design from specs and resolved decisions. | [HLD](playbooks/hld.md) |
@@ -21,7 +21,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 | `review` | Assess a technical design's gaps, risks, and implementation readiness on explicit request. | [Review](playbooks/review.md) |
 
 1. Honor an explicit route from the user or caller. On replies to pending questions or checkpoints, continue the active route. Otherwise infer from clear intent. Ambiguous requests → ask which outcome the user wants and wait.
-2. Select `tasks`, `wayfinder`, or `review` only on an explicit user request, including clear natural language relayed by a caller. Task publication requires separate approval of the breakdown; Wayfinder automatically runs in-scope factual research and proof; human choices stay interactive. Publication requires an explicit `publish-hld` request; HLD synthesis and Wayfinder completion never select it automatically.
+2. Select `tasks`, `wayfinder`, or `review` only on an explicit user request, including clear natural language relayed by a caller. A calling skill can select `tasks` explicitly with pinned run context for `caller-auto` publication. Swarm owns worker graph analysis and scheduling. Other task publication requires separate approval of the breakdown. Wayfinder automatically runs in-scope factual research and proof; human choices stay interactive. Publication requires an explicit `publish-hld` request; HLD synthesis and Wayfinder completion never select it automatically.
 3. Select `sketch` for an explicit standalone request or as a Wayfinder helper without implementation. General code-shape work selects `architect`. Comparing interface options, deepening a module or placing a seam belongs to the `prototype` skill's `code` route; Wayfinder invokes it for Contract design. Wayfinder retains Experiment, interface prototypes and sketch prototypes in owned result worktrees until explicit user approval; Challenge this verification integrates automatically and updates fog/HLD without approval; Contract Options require user Choice. Runnable prototypes belong to the `prototype` skill; risks, unknowns and adversarial review to Challenge this.
 4. Select `hld` only for an explicit request to create or update a high-level design or feature design, including `/design hld`. Wayfinder may select it for its living HLD and subsequent updates. A spec or design supplied as input alone does not select it.
 5. Read the selected playbook fully before acting and required resources fully before use. For `hld`, the playbook prepares evidence and invokes `write hld`; Write owns template loading, rendering and merge checks. Wayfinder loads Grill for separate destination and breadth-first frontier interviews, one question at a time, then applies its small-effort decision before map setup. Continue standalone Grill to Spec only after a requested handoff and closing sweep. Wayfinder synchronizes confirmed outcomes automatically and retains control.
@@ -50,7 +50,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 
 ## Work item approval
 
-**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, Wayfinder map, child, sub-issue, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Prototype topics (Experiment, Code Sketch Task, Contract design) also show the claim and deciding criteria or sketch/contract scope, planned artifact paths, owned worktree and the Prototype approval gate. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: Wayfinder writes temporary, explicitly unapproved Markdown review drafts before approval and presents clickable file links per Work item approval in its playbook. These drafts grant no tracker creation, offline backlog publication or evidence-dispatch authority.
+**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, Wayfinder map, child, sub-issue, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Prototype topics (Experiment, Code Sketch Task, Contract design) also show the claim and deciding criteria or sketch/contract scope, planned artifact paths, owned worktree and the Prototype approval gate. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: `caller-auto` from a calling skill (`swarm`, `factory-mode feature`, Architect handoff on its behalf) authorizes Spec and Tasks publication for that run without the approval stop; the playbooks name what still applies. A user-typed `auto` never grants it. Exception: Wayfinder writes temporary, explicitly unapproved Markdown review drafts before approval and presents clickable file links per Work item approval in its playbook. These drafts grant no tracker creation, offline backlog publication or evidence-dispatch authority.
 
 ## Principles
 
@@ -59,7 +59,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 ## Architect options and behavior
 
 - Architect spawns exactly one runner subagent to create the design; it takes no runner-count option.
-- `checkpoint` is opt-in, only when explicitly requested; preserve it through caller handoffs. Otherwise Architect implements after review by default. An explicit **design-only handoff** returns the sketch without implementing; an implementation-plan handoff also writes a self-contained plan for `implement`.
+- `checkpoint` is opt-in, only when explicitly requested; preserve it through caller handoffs. Otherwise Architect implements after review by default, in this session. An explicit **design-only handoff** skips implementation and hands the accepted sketch to Spec, passing the caller's `caller-auto` when supplied; Architect returns the verified spec ref.
 - `architect sketch` routes to `sketch` only, for intent compatibility. Prefer the direct `design <route>` spelling.
 
 ## Artifact and repository contract

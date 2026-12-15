@@ -131,8 +131,6 @@ def add_comment(state: dict, repo: str, number: int, body: str) -> str:
 def run(args: list[str], state: dict) -> bool:
     if args[:1] == ["--version"]:
         print("gh version fake")
-    elif args[:2] == ["stack", "--version"]:
-        print("gh stack version 0.3.0")
     elif args[:2] == ["auth", "status"]:
         return False
     elif args[:2] == ["repo", "view"]:
