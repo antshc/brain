@@ -11,12 +11,12 @@ Turn one Spec into self-contained implementation tasks and, when authorized, pub
 - Inputs
 - Constraints
 - Workflow
-  - 1. Resolve inputs
-  - 2. Explore code and records
-  - 3. Select strategy and draft tasks
+  - 1\. Resolve inputs
+  - 2\. Explore code and records
+  - 3\. Select strategy and draft tasks
   - Design sketch
-  - 4. Review the breakdown with the user
-  - 5. Publish tasks
+  - 4\. Review the breakdown with the user
+  - 5\. Publish tasks
 - Caller-auto artifacts
 - Caller-auto publication
 - Completion criteria

@@ -415,8 +415,11 @@ def test_factory_routes_help_and_loads_review_dependencies_from_playbook():
     playbook = (FACTORY / 'playbooks/review.md').read_text()
     for dependency in ('(../references/automated-review.md)', 'route `blast-radius`', 'route `hitl`', '`github` skill'):
         assert dependency in playbook
-    automated = (FACTORY / 'references/automated-review.md').read_text()
-    assert 'route `code`' in automated and '`challenge-this` skill' in automated
+    evidence_entry = next(line for line in router.splitlines() if '[Evidence](references/evidence.md)' in line)
+    assert 'before every `challenge-this` call' in evidence_entry
+    evidence = (FACTORY / 'references/evidence.md').read_text()
+    challenge = evidence.split('## Challenge this\n', 1)[1].split('\n## ', 1)[0]
+    assert '`challenge-this` skill' in challenge
     assert '/factory-mode review https://' in help_text
 
 
@@ -425,10 +428,11 @@ def test_factory_proof_summary_precedes_human_review():
     review = (FACTORY / 'references/automated-review.md').read_text()
     code = review.index('route `code`')
     read_back = review.index('read back published comments')
-    prove = review.index('`challenge-this` skill')
+    proof_call = 'run *Challenge this* in Evidence'
+    prove = review.index(f'{proof_call} once')
     proof_summary = review.index('**Proof report**')
     assert code < read_back < prove < proof_summary
-    assert review.count('`challenge-this` skill') == 1
+    assert review.count(proof_call) == 1
 
     playbook = (FACTORY / 'playbooks/review.md').read_text()
     order = ('triage.md', '(../references/automated-review.md)', 'Decide blast radius after code review', 'route `blast-radius`', 'Prove gap sweep', '**Proof report**', 'route `hitl`', '**Changes brief**')
