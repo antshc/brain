@@ -40,27 +40,6 @@ Split one source PR into ordered draft layer PRs. Each layer merges into the bas
 
 Write `RUN_DIR/stack-handoff.json`: `status` (`stacked`, `single-layer`, `blocked`), `sourcePr`, `baseBranch`, `baseCommit`, `headCommit`, `layers[]` bottom first (`position`, `branch`, `prNumber`, `prUrl`, `tip`, `toggle`, `verify` evidence), `toggles[]`, `linked`, `linkError`, `aggregateCommentUrl`, `blockers[]`. Return its absolute path.
 
-## Flow
-
-```text
-Flow: PR Stack
-
-1. Read PR → diff, commits, task refs, spec, toggle mechanism
-2. Analyze → modules, dependencies, contracts, user-visible behavior
-3. Plan layers → safe-to-merge-alone units, producer before consumer
-   → incomplete behavior exposed: add toggle (default off)
-   → no toggle mechanism: merge layers
-4. Toggle wiring needed → commit on PR head, push fast-forward
-5. For each layer bottom first:
-   → build branch from previous layer (whole files, split hunks)
-   → verify build, tests, toggle off → unsafe: back to 3
-   → push
-6. Verify top tree = PR head tree
-7. Open draft layer PRs → gh stack link
-8. Mark PR as aggregate → report layers, toggles
-9. End
-```
-
 ## Gotchas
 
 - `gh stack link` has no `--repo` flag; the Stacks tactic runs it inside `SOURCE_ROOT`.
