@@ -53,7 +53,9 @@ Each entry carries `id`, `origin` (`agent` or `human/unknown`), `state`, `anchor
 
 Bot-opened threads (GitHub App or `[bot]` login: code-review bots, code scanning) are findings like any other: investigate and answer them. Origin stays `human/unknown`; closure stays manual.
 
-Report and do not reply when the latest new comment needs no agent answer: addressed to another participant (`@mention` debate), praise only, or the author's own note without a request.
+Report and do not reply when the latest new comment needs no agent answer: addressed to another participant (`@mention` debate), praise only, or a human note without a request.
+
+**MUST NOT** re-answer a thread a human already answered. A human reply (PR author included) that answers, decides, defers, accepts, or links a ticket settles the reviewer's comment; report it under `skipped` as answered by that human, even when you hold extra evidence or could restate it better. Reply only when a later comment asks something new. Rationale: a second answer adds noise and can contradict the author's decision.
 
 Done when every actionable thread's target code has been located from its `anchor`, falling back to `diffHunk` and then to the symbol named in the comment when `basis` is `unknown`.
 
@@ -91,7 +93,7 @@ Separate concern validity from remedy selection:
 - Ask only when a missing fact, conflicting requirement, or required authorization blocks a safe choice. Name the blocked decision and give a recommendation when evidence supports one. Without a blocker, carry the selected remedy into implementation.
 - Scope: fix pre-existing problems on lines the PR touches or ports. Untouched code may be deferred with a stated reason; "pre-existing" or "out of scope" alone is no reason. Never defer a `chore`.
 - Reviewer-pasted code is a candidate remedy: verify referenced symbols exist and the logic is not redundant. Apply it verbatim when it checks out; otherwise apply the corrected form and state the deviation and why.
-- Changes to alert or notification text, alert severity, new alerts, API contracts, or any other user-facing attribute require product-owner confirmation. Make no change; reply in the spirit of "Thanks, I'll confirm this with the PO before changing it" and leave the thread open as `unclear`.
+- Changes to alert or notification text, alert severity, new alerts, API contracts, or any other user-facing attribute require product-owner confirmation. Make no change; reply in the spirit of "Thanks, I'll confirm this with the PO before changing it" and leave the thread open as `unclear`. Exempt, fix normally: aligning with a contract the product already ships (the same response shape on a sibling host or service), or changing behavior this unmerged PR introduced.
 - A follow-up rejecting an earlier fix whose explanation is still insufficient: state the reviewer's goal in one sentence, check the remedy achieves that goal rather than only touching the anchored line, and carry the sentence into the reply.
 - Offer an alternative remedy or follow-up after feasibility is shown: *Load and follow the `challenge-this` skill to confirm the remedy is feasible by execution.*
 - Code scanning alerts close by code change or dismissal in code scanning, never by thread reply; without a code fix, report the alert for human dismissal.
@@ -115,15 +117,17 @@ Done when each issue has an evidence-backed outcome or explicit blocker, and any
 
 ## 8. Reply
 
-*Load and follow the `github` skill to draft review threads and pull request comments using Reviews*. Pass kind `reply`, ownership `agent`, stage `draft`, latest concern, and verified outcome; then stage `final` with the validated visible body. Claim a fix only after its commit is pushed; report only actual verification.
+*Load and follow the `github` skill to draft review threads and pull request comments using Reviews*. Pass kind `reply`, ownership `agent`, stage `draft`, latest concern, and verified outcome; then stage `final` with the validated visible body. Claim a fix only after its commit is pushed. Pass the commit SHA as hidden-metadata context.
 
 Each reply opens with that thread's own outcome (fixed, declined, answered, waiting) and states:
 
-- Fix: what changed, the type, method, or file, the commit SHA, the occurrence count from the sweep, and the regression test added or run.
+- Fix: what changed (type, method, or file), the occurrence count from the sweep, and any regression test added.
 - Every sub-point of the comment answered; when the reviewer offered options, the option chosen.
 - Decline or answer: the decisive `path:line` evidence.
 
 Cite the package, pinned version, and pin location when the answer rests on third-party behaviour.
+
+**MUST NOT** put the commit SHA in the visible reply or verification anywhere in the reply (build, test, or check runs, their results, "no test run was needed"). The commit SHA goes only in the hidden block; verification goes only in the report's `verification` field. Rationale: reviewers read the change, not the agent's process.
 
 When this run's commits make an earlier marked reply in another thread inaccurate, post a correction in that thread naming what changed.
 
