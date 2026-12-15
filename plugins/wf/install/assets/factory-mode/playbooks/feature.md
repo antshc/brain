@@ -30,26 +30,4 @@ For each sketch, Architect, or Challenge this question, retain the original word
 - **Unanswerable** → log `unanswerable` and the concrete access, evidence, or authority gap. Proceed on a safe reversible path.
 - **Material risk or revised sketch** → run [Challenge this](../references/evidence.md#challenge-this) with the revised scope and proof artifacts as targets.
 
-## Flow
-
-```text
-Flow: Factory-mode Feature
-
-1. Intake → Initiative ID, base branch, repository
-2. /design architect (design-only handoff)
-   → spec handoff: /design spec caller-auto → spec ref
-3. /swarm spec → one draft PR
-4. Synchronize handoff
-5. /testing integration seams on PR head
-6. /review code on the PR
-7. /review address on the PR
-   → fixed: commit, push, reply, resolve
-   → needs user: reply with action, leave open, record
-8. /pr-stack PR → stacked layer PRs; PR = aggregate
-9. Finalize → freshness, closure, cleanup
-10. Save attention.md → print thread links
-11. /show-me-your-work Report → save locally (no PR comment)
-12. End
-```
-
 **Reply:** decision report path, attention list path and every thread link. Include accepted sketch, spec URL, deviations, selected rationale and execution mode, applied recommendations and rejected alternatives, how questions closed and `unanswerable` reasons. Use tables for design alternatives. Include the PR, the stack PRs bottom first with toggles, and Post-implementation output for phases run.

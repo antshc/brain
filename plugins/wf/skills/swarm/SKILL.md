@@ -126,36 +126,3 @@ Refresh reusable spec, task, and comment files under `RUN_DIR` before each launc
 ### Gotchas
 
 A verified worker commit still requires relevant checks on the cumulative integration result.
-
-## Flow
-
-```text
-Flow: Swarm
-
-1. Preflight spec or plan → pin base, integration branch, run dir
-2. graph read
-   → no tasks: /design tasks caller-auto
-3. Planner analyze → graph, footprints, conflicts, model
-4. Choose mode
-   → A: sequential → Run Sequential
-   → B: parallel → Run Parallel
-5. Open/update one draft PR → handoff
-6. End
-
-
-Subflow A: Sequential
-
-1. For each ready task:
-   → codey in integration worktree → verify → commit
-   → evidence comment → close task
-2. Return
-
-
-Subflow B: Parallel
-
-1. For each ready frontier slot (max-parallel, no file conflicts):
-   → In parallel: codey in task worktree → verify → commit
-2. Join → integrate serially into integration branch → close task
-3. Repeat until frontier empty
-4. Return
-```

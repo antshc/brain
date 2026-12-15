@@ -11,7 +11,6 @@
 - Spec handoff
 - Phase D: Implement against the sketch
 - Phase E: Scrap when the architecture is wrong
-- Flow
 - Outputs
 
 ## Todo list
@@ -112,47 +111,6 @@ When you scrap:
 3. Redesign as if the new constraints had been day-one assumptions, per `Redesign from first principles`.
 4. Subtract before adding, per `Subtract before you add`. The new sketch is smaller than the old one before it grows.
 5. Return to Phase B with the new constraints and a fresh runner, then run Phase C review.
-
-## Flow
-
-```text
-Flow: Design Architect
-
-1. Phase A: Ground → repo docs scan, research
-2. Phase B: Sketch → one runner → sketch, module map, rationale
-3. Phase C: Review → evidence routing, optional challenge-this
-4. Choose path
-   → A: checkpoint requested → Run Checkpoint
-   → B: caller design-only handoff → Run Spec Handoff
-   → C: otherwise → Run Implement
-5. End
-
-
-Subflow A: Checkpoint
-
-1. Present design, offer: corrections / challenge-this / ask / accept / handoff
-2. Choose reply
-   → corrections / challenge-this / ask → apply, repeat Checkpoint
-   → accept → Run Implement
-   → handoff → Run Spec Handoff
-3. Return
-
-
-Subflow B: Spec Handoff
-
-1. /design spec with synthesis/ (caller-auto from caller, else its approval gate)
-2. Return spec ref
-3. Return
-
-
-Subflow C: Implement (Phase D, this session)
-
-1. Scaffold commit
-2. Fill in → build, tests
-3. Deviations → update sketch, rationale, review-log
-4. Tells pattern → Phase E Scrap → re-sketch → Phase B
-5. Return
-```
 
 ## Outputs
 
