@@ -6,7 +6,7 @@ Render one self-contained implementation work item. The caller selects scope, bo
 
 ## Inputs
 
-Task title, included outcome, exclusions, parent Spec when present, verbatim addressed requirements/rules/edge cases, implementation decisions, producer contracts/assumptions, relevant Concepts/ADRs, affected layers/modules, artifact excerpts and criteria-to-check mapping. Accept functional, structural, behavior-preserving and mixed work. Missing scope or unresolved decisions → return the precise gap.
+Task title, included outcome, exclusions, parent Spec when present, verbatim addressed requirements/rules/edge cases, merge-safety decisions when supplied, this task's module-map rows when supplied, implementation decisions, producer contracts/assumptions, relevant Concepts/ADRs, affected layers/modules, artifact excerpts and criteria-to-check mapping. Accept functional, structural, behavior-preserving and mixed work. Missing scope or unresolved decisions → return the precise gap.
 
 ## Required resources
 
@@ -22,6 +22,8 @@ Read the router's Task template and local requirements resources. For `normalize
 ## Update behavior
 
 Read existing content first. Add missing relevant artifact pieces without duplicate excerpts or overwriting user-authored content. Preserve unaffected requirements, decisions and canonical links.
+
+**Alignment rewrite:** when the caller authorizes rewriting a task to match delivered predecessor work, replace outdated decisions, contracts, producer assumptions, merge-safety facts and checks with the supplied actual state; drop stale statements instead of annotating them. Keep addressed requirements verbatim and the task's scope unchanged.
 
 ## Completion criteria
 

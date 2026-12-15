@@ -10,6 +10,7 @@ Tests for `plugins/wf/skills/github/scripts/` (`github.py`, `github_cli`) and th
 | `test_git.py` | separate Git CLI: branch, commit, push, fetch, remote identity (real git, bare remote) | in-process |
 | `test_issues.py` | issue, label, comment, assignment, sub-issue (fake `gh`) | in-process |
 | `test_pulls.py` | PR open, snapshot, diff, fetch, checkout, checks, comments | in-process |
+| `test_stacks.py` | `gh stack` preflight, link in checkout, base-chain read (fake `gh`) | in-process |
 | `test_specs.py` | design spec, issue artifacts | in-process |
 | `test_reviews.py` | inline findings, reply, resolve, discussion gate | in-process |
 | `test_worktrees.py` | separate Git CLI: worktree lifecycle and ownership (real git) | in-process |
