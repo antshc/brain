@@ -10,7 +10,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 
 | Route | Select for | Playbook |
 |---|---|---|
-| `architect` | Design code shape across modules with one runner, then implement or hand off an accepted sketch. | [Architect](playbooks/architect.md) |
+| `architect` | Design code shape across modules with one runner, then implement in this session or hand off the accepted sketch to Spec. | [Architect](playbooks/architect.md) |
 | `sketch` | Explicit request for a usage-first code sketch only, without implementation. | [Sketch](playbooks/sketch.md) |
 | `grill` | Challenge a plan, interview domain decisions, or resolve a Wayfinder Decision topic. | [Grill](playbooks/grill.md) |
 | `hld` | Create or update an authoritative high-level feature design from specs and resolved decisions. | [HLD](playbooks/hld.md) |
@@ -50,7 +50,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 
 ## Work item approval
 
-**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, Wayfinder map, child, sub-issue, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Prototype topics (Experiment, Code Sketch Task, Contract design) also show the claim and deciding criteria or sketch/contract scope, planned artifact paths, owned worktree and the Prototype approval gate. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: Wayfinder writes temporary, explicitly unapproved Markdown review drafts before approval and presents clickable file links per Work item approval in its playbook. These drafts grant no tracker creation, offline backlog publication or evidence-dispatch authority.
+**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, Wayfinder map, child, sub-issue, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Prototype topics (Experiment, Code Sketch Task, Contract design) also show the claim and deciding criteria or sketch/contract scope, planned artifact paths, owned worktree and the Prototype approval gate. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: `caller-auto` from a calling skill (`swarm`, `factory-mode feature`, Architect handoff on its behalf) authorizes Spec and Tasks publication for that run without the approval stop; the playbooks name what still applies. A user-typed `auto` never grants it. Exception: Wayfinder writes temporary, explicitly unapproved Markdown review drafts before approval and presents clickable file links per Work item approval in its playbook. These drafts grant no tracker creation, offline backlog publication or evidence-dispatch authority.
 
 ## Principles
 
@@ -59,7 +59,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 ## Architect options and behavior
 
 - Architect spawns exactly one runner subagent to create the design; it takes no runner-count option.
-- `checkpoint` is opt-in, only when explicitly requested; preserve it through caller handoffs. Otherwise Architect implements after review by default. An explicit **design-only handoff** returns the sketch without implementing; an implementation-plan handoff also writes a self-contained plan for `implement`.
+- `checkpoint` is opt-in, only when explicitly requested; preserve it through caller handoffs. Otherwise Architect implements after review by default, in this session. An explicit **design-only handoff** skips implementation and hands the accepted sketch to Spec, passing the caller's `caller-auto` when supplied; Architect returns the verified spec ref.
 - `architect sketch` routes to `sketch` only, for intent compatibility. Prefer the direct `design <route>` spelling.
 
 ## Artifact and repository contract

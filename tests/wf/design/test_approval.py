@@ -12,7 +12,8 @@ def test_auto_rejected_without_approval_exception():
     assert '[auto]' not in SKILL
     assert 'auto` exception' not in SKILL
     assert 'non-interactive auto mode' not in SKILL
-    assert SKILL.count('`auto`') == 1
+    assert SKILL.count('`auto`') == 2
+    assert 'A user typing `auto` is not `caller-auto`' in SKILL
     github = (ROOT / 'references/github.md').read_text()
     github = github.split('## Task operations', 1)[1].split('## Wayfinder operations', 1)[0]
     assert 'auto`' not in github
@@ -30,17 +31,17 @@ def test_online_offline_and_corrections_require_explicit_approval():
     assert 'Offline or partial' in SKILL
 
 
-def test_publishes_an_ordered_stack_online_and_offline():
-    assert 'one linear **stack**, bottom first' in SKILL
-    assert 'blocked by its predecessor only' in SKILL
-    assert '**Merge safety**' in SKILL and 'toggle, default off' in SKILL
-    assert '`# | Slice | Toggle`' in SKILL and '`# | Task | Toggle`' in SKILL
+def test_publishes_blocker_graph_online_and_offline():
+    assert 'acyclic **blocker graph**' in SKILL
+    assert 'from blocker to dependent' in SKILL
+    assert 'Reject cycles and missing blocker nodes' in SKILL
+    assert '`Slice | Blocked by`' in SKILL
+    assert '`Task | Blocked by`' in SKILL
+    assert 'none` for roots' in SKILL
     assert 'fully qualified issue identities' in SKILL
-    assert 'recompute the order' in SKILL
-    assert 'save approved bodies and the stack order' in SKILL
-    assert 'natively blocked by its predecessor, confirmed by reread' in SKILL
-    for stale in ('blocker graph', 'ready frontier', 'concurrently', '`file` conflict'):
-        assert stale not in SKILL
+    assert 'recompute the blocker graph and ready frontier' in SKILL
+    assert 'symbolic blocker graph' in SKILL
+    assert 'native link confirmed by reread' in SKILL
     github = (ROOT / 'references/github.md').read_text()
-    assert 'the stack order (slice IDs bottom first)' in github
-    assert 'ready frontier' not in github
+    assert 'symbolic blocker graph adjacency (including roots)' in github
+    assert 'initial ready frontier' in github

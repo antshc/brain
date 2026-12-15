@@ -134,7 +134,7 @@ How a pull treats a repository in the developer's working set, set per repositor
 ### Language
 
 **Codey**:
-The implementation agent. Crew agents run one task in their invocation directory and return the five-field report. The WF agent `wf:codey` also handles `implement` tasks in assigned worktrees and returns edits and verification evidence. The caller owns worktree selection and commits.
+The implementation agent. Crew agents run one task in their invocation directory and return the five-field report. The WF agent `wf:codey` also handles `swarm` tasks in assigned worktrees and returns edits and verification evidence. The caller owns worktree selection and commits.
 *Avoid*: droid, implementer, coder
 
 **Chorey**:
@@ -349,4 +349,4 @@ The `<axis>-review-guidance.md` co-located with a review axis skill, holding tha
 # Relationships
 
 - **ralph → crew**: Consumers install `ralph` in the `Harness Repo Path` to use its development workflow. Ralph resolves the `Harness Repo Path` once via the `harness` skill, derives the `Codebase Repo Path` from the target repository, creates the `Worktree Path`, and launches `Codey` from that directory — falling back to a general-purpose agent when Codey is unavailable. Ralph owns the commit and surfaces Codey's gotchas with ticket attribution.
-- **wf implementer**: `implement` delegates to `wf:codey` from a caller-selected workspace. `implement` verifies and commits the edits. It uses `general-purpose` when Codey is unavailable.
+- **wf implementer**: `swarm` delegates to `wf:codey` from a caller-selected workspace. `swarm` verifies and commits the edits. It uses `general-purpose` when Codey is unavailable.

@@ -33,6 +33,13 @@ def issue(number: int, title: str, *, labels=(), state="open", reason=None, repo
     }
 
 
+def ticket(ref: str, *, blockers=(), hitl=False, state="open", reason=None) -> dict:
+    return {
+        "ref": ref, "title": ref, "state": state, "state_reason": reason, "labels": [], "hitl": hitl,
+        "blocked_by": [{"ref": b, "state": "open", "state_reason": None} for b in blockers],
+    }
+
+
 class TestParseRef:
     @pytest.mark.parametrize("text", ["acme/shop#12", "https://github.com/acme/shop/issues/12"])
     def test_parses_ref_and_url(self, text):
@@ -54,6 +61,39 @@ class TestInitiativeId:
             spec_gh.initiative_id_of(title)
 
 
+class TestFrontier:
+    def graph(self, *tickets):
+        return {"tickets": list(tickets)}
+
+    def test_ready_blocked_deferred_and_done(self):
+        graph = self.graph(
+            ticket("a#1"), ticket("a#2", blockers=["a#1"]), ticket("a#3", hitl=True), ticket("a#4", blockers=["a#3"]),
+            ticket("a#5", state="closed", reason="completed"),
+        )
+        result = spec_gh.analyse(graph, set())
+        assert result["ready"] == ["a#1"]
+        assert result["blocked"] == [{"ref": "a#2", "unmet": ["a#1"]}]
+        assert {d["ref"]: d["reason"] for d in result["deferred"]} == {"a#3": "hitl", "a#4": "blocked by a#3"}
+        assert result["done"] == []
+        assert result["needs_resolution"] == [{"ref": "a#5", "state_reason": "completed", "reason": "unverified-closed"}]
+        assert spec_gh.analyse(graph, {"a#5"})["done"] == ["a#5"]
+
+    def test_done_set_unblocks_dependants(self):
+        result = spec_gh.analyse(self.graph(ticket("a#1"), ticket("a#2", blockers=["a#1"])), {"a#1"})
+        assert result["ready"] == ["a#2"]
+
+    def test_cycle_reported(self):
+        result = spec_gh.analyse(self.graph(ticket("a#1", blockers=["a#2"]), ticket("a#2", blockers=["a#1"])), set())
+        assert result["cycles"] and result["ready"] == []
+
+    def test_cancelled_blocker_needs_resolution(self):
+        t = ticket("a#1")
+        t["blocked_by"] = [{"ref": "x/y#9", "state": "closed", "state_reason": "not_planned"}]
+        result = spec_gh.analyse(self.graph(t), set())
+        assert result["needs_resolution"] == [{"ref": "a#1", "blocker": "x/y#9", "state_reason": "not_planned"}]
+        assert result["ready"] == []
+
+
 class TestPreflight:
     def args(self, tmp_path, **extra):
         values = {"spec": "acme/specs#1", "harness_root": str(tmp_path), "source_repository": None, "base_branch": None}
@@ -62,7 +102,7 @@ class TestPreflight:
     def runner(self, tmp_path, labels):
         (tmp_path / "workspace" / "shop" / ".git").mkdir(parents=True)
         return FakeRunner({
-            "gh --version": "gh 2", "gh auth status": "ok", "gh stack --version": "gh stack version 0.3.0",
+            "gh --version": "gh 2", "gh auth status": "ok",
             "api repos/acme/specs/issues/1": json.dumps(issue(1, "PAY-12: Refunds", labels=labels, repo="acme/specs")),
             "gh repo view acme/shop": json.dumps({"nameWithOwner": "acme/shop", "defaultBranchRef": {"name": "main"}}),
             "branches/release%2F1": "{}",
@@ -83,7 +123,7 @@ class TestPreflight:
     def single_repo_runner(self, tmp_path):
         (tmp_path / ".git").mkdir(parents=True)
         return FakeRunner({
-            "gh --version": "gh 2", "gh auth status": "ok", "gh stack --version": "gh stack version 0.3.0",
+            "gh --version": "gh 2", "gh auth status": "ok",
             "api repos/acme/specs/issues/1": json.dumps(
                 issue(1, "PAY-12: Refunds", labels=["repo:target:acme/shop", "repo:base:main"], repo="acme/specs")),
             "gh repo view acme/shop": json.dumps({"nameWithOwner": "acme/shop", "defaultBranchRef": {"name": "main"}}),
@@ -143,7 +183,8 @@ class TestGraphRead:
         assert Path(graph["tickets"][0]["file"]).is_file()
         assert json.loads(Path(graph["tickets"][0]["file"]).read_text())["comments"] == []
         assert json.loads((tmp_path / "run" / "artifacts" / "index.json").read_text()) == []
-        assert "frontier" not in graph and graph["tickets"][0]["blocked_by"][0]["state_reason"] == "completed"
+        assert graph["frontier"]["ready"] == []
+        assert graph["frontier"]["needs_resolution"][0]["reason"] == "unverified-closed"
         assert "conflicts" in graph["problems"][0]
 
 
@@ -457,9 +498,17 @@ class TestChecks:
             spec_gh.pr_checks(Gh(FakeRunner({"pr checks": (1, "", "HTTP 500")})), "acme/shop", 9)
 
 
+def test_graph_frontier_command_reads_saved_graph(tmp_path, capsys):
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps({"tickets": [ticket("a/b#1"), ticket("a/b#2", blockers=["a/b#1"])]}))
+    assert cli.main(["graph", "frontier", "--graph", str(path), "--done", "a/b#1"], gh=Gh(FakeRunner({}))) == 0
+    assert json.loads(capsys.readouterr().out)["ready"] == ["a/b#2"]
+    assert cli.main(["graph", "frontier", "--graph", str(tmp_path / "missing.json")], gh=Gh(FakeRunner({}))) == 2
+
+
 @pytest.mark.parametrize("argv", [
-    ["stack", "next", "--graph", "g.json", "--planner", "p.json", "--done", "a/b#1", "a/b#2"],
-    ["stack", "next", "--graph", "g.json", "--planner", "p.json", "--done", "a/b#1", "--done", "a/b#2"],
+    ["graph", "frontier", "--graph", "g.json", "--done", "a/b#1", "a/b#2"],
+    ["graph", "frontier", "--graph", "g.json", "--done", "a/b#1", "--done", "a/b#2"],
 ])
 def test_multi_value_flags_accept_space_separated_and_repeated(argv):
     assert cli.build_parser().parse_args(argv).done == ["a/b#1", "a/b#2"]
@@ -475,14 +524,15 @@ def test_pr_and_block_flags_accept_space_separated_refs():
 
 
 class TestInstructionsUseRealCommands:
-    ROOT = Path(__file__).resolve().parents[3] / "plugins" / "wf" / "skills" / "implement"
+    SKILLS = Path(__file__).resolve().parents[3] / "plugins" / "wf" / "skills"
+    ROOTS = (SKILLS / "swarm", SKILLS / "pr-stack", SKILLS / "design" / "references")
 
     def commands(self) -> list[tuple[str, ...]]:
         import re
 
         found = []
-        for path in self.ROOT.rglob("*.md"):
-            pattern = r"(?:`GH_TOOL|\{\{ghTool\}\}) (preflight|(?:spec|graph|stack|ticket|issue|pr|run|repo|branch) [a-z-]+)"
+        for path in (p for root in self.ROOTS for p in root.rglob("*.md")):
+            pattern = r"(?:`GH_TOOL|\{\{ghTool\}\}) (preflight|(?:spec|graph|ticket|issue|pr|run|repo|branch|stack) [a-z-]+)"
             for match in re.finditer(pattern, path.read_text()):
                 found.append(tuple(match.group(1).split()))
         return found
@@ -499,7 +549,7 @@ class TestInstructionsUseRealCommands:
                 assert len(command) == 2 and command[1] in nested._group_actions[0].choices, command
 
     def test_no_dangling_references_to_removed_files(self):
-        text = "\n".join(path.read_text() for path in self.ROOT.rglob("*.md"))
+        text = "\n".join(path.read_text() for root in self.ROOTS for path in root.rglob("*.md"))
         for removed in ("github_setup", "github_graph", "github_publication", "github_finalize"):
             assert removed not in text
 

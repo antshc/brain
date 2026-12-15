@@ -30,7 +30,7 @@ def test_work_normalization_preserves_sources_and_technical_evidence():
         assert "normalize" in (ROOT / f"playbooks/{route}.md").read_text()
 
 
-def test_design_and_implement_delegate_one_task_to_the_work_author():
+def test_design_tasks_delegates_one_task_to_the_work_author():
     design = SKILLS / "design"
     assert "`write` skill" in (design / "playbooks/tasks.md").read_text()
-    assert "`write` skill" in (SKILLS / "implement/references/breakdown.md").read_text()
+    assert "`write` skill" in (design / "references/auto-breakdown.md").read_text()
