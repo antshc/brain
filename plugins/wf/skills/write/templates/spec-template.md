@@ -23,6 +23,10 @@ The solution to the problem, from the user's perspective.
 
 One subsection per Requirement set. Each groups a Stakeholder requirement with its own Functional Requirements, Business Rules, and Edge Cases. Repeat the `### {{n}}. {{stakeholderRequirement}}` heading and its `<details>` block for every Requirement set covering the Initiative.
 
+<!-- @: every item opens with its behavior or condition, never a shared lead-in phrase; one obligation each; fewest items covering every obligation -->
+
+Never open an item with a lead-in repeated across items: `The system must`, `The system shall`, `The system should`, `The system will`, `The system can`, `The application`, `The service`, `It must`, `Must`, `Shall`, `Should`, `Ensure that`, `Make sure that`, `Verify that`, `Users can`, `The user can`, `There should be`. Drop the lead-in and start with the behavior verb or the condition.
+
 ### {{n}}. {{stakeholderRequirement}}
 
 <details>
@@ -30,7 +34,7 @@ One subsection per Requirement set. Each groups a Stakeholder requirement with i
 
 **Functional Requirements:**
 
-What the system must do — concrete, testable, externally visible behavior. Avoid implementation detail. Write each as an imperative behavior, without a `The system must` prefix.
+What the system must do — concrete, testable, externally visible behavior. Avoid implementation detail. Write each as an imperative behavior opening with its verb (`Retain`, `Allow`, `Reject`), without a lead-in phrase.
 
 A complete, numbered list of functional requirements. Each functional requirement should be in the format of:
 
@@ -47,7 +51,7 @@ This list of Functional requirements should cover all relevant behavior in this 
 
 <!-- Omit if no business rules exist for this Requirement set. -->
 
-Invariants that must always hold, independent of any single user action. Each rule should be in the format of:
+Invariants that must always hold, independent of any single user action. Open with the condition; state the invariant as a fact, without a lead-in phrase. Each rule should be in the format of:
 
 {{n}}. If {{condition}}, {{invariant}}.
 
@@ -55,7 +59,7 @@ Invariants that must always hold, independent of any single user action. Each ru
 
 <!-- Omit if no edge cases exist for this Requirement set. -->
 
-Boundary conditions and their expected handling. Each edge case should be in the format of:
+Boundary conditions and their expected handling. Open with the boundary condition; state the handling as the outcome, without a lead-in phrase. Each edge case should be in the format of:
 
 {{n}}. {{boundaryCondition}} → {{expectedHandling}}.
 
@@ -76,9 +80,30 @@ A list of implementation decisions that were made. This can include:
 - Technical clarifications from the developer
 - Specific interactions
 
-MUST NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+MUST NOT include specific file paths or code snippets. They may end up being outdated very quickly. Target paths belong only in **Module map**.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
+
+## Module map
+
+<!-- Omit when no accepted module map exists. -->
+
+<details>
+<summary>Module map</summary>
+
+<module-map-rule>
+- One table per group in this order: prefactor, production, tests, configuration, deleted, docs; a bold group label ending in a colon (`**Production:**`) above each table, never a heading. Omit empty groups.
+- Columns: Change (`new`, `modify`, `delete`, `unchanged`), Target path (repository-relative), Sketch (sketch file, `same`, or `—`), Responsibility (one terse sentence).
+- Keep the blank line after `<summary>` and before `</details>` so the tables render.
+</module-map-rule>
+
+**{{group}}:**
+
+| Change | Target path | Sketch | Responsibility |
+|---|---|---|---|
+| {{change}} | `{{targetPath}}` | {{sketchFile}} | {{responsibility}} |
+
+</details>
 
 ## Contracts Delta
 

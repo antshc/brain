@@ -12,7 +12,7 @@ from typing import Any, Callable
 
 REPO_PART = r"(?!\.{1,2}(?:[/#]|$))[A-Za-z0-9_.-]+"
 REPO_PATTERN = rf"{REPO_PART}/{REPO_PART}"
-Runner = Callable[[list[str]], tuple[int, str, str]]
+Runner = Callable[..., tuple[int, str, str]]
 
 
 class UsageError(Exception):
@@ -49,10 +49,10 @@ def parse_ref(text: str, default_repo: str | None = None, *, kind: str = "issues
     raise UsageError(f"cannot parse qualified GitHub reference: {text!r}")
 
 
-def run_cmd(args: list[str]) -> tuple[int, str, str]:
+def run_cmd(args: list[str], cwd: str | None = None) -> tuple[int, str, str]:
     try:
         environment = {**os.environ, "GH_HOST": "github.com"} if args[0] == "gh" else None
-        done = subprocess.run(args, check=False, capture_output=True, text=True, env=environment)
+        done = subprocess.run(args, check=False, capture_output=True, text=True, env=environment, cwd=cwd)
     except FileNotFoundError as exception:
         raise GhError(f"{args[0]} is not installed") from exception
     return done.returncode, done.stdout, done.stderr
@@ -64,6 +64,10 @@ class Gh:
 
     def raw(self, *args: str) -> tuple[int, str, str]:
         return self._runner(["gh", *args])
+
+    def raw_in(self, cwd: str, *args: str) -> tuple[int, str, str]:
+        """Run gh inside a checkout, for extensions that resolve the repository from Git remotes."""
+        return self._runner(["gh", *args], cwd=cwd)
 
     def text(self, *args: str) -> str:
         code, out, err = self.raw(*args)

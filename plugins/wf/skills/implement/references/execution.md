@@ -1,14 +1,14 @@
 # Execution
 
-Orchestrator-only worktree and execution-mode procedures. Every run follows *Paths*, *Integration setup*, *Integration writes*, and *Preserve integration worktree*; follow only the chosen mode's section, *Sequential* or *Parallel*. Workers run in the launch directory the orchestrator sets. Never overwrite, reset, force, or discard existing work.
+Orchestrator-only worktree, stack-layer, and task-loop procedures. Execution is sequential: one task at a time, each becoming one stack layer. Workers run in the launch directory the orchestrator sets. Never overwrite, reset, force, or discard existing work.
 
 ## Paths
 
 - `HARNESS_ROOT` = `preflight`'s `harness_root`: `git rev-parse --show-toplevel` from the agent session's launch folder, not the current CWD. **MUST NOT** re-resolve it from a git worktree or nested repo (e.g. code repo under `workspace/`) after a `cd`.
 - `WORKTREES_ROOT` = `HARNESS_ROOT/.worktrees/<REPO>`, `<REPO>` = source repository name from `OWNER/REPO`, in both harness layouts. Never derive a root from the current worktree or `SOURCE_ROOT`.
-- `INTEGRATION_BRANCH` = the new branch validated by preflight, or the exact branch from a verified resume checkpoint.
+- `INTEGRATION_BRANCH` = the new branch validated by preflight, or the exact branch from a verified resume checkpoint. It always equals the top layer once synced.
 - `WORKTREE_PATH`: new run → integration branch slug as the single-segment leaf under `WORKTREES_ROOT`; resume → the recorded path.
-- Parallel only: assign unused stable worker ordinals, one per qualified task. *Load and follow the `git` skill to name the worker branch suffix using the Branches tactic*; use the resulting slug as the worktree leaf. Record the exact branch and path by task key in the publication checkpoint before creating the worktree; reuse that mapping for retries and resume. Recover a legacy mapping from its verified worktree record before reuse.
+- `LAYER_BRANCH(key)` = `<INTEGRATION_BRANCH>-<NN>-<slug>`: `NN` = two-digit stack position from 01; *Load and follow the `git` skill to name the layer branch suffix using the Branches tactic* for `<slug>` from the task title. Record it by task key in the publication checkpoint before creating the ref; reuse it on retry and resume. Chore layer slug = `chore`.
 - Every resolved path stays under `WORKTREES_ROOT`; reuse existing paths or branches only after explicit resume verifies their recorded ownership.
 
 ## Integration setup
@@ -19,48 +19,26 @@ Orchestrator-only worktree and execution-mode procedures. Every run follows *Pat
 
 ## Integration writes
 
-- `WORKTREE_PATH` is the sole location for integrated task commits, publishing, and chore.
+- `WORKTREE_PATH` stays on `INTEGRATION_BRANCH`. It is the sole location for implementer task commits, layer syncs, and chore.
 - One writer at a time: start a writer only after the previous result is verified. No merger subagents.
-- Sequential: each verified task commit lands directly on `INTEGRATION_BRANCH`.
-- Parallel: implementers write only in their task worktrees, never here; the orchestrator applies verified task commits here one at a time and commits after the integration check.
+- Implementer commits land directly on `INTEGRATION_BRANCH`. Review fixes land on the layer branch through `address`'s own worktree and return here by *Stack layers* sync.
 - Failed or incomplete changes: preserve them and stop advancement.
 
-## Sequential
+## Task loop
 
-Use one integration worktree and branch. Use foreground dispatch. For each task selected by the graph loop, confirm `WORKTREE_PATH` is clean and on `INTEGRATION_BRANCH`; record its `HEAD` as `@prevHead`.
+For each task selected by the stack loop:
 
-After *Launch implementer* verifies a task commit already on the integration branch, check the cumulative result there. Return the verified result to the graph loop for publication or recording no-change evidence. Preserve unsafe integration state as specified in the launch contract.
+1. Confirm `WORKTREE_PATH` is clean, on `INTEGRATION_BRANCH`, and `HEAD` equals the previous layer tip (or `BASE_COMMIT` for the first). Record it as `@prevHead` and as the task's `layerBase`.
+2. Follow *Launch implementer*. After its verification, run the cheapest affected build/test on the cumulative result plus the task's default-off toggle check from its Merge safety section. Failure → rework per the launch contract.
+3. Return the verified commit to the stack loop for *Task publication*; verified no-change → record evidence per *Completion evidence* and create no layer.
 
-## Parallel
+## Stack layers
 
-Experimental. Use background dispatch with one task worktree per worker and one integration writer.
-
-### Select tasks
-
-Within free slots, exclude tasks with a `file` conflict against a reserved task. From the remaining ready tasks, choose the largest set with no pairwise file conflict. Tie-break by critical path, then most direct dependants unblocked, then longest wait. A ready task skipped in two selection rounds goes first next round if eligible. Report each skipped ready task with its file conflict (task and path) or capacity reason.
-
-Reserve each selected task's slot and write footprint. Create its worktree per *Task worktrees* and record `@prevHead(key)` before launch. Return control to the graph loop for dispatch and settlement.
-
-### Integrate a result
-
-1. After *Launch implementer* verifies the local commit against the recorded task base, apply it in the clean integration worktree with `git cherry-pick --no-commit <ticket SHA>`. When several results are waiting, prioritize the critical path. A conflict → undo the application and follow *Integration rework*.
-2. Compare tentative paths and contracts with unfinished tasks' footprints and prerequisites. A material mismatch or unusable verification → undo, save the path evidence, and return to the graph loop for *Targeted replanning*.
-3. Run the cheapest affected build/test. On success, use `git commit -C <ticket SHA>` and verify one new commit and a clean worktree. On failure, undo and follow *Integration rework*.
-4. Return the commit to the graph loop for publication. Verified no-change results bypass these integration steps. After publication or verified no-change, follow *Task worktrees* for cleanup.
-
-### Integration rework
-
-- **Undo.** The orchestrator records the clean integration HEAD before applying. Undo a tentative application with `git restore --source=<recorded integration HEAD> --staged --worktree` for only the paths it staged or conflicted; verify the original HEAD and a clean worktree. Other edits, or paths that cannot be attributed safely → preserve the worktree and report a blocker.
-- **Rebase.** The orchestrator rebases the unpublished task commit onto the current integration HEAD when needed and records the new task base. On rebase conflict, launch the worker in edit-only mode to resolve the conflict files and rerun checks; after validating the edits and evidence, the orchestrator stages the resolution and continues the rebase. Verify the resulting task commit in Git.
-- **Code fix.** After a failed integration check, the orchestrator explicitly authorizes the worker to amend that exact unpublished commit. The worker edits, verifies, and amends in the task workspace, then returns the replacement SHA; validate it per *Launch implementer* before retrying integration.
-- Keep the two-round rework cap and preserve blocked work. Never rewrite the integration branch or published commits.
-
-### Task worktrees
-
-1. **Create:** *Load and follow the `git` skill to apply the Worktrees tactic to create* `TICKET_WORKTREE(key)` on `TICKET_BRANCH(key)` from the pinned integration HEAD. Save its ownership record at `RUN_DIR/worktrees/<key>.json` and record `@prevHead(key)` before launch.
-2. **Remove after integration:** wait for the worker to exit and verify the task result is integrated or a verified no-change result. *Load and follow the `git` skill to apply the Worktrees tactic to remove* it using the task record and last verified task HEAD. After verified removal, confirm the local task branch still points to that HEAD, then delete only that branch with `git -C SOURCE_ROOT branch -D TICKET_BRANCH(key)` (a cherry-picked commit may not be an ancestor). Preserve and report changed refs or blocked removal.
-3. Dirty, unmerged, or blocked task worktrees: preserve and report path/branch.
+1. **Create.** `git -C WORKTREE_PATH branch LAYER_BRANCH(key) <verified task SHA>`; verify the ref. Never check the layer out in `WORKTREE_PATH`; `address` creates its own worktree on it.
+2. **Push.** `GIT_TOOL branch push --checkout WORKTREE_PATH --repo SOURCE_REPOSITORY --remote REMOTE --name LAYER_BRANCH(key) --expected SHA --previous ABSENT --set-upstream`. Existing remote ref at the same SHA → record without pushing; any other SHA → preserve and block.
+3. **Sync after address.** Fetch `REMOTE LAYER_BRANCH(key)`. Require `INTEGRATION_BRANCH` `HEAD` to be an ancestor of the fetched layer tip, then `git -C WORKTREE_PATH merge --ff-only REMOTE/LAYER_BRANCH(key)`. Verify `HEAD` equals the layer tip and the worktree is clean; record `layerTip`. Non-fast-forward or dirty → preserve and block the run.
+4. A layer below the current one is never rewritten during the run.
 
 ## Preserve integration worktree
 
-Keep `INTEGRATION_BRANCH`, the PR, `WORKTREES_ROOT`, `WORKTREE_PATH`, `RUN_DIR`, and `EVIDENCE_ROOT` after implementation; return their absolute pointers and clean/pushed status in the *Implementation handoff*. The caller owns later synchronization, app verification, code review, integration worktree removal, and spec closure. Dirty, unpushed, blocked, or incomplete work stays preserved with its exact path/branch and reason.
+Keep `INTEGRATION_BRANCH`, every `LAYER_BRANCH`, the stack and aggregate PRs, `WORKTREES_ROOT`, `WORKTREE_PATH`, `RUN_DIR`, and `EVIDENCE_ROOT` after implementation; return their absolute pointers and clean/pushed status in the *Implementation handoff*. The caller owns later synchronization, app verification, merge, integration worktree removal, and spec closure. Dirty, unpushed, blocked, or incomplete work stays preserved with its exact path/branch and reason.

@@ -7,7 +7,7 @@ from pathlib import PurePosixPath
 from typing import Any, Callable
 from urllib.parse import quote
 
-from . import implement_spec, issues, pulls, reviews, specs
+from . import implement_spec, issues, pulls, reviews, specs, stacks
 
 from .gh import Gh, GhError, UsageError, repository
 from .pr_git import sha
@@ -18,7 +18,7 @@ def build_parser() -> argparse.ArgumentParser:
     groups = parser.add_subparsers(dest="group", required=True)
     nested = {
         group: groups.add_parser(group).add_subparsers(dest="action", required=True)
-        for group in ("repo", "spec", "graph", "ticket", "issue", "label", "artifact", "pr", "review", "checks", "run")
+        for group in ("repo", "spec", "graph", "ticket", "issue", "label", "artifact", "pr", "review", "checks", "run", "stack")
     }
 
     def command(group: str | None, name: str, handler: Callable[..., dict[str, Any]]) -> argparse.ArgumentParser:
@@ -33,8 +33,6 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--source-repository")
         p.add_argument("--base-branch")
         p.add_argument("--initiative-id")
-        p.add_argument("--mode", choices=("sequential", "parallel"), default="sequential")
-        p.add_argument("--max-parallel", type=int)
         p.add_argument("--pin-base", action="store_true")
         p.add_argument("--integration-branch")
 
@@ -53,9 +51,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--spec", required=True)
     p.add_argument("--out", required=True)
 
-    p = command("graph", "frontier", implement_spec.cmd_graph_frontier)
+    p = command("stack", "next", implement_spec.cmd_stack_next)
     p.add_argument("--graph", required=True)
-    p.add_argument("--planner")
+    p.add_argument("--planner", required=True)
     p.add_argument("--out")
     p.add_argument("--done", action="extend", nargs="+", default=[])
 
@@ -98,6 +96,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--initiative-id")
     p.add_argument("--expect-refs", action="extend", nargs="+", default=[])
     register_commands(command, nested)
+    stacks.register(command)
     return parser
 
 

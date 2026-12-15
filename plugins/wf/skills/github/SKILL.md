@@ -16,6 +16,7 @@ Select one operation below. Load its tactic only, then follow any reference it s
 | Publish a spec or issue, read a graph, or handle issue artifacts | [Specs and issues](tactics/specs-and-issues.md) |
 | Draft or read PR metadata, publish, get a diff, or post a conversation comment | [Pull requests](tactics/pull-requests.md) |
 | Draft or finalize a review comment, inspect discussion, post, reply, or resolve | [Reviews](tactics/reviews.md) |
+| Open, link, or read a stack of PRs | [Stacks](tactics/stacks.md) |
 | Verify checks at a pinned head | [Checks](tactics/checks.md) |
 
 `github` owns mechanics only. *Load and follow the `review` skill to review code changes, PR comments, and downstream blast radius risks*; long-running review and CI monitoring is the caller's loop.

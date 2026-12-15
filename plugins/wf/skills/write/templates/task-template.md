@@ -3,7 +3,7 @@
 
 # Implementation task template
 
-Render every section with its local rule. Omit Parent Spec only for a standalone task without a parent. Requirements addressed lists supplied source items verbatim; omit absent or unaddressed kinds. Omit Related Spec Artifacts and Contracts Delta only when their conditions do not apply.
+Render every section with its local rule. Omit Parent Spec only for a standalone task without a parent. Requirements addressed lists supplied source items verbatim; omit absent or unaddressed kinds. Omit Related Spec Artifacts, Module map, Contracts Delta and Merge safety only when their conditions do not apply.
 
 <issue-template>
 ## Parent Spec
@@ -61,10 +61,31 @@ Render every section with its local rule. Omit Parent Spec only for a standalone
 - Omit this section when the spec has no artifacts relevant to this slice.
 - For every relevant piece: bounded excerpt or precise binary location/description, canonical source/anchor and revision when available, and relationship to a requirement or criterion.
 - Repeat shared pieces in every related task; exclude unrelated pieces. Preserve readable links/embeds; never invent an image excerpt.
-- Design sketch artifacts: quote the exact sketch excerpt in a fenced block, prefixed with its sketch path, artifact name, and URL, plus the matching `module-map.md` rows (target repo paths); the implementer uses them as the map for where logic goes and how code is structured.
+- Design sketch artifacts: quote the exact sketch excerpt in a fenced block, prefixed with its sketch path, artifact name, and URL; the implementer uses it with **Module map** as the map for where logic goes and how code is structured.
 </related-spec-artifacts-rule>
 
 - {{artifactPiece}} ([{{sourceAnchor}}]({{canonicalSource}}), {{revision}}): {{requirementOrCriterionRelationship}}
+
+## Module map
+
+<!-- Omit when the parent spec or design has no module map. Include only this task's rows. -->
+
+<details>
+<summary>Module map</summary>
+
+<module-map-rule>
+- One table per group in this order: prefactor, production, tests, configuration, deleted, docs; a bold group label ending in a colon (`**Production:**`) above each table, never a heading. Omit empty groups.
+- Columns: Change (`new`, `modify`, `delete`, `unchanged`), Target path (repository-relative), Sketch (sketch file, `same`, or `—`), Responsibility (one terse sentence).
+- Keep the blank line after `<summary>` and before `</details>` so the tables render.
+</module-map-rule>
+
+**{{group}}:**
+
+| Change | Target path | Sketch | Responsibility |
+|---|---|---|---|
+| {{change}} | `{{targetPath}}` | {{sketchFile}} | {{responsibility}} |
+
+</details>
 
 ## Implementation Decisions
 
@@ -76,6 +97,20 @@ Render every section with its local rule. Omit Parent Spec only for a standalone
 
 - {{implementationDecision1}}
 - {{implementationDecision2}}
+
+## Merge safety
+<!-- @: omit unless the caller supplies merge-safety decisions for stacked delivery -->
+
+<merge-safety-rule>
+- This task merges to the base branch on its own, before later tasks. State why the base stays shippable after merge: build and existing tests pass, and production behavior is unchanged or complete.
+- Toggle: the repository's existing mechanism (tweak, configuration key, feature flag) and exact name, default value, and what it hides. `none` when nothing user-visible is incomplete.
+- Name the task that enables or removes the toggle, or `this task`.
+- Add an acceptance criterion and Verify check proving default-off behavior equals pre-change behavior.
+</merge-safety-rule>
+
+- **Safe to merge alone because:** {{reason}}
+- **Toggle:** {{mechanism}} `{{name}}` default `{{default}}` hides {{hiddenBehavior|or none}}
+- **Enabled by:** {{taskRefOrThisTask}}
 
 ## Relevant Concepts
 

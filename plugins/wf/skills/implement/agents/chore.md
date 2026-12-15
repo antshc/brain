@@ -9,7 +9,7 @@ Orchestrator only: read this section to launch and validate; never send it. The 
 | Placeholder | Value |
 |---|---|
 | `{{featureBranch}}` | `INTEGRATION_BRANCH` |
-| `{{pullRequestUrl}}` | PR URL |
+| `{{pullRequestUrl}}` | aggregate PR URL |
 | `{{worktreePath}}` | `WORKTREE_PATH` |
 | `{{diffDir}}` | `@diffDir` |
 | `{{baseCommit}}` | `BASE_COMMIT` |
@@ -19,7 +19,7 @@ Orchestrator only: read this section to launch and validate; never send it. The 
 **Fetch PR diff:** run fresh before each launch; the diff changes after every push. *Load and follow the `github` skill to snapshot and split the PR diff using the Pull requests tactic for chore acquisition*. Read `GH_TOOL pr snapshot REF` immediately before acquisition; bind HEAD and BASE to the returned SHAs, then run `GH_TOOL pr diff-split --pr PR_URL --expected HEAD --base BASE`. It writes to a fresh temp directory outside `HARNESS_ROOT`, `SOURCE_ROOT`, and `WORKTREE_PATH` (the worktree must stay clean for subagent commits) and prints JSON `{"diff_dir", "manifest", "files"}`. Set `@diffDir` to `diff_dir`; `@diffDir/_manifest.tsv` (`REAL_PATH<TAB>SANITIZED_FILENAME`) is the only source of real repo-relative paths, never a diff filename. Non-zero exit (provider diff failure, empty diff) → never launch the chore; take the failure branch below.
 
 **Verify:** `result.commit` equals `HEAD`, exactly one commit since `@prevHead`, subject match, clean worktree, checks reported. Verified no-change reports null and leaves `HEAD` at `@prevHead`. Record the actual model/effort or unavailable-model failure.
-→ Verified: checkpoint the chore result and SHA before pushing (or reconcile an already verified chore on resume); push, confirm the pushed head, remove `@diffDir`, and report out-of-scope findings without acting.
+→ Verified commit: checkpoint the chore result and SHA before pushing (or reconcile an already verified chore on resume); follow *Chore layer*, remove `@diffDir`, and report out-of-scope findings without acting. Verified no-change: remove `@diffDir`; no layer.
 → Missing, failed, or invalid: record the chore blocker, preserve the worktree, remove `@diffDir`, and continue to a blocked handoff without pushing.
 
 # Reference loading

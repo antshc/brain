@@ -98,6 +98,7 @@ class FakeGitHub:
         self.sub_issues: dict[int, list[int]] = {}
         self.blocked_by: dict[int, list[int]] = {}
         self.calls: list[list[str]] = []
+        self.cwds: list[tuple[list[str], str]] = []
         self.remote_url: str | None = None
         self.graphql_handler: Callable[[str, dict], dict] | None = None
         self._stubs: list[tuple[tuple[str, ...], Any]] = []
@@ -105,8 +106,10 @@ class FakeGitHub:
         self._next = 100
         self._number = 0
 
-    def __call__(self, argv: list[str]) -> tuple[int, str, str]:
+    def __call__(self, argv: list[str], cwd: str | None = None) -> tuple[int, str, str]:
         self.calls.append(list(argv))
+        if cwd is not None:
+            self.cwds.append((list(argv), cwd))
         for seq, response in reversed(self._stubs):
             if any(argv[i:i + len(seq)] == list(seq) for i in range(len(argv))):
                 return response(argv) if callable(response) else response
