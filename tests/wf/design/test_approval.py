@@ -39,9 +39,21 @@ def test_publishes_blocker_graph_online_and_offline():
     assert '`Task | Blocked by`' in SKILL
     assert 'none` for roots' in SKILL
     assert 'fully qualified issue identities' in SKILL
-    assert 'recompute the blocker graph and ready frontier' in SKILL
+    assert 'recompute the blocker graph' in SKILL
+    assert 'ready frontier' not in SKILL
     assert 'symbolic blocker graph' in SKILL
     assert 'native link confirmed by reread' in SKILL
     github = (ROOT / 'references/github.md').read_text()
     assert 'symbolic blocker graph adjacency (including roots)' in github
-    assert 'initial ready frontier' in github
+    offline = github.split('## Offline task publishing', 1)[1].split('## ', 1)[0]
+    assert 'symbolic blocker graph adjacency' in offline
+    assert 'ready frontier' not in offline
+
+
+def test_caller_auto_github_failures_never_publish_offline():
+    failures = SKILL.split('**Failures:**', 1)[1]
+    assert '**Caller-auto failure:**' in failures
+    caller_auto = failures.split('**Caller-auto failure:**', 1)[1].split('**Default-mode failure:**', 1)[0]
+    assert 'Never publish offline' in caller_auto
+    assert '**Default-mode failure:**' in failures
+    assert 'Offline task publishing' in failures.split('**Default-mode failure:**', 1)[1]

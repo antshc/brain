@@ -8,6 +8,23 @@ description: >-
 
 Deliver verified task commits on one integration branch, a draft PR, and an implementation handoff. The caller owns app verification, code review and address, stacking, final cleanup, and spec closure. Swarm runs no chore, review, or address.
 
+## Contents
+
+- Inputs and constraints
+- Prepare the run
+- Execute the task graph
+- Finalize and hand off
+- Helpers and gotchas
+  - Load and follow skills
+  - GitHub operations
+  - Completion evidence
+  - Graph report
+  - Targeted replanning
+  - Worker authority
+  - Pointer handoff
+  - Output
+  - Gotchas
+
 ## Inputs and constraints
 
 - **Input:** GitHub spec issue URL, plan file, or inline plan. Native sub-issues are tasks; native blockers are graph edges. Use source-root `GLOSSARY.md` vocabulary when present.
@@ -21,11 +38,11 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 
 1. Follow *GitHub operations*, then validate the input, mode, worker cap, and runtime delegation (including background execution in parallel) before writes. Ask for clarification on unsupported or ambiguous input.
 2. For a plan or inline description, follow *Prepare Plan* in [breakdown.md](./references/breakdown.md) and retain the read-back spec, pinned base, and branch. Run `GH_TOOL spec preflight --spec URL --mode MODE` with any supplied cap. On a new unpinned run, *Load and follow the `git` skill to name the integration branch using the Branches tactic* from the spec's intent and summary. Check ref availability, rerun with `--pin-base --integration-branch H`, and match routing, spec title, and checkout. On explicit resume, follow *Resume publication* in [publication.md](./references/publication.md) before new writes or launches.
-3. Use the preflight roots, routing, initiative, and run directory. Run `GH_TOOL graph read --spec REF --out RUN_DIR`. Zero tasks → follow *Breakdown Initiative* in [breakdown.md](./references/breakdown.md) (`design` `tasks` route, `caller-auto`). Then follow *Analyze the graph* in the same reference.
+3. Use the preflight roots, routing, initiative, and run directory. Run `GH_TOOL graph read --spec REF --out RUN_DIR`. Zero tasks → follow *Breakdown Initiative* in [breakdown.md](./references/breakdown.md) (`design` `tasks` route, `caller-auto`). Then follow *Analyze the graph* in the same reference; Swarm owns execution planning.
 
 ## Execute the task graph
 
-1. **Refresh and validate.** After planning, before each task selection, and after each verified publication or no-change result, rerun `GH_TOOL graph read --spec REF --out RUN_DIR` and recompute from the persisted planner envelope:
+1. **Refresh and validate.** After breakdown, before each task selection, and after each verified publication or no-change result, rerun `GH_TOOL graph read --spec REF --out RUN_DIR` and recompute from the persisted analysis envelope:
 
    `GH_TOOL graph frontier --graph RUN_DIR/graph.json --planner RUN_DIR/planner.json --out RUN_DIR/effective-graph.json --done REF…`
 
@@ -33,7 +50,7 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 
    Revalidate completion evidence when source or tracker evidence changes. Tracker closure alone provides no proof. Open `hitl` tasks receive no delegation, implementation, comments, or closure. Their unsatisfied dependants are deferred transitively. Closed HITL blockers require proof at `BASE_COMMIT`. Unverified closed tasks and unresolved external blockers stay unresolved.
 
-   Keep each task's status and exact blocker or evidence in the run-local map. Continue independent eligible work. Show the *Graph report* after planning and before the first parallel launch. If input evidence invalidates dependency, contract, footprint, verification, scope, or implementer capability assumptions, pause affected work and follow *Targeted replanning*.
+   Keep each task's status and exact blocker or evidence in the run-local map. Continue independent eligible work. Show the *Graph report* after analysis and before the first parallel launch. If input evidence invalidates dependency, contract, footprint, verification, scope, or implementer capability assumptions, pause affected work and follow *Targeted replanning*.
 
 2. **Select from the ready frontier.** Consider only in-scope ready tasks outside the in-flight and stopped sets. Re-read labels and confirm concrete acceptance outcomes, required producer contracts, feasible verification, and worker availability. Apply these gates before rework too. Material gaps block the task and its dependent chain; record the exact gap. Leave routine implementation choices and infrastructure-only gaps to the worker. Explore scope and test seams as needed; save shared notes under `NOTES_DIR` and pass pointers. An analysis conflict without a kind is `file` only with path evidence; otherwise it is `soft`.
 
@@ -67,7 +84,7 @@ Before the first GitHub call, *Load and follow the `github` skill to run spec, i
 | Validate an existing spec or resolved plan; add `--pin-base --integration-branch H` once on a new run to fetch the exact `BASE_COMMIT` | `GH_TOOL spec preflight --spec REF --mode MODE` or `GH_TOOL spec preflight --source-repository R --base-branch B --initiative-id I --mode MODE` |
 | Read spec, tasks, comments, blockers, artifacts | `GH_TOOL graph read --spec REF --out RUN_DIR` |
 
-The frontier command lives in *Execute the task graph*. `REF…` = one or more space-separated values after one flag (`--done A B`); repeating the flag also works. `planner.json` is the persisted Design Tasks analysis envelope, not a worker or dispatch plan.
+The frontier command lives in *Execute the task graph*. `REF…` = one or more space-separated values after one flag (`--done A B`); repeating the flag also works. `planner.json` is the persisted Swarm analysis envelope, not a worker or dispatch plan.
 
 - **Routing:** tracker repository = the spec's. Source repository = exactly one `repo:target:` label; base = exactly one `repo:base:` label; `INITIATIVE_ID` = spec title prefix before the first `:`. Missing or conflicting routing → resolve explicitly before writes (`--source-repository`/`--base-branch` only for a user-confirmed older unlabeled spec).
 - **Reads:** empty or 404 reads are failures, never an empty graph. Use text relationships only when native sub-issues/blockers are confirmed unavailable; report that mode.

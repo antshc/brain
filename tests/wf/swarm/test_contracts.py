@@ -13,7 +13,7 @@ CODEY = REPO / 'plugins/wf/agents/codey.agent.md'
 
 BREAKDOWN = (ROOT / 'references/breakdown.md').read_text()
 TASKS = (REPO / 'plugins/wf/skills/design/playbooks/tasks.md').read_text()
-ANALYSIS = TASKS.split('## Analyze existing task graph\n', 1)[1].split('\n## ', 1)[0]
+ANALYSIS = BREAKDOWN.split('## Analyze existing task graph\n', 1)[1].split('\n## ', 1)[0]
 PREPARE = MAIN.split('## Prepare the run\n')[1].split('## Execute the task graph\n')[0]
 GRAPH = MAIN.split('## Execute the task graph\n')[1].split('## Finalize and hand off\n')[0]
 FINALIZE = MAIN.split('## Finalize and hand off\n')[1].split('## Helpers and gotchas\n')[0]
@@ -44,6 +44,7 @@ def test_input_detection_modes_and_read_only_existing_graph_analysis():
     assert 'Zero tasks → follow *Breakdown Initiative*' in PREPARE
     assert '(`design` `tasks` route, `caller-auto`)' in PREPARE
     assert PREPARE.index('*Breakdown Initiative*') < PREPARE.index('*Analyze the graph*')
+    assert 'read-only `analyze` mode' not in PREPARE
     assert "Follow only the chosen mode's section" in GRAPH
     assert '(./references/execution.md)' in GRAPH and '(./references/execution.md)' not in PREPARE
     for mode in ('*Sequential*', '*Parallel*'):
@@ -205,7 +206,7 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     for text in ('artifact index', 'Use the sketch as the map', 'read the relevant source artifact', 'never ask'):
         assert text in implementer
     assert 'deviations' not in implementer
-    assert 'artifact index' in ANALYSIS
+    assert '`RUN_DIR/artifacts/index.json`' in ANALYSIS
     assert 'RUN_DIR/artifacts/index.json' in IMPLEMENTER
     assert 'deviations' not in MAIN + PUBLICATION
 
@@ -247,16 +248,22 @@ def test_implementation_stops_at_handoff_and_factory_owns_completion():
 
 
 def test_existing_graph_analysis_runs_inline_without_publication_authority():
-    call = BREAKDOWN.split('## Analyze the graph\n', 1)[1]
-    assert 'using route `tasks` in read-only `analyze` mode' in call
-    assert 'Do not launch a separate worker or authorize tracker writes' in call
+    call = BREAKDOWN.split('## Analyze the graph\n', 1)[1].split('\n## ', 1)[0]
+    assert 'Analyze the graph in the Swarm orchestrator' in call
+    assert 'Do not launch a separate worker' in call
     assert 'RUN_DIR/planner.json' in call
-    assert 'Follow only *Analyze existing task graph* in the caller' in TASKS
+    assert '## Analyze existing task graph' not in TASKS
+    assert '**Analyze:**' not in TASKS
     assert 'no tracker writes, task creation/rewrites, repository edits' in ANALYSIS
     assert 'empty task input → `failed`' in ANALYSIS
     assert 'Keep every native blocker and prior valid inferred blocker' in ANALYSIS
     assert 'Remove an inferred edge only with specific invalidating evidence' in ANALYSIS
     assert not any(command in ANALYSIS for command in ('ticket create', 'issue block', 'issue edit-body'))
+    assert 'initial dependency-ready frontier' in ANALYSIS
+    assert 'longest non-deferred blocker chain' in ANALYSIS
+    assert 'Tracker closure alone proves nothing' in ANALYSIS
+    assert 'ready frontier' not in TASKS
+    assert 'file` conflict' not in TASKS
     assert not (FACTORY / 'agents/verifier.md').exists()
 
 

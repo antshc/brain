@@ -10,6 +10,10 @@ Orchestrator-only worktree and execution procedures. Follow *Paths*, *Integratio
 - Launch implementer
 - Sequential
 - Parallel
+  - Select tasks
+  - Integrate a result
+  - Integration rework
+  - Task worktrees
 - Preserve integration worktree
 
 ## Paths
