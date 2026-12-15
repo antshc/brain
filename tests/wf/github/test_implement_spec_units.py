@@ -122,6 +122,38 @@ def test_save_artifacts_names_files_by_number_and_type_and_replaces_old_output(t
     assert json.loads((directory / "index.json").read_text())[0]["name"] == "Design Plan (v2)!"
 
 
+def test_find_cycles_reports_each_loop_and_ignores_unknown_blockers():
+    assert spec.find_cycles({"a": ["b"], "b": ["a"], "c": ["missing"]}) == [["a", "b", "a"]]
+    assert spec.find_cycles({"a": ["a"]}) == [["a", "a"]]
+    assert spec.find_cycles({"a": ["b"], "b": []}) == []
+
+
+def graph(*tickets):
+    return {"spec": {"ref": f"{REPO}#1"}, "tickets": list(tickets)}
+
+
+def ticket(number, state="open", reason=None, blockers=(), hitl=False):
+    return {"ref": f"{REPO}#{number}", "state": state, "state_reason": reason, "hitl": hitl,
+            "blocked_by": [{"ref": f"{REPO}#{b}", "state": "open", "state_reason": None} for b in blockers]}
+
+
+def test_analyse_splits_ready_blocked_deferred_and_cycles():
+    result = spec.analyse(graph(ticket(2), ticket(3, blockers=[2]), ticket(4, hitl=True), ticket(5, blockers=[4]),
+                                ticket(6, blockers=[7]), ticket(7, blockers=[6])), set())
+    assert result["ready"] == [f"{REPO}#2"]
+    assert [b["ref"] for b in result["blocked"]] == [f"{REPO}#3", f"{REPO}#6", f"{REPO}#7"]
+    assert {d["ref"]: d["reason"] for d in result["deferred"]} == {f"{REPO}#4": "hitl", f"{REPO}#5": f"blocked by {REPO}#4"}
+    assert result["cycles"]
+
+
+def test_analyse_needs_explicit_done_even_for_closed_tickets():
+    closed = ticket(2, "closed", "completed")
+    assert spec.analyse(graph(closed), set())["needs_resolution"][0]["reason"] == "unverified-closed"
+    assert spec.analyse(graph(closed), {f"{REPO}#2"})["done"] == [f"{REPO}#2"]
+    dropped = ticket(3, "closed", "not_planned")
+    assert spec.analyse(graph(dropped), {f"{REPO}#3"})["needs_resolution"][0]["reason"] == "closed-without-completion"
+
+
 def source_gh(fake: FakeGitHub, pinned: str | None = SHA) -> Gh:
     fake.stub(("gh", "repo", "view"), (0, json.dumps({"nameWithOwner": REPO, "defaultBranchRef": {"name": "main"}}), ""))
     fake.branches["main"] = pinned or "short"
@@ -323,7 +355,7 @@ def checkpoint(**changes) -> dict:
     ticket_ref = f"{REPO}#2"
     data = {"run": {"id": "run-1", "specRef": f"{REPO}#1", "sourceRepository": REPO, "baseBranch": "main",
                     "baseCommit": SHA, "integrationBranch": "feat/x", "worktreePath": "/w", "mode": "sequential"},
-            "tickets": {Ref(REPO, 2).key: {"ref": ticket_ref, "layerBranch": "feat/x-01-a", "layerPrNumber": 5}}}
+            "tickets": {Ref(REPO, 2).key: {"ref": ticket_ref, "branch": "feat/x-2"}}}
     for key, value in changes.items():
         target = data["run"] if key in data["run"] or key == "maxParallel" else data
         target[key] = value
@@ -338,9 +370,9 @@ def save(run, tmp_path, data):
 
 @pytest.mark.parametrize("change, message", [
     ({"id": ""}, "missing run identity"), ({"baseCommit": "short"}, "invalid checkpoint run id or base SHA"),
-    ({"id": "Bad Id"}, "invalid checkpoint run id"), ({"mode": "wild"}, "mode must be sequential"),
-    ({"mode": "sequential", "maxParallel": 2}, "mode must be sequential"),
-    ({"mode": "parallel"}, "mode must be sequential"),
+    ({"id": "Bad Id"}, "invalid checkpoint run id"), ({"mode": "wild"}, "invalid checkpoint execution mode"),
+    ({"mode": "sequential", "maxParallel": 2}, "invalid checkpoint execution mode"),
+    ({"mode": "parallel", "maxParallel": 0}, "invalid checkpoint execution mode"),
     ({"tickets": []}, "keyed by ticket key"), ({"tickets": {"wrong": {"ref": f"{REPO}#2"}}}, "does not match ticket identity"),
 ])
 def test_checkpoint_rejects_invalid_identity_or_shape(run, tmp_path, change, message):
@@ -349,15 +381,14 @@ def test_checkpoint_rejects_invalid_identity_or_shape(run, tmp_path, change, mes
     assert not (tmp_path / "run/publication-checkpoint.json").exists()
 
 
-def test_checkpoint_requires_distinct_layer_branches(run, tmp_path):
-    two = {Ref(REPO, 2).key: {"ref": f"{REPO}#2", "layerBranch": "w"},
-           Ref(REPO, 3).key: {"ref": f"{REPO}#3", "layerBranch": "w"}}
+def test_checkpoint_requires_distinct_worker_branches(run, tmp_path):
+    two = {Ref(REPO, 2).key: {"ref": f"{REPO}#2", "branch": "w"}, Ref(REPO, 3).key: {"ref": f"{REPO}#3", "branch": "w"}}
     assert "distinct" in save(run, tmp_path, checkpoint(tickets=two)).err
-    same = {Ref(REPO, 2).key: {"ref": f"{REPO}#2", "layerBranch": "feat/x"}}
+    same = {Ref(REPO, 2).key: {"ref": f"{REPO}#2", "branch": "feat/x"}}
     assert "distinct" in save(run, tmp_path, checkpoint(tickets=same)).err
 
 
-def test_checkpoint_is_append_only_for_recorded_layer_state(run, tmp_path):
+def test_checkpoint_is_append_only_for_recorded_worker_state(run, tmp_path):
     assert save(run, tmp_path, checkpoint()).code == 0
     grown = checkpoint()
     grown["tickets"][Ref(REPO, 3).key] = {"ref": f"{REPO}#3"}
@@ -365,16 +396,39 @@ def test_checkpoint_is_append_only_for_recorded_layer_state(run, tmp_path):
     shrunk = checkpoint()
     assert "preserve run identity and recorded tickets" in save(run, tmp_path, shrunk).err
     moved = checkpoint()
-    moved["tickets"][Ref(REPO, 2).key]["layerBranch"] = "other"
+    moved["tickets"][Ref(REPO, 2).key]["branch"] = "other"
     moved["tickets"][Ref(REPO, 3).key] = {"ref": f"{REPO}#3"}
-    assert "preserve recorded stack layerBranch" in save(run, tmp_path, moved).err
-    renumbered = checkpoint()
-    renumbered["tickets"][Ref(REPO, 2).key]["layerPrNumber"] = 9
-    renumbered["tickets"][Ref(REPO, 3).key] = {"ref": f"{REPO}#3"}
-    assert "preserve recorded stack layerPrNumber" in save(run, tmp_path, renumbered).err
+    assert "preserve recorded worker branch" in save(run, tmp_path, moved).err
     changed = checkpoint(baseBranch="develop")
     changed["tickets"][Ref(REPO, 3).key] = {"ref": f"{REPO}#3"}
     assert "preserve run identity" in save(run, tmp_path, changed).err
+
+
+def planner(*rows, spec_ref=f"{REPO}#1", status="completed"):
+    return {"status": status, "result": {"specRef": spec_ref, "tickets": [{"ref": r, "blockers": b} for r, b in rows]}}
+
+
+@pytest.mark.parametrize("plan, message", [
+    (planner(status="failed"), "status completed"),
+    (planner((f"{REPO}#2", []), (f"{REPO}#3", []), spec_ref="acme/work#9"), "specRef must match"),
+    (planner((f"{REPO}#2", [])), "missing tickets"),
+    (planner((f"{REPO}#2", []), (f"{REPO}#2", [])), "duplicate planner ticket"),
+    (planner((f"{REPO}#2", [f"{REPO}#2"]), (f"{REPO}#3", [])), "self dependency"),
+    (planner((f"{REPO}#2", [f"{REPO}#3", f"{REPO}#3"]), (f"{REPO}#3", [])), "duplicate planner blockers"),
+    (planner((f"{REPO}#2", ["acme/other#1"]), (f"{REPO}#3", [])), "unknown planner blocker"),
+    (planner((f"{REPO}#2", [f"{REPO}#3"]), (f"{REPO}#3", [f"{REPO}#2"])), "dependency cycles"),
+    (planner((f"{REPO}#8", []), (f"{REPO}#2", []), (f"{REPO}#3", [])), "unknown or duplicate"),
+])
+def test_effective_graph_rejects_invalid_planner_output(plan, message):
+    with pytest.raises(UsageError, match=message):
+        spec.effective_graph(graph(ticket(2), ticket(3)), plan)
+
+
+def test_effective_graph_adds_planner_edges_without_mutating_the_native_graph():
+    native = graph(ticket(2), ticket(3))
+    effective = spec.effective_graph(native, planner((f"{REPO}#2", []), (f"{REPO}#3", [f"{REPO}#2"])))
+    assert effective["tickets"][1]["blocked_by"][0]["source"] == "planner"
+    assert native["tickets"][1]["blocked_by"] == []
 
 
 def pr_read(fake, run, *, title="[X-1] feat: add", body_text=None, draft=True, expect=()):

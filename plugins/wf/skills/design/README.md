@@ -14,11 +14,11 @@ flowchart TD
     start(["Architecture first"])
     architect[["1 - /design architect"]]
     spec[["2 - /design spec"]]
-    implement[["3 - /implement"]]
+    implement[["3 - /swarm"]]
     finish(["Implementation and draft PR"])
 
     start --> architect
-    architect -. "User requests spec from accepted sketch" .-> spec
+    architect -. "User replies handoff; Architect runs spec" .-> spec
     spec -. "User requests implementation from spec URL" .-> implement
     implement --> finish
 
@@ -37,7 +37,7 @@ flowchart TD
     spec[["3 - /design spec"]]
     ticketChoice{"4 - Create tasks first?"}
     tickets[["4a.1 - /design tasks"]]
-    implement[["5 - /implement"]]
+    implement[["5 - /swarm"]]
     finish(["Implementation and draft PR"])
 
     start --> grill

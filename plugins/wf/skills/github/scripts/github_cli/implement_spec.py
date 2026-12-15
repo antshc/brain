@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import shutil
@@ -11,7 +12,6 @@ from urllib.parse import quote
 
 from .gh import REPO_PATTERN, Gh, GhError, Ref, UsageError, parse_ref, read_body
 from .issues import labels_of, read_comments, read_issue
-from .stacks import stack_version
 
 BLOCK_BEGIN = "<!-- implement-spec:begin -->"
 BLOCK_END = "<!-- implement-spec:end -->"
@@ -153,6 +153,8 @@ def resolve_checkout(gh: Gh, harness_root: Path, source_repo: str, spec_number: 
 
 
 def cmd_preflight(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
+    if args.max_parallel is not None and (args.mode != "parallel" or args.max_parallel < 1):
+        raise UsageError("--max-parallel requires parallel mode and a positive integer")
     if args.spec:
         if args.initiative_id or bool(args.source_repository) != bool(args.base_branch):
             raise UsageError("--spec accepts only paired --source-repository and --base-branch overrides")
@@ -167,7 +169,6 @@ def cmd_preflight(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
 
     gh.text("--version")
     gh.text("auth", "status")
-    stack = stack_version(gh)
     harness_root = Path(args.harness_root or gh.git("rev-parse", "--show-toplevel").strip()).resolve()
     ref, issue = None, {}
     if args.spec:
@@ -199,7 +200,6 @@ def cmd_preflight(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
         "base_branch": base,
         "initiative_id": initiative_id,
         "integration_branch": branch,
-        "gh_stack_version": stack,
         **verified,
         **checkout,
     }
@@ -213,8 +213,11 @@ def cmd_run_checkpoint(_gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
     fields = ("id", "specRef", "sourceRepository", "baseBranch", "baseCommit", "integrationBranch", "worktreePath")
     if not isinstance(identity, dict) or any(not isinstance(identity.get(field), str) or not identity[field] for field in fields):
         raise UsageError("checkpoint is missing run identity")
-    if identity.get("mode", "sequential") != "sequential" or identity.get("maxParallel") is not None:
-        raise UsageError("checkpoint execution mode must be sequential")
+    mode, cap = identity.get("mode"), identity.get("maxParallel")
+    if mode not in ("sequential", "parallel") or (
+        cap is not None and (mode != "parallel" or type(cap) is not int or cap < 1)
+    ):
+        raise UsageError("invalid checkpoint execution mode or worker cap")
     if not re.fullmatch(RUN_ID_PATTERN, identity["id"]) or not re.fullmatch(r"[0-9a-f]{40}", identity["baseCommit"]):
         raise UsageError("invalid checkpoint run id or base SHA")
     parse_ref(identity["specRef"])
@@ -224,11 +227,11 @@ def cmd_run_checkpoint(_gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
     for key, ticket in tickets.items():
         if not isinstance(ticket, dict) or not isinstance(ticket.get("ref"), str) or parse_ref(ticket["ref"]).key != key:
             raise UsageError(f"checkpoint key does not match ticket identity: {key}")
-    branches = [ticket["layerBranch"] for ticket in tickets.values() if "layerBranch" in ticket]
+    branches = [ticket["branch"] for ticket in tickets.values() if "branch" in ticket]
     if any(not isinstance(branch, str) or not branch for branch in branches):
-        raise UsageError("invalid recorded stack layer branch")
+        raise UsageError("invalid recorded worker branch")
     if len(set(branches)) != len(branches) or identity["integrationBranch"] in branches:
-        raise UsageError("checkpoint stack layer branches must be distinct from each other and the integration branch")
+        raise UsageError("checkpoint worker branches must be distinct")
 
     if path.exists():
         previous = json.loads(path.read_text(encoding="utf-8"))
@@ -239,9 +242,9 @@ def cmd_run_checkpoint(_gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
         for key, ticket in previous["tickets"].items():
             if not isinstance(ticket, dict) or ticket.get("ref") != tickets[key]["ref"]:
                 raise UsageError(f"checkpoint must preserve the recorded ticket identity: {key}")
-            for field in ("layerBranch", "layerPrNumber"):
-                if ticket.get(field) is not None and ticket[field] != tickets[key].get(field):
-                    raise UsageError(f"checkpoint must preserve recorded stack {field}: {key}")
+            for field in ("branch", "worktreePath"):
+                if field in ticket and ticket[field] != tickets[key].get(field):
+                    raise UsageError(f"checkpoint must preserve recorded worker {field}: {key}")
     run_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=run_dir) as temporary:
         draft = Path(temporary) / path.name
@@ -325,78 +328,155 @@ def cmd_graph_read(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
         "tickets": tickets,
         "problems": problems,
     }
+    graph["frontier"] = analyse(graph, set())
     write_json(out / "graph.json", graph)
     return graph
 
 
-def stack_order(graph: dict[str, Any], planner: dict[str, Any]) -> list[str]:
-    """Validate the planner envelope against the tracker snapshot and return its stack order, bottom first."""
+def find_cycles(edges: dict[str, list[str]]) -> list[list[str]]:
+    cycles: list[list[str]] = []
+    state: dict[str, int] = {}
+    stack: list[str] = []
+
+    def visit(node: str) -> None:
+        state[node] = 1
+        stack.append(node)
+        for blocker in edges.get(node, []):
+            if blocker not in edges:
+                continue
+            if state.get(blocker) == 1:
+                cycles.append(stack[stack.index(blocker):] + [blocker])
+            elif blocker not in state:
+                visit(blocker)
+        stack.pop()
+        state[node] = 2
+
+    for node in edges:
+        if node not in state:
+            visit(node)
+    return cycles
+
+
+def analyse(graph: dict[str, Any], done: set[str]) -> dict[str, Any]:
+    tickets = {ticket["ref"]: ticket for ticket in graph["tickets"]}
+
+    def can_verify(ticket: dict[str, Any]) -> bool:
+        if ticket["state"] == "closed":
+            return ticket["state_reason"] == "completed"
+        return not ticket.get("hitl", False)
+
+    complete = {ref for ref, ticket in tickets.items() if ref in done and can_verify(ticket)}
+    edges = {ref: [blocker["ref"] for blocker in ticket["blocked_by"]] for ref, ticket in tickets.items()}
+
+    def defer_reason(ref: str, seen: frozenset[str] = frozenset()) -> str | None:
+        if ref in complete or ref in seen or ref not in tickets:
+            return None
+        if tickets[ref]["hitl"]:
+            return "hitl"
+        for blocker in edges[ref]:
+            if defer_reason(blocker, seen | {ref}):
+                return f"blocked by {blocker}"
+        return None
+
+    deferred = {ref: reason for ref in tickets if (reason := defer_reason(ref))}
+    ready: list[str] = []
+    blocked: list[dict[str, Any]] = []
+    needs_resolution: list[dict[str, Any]] = []
+    for ref, ticket in tickets.items():
+        if ref in complete or ref in deferred:
+            continue
+        if ticket["state"] == "closed":
+            reason = ticket["state_reason"]
+            needs_resolution.append({"ref": ref, "state_reason": reason,
+                                     "reason": "unverified-closed" if reason == "completed" else "closed-without-completion"})
+            continue
+        unmet = []
+        for blocker in ticket["blocked_by"]:
+            blocker_ref = blocker["ref"]
+            external = blocker_ref not in tickets
+            current = tickets.get(blocker_ref, blocker)
+            if blocker_ref in complete or (external and blocker_ref in done and can_verify(current)):
+                continue
+            unmet.append(blocker_ref)
+            reason = current["state_reason"]
+            resolution = {"ref": ref, "blocker": blocker_ref, "state_reason": reason}
+            if current["state"] == "closed":
+                if reason == "completed":
+                    resolution["reason"] = "unverified-closed"
+                needs_resolution.append(resolution)
+            elif external:
+                needs_resolution.append({**resolution, "reason": "open-external"})
+        if unmet:
+            blocked.append({"ref": ref, "unmet": unmet})
+        else:
+            ready.append(ref)
+    return {
+        "done": sorted(complete),
+        "ready": ready,
+        "blocked": blocked,
+        "deferred": [{"ref": ref, "reason": reason} for ref, reason in deferred.items()],
+        "needs_resolution": needs_resolution,
+        "cycles": find_cycles(edges),
+    }
+
+
+def effective_graph(graph: dict[str, Any], planner: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(planner, dict) or planner.get("status") != "completed":
         raise UsageError("planner result must have status completed")
     result = planner.get("result")
     if not isinstance(result, dict) or result.get("specRef") != graph["spec"]["ref"]:
-        raise UsageError("planner specRef must match the tracker snapshot")
-    tickets = {ticket["ref"]: ticket for ticket in graph["tickets"]}
+        raise UsageError("planner specRef must match the native graph")
     planned = result.get("tickets")
-    if not isinstance(planned, list) or any(not isinstance(item, dict) or not isinstance(item.get("ref"), str)
-                                            for item in planned):
-        raise UsageError("planner tickets must be a list of objects with a qualified ref")
-    refs = [item["ref"] for item in planned]
-    if len(set(refs)) != len(refs) or set(refs) != tickets.keys():
-        raise UsageError(f"planner tickets must cover each task once: missing {sorted(tickets.keys() - set(refs))}, "
-                         f"unknown or duplicate {sorted(ref for ref in refs if ref not in tickets or refs.count(ref) > 1)}")
-    order = result.get("stackOrder")
-    if not isinstance(order, list) or len(set(order)) != len(order) or set(order) != tickets.keys():
-        raise UsageError("planner stackOrder must list every task exactly once")
-    position = {ref: index for index, ref in enumerate(order)}
-    for ref in order:
-        late = [b["ref"] for b in tickets[ref]["blocked_by"] if position.get(b["ref"], -1) > position[ref]]
-        if late:
-            raise UsageError(f"{ref}: stackOrder places it before its native blockers {late}")
-    return order
+    if not isinstance(planned, list):
+        raise UsageError("planner tickets must be a list")
+    effective = copy.deepcopy(graph)
+    tickets = {ticket["ref"]: ticket for ticket in effective["tickets"]}
+    seen: set[str] = set()
+    for ticket in planned:
+        if not isinstance(ticket, dict) or not isinstance(ticket.get("ref"), str):
+            raise UsageError("planner ticket needs a qualified ref")
+        ref = ticket["ref"]
+        if ref not in tickets or ref in seen:
+            raise UsageError(f"unknown or duplicate planner ticket: {ref}")
+        seen.add(ref)
+        blockers = ticket.get("blockers")
+        if not isinstance(blockers, list) or any(not isinstance(blocker, str) for blocker in blockers):
+            raise UsageError(f"{ref}: planner blockers must be a list of qualified refs")
+        if len(set(blockers)) != len(blockers):
+            raise UsageError(f"{ref}: duplicate planner blockers")
+        existing = {blocker["ref"] for blocker in tickets[ref]["blocked_by"]}
+        for blocker in blockers:
+            if blocker == ref:
+                raise UsageError(f"{ref}: self dependency")
+            if blocker in existing:
+                continue
+            if blocker not in tickets:
+                raise UsageError(f"{ref}: unknown planner blocker {blocker}; fetch and resolve external dependencies first")
+            producer = tickets[blocker]
+            tickets[ref]["blocked_by"].append({
+                "ref": blocker, "state": producer["state"], "state_reason": producer.get("state_reason"),
+                "source": "planner",
+            })
+    if seen != tickets.keys():
+        raise UsageError(f"planner recommendations missing tickets: {sorted(tickets.keys() - seen)}")
+    cycles = find_cycles({ref: [blocker["ref"] for blocker in ticket["blocked_by"]] for ref, ticket in tickets.items()})
+    if cycles:
+        raise UsageError(f"effective graph contains dependency cycles: {cycles}")
+    return effective
 
 
-def next_layer(graph: dict[str, Any], order: list[str], done: set[str]) -> dict[str, Any]:
-    """Walk the order bottom-up: skip verified-done tasks, then take the first task or report why the stack stops."""
-    tickets = {ticket["ref"]: ticket for ticket in graph["tickets"]}
-
-    def verifiable(ticket: dict[str, Any]) -> bool:
-        if ticket["state"] == "closed":
-            return ticket.get("state_reason") == "completed"
-        return not ticket.get("hitl", False)
-
-    complete: list[str] = []
-    for ref in order:
-        ticket = tickets[ref]
-        if ref in done and verifiable(ticket):
-            complete.append(ref)
-            continue
-        remaining = order[len(complete):]
-        stop = None
-        if ticket.get("hitl"):
-            stop = "hitl"
-        elif ticket["state"] == "closed":
-            stop = "unverified-closed" if ticket.get("state_reason") == "completed" else "closed-without-completion"
-        else:
-            external = [b for b in ticket["blocked_by"] if b["ref"] not in tickets]
-            unmet = [b["ref"] for b in external if b["ref"] not in done or not verifiable(b)]
-            if unmet:
-                stop = f"blocked-by:{unmet[0]}"
-        return {"done": complete, "next": None if stop else ref, "stop": {"ref": ref, "reason": stop} if stop else None,
-                "remaining": remaining}
-    return {"done": complete, "next": None, "stop": None, "remaining": []}
-
-
-def cmd_stack_next(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
-    inputs = {Path(args.graph).resolve(), Path(args.planner).resolve()}
-    if args.out and Path(args.out).resolve() in inputs:
-        raise UsageError("stack output must not overwrite the tracker snapshot or planner result")
-    graph = json.loads(Path(args.graph).read_text(encoding="utf-8"))
-    order = stack_order(graph, json.loads(Path(args.planner).read_text(encoding="utf-8")))
-    result = {"order": order, **next_layer(graph, order, {str(parse_ref(ref)) for ref in args.done})}
+def cmd_graph_frontier(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
+    graph_path = Path(args.graph)
+    inputs = [graph_path] + ([Path(args.planner)] if args.planner else [])
+    if args.out and Path(args.out).resolve() in {path.resolve() for path in inputs}:
+        raise UsageError("effective output must not overwrite the native graph or planner result")
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    if args.planner:
+        graph = effective_graph(graph, json.loads(Path(args.planner).read_text(encoding="utf-8")))
+    graph["frontier"] = analyse(graph, {str(parse_ref(ref)) for ref in args.done})
     if args.out:
-        write_json(Path(args.out), {"spec": graph["spec"], "tickets": graph["tickets"], **result})
-    return result
+        write_json(Path(args.out), graph)
+    return graph["frontier"]
 
 
 def children_of(gh: Gh, spec: Ref) -> list[dict[str, Any]]:

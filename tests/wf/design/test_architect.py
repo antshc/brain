@@ -11,9 +11,16 @@ def test_architect_checkpoint_is_opt_in_and_implementation_is_default():
     design = (DESIGN / "playbooks/architect.md").read_text()
 
     assert "checkpoint" in skill
-    assert "**Default: no checkpoint.** Continue to Phase E automatically" in design
+    assert "**Default: no checkpoint.** Continue to Phase D automatically" in design
     assert "design-only handoff" in design
-    assert "continue to Phase D instead" in design
+    assert "run *Spec handoff* instead" in design
+    assert "## Phase D: Hand off" not in design and "implementation-plan.md" not in design
+    assert "- **accept**: no corrections; continue to implementation" in design
+    assert "- **handoff**: create the spec from this sketch" in design
+    handoff = design.split("## Spec handoff", 1)[1].split("\n## ", 1)[0]
+    assert "using route `spec`*" in handoff and "`caller-auto`" in handoff
+    implement = design.split("## Phase D: Implement against the sketch", 1)[1].split("\n## ", 1)[0]
+    assert "never delegate to `swarm`" in implement
     assert "**Checkpoint requested by the user:**" in design
     assert "stop and wait for the user" in design
 
@@ -60,9 +67,8 @@ def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():
     assert "Forward `checkpoint` only when explicitly requested" in playbook
     assert 'research the affected subsystem' not in playbook
     assert 'use `spec` mode' not in playbook
-    assert playbook.index('route `architect`') < playbook.index('`implement` skill')
+    assert playbook.index('route `architect`') < playbook.index('`swarm` skill')
     assert 'show absolute artifact paths after review and before any checkpoint' in playbook
-    assert 'implementation-plan.md' in (DESIGN / 'playbooks/architect.md').read_text()
     assert "Auto adds" not in skill
     assert "architect auto" not in help_text
     assert "architect` vs `architect auto" not in help_text

@@ -18,7 +18,7 @@ Tests for `plugins/wf/skills/github/scripts/` (`github.py`, `github_cli`) and th
 | `test_cli_routing.py`, `test_cli.py` | two entry points, routing, exit codes, repo read/search | in-process |
 | `test_*_integration.py` | the same commands against the real `antshc/brain` | live, gated |
 
-`tests/wf/implement/` (spec flow) and `tests/wf/review/` (discussion marker routing) also cover this code; do not duplicate them.
+`tests/wf/swarm/` (spec flow) and `tests/wf/review/` (discussion marker routing) also cover this code; do not duplicate them.
 
 ## Run
 

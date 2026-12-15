@@ -33,6 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--source-repository")
         p.add_argument("--base-branch")
         p.add_argument("--initiative-id")
+        p.add_argument("--mode", choices=("sequential", "parallel"), default="sequential")
+        p.add_argument("--max-parallel", type=int)
         p.add_argument("--pin-base", action="store_true")
         p.add_argument("--integration-branch")
 
@@ -51,9 +53,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--spec", required=True)
     p.add_argument("--out", required=True)
 
-    p = command("stack", "next", implement_spec.cmd_stack_next)
+    p = command("graph", "frontier", implement_spec.cmd_graph_frontier)
     p.add_argument("--graph", required=True)
-    p.add_argument("--planner", required=True)
+    p.add_argument("--planner")
     p.add_argument("--out")
     p.add_argument("--done", action="extend", nargs="+", default=[])
 

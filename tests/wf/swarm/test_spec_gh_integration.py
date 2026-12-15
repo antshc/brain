@@ -128,25 +128,24 @@ def test_full_run_lifecycle(sandbox: Sandbox):
 
     code, graph, err = sandbox.tool("graph", "read", "--spec", SPEC, "--out", str(sandbox.run_dir))
     assert code == 0, err
-    assert "frontier" not in graph
+    frontier = graph["frontier"]
+    assert frontier["ready"] == ["acme/specs#2"]
+    assert frontier["blocked"] == [{"ref": "acme/specs#3", "unmet": ["acme/specs#2"]}]
+    assert {d["ref"]: d["reason"] for d in frontier["deferred"]} == {
+        "acme/specs#4": "hitl", "acme/specs#5": "blocked by acme/specs#4"}
     assert json.loads(Path(graph["tickets"][0]["file"]).read_text())["comments"] == []
-    order = [f"acme/specs#{number}" for number in (2, 3, 4, 5)]
-    planner = sandbox.file("planner.json", json.dumps({"status": "completed", "result": {
-        "specRef": SPEC, "stackOrder": order, "tickets": [{"ref": ref} for ref in order]}}))
-    stack = ("stack", "next", "--graph", str(sandbox.run_dir / "graph.json"), "--planner", planner)
-    code, first, err = sandbox.tool(*stack)
-    assert code == 0 and first["next"] == "acme/specs#2", err
-    code, after_done, err = sandbox.tool(*stack, "--done", "acme/specs#2", "acme/specs#3")
+
+    code, after_done, err = sandbox.tool("graph", "frontier", "--graph", str(sandbox.run_dir / "graph.json"), "--done", "acme/specs#2")
     assert code == 0, err
-    assert after_done["next"] is None and after_done["stop"] == {"ref": "acme/specs#4", "reason": "hitl"}
+    assert after_done["ready"] == ["acme/specs#3"]
 
     evidence = sandbox.file("evidence.md", "tests passed")
     assert sandbox.tool("issue", "comment", "acme/specs#2", "--body-file", evidence)[0] == 0
     code, closed, err = sandbox.tool("issue", "close", "acme/specs#2", "--commit", "abc123", "--branch", "feat/pay-12", "--pr", "http://pr")
     assert code == 0 and closed["state_reason"] == "completed", err
     code, graph, _ = sandbox.tool("graph", "read", "--spec", SPEC, "--out", str(sandbox.run_dir))
-    code, closed_only, err = sandbox.tool(*stack)
-    assert code == 0 and closed_only["stop"] == {"ref": "acme/specs#2", "reason": "unverified-closed"}, err
+    assert graph["frontier"]["done"] == [] and graph["frontier"]["ready"] == []
+    assert any(item["reason"] == "unverified-closed" for item in graph["frontier"]["needs_resolution"])
 
     rationale = sandbox.file("why.md", "- Prevent duplicate charges when customers retry timed-out payments.\n")
     title = ["--title", "[PAY-12] feat: support refunds"]
@@ -188,20 +187,29 @@ def test_hitl_guards(sandbox: Sandbox):
     assert sandbox.state()["issues"]["acme/specs#4"]["state"] == "open"
 
 
-def test_stack_next_survives_tracker_refresh_without_tracker_writes(sandbox: Sandbox):
+def test_planner_dependencies_survive_real_graph_refresh_without_tracker_writes(sandbox: Sandbox):
     before = sandbox.state()
-    output = str(sandbox.run_dir / "stack.json")
+    output = str(sandbox.run_dir / "effective-graph.json")
     for _ in range(2):
         code, native, err = sandbox.tool("graph", "read", "--spec", SPEC, "--out", str(sandbox.run_dir))
         assert code == 0, err
-        refs = [item["ref"] for item in native["tickets"]]
-        planner = sandbox.file("planner.json", json.dumps({"status": "completed", "result": {
-            "specRef": SPEC, "stackOrder": refs, "tickets": [{"ref": ref} for ref in refs]}}))
-        code, result, err = sandbox.tool("stack", "next", "--graph", str(sandbox.run_dir / "graph.json"),
-                                         "--planner", planner, "--out", output)
+        assert native["frontier"]["ready"] == ["acme/specs#2"]
+        planner = {"status": "completed", "result": {
+            "specRef": SPEC,
+            "tickets": [
+                {"ref": item["ref"], "blockers": ["acme/specs#4"] if item["ref"] == "acme/specs#2" else []}
+                for item in native["tickets"]
+            ],
+        }}
+        planner_file = sandbox.file("planner.json", json.dumps(planner))
+        code, frontier, err = sandbox.tool("graph", "frontier", "--graph", str(sandbox.run_dir / "graph.json"),
+                                          "--planner", planner_file, "--out", output)
         assert code == 0, err
-        assert result["next"] == refs[0]
-        assert json.loads(Path(output).read_text())["order"] == refs
+        assert frontier["ready"] == []
+        assert {item["ref"] for item in frontier["deferred"]} == {f"acme/specs#{number}" for number in (2, 3, 4, 5)}
+        saved = json.loads(Path(output).read_text())
+        assert saved["frontier"] == frontier
+        assert saved["tickets"][0]["blocked_by"][0]["source"] == "planner"
     assert sandbox.state() == before
 
 
@@ -254,8 +262,7 @@ def test_plan_flow_creates_spec_tickets_and_blockers_idempotently(tmp_path: Path
 
     code, graph, err = box.tool("graph", "read", "--spec", spec["spec"], "--out", str(box.run_dir))
     assert code == 0, err
-    assert [t["ref"] for t in graph["tickets"]] == refs
-    assert graph["tickets"][1]["blocked_by"][0]["ref"] == refs[0]
+    assert [t["ref"] for t in graph["tickets"]] == refs and graph["frontier"]["ready"] == [refs[0]]
     edited = box.file("edited.md", "new body")
     assert box.tool("issue", "edit-body", refs[0], "--body-file", edited)[1]["problems"] == []
 
@@ -303,8 +310,10 @@ def test_pr_diff_split_end_to_end(sandbox: Sandbox):
 def test_plan_preflight_is_read_only_and_rejects_invalid_execution_options(sandbox):
     before = sandbox.state()
     args = ("preflight", "--source-repository", "acme/shop", "--base-branch", "main", "--initiative-id", "PAY-12")
-    code, _, err = sandbox.tool(*args, "--mode", "parallel")
-    assert code == 2 and "--mode" in err
+    code, _, err = sandbox.tool(*args, "--mode", "invalid")
+    assert code == 2 and "mode" in err
+    code, _, err = sandbox.tool(*args, "--max-parallel", "0", "--mode", "parallel")
+    assert code == 2 and "max-parallel" in err
     code, pre, err = sandbox.tool(*args)
     assert code == 0, err
     assert pre["spec"] is None and pre["source_root"].endswith("workspace/shop")
@@ -390,9 +399,9 @@ def test_checkpoint_persists_progress_and_refuses_changed_identity(sandbox):
     ticket = graph["tickets"][0]
     run = {"id": "run-1", "specRef": SPEC, "sourceRepository": "acme/shop", "baseBranch": "main",
            "baseCommit": "a" * 40, "integrationBranch": "feat/PAY-12", "worktreePath": str(sandbox.root / "wt"),
-           "mode": "sequential"}
-    saved_ticket = {"ref": ticket["ref"], "commit": "b" * 40, "layerBranch": "feat/PAY-12-01-refunds",
-                    "layerPrNumber": 7}
+           "mode": "parallel", "maxParallel": None}
+    saved_ticket = {"ref": ticket["ref"], "commit": "b" * 40, "branch": "feat/refunds-worker-01",
+                    "worktreePath": str(sandbox.root / "worker")}
     data = {"run": run, "tickets": {ticket["key"]: saved_ticket}}
 
     def checkpoint():
@@ -406,10 +415,10 @@ def test_checkpoint_persists_progress_and_refuses_changed_identity(sandbox):
     data["tickets"][ticket["key"]]["pushedHead"] = "b" * 40
     assert checkpoint()[0] == 0
     previous = saved.read_bytes()
-    saved_ticket["layerBranch"] = "feat/PAY-12-01-other"
+    saved_ticket["branch"] = "feat/refunds-worker-02"
     assert checkpoint()[0] == 2
     assert saved.read_bytes() == previous
-    saved_ticket["layerBranch"] = "feat/PAY-12-01-refunds"
+    saved_ticket["branch"] = "feat/refunds-worker-01"
     run["integrationBranch"] = "feat/wrong"
     assert checkpoint()[0] == 2
     assert saved.read_bytes() == previous

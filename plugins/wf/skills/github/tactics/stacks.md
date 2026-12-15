@@ -1,6 +1,6 @@
 # Stacks
 
-Stacked PRs are a linear chain: the bottom PR targets the trunk, and each next PR targets the head branch of the PR below. The base chain is authoritative; the native GitHub stack object is a view over it. Requires the `github/gh-stack` extension.
+Stacked PRs are a linear chain: the bottom PR targets the trunk, and each next PR targets the head branch of the PR below. The base chain is authoritative; the native GitHub stack object is a view over it. Requires the `github/gh-stack` extension: run `stack preflight` once before the first stack operation; failure → stop all stack operations and report the install hint.
 
 | Operation | CLI |
 |---|---|

@@ -8,9 +8,9 @@
 - Phase A: Ground the problem
 - Phase B: Sketch
 - Phase C: Review (optional checkpoint)
-- Phase D: Hand off
-- Phase E: Implement against the sketch
-- Phase F: Scrap when the architecture is wrong
+- Spec handoff
+- Phase D: Implement against the sketch
+- Phase E: Scrap when the architecture is wrong
 - Outputs
 
 ## Todo list
@@ -20,9 +20,9 @@ Open a todolist with one entry per phase before starting.
 1. Ground
 2. Sketch
 3. Resolve or Review
-4. Hand off or Implement
+4. Implement or Spec handoff
 
-Add a Scrap entry when Phase F triggers.
+Add a Scrap entry when Phase E triggers.
 
 ## Phase A: Ground the problem
 
@@ -49,9 +49,9 @@ Exactly one runner subagent creates the design; this session screens it. Both ap
 
 ## Phase C: Review (optional checkpoint)
 
-Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Challenge newly discovered material risks. For an implementation-plan handoff, show absolute paths to the sketch, module map, rationale, and challenge report after review and before any checkpoint, including when no checkpoint is requested. Never write production code during this phase; proof code remains disposable evidence in a worktree.
+Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Challenge newly discovered material risks. For a design-only handoff, show absolute paths to the sketch, module map, rationale, and challenge report after review and before any checkpoint, including when no checkpoint is requested. Never write production code during this phase; proof code remains disposable evidence in a worktree.
 
-**Default: no checkpoint.** Continue to Phase E automatically. When the caller explicitly requests a **design-only handoff** (as Factory Mode does), continue to Phase D instead. Do not wait for an `accept` or `implement` reply.
+**Default: no checkpoint.** Continue to Phase D automatically. When the caller explicitly requests a **design-only handoff** (as Factory Mode does), run *Spec handoff* instead. Do not wait for an `accept` or `handoff` reply.
 
 **Checkpoint requested by the user:** Present the design and wait for approval. Ask in plain chat; MUST NOT use the VS Code ask/questions tool. For each review round:
 
@@ -63,35 +63,33 @@ Before continuing, run [Evidence routing](../references/evidence-routing.md) on 
    - **corrections**: `Q2 → keep per-tenant tables` (edits sketch, design, rationale)
    - **challenge-this**: `risk 1; intent: ...; target: DynamoDB Local` (an adversary tries to break it)
    - **ask**: `why does X own Y?` (grounds the answer, then corrections)
-   - **accept**: continue implementation (or the caller's design-only handoff)
-   - **implement**: build against the sketch in this working tree (overrides a design-only handoff)
+   - **accept**: no corrections; continue to implementation in this working tree
+   - **handoff**: create the spec from this sketch instead of implementing
    ```
 
 3. Act on the reply:
    - **Corrections** → apply them directly. Rewrite `synthesis/sketch/` in place under the [shared sketch contract](../references/sketch-contract.md), then update `synthesis/module-map.md` and `synthesis/rationale.md` (usage sketch, affected sections, synthesis decision, alternatives, open questions) so all three agree. Screen the rewrite against the loaded design principles, [red flags](../references/red-flags.md) and the `grounding-docs.md` constraints; surface hits as questions. Append the correction and resulting changes to `review-log.md` in the artifact root. Start the next round.
    - **Challenge this** → *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* on the current sketch, using the Phase C handoff. Shape each verified finding's correction with the loaded design principles. Present findings as proposed corrections; apply only those the user accepts, as above. Start the next round.
    - **Ask** → answer from Phase A grounding, using Phase A’s default Research or **Why** call when needed, with a distinct grounding output for the new question; present the answer, then start the next round.
-   - **Accept** → go to Phase D for a design-only handoff; otherwise Phase E.
-   - **Implement** → go to Phase E.
+   - **Accept** → go to Phase D.
+   - **Handoff** → run *Spec handoff*.
 
-Before each subsequent checkpoint review round, rerun [Evidence routing](../references/evidence-routing.md) only for changed questions or claims. Ambiguous reply → ask which of the five it is; never treat it as acceptance or implement.
+Before each subsequent checkpoint review round, rerun [Evidence routing](../references/evidence-routing.md) only for changed questions or claims. Ambiguous reply → ask which of the five it is; never treat it as accept or handoff.
 
-## Phase D: Hand off
+## Spec handoff
 
-For an explicit implementation-plan handoff, write `<artifact-root>/implementation-plan.md` after acceptance (automatic without checkpoint). Include original requirements, business rules, edge cases, acceptance criteria, resolved decisions, limitations, and the complete accepted sketch and module map as inline fenced code or text with exact relative file names and target paths. Include selected rationale and evidence conclusions; distinguish requirements from design decisions. Use a `## Design sketch` section with a file inventory; preserve every sketch file without truncation. Show the absolute plan path and return it with the accepted package and routing inputs. Do not publish issues or implement code; the caller invokes Implement with the plan. Missing or incomplete artifacts block handoff.
+Run on a **handoff** reply or a caller's design-only handoff, after review. *Load and follow the `design` skill to synthesize a spec from an accepted sketch, using route `spec`* with the complete accepted `synthesis/` package, original requirements, resolved decisions, evidence conclusions and routing inputs (target branch, Initiative ID, repository). Pass the caller's `caller-auto` when supplied; standalone keeps Spec's approval gate. Spec bundles and attaches the sketch artifacts. Show and return the verified spec ref, URL and absolute artifact paths. Never implement code here. Missing or incomplete artifacts block handoff.
 
-Otherwise return the accepted sketch to the caller for `/design spec`. If standalone, tell the user to run `/design spec` with the target branch and Initiative ID; that skill turns `synthesis/` (rationale, module map, sketch) into a published spec issue. Do not draft the spec yourself.
+## Phase D: Implement against the sketch
 
-## Phase E: Implement against the sketch
-
-Work in the current working tree and branch. The synthesized sketch is the contract. *Load and follow the `principles` skill to load `Foundational thinking` and `Outcome-oriented execution` and apply them to implementation.*
+Implement in this session, in the current working tree and branch; never delegate to `swarm` or implementation workers. The synthesized sketch is the contract. *Load and follow the `principles` skill to load `Foundational thinking` and `Outcome-oriented execution` and apply them to implementation.*
 
 1. Scaffold: write the accepted sketch's types, signatures, and `not implemented` bodies into their target modules; commit as its own commit, per `Foundational thinking`. Done when the scaffold commit exists.
 2. Fill in: replace `not implemented` bodies with code and pseudocode with logic. Planned, scoped breakage during fill-in is fine, per `Outcome-oriented execution`. Done when no `not implemented` body from the sketch remains and the repo's build and tests pass.
 3. Deviations: when code needs something the sketch didn't anticipate (new parameter, type, dependency, module), classify it: sketch wrong, requirement missed, or implementation overreaching. Make evidence-backed corrections, update the sketch, synthesized design, and rationale, and append to `review-log.md`; with checkpoint, surface material changes for approval. Do not silently change user requirements or exceed authorized scope.
-4. Watch for Phase F tells throughout; on a pattern, go to Phase F.
+4. Watch for Phase E tells throughout; on a pattern, go to Phase E: a gap the sketch cannot absorb means re-sketching, not patching.
 
-## Phase F: Scrap when the architecture is wrong
+## Phase E: Scrap when the architecture is wrong
 
 If implementation keeps producing friction the sketch can't absorb, throw the sketch out. *Load and follow the `principles` skill to load `Redesign from first principles`, `Fix root causes` and `Subtract before you add` and apply them to the scrap decision and redesign.* Don't bolt fixes onto a wrong design, per `Redesign from first principles` and `Fix root causes`.
 
@@ -102,7 +100,7 @@ The signal is a pattern, not single instances. Tells:
 - Types needing escape hatches (`any`, casts, optional fields always set in practice) to compile.
 - The "we need a lock" reflex when the sketch said the state wasn't shared.
 - Callers needing the abstraction's internal rules to use it.
-- Two or more independent Phase E deviations of the same shape.
+- Two or more independent Phase D deviations of the same shape.
 
 Use judgment. A few edge cases don't condemn an architecture. Complexity in the data is not complexity in the design.
 
@@ -116,4 +114,4 @@ When you scrap:
 
 ## Outputs
 
-The caller's usage is written first and the type sketch derived from it. Files follow the artifact contract in `design/SKILL.md`: `synthesis/sketch/` source files (one file for small changes), `synthesis/module-map.md`, and `synthesis/rationale.md` shaped by the [shared template](../references/rationale.template.md), including usage and the synthesis decision. Sketch, synthesized design, and rationale reflect every correction and Phase E deviation; `review-log.md` records each decision. Phase E produces a scaffold commit, then working code filling it in the current branch.
+The caller's usage is written first and the type sketch derived from it. Files follow the artifact contract in `design/SKILL.md`: `synthesis/sketch/` source files (one file for small changes), `synthesis/module-map.md`, and `synthesis/rationale.md` shaped by the [shared template](../references/rationale.template.md), including usage and the synthesis decision. Sketch, synthesized design, and rationale reflect every correction and Phase D deviation; `review-log.md` records each decision. Phase D produces a scaffold commit, then working code filling it in the current branch.

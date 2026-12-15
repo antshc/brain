@@ -6,7 +6,6 @@ workers use them at the same time.
 """
 from __future__ import annotations
 
-import json
 import re
 
 import pytest
@@ -83,19 +82,16 @@ def test_ticket_create_is_idempotent_for_a_linked_title(live, spec_graph, run_id
     assert again == {"ref": refs[0], "created": False, "linked": True}
 
 
-def test_graph_read_and_stack_next_follow_native_blockers(live, spec_graph, tmp_path):
+def test_graph_read_and_frontier_follow_native_blockers(live, spec_graph, tmp_path):
     spec_ref, (first, second) = spec_graph
     out = tmp_path / "graph"
     graph = live("graph", "read", "--spec", spec_ref, "--out", out).data
     assert sorted(t["ref"] for t in graph["tickets"]) == sorted([first, second])
+    assert graph["frontier"]["ready"] == [first]
+    assert graph["frontier"]["blocked"] == [{"ref": second, "unmet": [first]}]
     assert (out / "graph.json").is_file() and (out / "spec.json").is_file()
-    planner = out / "planner.json"
-    for order, code in (([second, first], 2), ([first, second], 0)):
-        planner.write_text(json.dumps({"status": "completed", "result": {
-            "specRef": spec_ref, "stackOrder": order, "tickets": [{"ref": ref} for ref in order]}}))
-        live("stack", "next", "--graph", out / "graph.json", "--planner", planner, code=code)
-    after = live("stack", "next", "--graph", out / "graph.json", "--planner", planner, "--done", first).data
-    assert after["next"] == second and after["done"] == [first]
+    after = live("graph", "frontier", "--graph", out / "graph.json", "--done", first).data
+    assert after["ready"] == [second] and after["done"] == [first]
 
 
 def test_preflight_pins_the_live_base_commit(live, spec_graph, fresh_clone, run_id):

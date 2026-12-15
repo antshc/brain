@@ -36,4 +36,4 @@ After retaining findings and evidence, leave `REVIEW_REPO` and *Load and follow 
 
 ## Chore
 
-Read the qualified PR snapshot, then use `GH_TOOL pr diff-split --pr URL --expected HEAD --base BASE` for the Implement Spec handoff. Retain the returned per-file manifest outside all checkouts. Stop on failed or empty acquisition and remove only the run's diff directory after the worker returns.
+Read the qualified PR snapshot, then use `GH_TOOL pr diff-split --pr URL --expected HEAD --base BASE` for pr-stack analysis. Retain the returned per-file manifest outside all checkouts. Stop on failed or empty acquisition and remove only the run's diff directory after the worker returns.
