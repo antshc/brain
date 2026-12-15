@@ -4,7 +4,7 @@ Follow the shared contract; return `AXIS: quality-attributes`. Review every assi
 
 ## Inspection
 
-- Testability: specific changed high-risk behavior lacks an effective verification seam or scenario with a stated expected result. Missing tests alone are not a bug.
+- Testability: specific changed high-risk behavior lacks an effective verification seam or scenario with a stated expected result. Missing tests alone are not a bug. Tests for changed error, authorization or API contracts that assert only the status code leave the body and schema unprotected; suggest asserting the raw body or a snapshot. When the repository already runs mutation testing (for example Stryker.NET), surviving mutants on changed lines are evidence of weak assertions.
 - Operability: changed behavior impairs diagnosis, observability, or recovery procedures with a demonstrated operational cost.
 - Capacity: evidenced resource/scaling concerns without a demonstrated behavioral regression; state the workload and evidence, not hypothetical optimization.
 
