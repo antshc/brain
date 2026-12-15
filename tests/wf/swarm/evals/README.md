@@ -1,8 +1,8 @@
 # Planning evaluations
 
-Use `planning-scenarios.json` as raw task input for a fresh agent with the current `/design tickets` decomposition rules, planner body, and breakdown reference. Supply each case's `files` as its synthetic repository context and preserve `existingTickets` identities. Draft only; use no live tracker, publication, or implementation. Supply exact runtime-supported model/effort candidates. Do not give the agent this rubric or previous results.
+Use `planning-scenarios.json` as raw input for a fresh chat using the [Design Tasks playbook](../../../../plugins/wf/skills/design/playbooks/tasks.md). Exercise decomposition for new tasks and read-only analysis for existing tasks. Supply each case's `files` as its synthetic repository context and preserve `existingTickets` identities. Draft only; use no live tracker, publication, or implementation. Do not give the agent this rubric or previous results.
 
-Return task outcomes/exclusions, producer assumptions, blocker graph, footprints/conflicts, criterion-to-check mappings, commands/prerequisites/evidence, and model recommendations with reasons. Mark unsupported environment facts and missing commands as unknown.
+Return task outcomes/exclusions, producer assumptions, blocker graph, footprints/conflicts, and criterion-to-check mappings with commands, prerequisites and evidence. Mark unsupported environment facts and missing commands as unknown. Do not assign workers or models.
 
 Judge outputs against the raw requirements, not an exact task count or golden wording:
 
@@ -15,9 +15,9 @@ Judge outputs against the raw requirements, not an exact task count or golden wo
 | Missing dependency | Existing identities retained; reader precedes consuming exporter; inferred blocker survives native refresh via effective-graph handling. |
 | Discovered cycle | Both prerequisite directions recognized; cycle blocks execution; no invented stub, removed requirement, or silent tracker rewrite. |
 
-For every runnable task, assess requirement coverage, unnecessary fragmentation, context cohesion, dependency correctness, feasible verification, and model-selection rationale. Record task counts and misses rather than optimizing a numeric score. Re-run after material prompt changes; keep prompts separate from scored outputs.
+For every runnable task, assess requirement coverage, unnecessary fragmentation, context cohesion, dependency correctness, and feasible verification. Record task counts and misses rather than optimizing a numeric score. Re-run after material prompt changes; keep prompts separate from scored outputs.
 
-CLI regression tests exercise edge preservation, native-edge union, HITL propagation, cycles, malformed/stale results, explicit edge revision, and tracker-write isolation. They do not evaluate language-model planning quality. A fresh-agent draft run is a smoke evaluation, not a comparative model evaluation. Calibrate model defaults using representative completed tasks and actual recorded rework, validation, elapsed time, and cost.
+CLI regression tests exercise edge preservation, native-edge union, HITL propagation, cycles, malformed/stale results, explicit edge revision, and tracker-write isolation. They do not evaluate language-model planning quality. A fresh-chat draft run is a smoke evaluation, not a comparative model evaluation.
 
 ## Smoke run, 2026-10-31
 

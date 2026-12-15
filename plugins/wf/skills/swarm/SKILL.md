@@ -21,7 +21,7 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 
 1. Follow *GitHub operations*, then validate the input, mode, worker cap, and runtime delegation (including background execution in parallel) before writes. Ask for clarification on unsupported or ambiguous input.
 2. For a plan or inline description, follow *Prepare Plan* in [breakdown.md](./references/breakdown.md) and retain the read-back spec, pinned base, and branch. Run `GH_TOOL spec preflight --spec URL --mode MODE` with any supplied cap. On a new unpinned run, *Load and follow the `git` skill to name the integration branch using the Branches tactic* from the spec's intent and summary. Check ref availability, rerun with `--pin-base --integration-branch H`, and match routing, spec title, and checkout. On explicit resume, follow *Resume publication* in [publication.md](./references/publication.md) before new writes or launches.
-3. Use the preflight roots, routing, initiative, and run directory. Run `GH_TOOL graph read --spec REF --out RUN_DIR`. Zero tasks → follow *Breakdown Initiative* in [breakdown.md](./references/breakdown.md) (`design` `tasks` route, `caller-auto`). Then apply *Model routing* and follow [Launch planner](./agents/planner.md) in read-only `analyze` mode.
+3. Use the preflight roots, routing, initiative, and run directory. Run `GH_TOOL graph read --spec REF --out RUN_DIR`. Zero tasks → follow *Breakdown Initiative* in [breakdown.md](./references/breakdown.md) (`design` `tasks` route, `caller-auto`). Then follow *Analyze the graph* in the same reference.
 
 ## Execute the task graph
 
@@ -29,17 +29,17 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 
    `GH_TOOL graph frontier --graph RUN_DIR/graph.json --planner RUN_DIR/planner.json --out RUN_DIR/effective-graph.json --done REF…`
 
-   Pass only qualified refs with *Completion evidence*, including verified external blockers. Omit `--done` if empty. Validate spec identity, task coverage, blocker refs, and acyclicity. Reject cycles by naming them. Preserve inferred blockers across native refreshes. Missing, stale, or invalid planner coverage → stop affected launches and reanalyze. Use only `effective-graph.json` for readiness, selection, reporting, and handoff.
+   Pass only qualified refs with *Completion evidence*, including verified external blockers. Omit `--done` if empty. Validate spec identity, task coverage, blocker refs, and acyclicity. Reject cycles by naming them. Preserve inferred blockers across native refreshes. Missing, stale, or invalid analysis coverage → stop affected launches and reanalyze. Use `effective-graph.json` as the sole authority for graph membership, dependencies, and readiness; match analysis footprints and conflicts to those task refs for selection and reporting.
 
    Revalidate completion evidence when source or tracker evidence changes. Tracker closure alone provides no proof. Open `hitl` tasks receive no delegation, implementation, comments, or closure. Their unsatisfied dependants are deferred transitively. Closed HITL blockers require proof at `BASE_COMMIT`. Unverified closed tasks and unresolved external blockers stay unresolved.
 
-   Keep each task's status and exact blocker or evidence in the run-local map. Continue independent eligible work. Show the *Graph report* after planning and before the first parallel launch. If input evidence invalidates dependency, contract, footprint, verification, scope, or model assumptions, pause affected work and follow *Targeted replanning*.
+   Keep each task's status and exact blocker or evidence in the run-local map. Continue independent eligible work. Show the *Graph report* after planning and before the first parallel launch. If input evidence invalidates dependency, contract, footprint, verification, scope, or implementer capability assumptions, pause affected work and follow *Targeted replanning*.
 
-2. **Select from the ready frontier.** Consider only in-scope ready tasks outside the in-flight and stopped sets. Re-read labels and confirm concrete acceptance outcomes, required producer contracts, feasible verification, and the validated implementer. Apply these gates before rework too. Material gaps block the task and its dependent chain; record the exact gap. Leave routine implementation choices and infrastructure-only gaps to the worker. Explore scope and test seams as needed; save shared notes under `NOTES_DIR` and pass pointers. A planner conflict without a kind is `file` only with path evidence; otherwise it is `soft`.
+2. **Select from the ready frontier.** Consider only in-scope ready tasks outside the in-flight and stopped sets. Re-read labels and confirm concrete acceptance outcomes, required producer contracts, feasible verification, and worker availability. Apply these gates before rework too. Material gaps block the task and its dependent chain; record the exact gap. Leave routine implementation choices and infrastructure-only gaps to the worker. Explore scope and test seams as needed; save shared notes under `NOTES_DIR` and pass pointers. An analysis conflict without a kind is `file` only with path evidence; otherwise it is `soft`.
 
    When a task can launch, follow *Integration setup* in [execution.md](./references/execution.md) once or reuse the verified resume worktree. Initialize or reconcile the *Publication checkpoint* in [publication.md](./references/publication.md) before the first launch. Follow only the chosen mode's section of execution.md: *Sequential* takes one task and waits for settlement; *Parallel* uses up to `MAX_PARALLEL` slots and respects file-conflict reservations and priority rules. Soft conflicts are advisory. Capacity limits and file conflicts never become blocker edges.
 
-3. **Dispatch and settle.** Follow [Launch implementer](./agents/implementer.md) for each selected task. As results arrive, verify them against the recorded workspace, starting SHA, and acceptance evidence. If source or tracker evidence changed, repeat step 1 and revalidate affected prerequisites before integration. Serialize integration writes. Apply mode-specific integration checks and *Task publication*, or record verified no-change evidence per *Completion evidence*. Only verified closure after publication or verified no-change evidence releases dependants. Hold parallel slots and conflict reservations through settlement. Finish task worktree cleanup or record why it is preserved. Uncertain publication or unsafe integration state → preserve work and stop launches and integration writes until reconciled.
+3. **Dispatch and settle.** Follow *Launch implementer* in [execution.md](./references/execution.md) for each selected task. As results arrive, verify them against the recorded workspace, starting SHA, and acceptance evidence. If source or tracker evidence changed, repeat step 1 and revalidate affected prerequisites before integration. Serialize integration writes. Apply mode-specific integration checks and *Task publication*, or record verified no-change evidence per *Completion evidence*. Only verified closure after publication or verified no-change evidence releases dependants. Hold parallel slots and conflict reservations through settlement. Finish task worktree cleanup or record why it is preserved. Uncertain publication or unsafe integration state → preserve work and stop launches and integration writes until reconciled.
 
 4. **Repeat or exit.** Recompute the frontier after settlement before dispatching more work. If nothing is eligible and workers can still make progress, wait for a result. Once no worker can make progress, choose one outcome:
    - **Blocked:** unresolved work, an empty graph, or failed or uncertain integration/publication. Preserve work and report exact blockers. Include the graph report if no task was runnable.
@@ -56,29 +56,23 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 
 ### Load and follow skills
 
-Load each reference when its call site is reached; a heading in italics names a section of this file or of an already-loaded reference. Read required reference files completely and reuse complete reads for the same revision. For each `github` or `git` skill call, follow the full skill and the selected tactic or route before acting.
+Load each reference when its call site is reached; a heading in italics names a section of this file or of an already-loaded reference. Read required reference files completely and reuse complete reads for the same revision. For each `github`, `git`, `design` or `subagents` skill call, follow the full skill and any selected tactic or route before acting.
 
 ### GitHub operations
 
-Before the first GitHub call, *Load and follow the `github` skill to run spec, issue, and graph operations using the Specs and issues tactic*. Before changing into a worktree, resolve `GH_TOOL` = `python3 <installed github skill directory>/scripts/github.py` and `GIT_TOOL` = `python3 <installed git skill directory>/scripts/git.py`. Only the orchestrator and planner call `GH_TOOL`. JSON on stdout; exit `0` ok · `1` tool failure · `2` invalid input/routing · `3` read-back problems. Non-zero → report the error and stop dependent work.
+Before the first GitHub call, *Load and follow the `github` skill to run spec, issue, and graph operations using the Specs and issues tactic*. Before changing into a worktree, resolve `GH_TOOL` = `python3 <installed github skill directory>/scripts/github.py` and `GIT_TOOL` = `python3 <installed git skill directory>/scripts/git.py`. Only the orchestrator calls `GH_TOOL`, including inline Design Tasks operations. JSON on stdout; exit `0` ok · `1` tool failure · `2` invalid input/routing · `3` read-back problems. Non-zero → report the error and stop dependent work.
 
 | Intent | Command |
 |---|---|
 | Validate an existing spec or resolved plan; add `--pin-base --integration-branch H` once on a new run to fetch the exact `BASE_COMMIT` | `GH_TOOL spec preflight --spec REF --mode MODE` or `GH_TOOL spec preflight --source-repository R --base-branch B --initiative-id I --mode MODE` |
 | Read spec, tasks, comments, blockers, artifacts | `GH_TOOL graph read --spec REF --out RUN_DIR` |
 
-The frontier command lives in *Execute the task graph*. `REF…` = one or more space-separated values after one flag (`--done A B`); repeating the flag also works.
+The frontier command lives in *Execute the task graph*. `REF…` = one or more space-separated values after one flag (`--done A B`); repeating the flag also works. `planner.json` is the persisted Design Tasks analysis envelope, not a worker or dispatch plan.
 
 - **Routing:** tracker repository = the spec's. Source repository = exactly one `repo:target:` label; base = exactly one `repo:base:` label; `INITIATIVE_ID` = spec title prefix before the first `:`. Missing or conflicting routing → resolve explicitly before writes (`--source-repository`/`--base-branch` only for a user-confirmed older unlabeled spec).
 - **Reads:** empty or 404 reads are failures, never an empty graph. Use text relationships only when native sub-issues/blockers are confirmed unavailable; report that mode.
-- **Run-local map:** task identity, owner, blockers, status, planner-selected implementer model/effort, integrated commit, validation evidence; the integration worktree/branch once and, in parallel mode, each task's. Keep tracker state separate from Git evidence.
+- **Run-local map:** task identity, owner, blockers, status, implementer attempts, integrated commit, validation evidence; the integration worktree/branch once and, in parallel mode, each task's. Keep tracker state separate from Git evidence.
 - **Body files** live outside the repository; remove only those this run created.
-
-### Model routing
-
-Every task uses `mai-code-2` with **high** reasoning. Verify runtime support for this pair before any agent launch and pass it to the planner as the candidate for every task. Before each implementer launch, require `tickets[].implementer` to equal `mai-code-2`/high and preserve it for rework. Missing, malformed, or unavailable selection → stop and report. Capability-mismatch evidence → *Targeted replanning*; never substitute another model or change a running agent.
-
-Record every attempt's actual model/effort, selection or replacement reason, rework, and validation outcome in `RUN_DIR/model-outcomes.json`; record time/cost only when observed.
 
 ### Completion evidence
 
@@ -89,25 +83,19 @@ Record every attempt's actual model/effort, selection or replacement reason, rew
 
 ### Graph report
 
-Table of task, blocked by (`none` = explicit root), paths, conflicts with kind (`file`/`soft`) and a per-task conflict count; then ready frontier, critical path, deferred tasks with reason. List every node, including deferred tasks' blocker edges. Then spec artifact count (length of `graph.spec.artifacts`) or `artifacts_note`, and design sketch coverage from the planner notes when a sketch exists.
+Table of task, blocked by (`none` = explicit root), paths, conflicts with kind (`file`/`soft`) and a per-task conflict count; then ready frontier, critical path, deferred tasks with reason. List every node, including deferred tasks' blocker edges. Then spec artifact count (length of `graph.spec.artifacts`) or `artifacts_note`, and design sketch coverage from the analysis when a sketch exists.
 
 ### Targeted replanning
 
-Reanalyze only evidence-invalidated dependencies, contracts, footprints, verification seams, scope boundaries, or model capability assumptions; routine commits never trigger it.
+Reanalyze only evidence-invalidated dependencies, contracts, footprints, verification seams, scope boundaries, or worker capability assumptions; routine commits never trigger it.
 
 1. Pause affected launches; let in-flight agents settle, preserve work and reservations, and validate their results against updated prerequisites before integration.
-2. Save evidence, affected unfinished refs, approved scope, integration tip, prior planner path, and completed/in-flight state under `NOTES_DIR`. Follow [Launch planner](./agents/planner.md) in read-only `analyze` mode with `{{analysisContext}}` pointing there and source/base pointers at that tip.
-3. Merge affected recommendations into the full persisted planner envelope; retain unaffected entries and valid inferred edges; remove an inferred edge only with explicit invalidating evidence. Recompute per *Execute the task graph* and revalidate conflicts, coverage, model routing, and HITL propagation before resuming.
+2. Save evidence, affected unfinished refs, approved scope, integration tip, prior analysis path, and completed/in-flight state under `NOTES_DIR`. Follow *Analyze the graph* with the evidence pointer and source/base pointers at that tip.
+3. Merge affected recommendations into the full persisted analysis envelope; retain unaffected entries and valid inferred edges; remove an inferred edge only with explicit invalidating evidence. Recompute per *Execute the task graph* and revalidate conflicts, coverage, and HITL propagation before resuming.
 4. Preserve task identities, native blockers, completed work, and approved scope; task rewrites, new scope, or unknown external blockers require explicit resolution. A cycle or unresolved gap blocks affected work.
-5. Capability still insufficient → block the task. Launch a fresh `mai-code-2`/high replacement only with settled-agent evidence, the planner's validated reason, preserved work pointers, and the remaining original rework budget. Keep its original `@prevHead`; never replace a running agent, discard changes to obtain a clean checkout, or restart the rework count.
+5. Capability still insufficient → block the task. Replace a settled worker only with evidence a fresh attempt can satisfy the validated task, preserved work pointers, and the remaining original rework budget. Follow *Launch implementer* for agent selection. Keep the original `@prevHead`; never replace a running agent, discard changes to obtain a clean checkout, or restart the rework count.
 
 Resume affected dispatch only after validating prerequisites and a feasible verification contract.
-
-### Subagent launch contract
-
-- Resolve absolute `AGENTS_ROOT` and `REFERENCES_ROOT` from the skill directory before changing into a worktree. Validate the selected agent file and the manifest paths are readable; stop and report the exact missing path.
-- Attach `referencesRoot` and `referenceManifest` (all reference Markdown paths keyed relative to the root without `.md`). Set `requiredReferences` to the absolute paths for the launch's `refs` only. Follow the selected agent file's launch section, above `# Reference loading`; never send it. When a launch uses a body, fill its placeholders and send only the body.
-- Launch `general-purpose` agents with all available tools. Supply model settings at launch. Apply worker restrictions to `codey` where supported and record any control that the runtime cannot scope.
 
 ### Worker authority
 
@@ -119,8 +107,8 @@ Refresh reusable spec, task, and comment files under `RUN_DIR` before each launc
 
 ### Output
 
-- Spec URL, created tasks, planner model/effort, PR URL/state, skipped infrastructure checks, and handoff path/status.
-- Per task: chosen and actual model/effort, replacement reasons, attempts, validation and gotchas by agent/attempt, commit and evidence, observed closure or blocker. Include skipped HITL tasks and their dependants.
+- Spec URL, created tasks, PR URL/state, skipped infrastructure checks, and handoff path/status.
+- Per task: implementer and observed model/effort, fallback or replacement reasons, attempts, validation and gotchas by agent/attempt, commit and evidence, observed closure or blocker. Include skipped HITL tasks and their dependants.
 - Preserved worktree status and exact failures or partial writes. Report read-back outcomes and identify unverified state.
 
 ### Gotchas

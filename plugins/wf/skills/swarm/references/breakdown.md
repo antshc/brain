@@ -3,12 +3,13 @@
 
 # Breakdown
 
-Orchestrator only. Spec synthesis and task breakdown reuse Design in `caller-auto` mode.
+Orchestrator only. Design owns spec synthesis, task breakdown, and graph analysis. Run these routes inline.
 
 ## Contents
 
 - Prepare Plan
 - Breakdown Initiative
+- Analyze the graph
 
 ## Prepare Plan
 
@@ -19,4 +20,10 @@ Orchestrator only. Spec synthesis and task breakdown reuse Design in `caller-aut
 ## Breakdown Initiative
 
 1. *Load and follow the `design` skill to break a spec into implementation tasks, using route `tasks`* with `caller-auto`, `GH_TOOL`, `SPEC_REF`, `RUN_DIR`, `SOURCE_ROOT`, `BASE_COMMIT`, and implementation details when present. Done when its *Result* is `completed`; `failed` → stop and report its reason and partial state.
-2. Re-run `GH_TOOL graph read`; validate task bodies, artifact mappings, parents, and blockers against the *Result*. Return to *Prepare the run* for planner `analyze` with the verified native snapshot.
+2. Re-run `GH_TOOL graph read`; validate task bodies, artifact mappings, parents, and blockers against the result. Done when the verified native snapshot is available to *Analyze the graph*.
+
+## Analyze the graph
+
+1. Require the verified native snapshot and pinned `BASE_COMMIT` or reconciled resume baseline. Set `NOTES_DIR` to `RUN_DIR/notes` outside the repo. For targeted reanalysis, pass the recorded integration tip, its read-only checkout, and the saved evidence pointer instead.
+2. *Load and follow the `design` skill to analyze existing implementation tasks and their blocker graph, using route `tasks` in read-only `analyze` mode*. Pass `GH_TOOL`, `SPEC_REF`, `HARNESS_ROOT`, `SOURCE_ROOT`, `BASE_COMMIT` (or targeted tip), `RUN_DIR`, `NOTES_DIR`, optional implementation details, and verified completion evidence. Do not launch a separate worker or authorize tracker writes.
+3. Match the completed result's spec, coverage and blockers to the native graph. Save it as `RUN_DIR/planner.json`; for targeted reanalysis, merge validated recommendations per *Targeted replanning* before replacing it. Failed or incomplete reads, malformed results, mismatched identities or incomplete coverage → stop affected launches and report the exact gap. Done when the validated envelope is ready for *Execute the task graph*.
