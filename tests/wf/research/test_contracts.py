@@ -97,7 +97,9 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
         assert f'| {retired} |' not in models, retired
     assert 'Only this skill spawns route workers' in ENTRY
     assert '| codebase |' in (SKILLS / 'subagents/SKILL.md').read_text()
-    assert 'select the model, effort, and context tier for a named subagent role' in spawning
+    codebase_dispatch = spawning.strip().split('\n\n', 1)[0]
+    assert '`subagents` skill' in codebase_dispatch and '`codebase` role' in codebase_dispatch
+    assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in codebase_dispatch
     assert 'select the model, effort, and configured context tier for a named subagent role' in spawning
     assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in spawning
 

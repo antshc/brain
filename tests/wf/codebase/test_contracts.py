@@ -18,11 +18,9 @@ def section(title: str) -> str:
     return BODY[start:end.start() if end else None]
 
 
-def test_agent_is_registered_with_model_preferences_and_safe_description():
+def test_agent_is_registered_with_safe_description():
     meta = yaml.safe_load(META)
     assert meta['name'] == 'codebase'
-    assert isinstance(meta['model'], list) and meta['model']
-    assert all(isinstance(model, str) and model for model in meta['model'])
     assert 'tools' not in meta
     assert len(meta['description']) <= 1024
     for char in ('—', '–', ': ', ' #', '<', '>'):
