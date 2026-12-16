@@ -1,7 +1,7 @@
 ---
 name: testing
 description: >-
-  Discover project test levels and seams, design or write tests, and run tests with evidence. Use for 'write tests', 'test design', 'run the tests', 'test my change', or 'regression run'. Use diagnosing-bugs to root-cause a failure.
+  Discover project test levels and seams, design or write tests, and run tests with evidence. Use for 'write tests', 'test design', 'run the tests', 'test my change', 'explore this change', or 'regression run'. Use diagnosing-bugs to root-cause a failure.
 ---
 
 # testing
@@ -18,9 +18,10 @@ Discover the project's test levels, select effective seams for each behavior, an
 | Write | adding or changing tests, including during implementation | Discover → Choose the type → Design tests → Write tests → Run → Report |
 | Default | running or verifying tests | Discover → Choose the type → Run → Report |
 | Select | `select <claim>` or caller route `Select` | Discover + Choose the type read-only; return the selection |
+| Explore | `explore <charter>` or caller route `Explore` | Discover → Choose the type (API first) → Exercise the charter → Report |
 | Run selected | caller route `Run selected` + a selection | check it still applies (claim, target, suite, environment), run it, report; stale → Select again and return, never substitute |
 
-Choose by requested outcome; combined requests follow Design → Write → Run as applicable. Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Design, Select and Run selected never add tests, fix code, or run Challenge this; unknown behavior → return the missing observation and next check.
+Choose by requested outcome; combined requests follow Design → Write → Run as applicable. Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Design, Select and Run selected never add tests, fix code, or run Challenge this; Explore adds only throwaway tests; unknown behavior → return the missing observation and next check.
 
 **Caller inputs:** claim/criteria and boundary; target revision and `@repoRoot`; supplied discovery; limits, output destination and cleanup owner. Preserve caller-owned runnable state until coordinator verification finishes.
 
@@ -95,6 +96,19 @@ Return a concise mapping: behavior → level/suite → entry seam → dependency
 Implement the mapped scenarios using the selected suite's conventions and fixtures. Derive assertions from the contract. Do not introduce a new test layer or production seam without caller authorization; report blockers. Run and Report using the chosen scope unless the caller explicitly requests writing only.
 
 **Done when:** each selected behavior has a test at its justified seam or a reported blocker, and execution evidence or unrun scope is reported.
+
+## Explore
+
+Run a charter (suspicion, expected behavior with source, boundary, limits) at the target revision to find defects, not to confirm a known claim.
+
+1. Reuse caller discovery; else Discover. Choose the smallest sufficient seam, API or service first: public API of a component test, or a running app driven by `curl`/HTTP files or the repo runtime skill's API operations. GUI only when the risk is UI-only, no API reaches it, API and visible state may diverge, or the requirement states UI behavior; record the trigger.
+2. When the `runtime` skill is installed, *load and follow it to operate the running product through feature maps, using Mode: Exploratory*; take setup, navigation and teardown from the nearest map. Start the app only through `localInstance`; stop what you started.
+3. Run existing tests that cover the charter first; they establish only the conditions they exercise.
+4. Exercise the expected behavior, then vary inputs, state, ordering, repetition, authorization, boundaries and failures within the charter, following observations until the stop rule.
+5. No existing check captures or replays a suspicion → write the smallest throwaway test at the seam, reusing suite fixtures. Edit only the assigned worktree; no production edits, no commits. Save test copy or patch, command, output in the evidence folder.
+6. Report per scenario: setup and dependency modes, steps, expected, actual, evidence path. Zero deviations still lists scenarios exercised and unexercised scope. Real cloud follows Cloud Safety and Autonomy.
+
+**Done when:** every charter variation is exercised, blocked with a reason, or out of scope, and each deviation has a rerunnable command.
 
 ## Select output
 

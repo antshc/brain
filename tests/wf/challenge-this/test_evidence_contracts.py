@@ -51,8 +51,8 @@ def test_removed_entry_points_and_testing_kind_have_no_live_consumers() -> None:
 
 
 def test_execution_calls_are_one_way() -> None:
-    adversary = (SKILLS / 'challenge-this/adversary-prompt.md').read_text()
-    assert re.search(r'Load and follow the `testing` skill[^\n]*using route `Select`', adversary)
+    adversary = (SKILLS / 'challenge-this/SKILL.md').read_text()
+    assert 'method skill' in adversary and '`testing`' not in adversary
     assert 'Execute' not in adversary
     assert not (SKILLS / 'prove').exists()
     for resource in TESTING.rglob('*.md'):
@@ -116,7 +116,7 @@ def test_cloud_exception_remains_narrow() -> None:
 def test_one_adversary_per_target_in_parallel() -> None:
     root = SKILLS / 'challenge-this'
     entry = (root / 'SKILL.md').read_text()
-    assert {p.name for p in root.rglob('*') if p.is_file()} == {'SKILL.md', 'README.md', 'adversary-prompt.md'}
+    assert {p.name for p in root.rglob('*') if p.is_file()} == {'SKILL.md', 'README.md'}
     assert re.search(r'`subagents` skill.*role `adversary`', entry)
     assert re.search(r'`git` skill.*Worktrees', entry)
     assert re.search(r'one parallel response', entry)

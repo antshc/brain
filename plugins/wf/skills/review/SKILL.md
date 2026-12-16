@@ -1,8 +1,8 @@
 ---
 name: review
 description: >-
-  Review code changes, PR comments, downstream risks, and regression coverage. Use for 'review this PR', 'address PR comments', 'blast radius', or 'test gaps'. Not for design review → `design`.
-argument-hint: '<code|address|blast-radius|tests-gap|hitl> [target] [options]'
+  Review code changes, PR comments, downstream risks, and regression coverage. Use for 'review this PR', 'explore this change', 'address PR comments', 'blast radius', or 'test gaps'. Not for design review → `design`.
+argument-hint: '<code|explore|address|blast-radius|tests-gap|hitl> [target] [options]'
 ---
 
 # Review
@@ -10,6 +10,7 @@ argument-hint: '<code|address|blast-radius|tests-gap|hitl> [target] [options]'
 | Route | Select for | Playbook |
 |---|---|---|
 | `code` | Review a PR for new findings. Accept a PR URL; the orchestrator selects objectives and spawns reviewers per objective. | [Code review](playbooks/code.md) |
+| `explore` | Exploratory testing of changed behavior against requirements or derived expectations. Accept a PR URL or pinned change. | [Explore](playbooks/explore.md) |
 | `address` | Investigate and address existing PR review threads. Accept a PR URL. | [Address PR comments](playbooks/address.md) |
 | `blast-radius` | Assess downstream breakage or what a change could affect. | [Blast radius](playbooks/blast-radius.md) |
 | `tests-gap` | Assess regression coverage or identify missing tests. | [Tests gap](playbooks/tests-gap.md) |

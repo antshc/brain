@@ -62,6 +62,16 @@ gh skill install antshc/brain plugins/wf/install/assets/factory-mode/SKILL.md --
 
 Already installed → skip; never overwrite (no `-f`), the repo copy carries user edits. Then tell the user to edit the installed `SKILL.md` and playbooks to align with the repo's conventions (layering, patterns, build/verify commands), and to run `/sync-skill` to pull upstream improvements later.
 
+## 6. Install runtime
+
+Repo ships a runnable product (app, service, CLI with a GUI or API) → ask the user whether to install the `runtime` skill at repo level. Yes → run from the reporoot:
+
+```bash
+gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent github-copilot --scope project
+```
+
+Already installed → skip; never overwrite (no `-f`). Tell the user to add a runtime facts file (`<repo>-runtime.md`) and `features/` maps beside it (start commands, safety rules, feature obligations), and to run `/sync-skill` for upstream improvements.
+
 ## Completion criteria
 
 - Topology confirmed; `workspace/` split (if any) set up.
@@ -70,5 +80,6 @@ Already installed → skip; never overwrite (no `-f`), the repo copy carries use
 - `ARCHITECTURE.md` and `GLOSSARY.md` exist.
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
+- User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.

@@ -47,13 +47,12 @@ def test_subagents_owns_model_selection_and_every_role_row():
 
 def test_challenge_this_adversaries_prove_their_own_findings():
     skill = (SKILLS / "challenge-this/SKILL.md").read_text()
-    prompt = (SKILLS / "challenge-this/adversary-prompt.md").read_text()
     assert "Load and follow the `challenge-this` skill" not in skill
     assert "`git` skill to create one detached worktree per target" in skill
     assert "Rerun each finding's command" in skill
     assert "one adversary per target" in skill.lower()
     assert "adversaries=" not in skill
-    assert "Prove each finding with a run against the real code" in prompt
+    assert "Prove each finding with a run against the real code" in skill
 
 
 def test_architect_spawns_exactly_one_runner_without_judge():
