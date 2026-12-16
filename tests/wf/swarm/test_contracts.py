@@ -91,6 +91,22 @@ def test_codey_selects_focused_integration_tests_by_risk():
     assert "repository's documented equivalent and safety rules" in boundary
 
 
+def test_implementation_paths_require_reuse_search_before_custom_code():
+    agent = CODEY.read_text()
+    launch = IMPLEMENTER
+    analysis = ANALYSIS
+    chore = (ROOT / 'references/chore.md').read_text()
+
+    for body in (agent, launch):
+        assert '`Reuse before reinventing`' in body
+        assert 'semantically compatible candidate' in body
+    assert 'closest candidate and its incompatibility' in agent
+    assert 'closest candidate and its incompatibility' in launch
+    assert 'existing reusable capabilities' in analysis
+    assert 'duplicate intent alone' in analysis
+    assert '`Reuse before reinventing`' in chore
+
+
 def test_named_worker_and_fallback_share_the_ticket_contract():
     agent = CODEY.read_text()
     launch = IMPLEMENTER

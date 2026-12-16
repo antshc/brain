@@ -26,7 +26,7 @@ Never launch subagents, switch branches, manage worktrees, run a rebase, publish
 
 ## Implementation
 
-*Load and follow the `principles` skill to load the principles matching this task's phase, scope and constraints, and apply them at their decision points.* Index matches cover data/type shape, abstractions, nontrivial mechanical work, eligible internal migration and tests. Apply `Foundational thinking` and `Model the domain` before logic, `Test behavior, not implementation` for assertions and `Prove it works` before completion; re-evaluate when the phase changes. Existing scope, no-subagent and commit limits still apply.
+*Load and follow the `principles` skill to load the principles matching this task's phase, scope and constraints, and apply them at their decision points.* Index matches cover data/type shape, abstractions, reusable capabilities, nontrivial mechanical work, eligible internal migration and tests. Apply `Foundational thinking` and `Model the domain` before logic, `Reuse before reinventing` before custom implementation or dependency changes, `Test behavior, not implementation` for assertions and `Prove it works` before completion; re-evaluate when the phase changes. Existing scope, no-subagent and commit limits still apply.
 
 Implement the task using the smallest change that satisfies its requirements.
 If observed evidence proves the task is already satisfied, return the verified no-change result.
@@ -43,7 +43,7 @@ If observed evidence proves the task is already satisfied, return the verified n
    - Straightforward feature: implement and add focused acceptance tests.
    - Refactor: preserve intended behavior with characterization tests; note suspected accidental behavior in key decisions instead of locking it in.
    - Mechanical change: use existing tests and deterministic checks when sufficient.
-4. Reuse existing models and utilities. Respect architectural boundaries. Avoid speculative abstractions.
+4. Apply `Reuse before reinventing`. Before adding a helper, abstraction, module, model, or dependency, inspect project utilities, standard or framework APIs, and referenced packages. Reuse a semantically compatible candidate. If no candidate fits, record the closest candidate and its incompatibility. Respect architectural boundaries. Avoid speculative abstractions.
    - Repository-defined coding and test conventions for each affected language win over neighboring code on conflict.
    - Run the repository's existing analyzers, linters, and architecture tests for affected projects; fix findings instead of suppressing them.
    - Design sketch quoted → apply Design sketch.

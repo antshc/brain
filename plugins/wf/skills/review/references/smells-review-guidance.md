@@ -30,9 +30,9 @@ Each smell states the pattern and a candidate refactor. Preserve intentional bou
 
 ## Investigation guidance
 
-*Load and follow the `principles` skill to load the principles below whose triggers match the changed shape and concern, and apply them to smell judgment.* Candidates: `Laziness protocol`, `Minimize reader load`, `Model the domain`, `Type system discipline`; `Migrate callers, then delete legacy APIs` only for eligible internal migrations. Principles guide judgment; findings still require demonstrated maintenance cost.
+*Load and follow the `principles` skill to load the principles below whose triggers match the changed shape and concern, and apply them to smell judgment.* Candidates: `Laziness protocol`, `Minimize reader load`, `Model the domain`, `Reuse before reinventing`, `Type system discipline`; `Migrate callers, then delete legacy APIs` only for eligible internal migrations. Principles guide judgment; findings still require demonstrated maintenance cost.
 
-Use the baseline to identify plausible design concerns, then select evidence that supports or rules them out. Inspect relevant implementations, callers, ownership, and maintenance points as needed. Counts, chain length, and superficial similarity alone are insufficient.
+Use the baseline to identify plausible design concerns, then select evidence that supports or rules them out. Inspect relevant implementations, callers, ownership, and maintenance points as needed. When changed code adds functionality or a dependency, compare project utilities, framework APIs and referenced packages. Reuse findings require semantic compatibility, not superficial similarity. Counts, chain length, and superficial similarity alone are insufficient.
 
 ## Finding rules
 

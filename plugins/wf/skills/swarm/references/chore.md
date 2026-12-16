@@ -33,7 +33,7 @@ Simplify the integrated implementation without changing behavior.
 
 ### Constraints
 
-- Preserve behavior, contracts, requirements and test effectiveness. Load and apply relevant testing principles from the principles skill.
+- Preserve behavior, contracts, requirements and test effectiveness. Load and apply relevant testing principles from the principles skill. Before consolidation or custom cleanup, *Load and follow the `principles` skill to apply `Reuse before reinventing`*. Prefer a semantically compatible project utility, standard or framework API, or referenced dependency; record a material candidate rejection in the result.
 - Avoid unrelated refactoring. Prefer deletion and reuse over introducing abstractions.
 - Defer risky architectural changes to code review.
 - No staging, commits, branch changes, GitHub operations or delegation. Write only in the assigned workspace and approved test scratch. Cross-scope opportunity → report to orchestrator.
