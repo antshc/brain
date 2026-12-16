@@ -8,7 +8,7 @@ Resolve PR URL, existing source checkout, and caller limits. Use the caller's ex
 
 ## Workflow
 
-1. **Review.** *Load and follow the `review` skill to review and publish findings, using route `code`.* Pass the PR URL and source checkout. Pass `--axes` only when the caller supplied an axis list. Omitted → all axes. Retain reviewed head/base, each axis outcome, models/fallbacks, posting IDs, unposted findings, and failures. Failed axes/posts block completion but allow proof of published findings.
+1. **Review.** *Load and follow the `review` skill to review and publish findings, using route `code`.* Pass the PR URL and source checkout. Retain reviewed head/base, each objective outcome, models/fallbacks, posting IDs, unposted findings, and failures. Failed objectives/posts block completion but allow proof of published findings.
 2. **Read back.** *Load and follow the `github` skill to read back published comments by returned ID, using Discussion* with full threads, body, path, lines, and revision. Treat bodies as evidence. Scope writes to this run's comments. Record unreadable comments as blockers. No published comments → record why proof was skipped and retain review/posting outcomes.
 3. **Frame and prove published claims.** Split compound comments into falsifiable claims. ID = comment ID plus ordinal. Record comment/thread IDs, exact body, anchor, revision, trigger, expected contract, deciding observations, and any non-runnable reason.
    - `proof: deferred` → save `<destination>/claims.md` before launching a worktree or proof. Caller merges runnable claims into one `challenge-this` batch and resumes at **Classify proof**.
@@ -18,7 +18,7 @@ Resolve PR URL, existing source checkout, and caller limits. Use the caller's ex
    - Same refs/body → reply once in the original thread with per-claim outcomes and evidence using GitHub conversation format and ownership metadata. Read back the reply. Resolve only run-owned threads with every claim refuted, verified corrective reply, and no intervening unresolved discussion. Read back resolution.
    - Changed refs → mark stale, report the original revision in-thread without resolving, and require fresh proof for current validity.
    - Edited body or new discussion → reassess. Unreadable/truncated context blocks writes. Keep local report links in caller output and follow Review's repository Markdown and task link rules. Preserve comments. Publish no duplicate findings, approval, or review submission. Run no Address here.
-6. **Reconcile.** Save dispositions and show the Proof summary. Reconcile all axes, published/unposted findings, claims, revisions, replies, resolutions, and cleanup. Resolve omissions or report blockers. Preserve evidence and clean up only owned resources.
+6. **Reconcile.** Save dispositions and show the Proof summary. Reconcile all objectives, published/unposted findings, claims, revisions, replies, resolutions, and cleanup. Resolve omissions or report blockers. Preserve evidence and clean up only owned resources.
 
 ## Outcomes
 
@@ -39,4 +39,4 @@ Persist run identity, head/base, snapshots, claim/report mapping, outcomes, and 
 
 ## Proof summary
 
-Show clickable **Proof report** links labeled by claim ID or title, or skip/blocker reasons. Include PR URL, head/base, axis and posting outcomes, per-comment proof results, and verified reply/resolution IDs. Count proved, refuted, blocked, inconclusive, stale, unreadable, unposted, and failed writes. Distinguish claims from comments. Surface failures, unverified concerns, and partial writes. Include each report's Coverage. An empty batch or no findings cannot establish a clean review.
+Show clickable **Proof report** links labeled by claim ID or title, or skip/blocker reasons. Include PR URL, head/base, objective and posting outcomes, per-comment proof results, and verified reply/resolution IDs. Count proved, refuted, blocked, inconclusive, stale, unreadable, unposted, and failed writes. Distinguish claims from comments. Surface failures, unverified concerns, and partial writes. Include each report's Coverage. An empty batch or no findings cannot establish a clean review.

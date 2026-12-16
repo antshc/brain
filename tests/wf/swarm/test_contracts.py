@@ -455,7 +455,7 @@ def test_factory_proof_summary_precedes_human_review():
     order = ('triage.md', '(../references/automated-review.md)', 'Decide blast radius after code review', 'route `blast-radius`', 'Prove gap sweep', '**Proof report**', 'route `hitl`', '**Changes brief**')
     positions = [playbook.index(marker) for marker in order]
     assert positions == sorted(positions)
-    assert '--axes' in playbook
+    assert 'axes' not in playbook
     assert 'approve the exact text' in playbook
 
     shipping = (FACTORY / 'references/shipping.md').read_text()
@@ -463,18 +463,25 @@ def test_factory_proof_summary_precedes_human_review():
     assert 'explicitly requested' in shipping
 
 
-def test_review_code_runs_selected_axes_with_all_by_default():
+def test_review_code_selects_objectives_and_spawns_per_objective_partition():
     code = (REPO / 'plugins/wf/skills/review/playbooks/code.md').read_text()
     inputs = code.split('## Inputs\n')[1].split('\n## ')[0]
-    assert '`--axes <list>`' in inputs and 'Omitted → select every axis' in inputs
-    assert 'unknown name → stop' in inputs
-    assert '`gpt-6.2-sol` with `reasoning_effort: high`' in code
-    assert '`claude-opus-5.5` with `reasoning_effort: medium`' in code
-    assert 'gpt-6.1-sol' not in code
+    assert '--axes' not in code and 'axis' not in code.lower()
+    assert 'orchestrator selects objectives' in inputs
+    assert '4. Select objectives.' in code
+    assert 'one fresh read-only `general-purpose` subagent per selected objective and partition' in code
+    assert 'role `code reviewer`' in code
+    assert not re.search(r'(?:claude|gpt)-[a-z0-9.-]+', code)
     assert '| Always |' not in code
-    assert '`not selected`' in code.split('## Completion criteria\n')[1]
+    assert 'recorded reason for every omission' in code.split('## Completion criteria\n')[1]
+    objectives = (REPO / 'plugins/wf/skills/review/references/objectives.md').read_text()
+    for name in ('correctness', 'design', 'reliability', 'security', 'testing', 'requirements'):
+        assert f'`{name}`' in objectives
+    references = REPO / 'plugins/wf/skills/review/references'
+    for retired in ('bug', 'quality', 'smells', 'initiative'):
+        assert not (references / f'{retired}-review-guidance.md').exists()
     automated = (FACTORY / 'references/automated-review.md').read_text()
-    assert '`--axes` only when the caller supplied an axis list' in automated
+    assert '--axes' not in automated
 
 
 def test_implementation_handoff_contains_routing_and_durable_data_pointers():
