@@ -1,6 +1,6 @@
 # PR stack skill
 
-Splits one PR into safely mergeable stacked draft PRs linked with `gh stack`; the source PR becomes the aggregate.
+Splits one PR into safely mergeable stacked draft PRs linked with `gh stack`; the source PR becomes the terminal aggregate node and is never merged.
 
 ## Flow
 
@@ -18,7 +18,7 @@ Flow: PR Stack
    → verify build, tests, toggle off → unsafe: back to 3
    → push
 6. Verify top tree = PR head tree
-7. Open draft layer PRs → gh stack link
-8. Mark PR as aggregate → report layers, toggles
+7. Open draft merge-layer PRs → retarget aggregate onto the top layer → append aggregate to `gh stack`
+8. Mark PR as terminal aggregate → report merge layers, toggles
 9. End
 ```
