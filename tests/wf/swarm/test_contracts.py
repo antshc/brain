@@ -387,7 +387,7 @@ def test_feature_workflow_verifies_and_reviews_after_implementation():
     playbook = (FACTORY / 'playbooks/feature.md').read_text()
     workflow = playbook.split('## Workflow\n')[1]
     phases = ('`design` skill', '`swarm` skill', '*Handoff and synchronization*', '**Integration tests.**', '*Code review*',
-              'route `address`', '**PR stack.**', '*Finalize*', '**Attention list.**', '**Report.**')
+              'route `address`', '*Finalize*', '**Attention list.**', '**Report.**')
     positions = [workflow.index(phase) for phase in phases]
     assert positions == sorted(positions)
     assert '`already-satisfied`' in workflow and 'blocked/incomplete' in workflow
@@ -407,8 +407,7 @@ def test_feature_workflow_verifies_and_reviews_after_implementation():
     for text in ('stale', 'Pending', 'failed', '`git` skill', 'Worktrees', 'RUN_DIR/worktrees/integration.json'):
         assert text in finalize
     assert 'Do not rerun Review or Address' in finalize
-    stack = post.split('## PR stack\n')[1].split('\n## ')[0]
-    assert '`pr-stack` skill' in stack and 'aggregate' in stack
+    assert '## PR stack' not in post and 'pr-stack' not in playbook
     attention = post.split('## Attention list\n')[1].split('\n## ')[0]
     assert 'attention.md' in attention and 'Never post this list to a PR' in attention
     assert 'Diagnose' not in finalize

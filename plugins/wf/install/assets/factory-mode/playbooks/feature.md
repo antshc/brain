@@ -1,6 +1,6 @@
 # Feature
 
-Deliver a design through a spec, Swarm, and one reviewed PR, then split it into a stack of safely mergeable draft PRs with the PR as aggregate. Never merge, force-push, or mark ready. After intake, pause only for an explicitly requested checkpoint, human review, or required authority. Decide routine and product choices from Principles and evidence.
+Deliver a design through a spec, Swarm, and one reviewed PR. Never merge, force-push, or mark ready. After intake, pause only for an explicitly requested checkpoint, human review, or required authority. Decide routine and product choices from Principles and evidence.
 
 Include [Design preferences](../references/execution.md#design-preferences) in every architecture request and Architect runner brief.
 
@@ -15,10 +15,9 @@ At entry, *Load and follow the `show-me-your-work` skill to audit decisions agai
 5. **Integration tests.** Changed DB, cloud, external API/SDK, broker, filesystem, or network boundaries require their existing integration tests, even with passing unit tests. *Load and follow the `testing` skill to select the minimal DB/cloud integration or service-level component seam and reproduce failures.* Use its commands and Cloud Safety gate. Prefer the fastest setup that exercises the boundary.
 6. **Review.** Run *Code review* on the PR: *Load and follow the `review` skill to review code changes and publish findings as PR comments, using route `code`*, then run Automated review **Explore changed behavior** with the returned `REQUIREMENTS` and publish its deviations per its feature-route rule, prove published claims, run any requested human review. This step publishes comments only; it never fixes code.
 7. **Address.** Handle the PR comments published in Review. Follow *Address handoff* before *Load and follow the `review` skill to group and investigate PR comments, apply fixes, and reply to every thread, using route `address`.* Respect its rerun gate, waiting states, and product-owner confirmation rules. Fix each issue or close it with a concrete reply. Close what is fixed: after a thread's fix is verified, pushed, and replied to with the fix commit, resolve the thread and read back resolution; this applies to human threads too. Keep open only threads that need user action (product or preference decision, missing access, data, or authority, unverifiable fix); reply with what is missing and the action needed, then leave unresolved and log it for *Attention list*. Blocked handoff → do not bypass it with separate fixes or replies. Apply and log a recommended resolution for every remaining finding in one remediation round only.
-8. **PR stack.** Run *PR stack* to split the reviewed PR into safely mergeable stacked draft PRs, adding default-off toggles when needed; retarget the source PR onto the top layer and append it as the terminal aggregate node. Never merge or ready the aggregate.
-9. **Finalize.** Run *Finalize* for freshness, closure, and cleanup.
-10. **Attention list.** Run *Attention list*: save every review comment that requires user attention to `tmp/factory-mode-{{featureSlug}}/attention.md` and print its links.
-11. **Report.** Run Report mode with the decision log and transcript. Get cross-model review and print the decision table and Attention section. Save the printed report verbatim to `tmp/factory-mode-{{featureSlug}}/show-me-your-work.md`. Keep it local: never post it to a PR.
+8. **Finalize.** Run *Finalize* for freshness, closure, and cleanup.
+9. **Attention list.** Run *Attention list*: save every review comment that requires user attention to `tmp/factory-mode-{{featureSlug}}/attention.md` and print its links.
+10. **Report.** Run Report mode with the decision log and transcript. Get cross-model review and print the decision table and Attention section. Save the printed report verbatim to `tmp/factory-mode-{{featureSlug}}/show-me-your-work.md`. Keep it local: never post it to a PR.
 
 ## Resolve open questions
 
@@ -30,4 +29,4 @@ For each sketch, Architect, or Challenge this question, retain the original word
 - **Unanswerable** → log `unanswerable` and the concrete access, evidence, or authority gap. Proceed on a safe reversible path.
 - **Material risk or revised sketch** → run [Challenge this](../references/evidence.md#challenge-this) with the revised scope and proof artifacts as targets.
 
-**Reply:** decision report path, attention list path and every thread link. Include accepted sketch, spec URL, deviations, selected rationale and execution mode, applied recommendations and rejected alternatives, how questions closed and `unanswerable` reasons. Use tables for design alternatives. Include the PR, the stack PRs bottom first with toggles, and Post-implementation output for phases run.
+**Reply:** decision report path, attention list path and every thread link. Include accepted sketch, spec URL, deviations, selected rationale and execution mode, applied recommendations and rejected alternatives, how questions closed and `unanswerable` reasons. Use tables for design alternatives. Include the PR and Post-implementation output for phases run.

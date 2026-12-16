@@ -8,12 +8,11 @@
 - Code review
 - Address handoff
 - Publication verification
-- PR stack
 - Finalize
 - Attention list
 - Output
 
-Use handoff data with explicit repo identities. Swarm delivered one draft PR on `INTEGRATION_BRANCH`; Review and Address run on it; *PR stack* then splits it into stacked layer PRs and the PR becomes the aggregate. Missing tools, unreadable pointers, or failed writes/read-backs → report blockers, stop dependent work, and preserve the open spec, draft PR, evidence, and partial state.
+Use handoff data with explicit repo identities. Swarm delivered one draft PR on `INTEGRATION_BRANCH`; Review and Address run on it; Missing tools, unreadable pointers, or failed writes/read-backs → report blockers, stop dependent work, and preserve the open spec, draft PR, evidence, and partial state.
 
 ## Handoff and synchronization
 
@@ -66,30 +65,21 @@ Require all implementation and remediation work validated, committed, and pushed
 
 *Load and follow the `github` skill to verify PR URL, title/body, named head/base and SHAs, draft state, checks, and coverage, using Pull requests, Checks.* Verify bracketed initiative ID in title/body, or matching legacy metadata on verified resumes. Preserve user text. Ground rationale in spec/task evidence and keep fix/evidence text separate. Require plain qualified spec and integrated-task refs. Track deferred/skipped tasks separately. Report checks as `pending`, `failed`, `absent`, or `passed`. Keep PR URL, source root, pushed head, and evidence pointers outside the worktree.
 
-## PR stack
-
-Run after Address, on the verified, reviewed PR head, with no writer in `WORKTREE_PATH`. *Load and follow the `pr-stack` skill to split one pull request into a stack of safely mergeable draft PRs linked with gh stack, adding default-off feature toggles* with the PR URL, `HARNESS_ROOT`, `SOURCE_ROOT`, and `SPEC_REF`. Read its `stack-handoff.json` and log it.
-
-- `stacked` → record merge layers bottom first; the source PR is the terminal aggregate node and keeps its draft state. Never merge or ready it.
-- `single-layer` → the PR stays the merge path; no layers.
-- `blocked` → log blockers; the PR stays the merge path; continue.
-- Toggle wiring pushed to `INTEGRATION_BRANCH` → fetch, `git -C "$WORKTREE_PATH" merge --ff-only REMOTE/INTEGRATION_BRANCH`, verify clean and head = remote. Rerun affected tests through the `testing` skill. Review and Address are not repeated; list toggle commits in *Attention list* for user review.
-
 ## Finalize
 
-1. **Refresh.** Check Publication verification and, when stacked, read the chain with the `github` skill Stacks tactic. Head changes invalidate affected evidence; rerun affected tests through the `testing` skill at the final head. Do not rerun Review or Address; list unreviewed commits in *Attention list*. Retain outcomes. Reopen human review only on request. Limits → record stale/incomplete evidence and keep spec open.
+1. **Refresh.** Check Publication verification. Head changes invalidate affected evidence; rerun affected tests through the `testing` skill at the final head. Do not rerun Review or Address; list unreviewed commits in *Attention list*. Retain outcomes. Reopen human review only on request. Limits → record stale/incomplete evidence and keep spec open.
 2. **Gate closure.** Refresh graph/labels and verify publication. Require read-back completed closure for all in-scope integrated, base-verified, or no-change-verified tasks. Require zero open `hitl` tasks, passing initiative review, current test/review/proof evidence, and verified posts/follow-ups. Pending or failed required checks, unresolved bug/initiative findings, or review/proof blockers keep spec open. Report quality/smell suggestions separately. Follow-up and accepted-risk recommendations do not clear blockers.
-3. **Clean up.** Preserve and report dirty, unpushed, blocked, incomplete, or unowned worktrees with exact path, branch, and reason. Otherwise classify per *Integration worktree state*, then *Load and follow the `git` skill to remove the integration worktree, using Worktrees* with `HARNESS_ROOT`, `SOURCE_ROOT`, `RUN_DIR/worktrees/integration.json`, verified pushed `HEAD`, and `--recoverable`; `--discard-ignored` only for confirmed disposable run-owned artifacts after evidence is saved. Verify task worktrees are removed or explicitly preserved. Failed removal keeps spec open. Retain `INTEGRATION_BRANCH`, PR, every layer branch and PR, `WORKTREES_ROOT`, `RUN_DIR`, and `EVIDENCE_ROOT`. Cleanup creates no commits. Changed remote head invalidates closure.
-4. **Close.** After all gates and cleanup, recheck head, checks, draft, coverage, and the existing plain spec ref. Preserve PR body. Close spec as completed in its owning tracker with a validation comment naming final commit, branch, PR, and layer PRs bottom first. Read back state, reason, and comment. Partial write → report verified state and blockers, keep spec open, and stop. Never merge or mark ready.
+3. **Clean up.** Preserve and report dirty, unpushed, blocked, incomplete, or unowned worktrees with exact path, branch, and reason. Otherwise classify per *Integration worktree state*, then *Load and follow the `git` skill to remove the integration worktree, using Worktrees* with `HARNESS_ROOT`, `SOURCE_ROOT`, `RUN_DIR/worktrees/integration.json`, verified pushed `HEAD`, and `--recoverable`; `--discard-ignored` only for confirmed disposable run-owned artifacts after evidence is saved. Verify task worktrees are removed or explicitly preserved. Failed removal keeps spec open. Retain `INTEGRATION_BRANCH`, PR, `WORKTREES_ROOT`, `RUN_DIR`, and `EVIDENCE_ROOT`. Cleanup creates no commits. Changed remote head invalidates closure.
+4. **Close.** After all gates and cleanup, recheck head, checks, draft, coverage, and the existing plain spec ref. Preserve PR body. Close spec as completed in its owning tracker with a validation comment naming final commit, branch, and PR. Read back state, reason, and comment. Partial write → report verified state and blockers, keep spec open, and stop. Never merge or mark ready.
 
 ## Attention list
 
-Run after *Finalize*. *Load and follow the `github` skill to inspect review discussion and threads, using Reviews* on the PR and every layer PR. Collect every unresolved thread: threads Address left open for user action, new human threads, and unresolved bug/initiative findings. Add pr-stack toggle commits and other commits pushed after Address as unreviewed items.
+Run after *Finalize*. *Load and follow the `github` skill to inspect review discussion and threads, using Reviews* on the PR. Collect every unresolved thread: threads Address left open for user action, new human threads, and unresolved bug/initiative findings. Add commits pushed after Address as unreviewed items.
 
 Write `tmp/factory-mode-{{featureSlug}}/attention.md`: one table `PR | Thread | Author | Location | Action needed` with clickable thread URLs; action = product or preference decision, missing access/data/authority, unverifiable fix, or other with reason. Then unreviewed commits with links. None → `No review comments require user attention.` Print every thread link and the absolute file path. Never post this list to a PR.
 
 ## Output
 
-Spec/PR URLs and draft state, layer PRs bottom first and aggregate, attention list path and links, final pushed/reviewed heads, tests/evidence, automated dispositions and verified follow-ups, synchronization commits/merge result, skipped infrastructure checks, and closure/cleanup outcomes. Name failures, gaps, unfinished tasks, partial writes, and preserved paths.
+Spec/PR URLs and draft state, attention list path and links, final pushed/reviewed heads, tests/evidence, automated dispositions and verified follow-ups, synchronization commits/merge result, skipped infrastructure checks, and closure/cleanup outcomes. Name failures, gaps, unfinished tasks, partial writes, and preserved paths.
 
 Last, map every requested spec requirement/task to code, tests, docs, config, and applicable failure/compatibility evidence. Fix gaps or report deferrals.
