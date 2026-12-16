@@ -44,6 +44,10 @@ def test_architect_grounds_in_repo_docs_before_code_research():
     for kind in ("ARCHITECTURE", "GLOSSARY", "DEPLOY", "AGENTS.md", "docs/adr"):
         assert kind in scan
 
+    phase_b = design.split("## Phase B", 1)[1].split("\n## ", 1)[0]
+    assert "`Reuse before reinventing`" in phase_b
+    assert "closest candidate and its semantic incompatibility" in phase_b
+
 
 def test_evidence_corrections_do_not_require_approval_without_checkpoint():
     evidence = (DESIGN / "references/evidence-routing.md").read_text()
