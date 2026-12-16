@@ -140,14 +140,12 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
         assert '| `result.commit` |' in contract and 'Omit in edit-only mode' in contract
 
 
-def test_swarm_only_resolves_model_settings_for_general_purpose_fallback():
+def test_swarm_resolves_model_settings_for_both_registered_and_fallback_agents():
     selection = IMPLEMENTER.split('**Select agent.**', 1)[1].split('**Prepare the brief.**', 1)[0]
-    primary, fallback = selection.split('For `general-purpose`', 1)
-    assert 'use its defaults' in primary
-    assert '`subagents` skill' not in primary
-    assert '`subagents` skill' in fallback and 'role `swarm implementer`' in fallback
-    assert 'complexity, integration risk and uncertainty' in fallback
-    assert "skill's rejection and fallback policy" in fallback
+    assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in selection
+    assert 'For either agent, *Use the `subagents` skill' in selection
+    assert 'role `implementer`' in selection
+    assert 'Pass the settings at launch' in selection
     assert not re.search(r'\b(?:claude|gpt|gemini|mai)-[a-z0-9.-]+\b', MAIN + EXECUTION + ANALYSIS)
 
 

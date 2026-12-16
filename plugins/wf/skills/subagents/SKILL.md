@@ -14,24 +14,24 @@ Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback**
 
 | Role | Value | Fallback | Context tier |
 |---|---|---|---|
-| architect runner | claude-opus-5.5 medium | gpt-6.2-sol medium | |
-| prototype designers | claude-opus-5.5 medium, gpt-6.2-sol high, mai-code-2 high | claude-sonnet-5.5 high, gpt-6.2-sol high, mai-code-2 high | |
-| adversary | claude-opus-5.5 medium | gpt-6.2-sol medium | |
+| architect runner | claude-sonnet-5.5 high | gpt-6.2-sol high | |
+| prototype designers | claude-sonnet-5.5 high, gpt-6.2-sol high, mai-code-2 high | | |
+| adversary | claude-sonnet-5.5 high | gpt-6.2-sol high | |
 | whyy | claude-sonnet-5.5 high | gpt-6.2-sol high | |
 | weby | gpt-6.2-sol low | claude-sonnet-5.5 high | |
-| codebase | mai-code-2 high | claude-sonnet-5.5 high | long_context |
-| swarm implementer | mai-code-2 high | claude-sonnet-5.5 high | |
+| codebase | claude-sonnet-5.5 high | gpt-6.2-sol high | long_context |
+| implementer | mai-code-2 high | claude-sonnet-5.5 high | |
 | swarm chore | claude-sonnet-5.5 high | gpt-6.2-sol high | |
 | code reviewer | claude-sonnet-5.5 high | gpt-6.2-sol high | |
 
-Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `whyy`/`weby` (`research`), `swarm implementer` (`swarm`, only for the `general-purpose` fallback), `swarm chore` (`swarm`), `code reviewer` (`review` code; Value and Fallback are two peer families, not primary/backup). Any caller spawning the registered `codebase` agent resolves its row; the runtime ignores that agent's frontmatter `model`.
+Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `whyy`/`weby` (`research`), `swarm chore` (`swarm`), `code reviewer` (`review` code; Value and Fallback are peer families, not primary/backup). Resolve `codebase` for the registered lookup agent and `implementer` for both `codey` and the `swarm` fallback agent.
 
 ## Model selection
 
-Start with the row's value or fallback and adjust reasoning effort to the job. Raise one step for the hardest work, lower one for judgment and two or more for routine work. Keep the model family and use its nearest supported effort. Pass the configured context tier unchanged.
+Use the configured model, effort, and context tier unless the caller specifies an override.
 
-If the adjusted model or effort is rejected, retry the row's original value if still valid and report the change. If rejected again, use the row's fallback. Skip models already rejected as invalid. Without a fallback, use the closest valid model of that family from the tool's error or omit model and effort for the parent defaults. Report fallback use and any remaining blocker.
+On rejection, try the configured fallback with the same context tier. Report fallback use or failure. If no pair is available, report a blocker; use parent defaults only when the caller permits it.
 
 ## Ordered panels
 
-Choose the first N entries of the row's value. Use the fallback list when the value is absent. Fill missing seats with the last entry, or parent defaults when the list is empty, and report it. On rejection, try the fallback entry of that model family, then the closest valid model of the same family from the tool error. Drop and report the seat if none is available. Families use the `claude-*`, `gpt-*`, and `mai-*` prefixes. Keep fallbacks within the requested seats.
+Choose the first N entries of the row's value. Use the fallback list when the value is absent. Fill missing seats with the last entry, or parent defaults when the list is empty, and report it. On rejection, try the configured fallback for that seat, then the closest supported version in the same model series at the configured effort. Drop and report the seat if none is available.

@@ -2,10 +2,6 @@
 name: codey
 description: >-
   Implement and verify code in any programming language or technology stack. Use for /implement, 'implement this', 'implement the task', write, build, or modify code, fix bugs, refactor code, or add tests. Use swarm to break a spec into parallel tasks.
-model:
-  - mai-code-2
-  - claude-sonnet-5.5
-reasoningEffort: high
 include-custom-instructions: true
 ---
 # Codey
