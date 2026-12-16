@@ -34,12 +34,17 @@ def test_architect_grounds_in_repo_docs_before_code_research():
     assert "](references/repo-docs-scan.md)" in skill
     phase_a = design.split("## Phase A", 1)[1].split("\n## ", 1)[0]
     assert phase_a.index("repo-docs-scan.md") < phase_a.index("`research` skill")
-    assert "grounding-docs.md" in design.split("## Phase B", 1)[1].split("\n## ", 1)[0]
-    assert "grounding-docs.md" in runner
+    assert "docs-index.md" in design.split("## Phase B", 1)[1].split("\n## ", 1)[0]
+    assert "docs-index.md" in runner and "docs-index.md" in skill
     assert "**Docs vs code drift.**" in phase_a
-    assert "`docs-scanner`" in phase_a
+    assert "`explore`" in phase_a and "`docs-explorer`" in phase_a
+    assert "**After user answers.**" in phase_a and "Delta scan" in scan
+    assert "never reload" in phase_a and "docs/building-blocks" in scan
     assert "contradicts docs" in phase_a
     assert "## Docs basis" in (DESIGN / "references/rationale.template.md").read_text()
+    assert "ADR" in (DESIGN / "references/rationale.template.md").read_text()
+    for stale in (skill, design, runner, scan, (DESIGN / "references/evidence-routing.md").read_text()):
+        assert "grounding-docs.md" not in stale and "docs-scanner" not in stale
     assert "docs basis" in (DESIGN / "references/sketch-contract.md").read_text()
     for kind in ("ARCHITECTURE", "GLOSSARY", "DEPLOY", "AGENTS.md", "docs/adr"):
         assert kind in scan

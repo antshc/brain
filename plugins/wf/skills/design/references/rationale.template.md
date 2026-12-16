@@ -8,7 +8,7 @@
 ## Docs basis
 <!-- @: Cite repo docs as path:line. Write "No repository docs found" when none exist. -->
 
-- {{docsBasis|One line per documented component, layer, deployable, glossary term, Concept or ADR decision the shape builds on, and how. Then each undocumented placement as an explicit decision, and each docs vs code drift with the side the design follows and why.}}
+- {{docsBasis|One line per documented component, layer, deployable, glossary term, Concept, ADR or service doc the shape builds on, as `path:line` plus title, and how. Every Concept, ADR and service doc the design used appears here. Then each undocumented placement as an explicit decision, and each docs vs code drift with the side the design follows and why.}}
 
 ## Usage (caller's view)
 <!-- @: Written first; the Shape and the sketch derive from it. On divergence, reconcile the sketch to the usage. -->
