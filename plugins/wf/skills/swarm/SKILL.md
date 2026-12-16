@@ -6,7 +6,7 @@ description: >-
 
 # Swarm
 
-Deliver verified task commits on one integration branch, a draft PR, and an implementation handoff. The caller owns app verification, code review and address, stacking, final cleanup, and spec closure. Swarm runs no chore, review, or address.
+Deliver verified task commits on one integration branch, a draft PR, and an implementation handoff. The caller owns app verification, code review and address, stacking, final cleanup, and spec closure. Swarm owns post-task chore; it runs no review or address.
 
 ## Contents
 
@@ -65,7 +65,7 @@ Deliver verified task commits on one integration branch, a draft PR, and an impl
 
 ## Finalize and hand off
 
-1. On the changes-complete path, require a clean integration worktree and the remote head equal to `HEAD`, then run *Publication verification*. Unverified publication makes the handoff `blocked`.
+1. On the changes-complete path, require a clean integration worktree and the remote head equal to `HEAD`. Follow *Run chore* in [chore.md](./references/chore.md) on the existing draft PR, then run *Publication verification*. Unverified chore or publication makes the handoff `blocked`.
 2. On every exit with a resolved run directory, write the *Implementation handoff*. Refresh spec and task pointers when readable and preserve the branch, worktree, draft PR, and run/evidence directories. Use `ready` for verified changes, `already-satisfied` for verified pinned-base coverage, or `blocked` with concrete gaps and partial state. If preflight failed before a run directory was resolved, report the failure directly.
 3. Before reporting completion, sweep spec requirements against code, tests, docs, configuration, and relevant failure or compatibility evidence. Resolve gaps or record explicit deferrals. Report using *Output*.
 
@@ -125,6 +125,7 @@ Refresh reusable spec, task, and comment files under `RUN_DIR` before each launc
 ### Output
 
 - Spec URL, created tasks, PR URL/state, skipped infrastructure checks, and handoff path/status.
+- Chore: worker scopes, observed models, changes, verification, cleanup commits, publication and blockers.
 - Per task: implementer and observed model/effort, fallback or replacement reasons, attempts, validation and gotchas by agent/attempt, commit and evidence, observed closure or blocker. Include skipped HITL tasks and their dependants.
 - Preserved worktree status and exact failures or partial writes. Report read-back outcomes and identify unverified state.
 
