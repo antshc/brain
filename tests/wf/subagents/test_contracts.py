@@ -20,6 +20,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
         "design/playbooks/architect.md": "architect runner",
         "prototype/playbooks/code.md": "prototype designers",
         "swarm/references/execution.md": "swarm implementer",
+        "review/playbooks/code.md": "code reviewer",
     }
     for path, role in consumers.items():
         assert f"| {role} |" in skill, role

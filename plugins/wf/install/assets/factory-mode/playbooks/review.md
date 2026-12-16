@@ -5,20 +5,17 @@ Triage one PR, prove review and blast-radius claims, and hand off to the user. R
 ## Workflow
 
 1. **Set context.** Use [Review context](../references/automated-review.md#review-context). Ask and wait for a missing PR URL or checkout. Use its destination as `REVIEW_RUN_DIR`.
-2. **Triage.** *Load and follow the `github` skill to read title, body, commits, diffstat, and paths at the pinned head, using Pull requests.* Read code only to classify the change. Save axes, blast-radius mode, and reasons for selections and omissions in `REVIEW_RUN_DIR/triage.md`. Show the decisions and proceed.
+2. **Triage.** *Load and follow the `github` skill to read title, body, commits, diffstat, and paths at the pinned head, using Pull requests.* Read code only to classify the change. Save code-review decision, blast-radius mode, and reasons in `REVIEW_RUN_DIR/triage.md`. Show the decisions and proceed. The `review` skill selects its own objectives.
 
    | Signal in the change | Select |
    |---|---|
-   | Changed runtime behavior, branching, data handling, or error paths | `bugs` |
-   | Performance, security, reliability, concurrency, observability, or operability surface | `quality-attributes` |
-   | Nontrivial new or restructured code | `code-smells` |
-   | PR body names an initiative or work item | `initiative` |
-   | Mechanical or wide change (rename, move, dependency bump, config, flag, schema, wire format, deletion) where line-level review adds little | blast radius `only`; no code axes |
+   | Code change with line-level logic | code review |
+   | Mechanical or wide change (rename, move, dependency bump, config, flag, schema, wire format, deletion) where line-level review adds little | blast radius `only`; no code review |
    | Changed public or shared contract, persisted or wire format, or cross-module boundary, plus line-level logic | blast radius `after` |
    | Other code change | blast radius `decide-after` |
-   | Docs-only, test-only, or comment-only change | no code axes; blast radius `none` |
+   | Docs-only, test-only, or comment-only change | no code review; blast radius `none` |
 
-3. **Review axes.** If selected, run [Automated review](../references/automated-review.md) with PR URL, checkout, destination `REVIEW_RUN_DIR`, `--axes <selected list>`, and `proof: deferred`. Reuse any saved pass for this handoff. Retain read-back claims in `REVIEW_RUN_DIR/claims.md`.
+3. **Review code.** If selected, run [Automated review](../references/automated-review.md) with PR URL, checkout, destination `REVIEW_RUN_DIR`, and `proof: deferred`. Reuse any saved pass for this handoff. Retain read-back claims in `REVIEW_RUN_DIR/claims.md`.
 4. **Decide blast radius after code review.** Convert `decide-after` to `after` if a published mechanism may repeat at other consumers or evidence reaches a shared contract, persisted/wire format, configuration, or concurrency boundary. Otherwise use `none`. Append mode and reason to `triage.md`.
 5. **Prove once with `challenge-this`.**
    - `only` or `after` → *Load and follow the `review` skill to assess downstream breakage, using route `blast-radius`.* Pass PR URL, pinned head/base, findings as known risks, and runnable **Caller claims** from `claims.md` for one `challenge-this` batch. Copy or link the local report as `REVIEW_RUN_DIR/blast-radius.md`. Keep blast-radius findings local.
