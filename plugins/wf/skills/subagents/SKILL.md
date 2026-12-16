@@ -14,15 +14,15 @@ Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback**
 
 | Role | Value | Fallback | Context tier |
 |---|---|---|---|
-| architect runner | claude-sonnet-5.5 high | gpt-6.2-sol high | |
-| prototype designers | claude-sonnet-5.5 high, gpt-6.2-sol high, mai-code-2 high | | |
-| adversary | claude-sonnet-5.5 high | gpt-6.2-sol high | |
-| whyy | claude-sonnet-5.5 high | gpt-6.2-sol high | |
-| weby | gpt-6.2-sol low | claude-sonnet-5.5 high | |
-| codebase | claude-sonnet-5.5 high | gpt-6.2-sol high | long_context |
-| implementer | mai-code-2 high | claude-sonnet-5.5 high | |
-| swarm chore | claude-sonnet-5.5 high | gpt-6.2-sol high | |
-| code reviewer | claude-sonnet-5.5 high | gpt-6.2-sol high | |
+| architect runner | claude-sonnet-5.5 high | gpt-6.1-sol high | |
+| prototype designers | claude-sonnet-5.5 medium, gpt-6.1-sol medium, mai-code-2 medium | claude-haiku-5.5 medium, gpt-6-luna medium, mai-code-2-flash medium | |
+| adversary | claude-sonnet-5.5 high | gpt-6.1-sol high | |
+| whyy | claude-sonnet-5.5 medium | gpt-6.1-sol medium | |
+| weby | gpt-6-luna low | claude-haiku-5.5 medium | |
+| codebase | claude-haiku-5.5 high | mai-code-2 medium | long_context |
+| implementer | mai-code-2 medium | claude-sonnet-5.5 medium | |
+| swarm chore | claude-haiku-5.5 low | gpt-6-luna low | |
+| code reviewer | claude-sonnet-5.5 medium | gpt-6.1-sol medium | |
 
 Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `whyy`/`weby` (`research`), `swarm chore` (`swarm`), `code reviewer` (`review` code; Value and Fallback are peer families, not primary/backup). Resolve `codebase` for the registered lookup agent and `implementer` for both `codey` and the `swarm` fallback agent.
 

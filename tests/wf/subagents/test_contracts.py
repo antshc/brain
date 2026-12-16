@@ -29,20 +29,18 @@ def test_subagents_owns_model_selection_and_every_role_row():
         assert "`subagents` skill" in text, path
 
     role_rows = "\n".join(line for line in skill.splitlines() if line.startswith("| ") and line.split("|")[1].strip() not in {"Role"})
-    valid_models = {"claude-sonnet-5.5", "gpt-6.2-sol", "mai-code-2"}
+    valid_models = {
+        "claude-haiku-5.5", "claude-sonnet-5.5", "gpt-6-luna",
+        "gpt-6.1-sol", "mai-code-2", "mai-code-2-flash",
+    }
     configured_models = {
         model
         for line in role_rows.splitlines()
         for model in re.findall(r"(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+", line)
     }
     assert configured_models == valid_models
-    for row in role_rows.splitlines():
-        _, role, value, fallback, _, _ = row.split("|")
-        for pair in filter(str.strip, f"{value},{fallback}".split(",")):
-            model, effort = pair.split()
-            assert effort == ("low" if (role.strip(), model) == ("weby", "gpt-6.2-sol") else "high")
-    assert "| implementer | mai-code-2 high | claude-sonnet-5.5 high | |" in skill
-    assert "| codebase | claude-sonnet-5.5 high | gpt-6.2-sol high | long_context |" in skill
+    assert "| implementer | mai-code-2 medium | claude-sonnet-5.5 medium | |" in skill
+    assert "| codebase | claude-haiku-5.5 high | mai-code-2 medium | long_context |" in skill
     for agent in ("codebase", "codey"):
         frontmatter = (SKILLS.parent / f"agents/{agent}.agent.md").read_text().split("---", 2)[1]
         assert not re.search(r"^(model|reasoningEffort):", frontmatter, flags=re.MULTILINE)
