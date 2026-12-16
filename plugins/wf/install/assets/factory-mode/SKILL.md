@@ -25,7 +25,7 @@ Installed by the [WF installer](https://github.com/antshc/brain/blob/main/plugin
 | `design` | Resolve design decisions before building | [Design](playbooks/design.md) |
 | `stories` | Produce an approved, ordered story list | [Stories](playbooks/stories.md) |
 | `feature` | Design, implement, and verify a feature | [Feature](playbooks/feature.md) |
-| `review` | Triage an existing PR, review and prove claims, then hand off to the user | [Review](playbooks/review.md) |
+| `review` | Triage an existing PR, review, explore changed behavior and prove claims, then hand off to the user | [Review](playbooks/review.md) |
 
 ## Load shared instructions
 

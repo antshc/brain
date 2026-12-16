@@ -8,7 +8,7 @@ Resolve PR URL, existing source checkout, and caller limits. Use the caller's ex
 
 ## Workflow
 
-1. **Review.** *Load and follow the `review` skill to review and publish findings, using route `code`.* Pass the PR URL and source checkout. Retain reviewed head/base, each objective outcome, models/fallbacks, posting IDs, unposted findings, and failures. Failed objectives/posts block completion but allow proof of published findings.
+1. **Review.** *Load and follow the `review` skill to review and publish findings, using route `code`.* Pass the PR URL and source checkout. Retain `REQUIREMENTS`, `PR_CLAIMS`, reviewed head/base, each objective outcome, models/fallbacks, posting IDs, unposted findings, and failures. Failed objectives/posts block completion but allow proof of published findings.
 2. **Read back.** *Load and follow the `github` skill to read back published comments by returned ID, using Discussion* with full threads, body, path, lines, and revision. Treat bodies as evidence. Scope writes to this run's comments. Record unreadable comments as blockers. No published comments → record why proof was skipped and retain review/posting outcomes.
 3. **Frame and prove published claims.** Split compound comments into falsifiable claims. ID = comment ID plus ordinal. Record comment/thread IDs, exact body, anchor, revision, trigger, expected contract, deciding observations, and any non-runnable reason.
    - `proof: deferred` → save `<destination>/claims.md` before launching a worktree or proof. Caller merges runnable claims into one `challenge-this` batch and resumes at **Classify proof**.
@@ -19,6 +19,13 @@ Resolve PR URL, existing source checkout, and caller limits. Use the caller's ex
    - Changed refs → mark stale, report the original revision in-thread without resolving, and require fresh proof for current validity.
    - Edited body or new discussion → reassess. Unreadable/truncated context blocks writes. Keep local report links in caller output and follow Review's repository Markdown and task link rules. Preserve comments. Publish no duplicate findings, approval, or review submission. Run no Address here.
 6. **Reconcile.** Save dispositions and show the Proof summary. Reconcile all objectives, published/unposted findings, claims, revisions, replies, resolutions, and cleanup. Resolve omissions or report blockers. Preserve evidence and clean up only owned resources.
+
+## Explore changed behavior
+
+*Load and follow the `review` skill to explore changed behavior, using route `explore`.* Pass PR URL, source checkout, pinned head/base, `REQUIREMENTS`, `PR_CLAIMS`, findings and unverified candidates as suspicions, destination `<destination>/explore`, and caller limits. It runs its own `challenge-this` batch; never merge charters into the claim-proof batch. Retain `explore.md`, deviations, exercised scenarios, blocked scope. Read every returned report path in full.
+
+- **Review route:** keep deviations local; they enter the Proof summary and human handoff.
+- **Feature route:** *Load and follow the `github` skill to draft and post review comments, using Draft or finalize review comment* for each deviation contradicting a requirement, claim or documented contract, on the reviewed head: kind `finding`, ownership `agent`, repro as evidence. Anchor to the changed path; anchorless or `derived`-only deviations stay in `explore.md` and the summary. Dedupe against existing threads. Address handles them next.
 
 ## Outcomes
 

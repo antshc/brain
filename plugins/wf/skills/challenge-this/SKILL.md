@@ -10,13 +10,15 @@ One adversary per target tries to break it in its own worktree. A finding surviv
 
 ## Frame
 
-A target is what the caller names: a change (default: branch diff from merge base through the working tree), a design, or a claim. Split compound claims; give each an ID and confirm/refute criteria. *Load and follow the `sharpen` skill to restate each target's intent, using route `in your own words`.* Ask when intent is unclear. Record pinned revision, dirty inputs, limits, optional baseline ref, `@outputPath`/`@outputBase` and retention. *Done when* every target has intent or criteria.
+A target is what the caller names: a change (default: branch diff from merge base through the working tree), a design, or a claim. Split compound claims; give each an ID and confirm/refute criteria. *Load and follow the `sharpen` skill to restate each target's intent, using route `in your own words`.* Ask when intent is unclear. Record pinned revision, dirty inputs, optional caller method skills (skill, route, purpose), limits, optional baseline ref, `@outputPath`/`@outputBase` and retention. *Done when* every target has intent or criteria.
 
 ## Fan out
 
 1. *Load and follow the `subagents` skill to resolve the model and reasoning effort for role `adversary`, using route `Model selection`.*
 2. *Load and follow the `git` skill to create one detached worktree per target, plus one per baseline ref, from the pinned revision with the scope's uncommitted changes, using route `Worktrees`.* Keep evidence folders outside the worktrees. No isolation → that target is blocked.
-3. Read [Adversary prompt](adversary-prompt.md); fill it per target. Spawn one `general-purpose` adversary per target in one parallel response, `name` `adversary-<id>`, writes limited to its worktree and evidence folder. Targets sharing a mutable resource run one after another. *Done when* every adversary returned or is blocked.
+3. Spawn one `general-purpose` adversary per target in one parallel response, `name` `adversary-<id>`, writes limited to its worktree and evidence folder. Targets sharing a mutable resource run one after another. Give each: target (intent or criteria), worktree, baseline worktree, evidence folder, known facts, suites, limits, caller method skills, this brief. *Done when* every adversary returned or is blocked.
+
+> Break this target. Never spawn subagents; never load `research` or `challenge-this`. Load each caller method skill by name and route, in order. Run or extend an existing check; else write the smallest throwaway code calling the real code, in your worktree only. Prove each finding with a run against the real code: a failing test, repro script, or command output showing the wrong behavior. Claim: try to refute it; report the deciding run either way. Design: probe the current tree; state the limit. Leave out anything not run. No findings is valid. Return per finding or claim: title, `path:line` cause, exact command and working directory, actual output, required output, evidence paths; then coverage (scenarios and conditions exercised, also with no findings; unexercised scope) and blockers. Save repros and throwaway tests in the evidence folder.
 
 ## Verify
 
@@ -29,6 +31,6 @@ Save to `@outputPath` when given (a folder gets `<id>-<slug>.md` per target); ot
 - **Intent** — restatement or claim criteria.
 - **Findings** — per verified finding or claim verdict: command, output, how it breaks the intent or decides the claim, evidence paths.
 - **Dropped** — count and reason.
-- **Coverage** — checked, excluded, blockers.
+- **Coverage** — checked, scenarios and conditions exercised (also with no findings), excluded, blockers.
 
 Copy repros and patches to the evidence folder. Unless retention was requested, *Load and follow the `git` skill to remove each owned worktree, using route `Worktrees`.*

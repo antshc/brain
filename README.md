@@ -87,6 +87,7 @@ Repo-level (run from the target repo; the WF installer offers it), then edit the
 
 ```sh
 gh skill install antshc/brain plugins/wf/install/assets/factory-mode/SKILL.md --agent github-copilot --scope project
+gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent github-copilot --scope project
 ```
 
 ### Brain productivity skills
@@ -164,7 +165,7 @@ Common everyday workflow automation skills. Expected to be useful to all develop
 - [research](plugins/wf/skills/research/SKILL.md): investigate a question against primary sources and save cited findings to the session workspace; inspects a system as-built along the behavior, flow, or data axis, cited to `file:line`, with diagrams; answers external questions, including AWS and Azure implementation constraints (APIs, SDK, IAM/RBAC, networking, quotas, retries, failures), from official docs, first-party APIs, and read-only CLI. Wayfinder charts or resumes a research map via `/research wayfinder <prompt-or-map-path>`. Evidence routes are How, Why, and Web; route workers (`whyy`, `weby`) take prompts from playbook sections, and pure lookups go to the `codebase` agent inline. Reports save to the session workspace with links, or to a location the request names.
 - [subagents](plugins/wf/skills/subagents/SKILL.md): select the model and effort for named subagent roles and ordered panels from its role table.
 - [architecture-records](plugins/wf/skills/architecture-records/SKILL.md): define Concepts through evidence and questioning; diagnose documentation drift with `doctor`; record settled ADRs, Concepts, Deployables, topology, and glossary terms; render bodies or bullets without saving; initialize missing docs and load, match, or sync architecture indexes. Select a route; index requests also select an action.
-- [review](plugins/wf/skills/review/SKILL.md): use `code` for PR findings (the orchestrator selects review objectives and runs parallel subagents per objective), `address` for existing threads, `blast-radius` for downstream risk, `tests-gap` for regression coverage, or `hitl` for human-led PR review.
+- [review](plugins/wf/skills/review/SKILL.md): use `code` for PR findings (the orchestrator selects review objectives and runs parallel subagents per objective), `explore` for exploratory testing of changed behavior through `testing`, `runtime` and `challenge-this`, `address` for existing threads, `blast-radius` for downstream risk, `tests-gap` for regression coverage, or `hitl` for human-led PR review.
 - [WF installer](plugins/wf/install/install.md): one-time repo setup for GitHub issue labels and doc layout, and offers repo-level `factory-mode` install; labels-only mode repairs missing labels. Backlog skills bundle their own GitHub guidance; research and docs initialization remain local, and other skills retain their Jira workflows.
 
 #### Atlassian
@@ -229,12 +230,13 @@ General-purpose skills not tied to a specific platform.
 
 - [be-terse](skills/engineering/be-terse/SKILL.md): rephrase or tighten a selection into terse, agent-optimized text.
 - [testing](plugins/wf/install/assets/testing/SKILL.md): select the minimal seam (unit, integration, component, e2e) and run it with evidence, including reproduce and regression runs.
+- [runtime](plugins/wf/install/assets/runtime/SKILL.md): repo-level skill to start and stop the repo's environments, navigate GUIs and APIs, arrange state, and prove outcomes through feature maps, including regression and exploratory modes. Discovers repo facts at run time; installed per repo by the WF installer.
 - [render-mermaid-png](skills/engineering/render-mermaid-png/SKILL.md): render Mermaid diagrams as high-resolution PNGs.
 - [ask-dev](skills/engineering/ask-dev/SKILL.md): answer a manual tester's question about a codebase in black-box terms.
 - [sync-skill](skills/productivity/sync-skill/SKILL.md): merge upstream skill improvements into a customized local copy.
 - [remove-zone-identifiers](skills/engineering/remove-zone-identifiers/SKILL.md): delete Windows Zone.Identifier markers from the repo on any OS.
 - [architecture-drift](skills/engineering/architecture-drift/SKILL.md): audit the codebase against `ARCHITECTURE.md` and SSRs; log or resolve drift. Docs-only.
 - [daily-briefing](skills/engineering/daily-briefing/SKILL.md): report your blocked Jira items and unanswered or answered @mentions; read-only. Requires the `atlassian` skill and its installer-generated `preflight-atlassian` skill.
-- [factory-mode](plugins/wf/install/assets/factory-mode/SKILL.md): repo-level engineering instructions; restate the goal, route to a playbook, delegate, and verify on the real artifact; its `review` route triages a PR, runs the needed review axes and blast radius, proves claims, then hands off to human-led review. Installed per repo by the WF installer and customized by its users.
+- [factory-mode](plugins/wf/install/assets/factory-mode/SKILL.md): repo-level engineering instructions; restate the goal, route to a playbook, delegate, and verify on the real artifact; its `review` route triages a PR, runs objective-based code review and blast radius, explores changed behavior with API-first exploratory charters, proves claims, then hands off to human-led review; its `feature` Review phase runs the same exploration. Installed per repo by the WF installer and customized by its users.
 
 Research Wayfinder tracks unknowns and risks in a GitHub map with explicitly approved sub-issues. It maintains `docs/ongoing/<slug>-research.md` on `wayfinder/<slug>`, gathers reports in owned `research/<slug>` worktrees, and retains experiments in `prove/<slug>` until exact-payload approval. Evidence routes retain their standalone delivery defaults. Results and the Bottom line update incrementally; no automatic push, PR, base merge or Confluence publication.

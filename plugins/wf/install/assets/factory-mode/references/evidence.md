@@ -12,6 +12,7 @@
 
 - **Targets:** one per claim, risk, hypothesis, or design; each with an ID, explicit intent, and confirm/refute criteria. Merge targets sharing a mechanism first. At most 8 targets per batch; the rest go in the next batch.
 - **Revision:** source checkout and pinned SHA, dirty inputs to replay, optional baseline ref. It creates and removes its own worktrees; create none for it.
+- **Method:** optional adversary skills, each with route and purpose, e.g. `testing` route `Select` for claim proof; none → run the real code directly.
 - **Limits:** allowed edits (proof artifacts only unless the caller says otherwise), safety limits, and every shared mutable resource (cloud account, stack, named resource) so targets touching it run serially.
 - **Output:** `@outputPath`/`@outputBase` under the caller's run folder, default `<repo-root>/tmp/factory-mode-<task-slug>/challenge-this/`. No worktree retention unless the caller needs it.
 
