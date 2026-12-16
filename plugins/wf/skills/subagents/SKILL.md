@@ -21,8 +21,9 @@ Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback**
 | weby | gpt-6.2-sol low | claude-sonnet-5.5 high | |
 | codebase | mai-code-2 high | claude-sonnet-5.5 high | long_context |
 | swarm implementer | mai-code-2 high | claude-sonnet-5.5 high | |
+| swarm chore | claude-sonnet-5.5 high | gpt-6.2-sol high | |
 
-Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `whyy`/`weby` (`research`), `swarm implementer` (`swarm`, only for the `general-purpose` fallback). Any caller spawning the registered `codebase` agent resolves its row; the runtime ignores that agent's frontmatter `model`.
+Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `whyy`/`weby` (`research`), `swarm implementer` (`swarm`, only for the `general-purpose` fallback), `swarm chore` (`swarm`). Any caller spawning the registered `codebase` agent resolves its row; the runtime ignores that agent's frontmatter `model`.
 
 ## Model selection
 
