@@ -109,4 +109,6 @@ Reserve each selected task's slot and write footprint. Create its worktree per *
 
 ## Preserve integration worktree
 
+Chore workers use edit-only authority and managed worktree isolation as specified in chore.md; the orchestrator verifies edits, commits and serializes integration. Never treat chore commits as task commits or advance task closure from chore evidence.
+
 Keep `INTEGRATION_BRANCH`, the PR, `WORKTREES_ROOT`, `WORKTREE_PATH`, `RUN_DIR`, and `EVIDENCE_ROOT` after implementation; return their absolute pointers and clean/pushed status in the *Implementation handoff*. The caller owns later synchronization, app verification, code review, integration worktree removal, and spec closure. Dirty, unpushed, blocked, or incomplete work stays preserved with its exact path/branch and reason.

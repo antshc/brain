@@ -28,7 +28,7 @@ PARALLEL = EXECUTION.split('## Parallel\n', 1)[1].split('\n## Preserve', 1)[0]
 def test_exact_layout_and_local_links():
     assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts} == {
         'SKILL.md',
-        *(f'references/{name}.md' for name in ('breakdown', 'execution', 'publication')),
+        *(f'references/{name}.md' for name in ('breakdown', 'execution', 'publication', 'chore')),
     }
     for path in ROOT.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
@@ -232,7 +232,8 @@ def test_task_authoring_has_one_owner_without_granting_analysis_write_authority(
 def test_implementation_stops_at_handoff_and_factory_owns_completion():
     assert 'Changes complete' in GRAPH
     assert 'On the changes-complete path' in FINALIZE
-    assert 'chore' not in FINALIZE.lower().replace('no chore', '')
+    assert FINALIZE.index('*Run chore*') < FINALIZE.index('*Publication verification*')
+    assert 'Unverified chore or publication' in FINALIZE
     assert 'Launch verifier' not in MAIN
     assert 'Run code review' not in MAIN
     assert './agents/verifier.md' not in MAIN
@@ -492,3 +493,14 @@ def test_no_change_handoff_bypasses_pr_and_preserves_closure_gate_for_mixed_runs
     assert 'null PR/pushed head' in feature
     post = (FACTORY / 'references/post-implementation.md').read_text()
     assert 'open no-change task' in post and 'read-back completed closure' in post
+
+
+def test_chore_scope_and_publication_contract():
+    chore = (ROOT / 'references/chore.md').read_text()
+    for value in ('multiple subagents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
+                  'Preserve behavioral coverage', 'edit-only mode', 'Never publish partial cleanup'):
+        assert value in chore
+    assert 'role `swarm chore`' in chore
+    assert 'never amend task commits' in PUBLICATION
+    assert 'never repeat a verified cleanup' in PUBLICATION
+    assert 'same PR number' in PUBLICATION
