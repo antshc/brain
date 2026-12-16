@@ -70,7 +70,7 @@ Require all implementation and remediation work validated, committed, and pushed
 
 Run after Address, on the verified, reviewed PR head, with no writer in `WORKTREE_PATH`. *Load and follow the `pr-stack` skill to split one pull request into a stack of safely mergeable draft PRs linked with gh stack, adding default-off feature toggles* with the PR URL, `HARNESS_ROOT`, `SOURCE_ROOT`, and `SPEC_REF`. Read its `stack-handoff.json` and log it.
 
-- `stacked` → record layers bottom first; the PR is the aggregate and stays draft.
+- `stacked` → record merge layers bottom first; the source PR is the terminal aggregate node and keeps its draft state. Never merge or ready it.
 - `single-layer` → the PR stays the merge path; no layers.
 - `blocked` → log blockers; the PR stays the merge path; continue.
 - Toggle wiring pushed to `INTEGRATION_BRANCH` → fetch, `git -C "$WORKTREE_PATH" merge --ff-only REMOTE/INTEGRATION_BRANCH`, verify clean and head = remote. Rerun affected tests through the `testing` skill. Review and Address are not repeated; list toggle commits in *Attention list* for user review.
