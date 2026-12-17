@@ -617,7 +617,7 @@ def user_text(body: str, initiative_id: str) -> str:
     lines = body.splitlines(keepends=True)
     while lines:
         line = lines[0].strip()
-        if line not in ("", initiative_id, f"[{initiative_id}]") and not (
+        if line not in ("", initiative_id, f"[{initiative_id}]", "TL;DR:", f"TL;DR: [{initiative_id}]") and not (
             re.fullmatch(r"\[#\d+\]", line) or re.match(r"Initiative(?: source)?:", line)
         ):
             break
@@ -659,7 +659,7 @@ def build_body(initiative: str, changes: str, evidence: str, refs: list[str], ex
         raise UsageError("PR content contains a reserved managed-block marker")
     if re.search(r"\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)[ :]+(?:[\w./-]+)?#\d+\b", block, re.IGNORECASE):
         raise UsageError("PR content contains an issue-closing keyword; use a plain reference")
-    return f"[{initiative}]\n\n{BLOCK_BEGIN}\n{block}\n{BLOCK_END}\n" + (f"\n{extra}\n" if extra else "")
+    return f"TL;DR: [{initiative}]\n\n{BLOCK_BEGIN}\n{block}\n{BLOCK_END}\n" + (f"\n{extra}\n" if extra else "")
 
 
 def sorted_unique(items: list[str]) -> list[str]:
@@ -685,8 +685,8 @@ def read_pr(gh: Gh, repo: str, number: int, initiative_id: str | None, expect_re
                  "--json", "url,title,body,headRefOid,isDraft,baseRefName,headRefName,state")
     body = pr["body"] or ""
     first_line = next((line.strip() for line in body.splitlines() if line.strip()), "")
-    marker = re.fullmatch(r"\[([^\[\]]+)\]", first_line)
-    body_id = marker[1] if marker else first_line
+    marker = re.fullmatch(r"(?:TL;DR: )?\[([^\[\]]+)\]", first_line)
+    body_id = marker[1] if marker else "" if first_line == "TL;DR:" else first_line
     refs = sorted_unique(block_refs(body))
     problems = []
     if initiative_id:
@@ -731,7 +731,7 @@ def cmd_pr_publish(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
         matches = (
             old_title.startswith(f"{initiative}: ") and first_line == initiative
         ) or (
-            valid_pr_title(old_title, initiative) and first_line == f"[{initiative}]"
+            valid_pr_title(old_title, initiative) and first_line in (f"[{initiative}]", f"TL;DR: [{initiative}]")
         )
         if not matches:
             raise UsageError(f"existing PR #{existing['number']} has conflicting initiative metadata")
