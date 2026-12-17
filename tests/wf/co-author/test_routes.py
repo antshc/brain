@@ -80,7 +80,7 @@ def test_callers_select_the_authoring_route():
     for caller in callers:
         text = (SKILLS / caller).read_text()
         route = 'findings' if caller.endswith('blast-radius.md') else 'github'
-        assert '`co-author` skill' in text and f'using route `{route}`' in text
+        assert '`co-author` skill' in text and f'route `{route}`, ' in text
         assert '**Unslop only**' not in text
         assert '**Write a PR description or commit message**' not in text
 
