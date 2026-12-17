@@ -645,17 +645,13 @@ def valid_pr_title(title: str, initiative: str) -> bool:
     )
 
 
-def build_body(initiative: str, rationale: str, changes: str, evidence: str, refs: list[str], extra: str) -> str:
-    bullets = [line.rstrip() for line in rationale.splitlines() if line.strip()]
-    if not bullets or any(not line.startswith("- ") for line in bullets):
-        raise UsageError("rationale must be non-empty `- ` bullets that each answer Why?; report missing rationale, never invent it")
-    if not changes.strip() or not evidence.strip():
-        raise UsageError("What changed and Verification must be non-empty")
-    parts = [
-        "## Why\n\n" + "\n".join(bullets),
-        f"## What changed\n\n{changes.strip()}",
-        f"## Verification\n\n{evidence.strip()}",
-    ]
+def build_body(initiative: str, changes: str, evidence: str, refs: list[str], extra: str) -> str:
+    if not evidence.strip():
+        raise UsageError("Verification must be non-empty; report gaps")
+    parts = []
+    if changes.strip():
+        parts.append(changes.strip())
+    parts.append(f"<details>\n<summary>Verification</summary>\n\n{evidence.strip()}\n\n</details>")
     if refs:
         parts.append("## References\n\n" + "\n".join(f"Refs {ref}" for ref in refs))
     block = "\n\n".join(parts)
@@ -740,8 +736,7 @@ def cmd_pr_publish(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
         if not matches:
             raise UsageError(f"existing PR #{existing['number']} has conflicting initiative metadata")
     refs = sorted_unique([str(parse_ref(ref)) for ref in args.refs] + block_refs(old_body))
-    body = build_body(initiative, Path(args.rationale_file).read_text(encoding="utf-8"),
-                      Path(args.changes_file).read_text(encoding="utf-8"), Path(args.evidence_file).read_text(encoding="utf-8"),
+    body = build_body(initiative, Path(args.changes_file).read_text(encoding="utf-8"), Path(args.evidence_file).read_text(encoding="utf-8"),
                       refs, user_text(old_body, initiative))
     with tempfile.TemporaryDirectory() as tmp:
         body_file = Path(tmp) / "pr.md"

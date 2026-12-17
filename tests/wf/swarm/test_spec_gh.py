@@ -308,18 +308,16 @@ class TestTicketCreate:
 
 
 class TestPrBody:
-    def test_rationale_must_be_bullets(self):
-        with pytest.raises(UsageError, match="rationale"):
-            spec_gh.build_body("PAY-12", "Added a check\n", "Cap retries", "Test passed", [], "")
-        with pytest.raises(UsageError):
-            spec_gh.build_body("PAY-12", "", "Cap retries", "Test passed", [], "")
+    def test_empty_decisions_allowed(self):
+        body = spec_gh.build_body("PAY-12", "", "- Integration: retry — passed.", [], "")
+        assert "<details>" in body
 
     def test_initiative_id_first_line_and_links(self):
-        body = spec_gh.build_body("acme/specs#1", "- Prevent duplicate charges.\n", "Cap retries",
-                                  "Test passed", ["acme/shop#3", "acme/specs#1"], "")
+        body = spec_gh.build_body("acme/specs#1", "- Cap retries, because duplicate charges must be prevented.",
+                                  "- Integration: retry — passed.", ["acme/shop#3", "acme/specs#1"], "")
         assert body.splitlines()[0] == "[acme/specs#1]"
         assert "Refs acme/shop#3" in body and "Refs acme/specs#1" in body
-        assert all(f"## {heading}" in body for heading in ("Why", "What changed", "Verification", "References"))
+        assert "<summary>Verification</summary>" in body and "## References" in body
         assert "Closes " not in body
 
     def test_user_text_drops_legacy_markers_and_managed_block(self):
@@ -336,15 +334,13 @@ class TestPrBody:
 
 class TestPrPublish:
     def args(self, tmp_path, *extra):
-        rationale = tmp_path / "why.md"
-        rationale.write_text("- Prevent duplicate charges.\n")
         changes = tmp_path / "changes.md"
-        changes.write_text("Cap retries.\n")
+        changes.write_text("- Cap retries, because duplicate charges must be prevented.\n")
         evidence = tmp_path / "evidence.md"
-        evidence.write_text("Regression test passed.\n")
+        evidence.write_text("- Integration: retry — passed.\n")
         return cli.build_parser().parse_args([
             "pr", "publish", "--source-repository", "acme/shop", "--base", "main", "--head", "feat",
-             "--title", "[PAY-12] fix: cap retries", "--initiative-id", "PAY-12", "--rationale-file", str(rationale),
+             "--title", "[PAY-12] fix: cap retries", "--initiative-id", "PAY-12",
             "--changes-file", str(changes), "--evidence-file", str(evidence), *extra])
 
     def view(self, body, draft=True, title="[PAY-12] fix: cap retries"):
@@ -517,7 +513,7 @@ def test_multi_value_flags_accept_space_separated_and_repeated(argv):
 def test_pr_and_block_flags_accept_space_separated_refs():
     parser = cli.build_parser()
     publish = parser.parse_args(["pr", "publish", "--source-repository", "a/b", "--base", "main", "--head", "h", "--title", "t",
-                                 "--initiative-id", "I", "--rationale-file", "r", "--changes-file", "c", "--evidence-file", "e", "--refs", "a/b#1", "a/b#2", "--refs", "a/b#3"])
+                                 "--initiative-id", "I", "--changes-file", "c", "--evidence-file", "e", "--refs", "a/b#1", "a/b#2", "--refs", "a/b#3"])
     assert publish.refs == ["a/b#1", "a/b#2", "a/b#3"]
     assert parser.parse_args(["pr", "read", "--source-repository", "a/b", "--expect-refs", "a/b#1", "a/b#2"]).expect_refs == ["a/b#1", "a/b#2"]
     assert parser.parse_args(["issue", "block", "a/b#3", "--by", "a/b#1", "a/b#2"]).by == ["a/b#1", "a/b#2"]
