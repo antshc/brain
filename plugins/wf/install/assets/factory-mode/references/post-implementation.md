@@ -63,7 +63,7 @@ Never discard failed changes, detach, reset, prune, or force. Blocked or partial
 
 Require all implementation and remediation work validated, committed, and pushed, a clean worktree, and remote head = `HEAD`. *Load and follow the `git` skill to push validated remediation, using Branches.* Read back each publication before proceeding.
 
-*Load and follow the `github` skill to verify PR URL, title/body, named head/base and SHAs, draft state, checks, and coverage, using Pull requests, Checks.* Verify bracketed initiative ID in title/body, or matching legacy metadata on verified resumes. Preserve user text. Ground rationale in spec/task evidence and keep fix/evidence text separate. Require plain qualified spec and integrated-task refs. Track deferred/skipped tasks separately. Report checks as `pending`, `failed`, `absent`, or `passed`. Keep PR URL, source root, pushed head, and evidence pointers outside the worktree.
+*Load and follow the `github` skill to verify PR URL, title/body, named head/base and SHAs, draft state, checks, and coverage, using Pull requests, Checks.* Verify bracketed initiative ID in title/body, or matching legacy metadata on verified resumes. Preserve user text. Ground decision bullets and rationale in implementation evidence; keep verification separate. Require plain qualified spec and integrated-task refs. Track deferred/skipped tasks separately. Report checks as `pending`, `failed`, `absent`, or `passed`. Keep PR URL, source root, pushed head, and evidence pointers outside the worktree.
 
 ## Finalize
 
