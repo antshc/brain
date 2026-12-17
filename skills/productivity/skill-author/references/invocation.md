@@ -1,13 +1,13 @@
 # Skill invocation syntax
 
-Italicize executable calls: a verb that fits (Use, Run, Follow), the backticked `skill-name` followed by the literal word `skill`, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
+Italicize executable calls: a verb that fits (Use, Run, Follow), backticked `skill-name` followed by literal `skill`, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
 
 | Case | Form |
 |---|---|
 | Whole skill | *Use `skill-name` skill: \<3–5 context words\>.* |
 | Route | *Run `skill-name` skill: route `route-name`, \<3–5 words\>.* Inferred: omit route. |
 | Items | *Follow `skill-name` skill: `Item A`, `Item B`.* Index match: \<3–5 words\> replace the names. Conditional: add a When → item table. |
-| Distributed | Declare once in **Follow skills**; steps cite `Item A`, loaded via the `skill-name` skill at step start. |
+| Distributed | Declare once in **Follow skills**; steps cite `Item A`, loaded via `skill-name` skill at step start. |
 
 Example (conditional): *Follow `principles` skill: `Fix root causes`, `Prove it works`.* `diagnosing` → `Fix root causes`; `before completion` → `Prove it works`.
 
