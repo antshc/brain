@@ -6,4 +6,4 @@ applyTo: "**/skills/**/*.md,**/agents/*.agent.md,.github/instructions/*.instruct
 
 # Writing agent-facing documents
 
-*Load and follow the `skill-author` skill to apply authoring rules to agent-facing documents, using route `write`.*
+*Use `skill-author` skill: apply authoring rules to agent-facing documents, route `write`.* Load [SKILL.md](../../skills/productivity/skill-author/SKILL.md) and resolve resources from its directory.
