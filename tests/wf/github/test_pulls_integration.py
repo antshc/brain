@@ -249,9 +249,8 @@ def test_review_refuses_to_resolve_a_human_thread_and_a_moved_head(live, live_pr
 
 def test_publish_creates_then_updates_one_managed_draft(live, live_branch, cleanup, tmp_path):
     initiative = live_branch.initiative
-    files = ["--rationale-file", write(tmp_path, "why.md", "- Live tests need a real PR.\n"),
-             "--changes-file", write(tmp_path, "what.md", "Adds a live test file."),
-             "--evidence-file", write(tmp_path, "proof.md", "Ran the live suite.")]
+    files = ["--changes-file", write(tmp_path, "what.md", "- Add a live test file, because publication requires a real PR."),
+             "--evidence-file", write(tmp_path, "proof.md", "- Integration: live publication — passed.")]
     args = ["pr", "publish", "--source-repository", LIVE_REPO, "--base", "main", "--head", live_branch.name,
             "--title", f"[{initiative}] test: publish live", "--initiative-id", initiative, *files,
             "--refs", f"{LIVE_REPO}#1"]

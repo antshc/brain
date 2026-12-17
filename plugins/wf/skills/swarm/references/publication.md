@@ -22,13 +22,13 @@ The orchestrator is the sole writer of `RUN_DIR/publication-checkpoint.json`, ou
 
 ## Pull request
 
-Publish only a verified commit ahead of the base with a confirmed pushed head. *Load and follow the `github` skill to draft PR metadata using the Pull requests tactic* from the canonical initiative ID, verified head/base, intent, rationale, actual changes, observed verification, and plain references. Then:
+Publish only a verified commit ahead of the base with a confirmed pushed head. *Load and follow the `github` skill to draft PR metadata using the Pull requests tactic* from the canonical initiative ID, verified head/base, actual decisions, rationale where applicable, observed verification, and plain references. Then:
 
 ```bash
-GH_TOOL pr publish --source-repository R --base B --head H --title T --initiative-id I --rationale-file F --changes-file F --evidence-file F --refs REF…
+GH_TOOL pr publish --source-repository R --base B --head H --title T --initiative-id I --changes-file F --evidence-file F --refs REF…
 ```
 
-- `--rationale-file`: terse `-` bullets grounded in the spec/tasks. `--refs`: the spec and every verified integrated task; track deferred or no-change status separately from implemented coverage.
+- `--changes-file`: decision bullets grounded in the implementation; empty if none. `--evidence-file`: critical verification bullets. `--refs`: the spec and every verified integrated task; track deferred or no-change status separately from implemented coverage.
 - The helper creates or updates a matching open draft, preserves user-authored text, and converts legacy managed closing references to plain references.
 - **Read back** with `GH_TOOL pr read --source-repository R --head H --initiative-id I --expect-refs REF…`. Compare draft state, base, branch, pushed SHA, rationale, and coverage. Report checks as `pending`, `failed`, `absent`, or `passed`; required pending or failed checks block spec closure.
 

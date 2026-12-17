@@ -80,11 +80,10 @@ class Sandbox:
         path.write_text(text)
         return str(path)
 
-    def pr_files(self, rationale: str) -> list[str]:
+    def pr_files(self, changes: str) -> list[str]:
         return [
-            "--rationale-file", rationale,
-            "--changes-file", self.file("changes.md", "Support refunds."),
-            "--evidence-file", self.file("pr-evidence.md", "Regression test passed."),
+            "--changes-file", changes,
+            "--evidence-file", self.file("pr-evidence.md", "- Integration: refund — passed."),
         ]
 
     def tool(self, *args: str, cwd: Path | None = None) -> tuple[int, dict | None, str]:
@@ -213,10 +212,12 @@ def test_planner_dependencies_survive_real_graph_refresh_without_tracker_writes(
     assert sandbox.state() == before
 
 
-def test_pr_publish_rejects_missing_rationale_and_bad_title(sandbox: Sandbox):
+def test_pr_publish_rejects_missing_verification_and_bad_title(sandbox: Sandbox):
     empty = sandbox.file("why.md", "Added a check in PaymentService.\n")
-    code, _, err = sandbox.tool("pr", "publish", *PR_ARGS, "--title", "[PAY-12] feat: support refunds", *sandbox.pr_files(empty))
-    assert code == 2 and "rationale" in err
+    files = sandbox.pr_files(empty)
+    files[-1] = sandbox.file("empty-evidence.md", "")
+    code, _, err = sandbox.tool("pr", "publish", *PR_ARGS, "--title", "[PAY-12] feat: support refunds", *files)
+    assert code == 2 and "Verification" in err
     good = sandbox.file("good.md", "- Reason.\n")
     code, _, err = sandbox.tool("pr", "publish", *PR_ARGS, "--title", "No prefix", *sandbox.pr_files(good))
     assert code == 2 and "title must start" in err
