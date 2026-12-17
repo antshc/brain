@@ -86,14 +86,14 @@ def test_root_cause_requires_confirmed_evidence_and_stays_print_only():
     assert "Run no probes" in procedure or "run no probes" in procedure
     assert "Every mechanism claim MUST cite re-checkable evidence" in template
     assert "canonical URL" in template and "[REDACTED]" in template
-    assert "`co-author` skill to draft root-cause reports" in diagnostic
+    assert "`co-author` skill: route `root-cause`, draft root-cause reports" in diagnostic
     assert not (SKILLS / "diagnosing-bugs/references/root-cause-report.md").exists()
 
 
 def test_investigation_supplies_evidence_and_retains_delivery():
     router = (SKILLS / "research/SKILL.md").read_text()
     living = (SKILLS / "research/wayfinder/living-document.md").read_text()
-    assert "`co-author` skill to draft research reports" in router
+    assert "`co-author` skill: route `research`, draft research report prose" in router
     assert "Only the router writes reports" in router
     assert not re.search(r"\bExplore\b", router)
     assert "`research update`" in living
