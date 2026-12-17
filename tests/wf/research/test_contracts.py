@@ -16,10 +16,10 @@ HOW = (ROOT / 'how/how.md').read_text()
 INSPECTION = (ROOT / 'how/inspection.md').read_text()
 REPORT = (ROOT / 'how/report.md').read_text()
 PROMPT = (ROOT / 'how/explorer-prompt.md').read_text()
-ROLES = {'whyy': ('why/why.md', 'Investigator brief'), 'weby': ('web/web.md', 'Brief')}
-CODEBASE_AGENT = REPO / 'plugins/wf/agents/codebase.agent.md'
-ROUTES = {'Wayfinder': ('wayfinder/wayfinder.md', ()), 'How': ('how/how.md', ('codebase',)), 'Why': ('why/why.md', ('whyy',)),
-          'Web': ('web/web.md', ('weby',))}
+ROLES = {'why': ('why/why.md', 'Investigator brief'), 'web': ('web/web.md', 'Brief')}
+CODEBASE_AGENT = REPO / 'plugins/wf/agents/how.agent.md'
+ROUTES = {'Wayfinder': ('wayfinder/wayfinder.md', ()), 'How': ('how/how.md', ('how',)), 'Why': ('why/why.md', ('why',)),
+          'Web': ('web/web.md', ('web',))}
 
 
 def role_prompt(role: str) -> str:
@@ -96,9 +96,9 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     for retired in ('composy', 'cloudy'):
         assert f'| {retired} |' not in models, retired
     assert 'Only this skill spawns route workers' in ENTRY
-    assert '| codebase |' in (SKILLS / 'subagents/SKILL.md').read_text()
+    assert '| how |' in (SKILLS / 'subagents/SKILL.md').read_text()
     codebase_dispatch = spawning.strip().split('\n\n', 1)[0]
-    assert '`subagents` skill' in codebase_dispatch and '`codebase` role' in codebase_dispatch
+    assert '`subagents` skill' in codebase_dispatch and '`how` role' in codebase_dispatch
     assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in codebase_dispatch
     assert 'select the model, effort, and configured context tier for a named subagent role' in spawning
     assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in spawning
@@ -203,11 +203,11 @@ def test_how_eval_cases_cover_evidence_and_delivery_failures():
 def test_lookups_bypass_research_through_the_registered_codebase_agent():
     assert not (ROOT / 'explore').exists() and not (ROOT / 'agents/codebase.md').exists()
     assert not re.search(r'\bExplore\b', ENTRY.split('## Routing')[1].split('\n## ')[0])
-    assert 'not a Research route; spawn `codebase` and return its verdict inline' in ENTRY
+    assert 'not a Research route; spawn `how` and return its verdict inline' in ENTRY
     assert CODEBASE_AGENT.is_file()
     for caller in ('design/playbooks/grill.md', 'design/playbooks/sketch.md', 'design/playbooks/wayfinder.md', 'review/playbooks/hitl.md'):
         text = (SKILLS / caller).read_text()
-        assert '`codebase` agent' in text and 'Explore route' not in text and 'Research Explore' not in text, caller
+        assert '`how` agent' in text and 'Explore route' not in text and 'Research Explore' not in text, caller
 
 
 def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
@@ -226,7 +226,7 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
     assert 'Forward the Frame for every Research lookup' in spawning
     assert 'Direct callers apply Frame for lookup context only' in spawning
     assert 'default `thorough`' in spawning
-    assert "Pass the router's Frame with every `codebase` task" in HOW
+    assert "Pass the router's Frame with every `how` task" in HOW
     grill = (SKILLS / 'design/playbooks/grill.md').read_text()
     hitl = (SKILLS / 'review/playbooks/hitl.md').read_text()
     assert 'matching loaded index rows' in grill
@@ -235,13 +235,13 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert '**`codebase`** (registered wf agent): spawn agent type `codebase`' in spawning
+    assert '**`how`** (registered wf agent): spawn agent type `how`' in spawning
     assert 'use `<name>` only as the role and display name, never as agent type or `agentName`' in spawning
     assert 'Spawn a skill-capable general-purpose worker' in spawning
     assert 'Read the role\'s prompt in full' in spawning
     for path in ROOT.rglob('*.md'):
         for name in re.findall(r'[Ss]pawn(?:s| one)? `([a-z]+)`', path.read_text()):
-            assert name == 'codebase' or name in ROLES, (path.relative_to(ROOT), name)
+            assert name == 'how' or name in ROLES, (path.relative_to(ROOT), name)
     assert not list((REPO / 'plugins/wf/agents').glob('hunt*')) and not (SKILLS / 'explore-codebase').exists()
 
 

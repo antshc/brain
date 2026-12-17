@@ -134,7 +134,7 @@ State artifacts, format, order, location, plus: **No result** ("No findings." af
 
 ## Subagents
 
-Brief subagents in prose: task, scope, inputs, constraints, expected output; pass paths, not copied content, and absolute paths to bundled files. A brief needing a skill names a skill-capable agent (`general-purpose`); forbid edits for read-only work. Codebase lookups use the wf `codebase` agent unwrapped. Never wrap a worker-spawning skill (`research`, `prove`, `challenge-this`) in a subagent; batch claims into one `prove` call.
+Brief subagents in prose: task, scope, inputs, constraints, expected output; pass paths, not copied content, and absolute paths to bundled files. A brief needing a skill names a skill-capable agent (`general-purpose`); forbid edits for read-only work. Codebase lookups use the wf `how` agent unwrapped. Never wrap a worker-spawning skill (`research`, `prove`, `challenge-this`) in a subagent; batch claims into one `prove` call.
 
 ## Syntax legend
 

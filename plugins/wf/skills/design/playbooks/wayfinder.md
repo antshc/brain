@@ -193,8 +193,8 @@ Run each helper in the Wayfinder session with its default dispatch. **MUST NOT**
 | Research | *Load and follow the `research` skill to investigate technical questions across source code, docs, packages and external evidence and return cited findings* with Research routing inputs | Research-owned |
 | Challenge this | Per Risk verification, *Load and follow the `challenge-this` skill to adversarially test a design and report reproducible counterexamples* | Challenge-this-owned |
 | Prototype | *Load and follow the `prototype` skill to build and run a throwaway prototype for the user to approve; select the applicable route.* Contract design names route `code`. | Prototype-owned designers |
-| Code Sketch | Read the Sketch playbook registered in the router fully; run it in Wayfinder context | None; wide lookups via the `codebase` agent |
-| Grill | Read the Grill playbook registered in the router fully; run it | None; lookups via the `codebase` agent |
+| Code Sketch | Read the Sketch playbook registered in the router fully; run it in Wayfinder context | None; wide lookups via the `how` agent |
+| Grill | Read the Grill playbook registered in the router fully; run it | None; lookups via the `how` agent |
 
 Supply question/scope, pinned checkout/revision, unknown IDs, existing owner, prerequisites, limits, exact outputs and cleanup ownership. Run helpers sequentially. Dependent work waits for integrated prerequisites. Record returned artifacts, findings, coverage, actual worker type/model and new unknowns on the issue/root Result. Wayfinder owns commits/integration. Required worker unavailable → record the blocked request on the owner; continue independent work.
 
@@ -220,7 +220,7 @@ On resume, recover the same pending worktree and approval identity; do not regen
 
 ## Research routing
 
-Automatically select the relevant scope for factual gaps. Codebase lookups pass relevant grounding already loaded to the `codebase` agent (spawn it per the `research` skill's `codebase` spawn rule, including the model and effort from the `subagents` skill's `codebase` role); mechanism and inspection questions use How; external primary-source facts, including cloud provider facts, use Web. Historical intent uses Research Why. Missing external checkouts block system evidence; use Web when public documentation suffices.
+Automatically select the relevant scope for factual gaps. Codebase lookups pass relevant grounding already loaded to the `how` agent (spawn it per the `research` skill's `how` spawn rule, including the model and effort from the `subagents` skill's `how` role); mechanism and inspection questions use How; external primary-source facts, including cloud provider facts, use Web. Historical intent uses Research Why. Missing external checkouts block system evidence; use Web when public documentation suffices.
 
 | Option | Route | Scope |
 |---|---|---|
