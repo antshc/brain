@@ -164,8 +164,8 @@ def test_research_callers_name_destinations_in_the_request(relative_path: str):
 
 
 @pytest.mark.parametrize('relative_path', [
-    'write/playbooks/toi.md',
-    'write/playbooks/bug.md',
+    'co-author/playbooks/toi.md',
+    'co-author/playbooks/bug.md',
     'architecture-records/SKILL.md',
     'architecture-records/playbooks/concept.md',
     'architecture-records/playbooks/define-concept.md',
