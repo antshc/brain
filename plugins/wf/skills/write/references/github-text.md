@@ -15,6 +15,7 @@ The caller's format reference owns structure, required sections, subjects, and m
 
 - Use terse bullets: hard-to-reverse change, because rationale; or change, causing a non-obvious side effect outside functional scope.
 - Omit user stories, routine changes and obvious explanations.
+- Omit decision bullets entirely when no hard-to-reverse changes or non-obvious side effects qualify.
 - Verification: select 3–7 most critical feature-scoped results when available. Use test kind, human-readable scenario and observed result; exclude unrelated regression tests. Report failures and gaps; never invent results. Link evidence using the last 1–2 path elements as labels.
 
 ## Commit message body
