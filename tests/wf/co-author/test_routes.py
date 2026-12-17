@@ -3,7 +3,7 @@ import re
 
 
 SKILLS = Path(__file__).resolve().parents[3] / 'plugins/wf/skills'
-ROOT = SKILLS / 'write'
+ROOT = SKILLS / 'co-author'
 PROSE_ROUTES = ('tighten', 'guide', 'steps', 'findings', 'github', 'message')
 ARTIFACT_ROUTES = ('story', 'task', 'bug', 'spec', 'hld', 'toi', 'research', 'bottom-line', 'root-cause', 'doc')
 
@@ -27,7 +27,7 @@ def test_one_writing_skill_owns_every_route():
     for retired in ('write-work', 'write-document', 'draft-artifact'):
         assert not (SKILLS / retired).exists()
     front = (ROOT / 'SKILL.md').read_text().split('---', 2)[1]
-    assert 'Not for code or tests' in ' '.join(front.split())
+    assert 'Not for code implementation, tests' in ' '.join(front.split())
 
 
 def test_resources_are_local_and_directly_disclosed():
@@ -58,7 +58,7 @@ def test_artifact_routes_refine_prose_without_reloading_the_skill():
     doc = (ROOT / 'playbooks/doc.md').read_text()
     assert 'MUST NOT** reload this skill' in entry
     assert 'An artifact route stays active while it applies a prose route internally' in entry
-    assert '`write` skill' not in doc
+    assert '`co-author` skill' not in doc
     for route in ('`guide`', '`steps`'):
         assert route in doc
     assert "router's Internal hand-offs" in doc
@@ -72,13 +72,28 @@ def test_artifact_routes_always_tighten_and_keep_formatting():
     assert '**Formatting is structure, not wording.**' in tighten
 
 
-def test_callers_let_write_select_the_route():
+def test_callers_select_the_authoring_route():
     callers = (
         'git/references/commit-messages.md', 'github/tactics/pull-requests.md',
         'github/tactics/reviews.md', 'review/playbooks/blast-radius.md',
     )
     for caller in callers:
         text = (SKILLS / caller).read_text()
-        assert '`write` skill' in text and 'select the applicable route' in text
+        route = 'findings' if caller.endswith('blast-radius.md') else 'github'
+        assert '`co-author` skill' in text and f'using route `{route}`' in text
         assert '**Unslop only**' not in text
         assert '**Write a PR description or commit message**' not in text
+
+
+def test_co_author_description_scopes_automatic_invocation():
+    entry = (ROOT / 'SKILL.md').read_text()
+    frontmatter = entry.split('---', 2)[1]
+    description = ' '.join(frontmatter.split('description: >-', 1)[1].split('argument-hint:', 1)[0].split())
+    assert 'name: co-author' in frontmatter
+    assert 'write a user story' in description
+    assert 'draft a task' in description
+    assert 'implementation tasks' not in description
+    assert 'Auto-load only for requested prose authoring or editing' in description
+    assert 'Not for code implementation, tests or workflow execution' in description
+    assert 'explicit authoring calls allowed' in description
+    assert not (SKILLS / 'write').exists()

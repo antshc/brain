@@ -213,7 +213,7 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
                  'apply the step 3 sketch rules', 'coverage.sketch', 'Sketch deviation'):
         assert text in contract
     assert 'Requirement wins' in TASKS
-    template = (REPO / 'plugins/wf/skills/write/templates/task-template.md').read_text()
+    template = (REPO / 'plugins/wf/skills/co-author/templates/task-template.md').read_text()
     rule = template.split('<related-spec-artifacts-rule>')[1].split('</related-spec-artifacts-rule>')[0]
     assert 'Design sketch artifacts' in rule
     implementer = CODEY.read_text()
@@ -226,13 +226,13 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
 
 
 def test_task_authoring_has_one_owner_without_granting_analysis_write_authority():
-    author = REPO / 'plugins/wf/skills/write'
+    author = REPO / 'plugins/wf/skills/co-author'
     template = (author / 'templates/task-template.md').read_text()
     design = REPO / 'plugins/wf/skills/design'
     assert not (design / 'references/issue-template.md').exists()
     assert '<issue-template>' not in TASKS
-    assert TASKS.count('`write` skill to write and update implementation tasks, using route `task`') == 1
-    assert '`write` skill' not in ANALYSIS
+    assert TASKS.count('`co-author` skill to draft and update task descriptions, using route `task`') == 1
+    assert '`co-author` skill' not in ANALYSIS
     for section in ('## Parent Spec', '## What to build', '## Acceptance criteria',
                     '## Requirements addressed', '## Implementation Decisions',
                     '## Related Spec Artifacts', '## Relevant Concepts',
@@ -288,7 +288,7 @@ def test_graph_only_outputs_and_scheduler_guards():
         *ROOT.rglob('*.md'),
         design / 'playbooks/tasks.md',
         design / 'references/github.md',
-        REPO / 'plugins/wf/skills/write/templates/task-template.md',
+        REPO / 'plugins/wf/skills/co-author/templates/task-template.md',
     ):
         assert not re.search(r'\bwaves?\b', path.read_text(), re.I), path
     parallel = PARALLEL

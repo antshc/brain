@@ -1,7 +1,7 @@
 ---
 name: design
 description: >-
-  Design architecture, resolve decisions, and coordinate specs, HLDs and task breakdowns. Use for 'architect this', 'grill this', 'publish HLD to Confluence', or 'design review'. Drafting belongs to `write`; PR review belongs to `review`.
+  Design architecture, resolve decisions, and coordinate specs, HLDs and task breakdowns. Use for 'architect this', 'grill this', 'publish HLD to Confluence', or 'design review'. Drafting belongs to `co-author`; PR review belongs to `review`.
 ---
 
 # Design
