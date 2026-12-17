@@ -4,7 +4,7 @@ import pytest
 
 
 SKILLS = Path(__file__).resolve().parents[3] / "plugins/wf/skills"
-ROOT = SKILLS / "write"
+ROOT = SKILLS / "co-author"
 
 
 @pytest.mark.parametrize("route", ["story", "task", "bug"])
@@ -33,5 +33,5 @@ def test_work_normalization_preserves_sources_and_technical_evidence():
 def test_design_tasks_delegates_one_task_to_the_work_author():
     tasks = (SKILLS / "design/playbooks/tasks.md").read_text()
     publication = tasks.split("### 5. Publish tasks\n", 1)[1].split("\n## ", 1)[0]
-    assert "using route `task`*, once per slice" in publication
-    assert "`write` skill" in publication
+    assert "route `task`, draft and update task descriptions*, once per slice" in publication
+    assert "`co-author` skill" in publication

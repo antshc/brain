@@ -135,7 +135,7 @@ Ask in ordinary conversation; **MUST NOT** use question/input tools:
 
 Before any write, confirm the approval guard holds for the current breakdown or that `caller-auto` authority applies. Otherwise return to step 4.
 
-*Load and follow the `write` skill to write and update implementation tasks, using route `task`*, once per slice. Supply parent Spec, approved or caller-authorized scope/exclusions, verbatim requirements/rules/edge cases, producer assumptions, decisions, Concepts/ADRs, affected layers, every mapped sketch/artifact piece and criteria-to-check mapping. Require complete bodies and return authoring gaps before publication; numbers alone never replace source text. Decomposition, approval, labels and native links remain here.
+*Run `co-author` skill: route `task`, draft and update task descriptions*, once per slice. Supply parent Spec, approved or caller-authorized scope/exclusions, verbatim requirements/rules/edge cases, producer assumptions, decisions, Concepts/ADRs, affected layers, every mapped sketch/artifact piece and criteria-to-check mapping. Require complete bodies and return authoring gaps before publication; numbers alone never replace source text. Decomposition, approval, labels and native links remain here.
 
 Branch on mode:
 

@@ -20,8 +20,8 @@ from pathlib import Path
 import yaml
 
 MAX_DESCRIPTION_CHARS = 300
-# The merged `write` router covers prose, work-item and document routes in one description.
-MAX_OVERRIDES = {"write": 500}
+# The merged `co-author` router covers prose, work-item and document routes in one description.
+MAX_OVERRIDES = {"co-author": 500}
 NEAR_DUPLICATE_RATIO = 0.85
 CHECKED_ROOT = Path("plugins/wf")
 IGNORED_PARTS = {"_backup", "_in-progress", "templates", "kbs"}

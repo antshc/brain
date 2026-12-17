@@ -1,11 +1,17 @@
 ---
-name: write
+name: co-author
 description: >-
-  Tighten, write, rephrase or edit prose, work items and documents. Guides, steps, PR text, messages; user stories, implementation tasks, bug reports; specs, HLDs, TOIs, research, bottom-line and root-cause reports, docs pages. Use for 'unslop this', 'rephrase this text', 'tighten this prose', 'write a user story', 'write a bug report', 'write the spec'. Not for code or tests; design decisions → `design`; ADRs → `architecture-records`; skills → `skill-author`.
+  Write, draft, rephrase, tighten or edit prose: messages, guides, PR text,
+  user stories, task descriptions, bug reports, specs and docs.
+  Use for 'write a user story', 'draft a task', 'write a bug report',
+  'rephrase this text', 'unslop this' or 'write the spec'.
+  Auto-load only for requested prose authoring or editing.
+  Not for code implementation, tests or workflow execution; explicit authoring calls allowed.
+  Design decisions → `design`; ADRs → `architecture-records`; skills → `skill-author`.
 argument-hint: "tighten · guide|steps|findings|github|message · story|task|bug · spec|hld|toi|research|bottom-line|root-cause|doc [draft|update|normalize]"
 ---
 
-# Write
+# Co-author
 
 Router for three route families: prose, work items and documents. Select one route, read each resource it lists fully (no previews), then execute it. Load nothing the route does not list. Resolve paths from this skill's base directory.
 
@@ -56,7 +62,7 @@ Operations: `draft` (new), `update` (existing) or `normalize` (requirements word
 
 Pick the first rule that matches:
 
-1. **Explicit route.** The user or caller names a valid route (`/write story`, `/write hld update`) → use it. `unslop` is an alias of `tighten`. Unknown route → report it and list the routes by family. `/write normalize` without a route → `spec normalize`.
+1. **Explicit route.** The user or caller names a valid route (`/co-author story`, `/co-author hld update`) → use it. `unslop` is an alias of `tighten`. Unknown route → report it and list the routes by family. `/co-author normalize` without a route → `spec normalize`.
 2. **Active route.** A reply continues the active route unless redirected. An artifact route stays active while it applies a prose route internally.
 3. **Tighten only.** Tighten, shorten, cut down, make concise, unslop or remove AI tells with no other ask → `tighten`.
 4. **Redirect.** Request kind in Redirects → invoke that skill.

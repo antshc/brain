@@ -2,14 +2,14 @@
 
 ## Draft
 
-Use the supplied canonical initiative ID, such as a Jira key or a qualified GitHub issue reference. Report a missing ID. Use the same ID in both places.
+Use a canonical initiative ID when available, such as a Jira key or qualified GitHub issue reference. Use the same ID in title and body; omit it from both when unavailable. Managed initiative workflows still require their ID.
 
 Title example: `[PAY-42] fix(retry): cap retry delay`. The portion after the marker is a conventional commit subject.
 
-Start the body with a standalone bracketed ID. Follow with decision bullets (omit if none), a collapsed Verification section and optional References. Apply the `write` skill's GitHub text rules.
+Start with `TL;DR: [ID]` or `TL;DR:` when no ID is available. Follow with decision bullets (omit if none), a collapsed Verification section and optional References. Apply `co-author` skill's GitHub text rules.
 
 ```md
-[PAY-42]
+TL;DR: [PAY-42]
 
 - Persist payment idempotency keys, because retries must survive restarts.
 - Reject duplicate requests, causing older clients to receive HTTP 409.
@@ -34,7 +34,7 @@ Preserve user-authored text on managed updates. The caller verifies the head and
 
 ## Read initiative
 
-1. Read the first nonblank body line. If it consists of a bracketed ID, use that ID. Otherwise accept the first standalone legacy ID in the body. Skip URLs, fenced and inline code, and IDs embedded in a word, path, or token.
+1. Read the first nonblank body line. Read the optional bracketed ID after `TL;DR:`. Accept a standalone bracketed ID for legacy PRs. Otherwise accept the first standalone legacy ID in the body. Skip URLs, fenced and inline code, and IDs embedded in a word, path, or token.
 2. Accept Jira-shaped keys case-insensitively and normalize them to uppercase for comparison and lookup. Accept bare GitHub issue numbers with `#` and qualified `owner/repo#number` refs. Keep other explicitly mapped legacy IDs for the caller to resolve.
-3. If the title has a leading bracketed ID, compare it with the body ID and report a conflict on mismatch. A missing body ID remains a blocker even with a title marker.
-4. Return the body ID or the precise problem. Tracker selection and work item lookup belong to the caller.
+3. If the title has a leading bracketed ID, compare it with the body ID and report a conflict on mismatch. A title marker without a matching body ID is a conflict. An unmarked PR may omit the ID; initiative-scoped operations require it.
+4. Return the body ID, absence, or the precise conflict. Tracker selection and work item lookup belong to the caller.
