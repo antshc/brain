@@ -14,18 +14,30 @@ Honor an explicit mode; else pick the first matching row. Replies to an active m
 
 | Mode | Route when | Read in full first | Runs in |
 |---|---|---|---|
-| Grill | Skill idea to define or design; skill request too vague to write | [grill.md](playbooks/grill.md), [rules.md](references/rules.md) | this session, then Write |
-| Agent | Write or rewrite a custom agent (`*.agent.md`, `agents/` file, planner) | [rules.md](references/rules.md), [agents.md](references/agents.md) | this session |
+| Grill | Skill idea to define or design; skill request too vague to write | [grill.md](playbooks/grill.md), [structure.md](references/structure.md) | this session, then Write |
+| Agent | Write or rewrite a custom agent (`*.agent.md`, `agents/` file, planner) | [wording.md](references/wording.md), [agents.md](references/agents.md) | this session |
 | Shrink | Explicit request to shrink, tighten, compress, or condense | [shrink.md](playbooks/shrink.md) | fresh subagent |
-| Write | Everything else: new skill, change to a skill or agent-facing doc, review, authoring rules for an ongoing task | [rules.md](references/rules.md) | this session |
+| Write | Everything else: new skill, change to a skill or agent-facing doc, review, authoring rules for an ongoing task | [wording.md](references/wording.md) | this session |
 
 Combined request → run modes in dependency order, each complete before the next. A repository stub invoking this skill is satisfied by this invocation; never invoke it recursively. Independent repository overrides win.
 
+## Rule files
+
+Write and Agent also read each file below in full when its condition holds; wording.md always applies.
+
+| File | Holds | Read when |
+|---|---|---|
+| [wording.md](references/wording.md) | Wording, Precision, Syntax legend | always |
+| [structure.md](references/structure.md) | Frontmatter and description, Composition, Skeletons, Disclosure and resources | new skill; changed frontmatter, files, routes, or sections |
+| [procedure.md](references/procedure.md) | Steps and completion criteria, Output contract, Subagents | writing or changing steps, outputs, or subagent briefs |
+| [invocation.md](references/invocation.md) | Skill invocation syntax | the document calls another skill |
+| [checks.md](references/checks.md) | Before finishing, Evaluation | Before finishing: every Write, last; Evaluation: asked to test a skill |
+
 ## Write
 
-1. **Scope.** **Review?** → findings only, no edits. **Ongoing task needs rules?** → apply rules.md within the caller's scope and return. **Existing skill?** → inventory every rule, step, route, pointer, and output; change only sections the request touches. **New skill?** → derive target folder from the brief or layout (`plugins/<plugin>/skills/<name>/`, `skills/<area>/<name>/`, `.github/skills/<name>/`); check name collisions and neighbouring skills to invoke instead. *Done when* case, target, and name are set.
-2. **Compose.** Pick blocks, routes, and files per Composition in rules.md; fill sections per Skeletons. Ground every fact in input or environment; record gaps as assumptions. *Done when* every block and file has a reason.
-3. **Write.** Apply rules.md. New plugin → register it like its siblings. *Done when* Before finishing in rules.md passes and, for existing skills, every inventory item is preserved or deliberately changed.
+1. **Scope.** **Review?** → findings only, no edits. **Ongoing task needs rules?** → apply the Rule files that match the task within the caller's scope and return. **Existing skill?** → inventory every rule, step, route, pointer, and output; change only sections the request touches. **New skill?** → derive target folder from the brief or layout (`plugins/<plugin>/skills/<name>/`, `skills/<area>/<name>/`, `.github/skills/<name>/`); check name collisions and neighbouring skills to invoke instead. *Done when* case, target, and name are set.
+2. **Compose.** Pick blocks, routes, and files per Composition in structure.md; fill sections per Skeletons. Ground every fact in input or environment; record gaps as assumptions. *Done when* every block and file has a reason.
+3. **Write.** Apply the Rule files. New plugin → register it like its siblings. *Done when* Before finishing in checks.md passes and, for existing skills, every inventory item is preserved or deliberately changed.
 4. **Shrink (new skill only).** Run Shrink on the produced files. *Done when* Shrink returns.
 
 ## Agent
