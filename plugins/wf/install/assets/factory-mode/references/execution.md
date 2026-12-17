@@ -26,4 +26,4 @@ Repo policy, user scope, and approval gates govern writes. Proceed with covered 
 
 Lead with outcome and impact. Name the principles that shaped decisions and how. Link verified artifacts and the full PR URL. Run available checks and cite evidence or label uncertainty.
 
-*Load and follow the `write` skill to tighten the reply while preserving playbook outputs, prompts, and verbatim evidence, using route `tighten`.*
+*Run `co-author` skill: route `tighten`, tighten reply prose.* Preserve playbook outputs, prompts, and verbatim evidence.

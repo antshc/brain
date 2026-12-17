@@ -377,7 +377,7 @@ class TestPrPublish:
         result = spec_gh.cmd_pr_publish(Gh(runner), self.args(tmp_path, "--refs", "acme/shop#3"))
         assert "Refs acme/shop#2" in written[0] and "Refs acme/shop#3" in written[0] and "My note" in written[0]
         assert "Closes " not in written[0]
-        assert written[0].startswith("[PAY-12]\n")
+        assert written[0].startswith("TL;DR: [PAY-12]\n")
         assert result["checks"]["status"] == "pending" and not result["created"]
 
     def test_read_reports_problems(self):

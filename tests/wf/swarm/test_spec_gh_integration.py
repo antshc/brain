@@ -161,10 +161,10 @@ def test_full_run_lifecycle(sandbox: Sandbox):
     assert code == 0, err
     body = sandbox.state()["prs"][0]["body"]
     assert not pr["created"] and pr["checks"]["status"] == "pending"
-    assert body.splitlines()[0] == "[PAY-12]"
+    assert body.splitlines()[0] == "TL;DR: [PAY-12]"
     assert all(f"Refs acme/specs#{number}" in body for number in (1, 2, 3))
     assert "Closes " not in body
-    assert "My own note" in body and body.count("[PAY-12]\n") == 1
+    assert "My own note" in body and body.count("TL;DR: [PAY-12]\n") == 1
 
     code, read, err = sandbox.tool("pr", "read", "--source-repository", "acme/shop", "--head", "feat/pay-12",
                                    "--initiative-id", "PAY-12", "--expect-refs", "acme/specs#2", "--expect-refs", "acme/specs#3")

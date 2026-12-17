@@ -65,7 +65,7 @@ def body(changes="- Persist keys, because retries survive restarts.", evidence="
 
 def test_build_body_lays_out_the_managed_block():
     text = body(refs=["acme/work#2", "acme/work#3"], extra="Human note")
-    assert text.startswith("[X-1]\n\n" + spec.BLOCK_BEGIN + "\n- Persist keys")
+    assert text.startswith("TL;DR: [X-1]\n\n" + spec.BLOCK_BEGIN + "\n- Persist keys")
     assert "## References\n\nRefs acme/work#2\nRefs acme/work#3" in text
     assert text.rstrip().endswith("Human note") and spec.block_refs(text) == ["acme/work#2", "acme/work#3"]
 
