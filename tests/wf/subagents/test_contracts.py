@@ -41,6 +41,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
     assert configured_models == valid_models
     assert "| implementer | mai-code-2 medium | claude-sonnet-5.5 medium | |" in skill
     assert "| how | claude-haiku-5.5 high | mai-code-2 medium | long_context |" in skill
+    assert re.search(r"^\| code reviewer \| \S+ high \| \S+ high \|", skill, re.MULTILINE)
     for agent in ("how", "codey"):
         frontmatter = (SKILLS.parent / f"agents/{agent}.agent.md").read_text().split("---", 2)[1]
         assert not re.search(r"^(model|reasoningEffort):", frontmatter, flags=re.MULTILINE)

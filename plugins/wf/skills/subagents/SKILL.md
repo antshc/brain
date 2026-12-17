@@ -24,7 +24,7 @@ Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback**
 | how | claude-haiku-5.5 high | mai-code-2 medium | long_context |
 | implementer | mai-code-2 medium | claude-sonnet-5.5 medium | |
 | swarm chore | claude-haiku-5.5 low | gpt-6-luna low | |
-| code reviewer | claude-sonnet-5.5 medium | gpt-6.1-sol medium | |
+| code reviewer | claude-sonnet-5.5 high | gpt-6.1-sol high | |
 
 Only the named skill spawns each role: `architect runner` (`design` architect), `prototype designers` (`prototype` code), `adversary` (`challenge-this`), `why`/`web` (`research`), `swarm chore` (`swarm`), `code reviewer` (`review` code; Value and Fallback are peer families, not primary/backup). Resolve `how` for the registered lookup agent and `implementer` for both `codey` and the `swarm` fallback agent.
 
