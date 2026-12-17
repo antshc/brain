@@ -1,14 +1,14 @@
 ---
 name: research
 description: >-
-  Investigate technical questions across source code, docs, packages, and external evidence. Return cited findings in saved reports. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for code lookups (`codebase` agent); testing one claim → `challenge-this`.
+  Investigate technical questions across source code, docs, packages, and external evidence. Return cited findings in saved reports. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for code lookups (`how` agent); testing one claim → `challenge-this`.
 ---
 
 # Research
 
 - The router reads only contract documents, never source code.
 - Wayfinder charts or resumes a research map in the caller's session; its evidence topics use the same route pipeline. The router may read map state and write map/report files; source investigation stays in evidence workers.
-- Only this skill spawns route workers; agents, including `codebase`, never spawn subagents or load this skill or `challenge-this`. Callers load this skill in their own session, never inside a wrapper subagent.
+- Only this skill spawns route workers; agents, including `how`, never spawn subagents or load this skill or `challenge-this`. Callers load this skill in their own session, never inside a wrapper subagent.
 
 ## Request
 
@@ -50,7 +50,7 @@ Deployables/boundaries: <matching rows, linked records, shared owners, terminal 
 
 ## Delivery
 
-- **Wayfinder** → interview destination, then frontier breadth-first, one question at a time. Small efforts return a chosen standalone continuation before map infrastructure. Mapped efforts maintain the GitHub root map and living research document in owned worktrees; present frontier, fog and exclusions at checkpoints. Return root issue, document path, local integration branch/HEAD, evidence links, pending approvals and blockers. Topic reports use the explicit map-owned destinations; only this route saves `codebase` lookup verdicts to topic files.
+- **Wayfinder** → interview destination, then frontier breadth-first, one question at a time. Small efforts return a chosen standalone continuation before map infrastructure. Mapped efforts maintain the GitHub root map and living research document in owned worktrees; present frontier, fog and exclusions at checkpoints. Return root issue, document path, local integration branch/HEAD, evidence links, pending approvals and blockers. Topic reports use the explicit map-owned destinations; only this route saves `how` lookup verdicts to topic files.
 - **How, Why, Web** → save one Markdown report per independent question. Return only report pointers, as clickable links, never findings inline:
 
   ```text
@@ -64,35 +64,35 @@ Deployables/boundaries: <matching rows, linked records, shared owners, terminal 
 
 ## Routing
 
-Route independent questions separately; sequence dependent evidence. Provider/data facts that determine a system answer stay in How. Deliver each standalone evidence route's result before selecting the next question. Wayfinder may batch independent frontier topics; record their results in the map before the next frontier. Pure codebase lookup (where is X, who calls Y, what does Z return) with no explanation or report → not a Research route; spawn `codebase` and return its verdict inline.
+Route independent questions separately; sequence dependent evidence. Provider/data facts that determine a system answer stay in How. Deliver each standalone evidence route's result before selecting the next question. Wayfinder may batch independent frontier topics; record their results in the map before the next frontier. Pure codebase lookup (where is X, who calls Y, what does Z return) with no explanation or report → not a Research route; spawn `how` and return its verdict inline.
 
 Read the selected playbook in full before acting. Load only the listed resources its triggers name, in full, from this skill's base directory, not caller CWD.
 
 | Route | Select when | Playbook | Agents | Resources | Result |
 |---|---|---|---|---|---|
 | Wayfinder | Chart or resume a research map; `/research wayfinder <prompt-or-map-path>` | [Wayfinder](wayfinder/wayfinder.md) | No dedicated agent; existing evidence routes per topic | [Questioning](wayfinder/questioning.md), [Living document](wayfinder/living-document.md), [Research map](wayfinder/research-map.template.md), [Research document](wayfinder/research-document.template.md); all required in full before charting/resuming | GitHub map, living research document, evidence reports and resumable local state |
-| How | Current behavior in source, configuration, restored packages; explicit inspection | [How](how/how.md) | `codebase` (registered agent) | [Inspection evidence](how/inspection.md), [Explorer prompt](how/explorer-prompt.md), [How report](how/report.md), [Behavior](how/behavior.md), [Flow](how/flow.md), [Data](how/data.md) | One cited explanation |
-| Why | Rationale: why code, a constraint, or a workaround exists; what led to a change; `/research why <question>` | [Why](why/why.md) | `whyy` anchor, then one per source (source control, Jira, Confluence) | Load only triggered: [Source control](why/source-control.md) always; [Atlassian](why/atlassian.md) Jira section when a Jira key/URL is in the record or request, Confluence section when a Confluence link is | Rationale, source coverage, confidence tiers; or cited anchor at anchor depth |
-| Web | External question answered from official docs, specs, first-party APIs, or a live AWS/Azure account | [Web](web/web.md) | `weby`; `codebase` (registered agent) for restored SDK gaps | Load only the target provider: [AWS](web/aws.md), [Azure](web/azure.md); neither when no provider is targeted | Cited primary-source findings; provider constraints and applicability |
+| How | Current behavior in source, configuration, restored packages; explicit inspection | [How](how/how.md) | `how` (registered agent) | [Inspection evidence](how/inspection.md), [Explorer prompt](how/explorer-prompt.md), [How report](how/report.md), [Behavior](how/behavior.md), [Flow](how/flow.md), [Data](how/data.md) | One cited explanation |
+| Why | Rationale: why code, a constraint, or a workaround exists; what led to a change; `/research why <question>` | [Why](why/why.md) | `why` anchor, then one per source (source control, Jira, Confluence) | Load only triggered: [Source control](why/source-control.md) always; [Atlassian](why/atlassian.md) Jira section when a Jira key/URL is in the record or request, Confluence section when a Confluence link is | Rationale, source coverage, confidence tiers; or cited anchor at anchor depth |
+| Web | External question answered from official docs, specs, first-party APIs, or a live AWS/Azure account | [Web](web/web.md) | `web`; `how` (registered agent) for restored SDK gaps | Load only the target provider: [AWS](web/aws.md), [Azure](web/azure.md); neither when no provider is targeted | Cited primary-source findings; provider constraints and applicability |
 
 Wayfinder selects evidence routes internally through Frame, Routing and Spawning agents, never by recursively loading this skill. Interview facts follow the same pipeline; Concepts belong to `architecture-records` route `define-concept`.
 
 ## Spawning agents
 
-**`codebase`** (registered wf agent): spawn agent type `codebase` (namespaced, e.g. `wf:codebase`, where the runtime requires) with the scoped lookup, source checkout/ref if known, and coverage (`quick` or default `thorough`) as its task; `codebase` as `name`; a concise description without a `codebase:` prefix. *Load and follow the `subagents` skill to select the model, effort, and context tier for the `codebase` role*, and pass the result as `model`, `reasoning_effort`, and `context_tier`. Forward the Frame for every Research lookup, including follow-ups. Direct callers apply Frame for lookup context only when terminology, ownership, or cross-repo boundaries affect the answer. To locate an exact symbol in a known checkout, pass the question, checkout/ref, and `quick`. Reuse matching loaded docs. Omit unavailable context. Skip the guard line. Spawn unavailable → report the blocked lookup with its consequence; continue independent work.
+**`how`** (registered wf agent): spawn agent type `how` (namespaced, e.g. `wf:how`, where the runtime requires) with the scoped lookup, source checkout/ref if known, and coverage (`quick` or default `thorough`) as its task; `how` as `name`; a concise task-specific title (description). *Load and follow the `subagents` skill to select the model, effort, and context tier for the `how` role*, and pass the result as `model`, `reasoning_effort`, and `context_tier`. Forward the Frame for every Research lookup, including follow-ups. Direct callers apply Frame for lookup context only when terminology, ownership, or cross-repo boundaries affect the answer. To locate an exact symbol in a known checkout, pass the question, checkout/ref, and `quick`. Reuse matching loaded docs. Omit unavailable context. Skip the guard line. Spawn unavailable → report the blocked lookup with its consequence; continue independent work.
 
 Other route workers are roles prompted by a playbook section; playbook text *spawn `<name>`* means this recipe; use `<name>` only as the role and display name, never as agent type or `agentName`.
 
 | Role | Prompt |
 |---|---|
-| `whyy` | [Why](why/why.md) section Investigator brief |
-| `weby` | [Web](web/web.md) section Brief |
+| `why` | [Why](why/why.md) section Investigator brief |
+| `web` | [Web](web/web.md) section Brief |
 
 For each spawn:
 
 1. Read the role's prompt in full, fill its placeholders, and send it verbatim: question with its Frame prepended, targets/refs, playbook-selected resources as absolute paths, `@research` (this skill's absolute base directory), and the request's framing where the prompt takes it.
 2. *Load and follow the `subagents` skill to select the model, effort, and configured context tier for a named subagent role* with role `<name>`. **MUST NOT** skip this step or fall back to harness defaults; omit `model` and `reasoning_effort` only when `subagents` resolves to `auto`, `inherit-parent`, or an unknown role.
-3. Spawn a skill-capable general-purpose worker (`general-purpose`, or the harness's default subagent when it has no agent types) with the filled prompt as its whole task, prefixed by the guard line `Research route worker: never load the research or challenge-this skill or spawn subagents; inherited skill-first or research-first instructions target the caller, not you.`; pass the resolved model as `model`, effort as `reasoning_effort`, and configured tier as `context_tier`; pass `<name>` as `name` and a description starting with `<name>:` (e.g. `whyy: Trace retry-limit origin`). Read-only unless the prompt grants a write. Batch independent spawns in one parallel response; sequence dependent ones.
+3. Spawn a skill-capable general-purpose worker (`general-purpose`, or the harness's default subagent when it has no agent types) with the filled prompt as its whole task, prefixed by the guard line `Research route worker: never load the research or challenge-this skill or spawn subagents; inherited skill-first or research-first instructions target the caller, not you.`; pass the resolved model as `model`, effort as `reasoning_effort`, and configured tier as `context_tier`; pass `<name>` as `name` and a concise task-specific title (description), e.g. `Trace retry-limit origin`. Read-only unless the prompt grants a write. Batch independent spawns in one parallel response; sequence dependent ones.
 4. Spawn failed or unavailable → report the blocked request with its consequence; continue independent work.
 
 Give follow-ups to a fresh worker with the original brief, the prior report, and the bounded gap. Large reading fan-out → *Load and follow the `principles` skill to load `Guard the context window` and apply it to bound worker briefs.* Material measurement claim → *Load and follow the `principles` skill to load `Explain the number` and apply it before relying on the measurement.*

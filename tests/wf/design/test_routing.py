@@ -88,7 +88,7 @@ def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
     assert "- **Create a topic**: only after Work item approval." in wayfinder
     assert "- **Create a sub-issue**: only after Work item approval." in wayfinder
     assert "**MUST NOT** wrap a helper in a subagent." in execution
-    assert "wide lookups via the `codebase` agent" in execution
+    assert "wide lookups via the `how` agent" in execution
     for helper in ("Research", "Challenge this", "Prototype", "Code Sketch", "Grill"):
         assert f"| {helper} |" in execution
     assert "`prove` skill" not in execution

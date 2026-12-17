@@ -7,7 +7,7 @@ import yaml
 
 
 REPO = Path(__file__).resolve().parents[3]
-AGENT_PATH = REPO / 'plugins/wf/agents/codebase.agent.md'
+AGENT_PATH = REPO / 'plugins/wf/agents/how.agent.md'
 AGENT = AGENT_PATH.read_text()
 META, BODY = re.match(r'^---\n(.*?)\n---\n(.*)$', AGENT, re.S).groups()
 
@@ -20,7 +20,7 @@ def section(title: str) -> str:
 
 def test_agent_is_registered_with_safe_description():
     meta = yaml.safe_load(META)
-    assert meta['name'] == 'codebase'
+    assert meta['name'] == 'how'
     assert 'tools' not in meta
     assert len(meta['description']) <= 1024
     for char in ('—', '–', ': ', ' #', '<', '>'):
