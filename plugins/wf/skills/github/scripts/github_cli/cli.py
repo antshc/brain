@@ -81,7 +81,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--evidence-comment", type=int)
 
     p = command("pr", "publish", implement_spec.cmd_pr_publish)
-    for flag in ("source-repository", "base", "head", "title", "initiative-id", "rationale-file", "changes-file", "evidence-file"):
+    for flag in ("source-repository", "base", "head", "title", "initiative-id", "changes-file", "evidence-file"):
         p.add_argument(f"--{flag}", required=True)
     p.add_argument("--refs", action="extend", nargs="+", default=[])
 

@@ -1,6 +1,6 @@
 # Agent rules
 
-Custom coding agents (Copilot, Claude Code, Codex, Gemini CLI, Grok Build). Applies with rules.md.
+Custom coding agents (Copilot, Claude Code, Codex, Gemini CLI, Grok Build). Applies with wording.md.
 
 ## Contents
 

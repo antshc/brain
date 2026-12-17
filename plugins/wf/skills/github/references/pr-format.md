@@ -6,12 +6,29 @@ Use the supplied canonical initiative ID, such as a Jira key or a qualified GitH
 
 Title example: `[PAY-42] fix(retry): cap retry delay`. The portion after the marker is a conventional commit subject.
 
-Start the body with a standalone bracketed ID. Follow it with Why, What changed, Verification, and optional References.
+Start the body with a standalone bracketed ID. Follow with decision bullets (omit if none), a collapsed Verification section and optional References. Apply `co-author` skill's GitHub text rules.
 
-- **Why** uses supplied rationale. Keep implementation details separate.
-- **What changed** summarizes the actual change.
-- **Verification** reports observed checks and their results or gaps.
-- **References** uses plain links or qualified refs, without issue-closing keywords.
+```md
+[PAY-42]
+
+- Persist payment idempotency keys, because retries must survive restarts.
+- Reject duplicate requests, causing older clients to receive HTTP 409.
+
+<details>
+<summary>Verification</summary>
+
+- Integration: payment retry — passed.
+- AWS mock: payment recovery — passed.
+- Lifecycle: upgrade — failed.
+
+</details>
+
+## References
+
+Refs owner/repo#42
+```
+
+References use plain links or qualified refs, without issue-closing keywords.
 
 Preserve user-authored text on managed updates. The caller verifies the head and base and owns publication and tracker state.
 

@@ -59,27 +59,26 @@ def test_pr_title_needs_the_initiative_prefix_and_a_conventional_subject(title, 
     assert spec.valid_pr_title(title, "X-1") is ok
 
 
-def body(rationale="- Because\n", changes="Did it.", evidence="Tests pass.", refs=(), extra=""):
-    return spec.build_body("X-1", rationale, changes, evidence, list(refs), extra)
+def body(changes="- Persist keys, because retries survive restarts.", evidence="- Integration: retry — passed.", refs=(), extra=""):
+    return spec.build_body("X-1", changes, evidence, list(refs), extra)
 
 
 def test_build_body_lays_out_the_managed_block():
     text = body(refs=["acme/work#2", "acme/work#3"], extra="Human note")
-    assert text.startswith("[X-1]\n\n" + spec.BLOCK_BEGIN + "\n## Why\n\n- Because")
+    assert text.startswith("[X-1]\n\n" + spec.BLOCK_BEGIN + "\n- Persist keys")
     assert "## References\n\nRefs acme/work#2\nRefs acme/work#3" in text
     assert text.rstrip().endswith("Human note") and spec.block_refs(text) == ["acme/work#2", "acme/work#3"]
 
 
-@pytest.mark.parametrize("rationale", ["", "   \n", "plain prose", "- ok\nnot a bullet"])
-def test_build_body_never_invents_rationale(rationale):
-    with pytest.raises(UsageError, match="rationale must be non-empty"):
-        body(rationale=rationale)
+def test_build_body_allows_no_decisions():
+    text = body(changes="")
+    assert "<details>\n<summary>Verification</summary>" in text
+    assert "## Why" not in text and "## What changed" not in text
 
 
-@pytest.mark.parametrize("kwargs", [{"changes": " "}, {"evidence": ""}])
-def test_build_body_requires_changes_and_verification(kwargs):
+def test_build_body_requires_verification():
     with pytest.raises(UsageError, match="must be non-empty"):
-        body(**kwargs)
+        body(evidence="")
 
 
 def test_build_body_rejects_reserved_markers_and_closing_keywords():
