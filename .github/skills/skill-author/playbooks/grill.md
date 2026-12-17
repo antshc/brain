@@ -24,7 +24,7 @@ Record each answer in the brief; rebuild later questions when an answer changes 
 | 3 | **Triggers**: 2–5 user phrases | One per branch; collapse synonyms |
 | 4 | **Inputs**: source, required, missing handling | Derive from environment over asking |
 | 5 | **Output**: artifacts, format, location, no-result, incomplete | Explicit outcome per edge case |
-| 6 | **Composition**: blocks, routes, tactics, resources | Per Composition in rules.md |
+| 6 | **Composition**: blocks, routes, tactics, resources | Per Composition in structure.md |
 | 7 | **Steps**: with completion conditions | Checkable *Done when* per step |
 | 8 | **Constraints**: MUST/MUST NOT, failure policy | Fail closed for mandatory mechanisms |
 | 9 | **Gotchas**: external quirks | Only what is not findable by looking |
