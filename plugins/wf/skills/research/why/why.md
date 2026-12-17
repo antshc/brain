@@ -1,6 +1,6 @@
 # Why
 
-Route procedure for historical rationale: why code, a constraint, or a workaround exists; what led to a change. Answer from the record, not the code: the commits and PR discussions that introduced the target and each later change, then Jira and Confluence only when the record links to them. Cite what the authors wrote, mark inferences as inferences, and say what the record does not answer. Spawns `whyy` (anchor, then one per triggered source).
+Route procedure for historical rationale: why code, a constraint, or a workaround exists; what led to a change. Answer from the record, not the code: the commits and PR discussions that introduced the target and each later change, then Jira and Confluence only when the record links to them. Cite what the authors wrote, mark inferences as inferences, and say what the record does not answer. Spawns `why` (anchor, then one per triggered source).
 
 ## Conditional resources
 
@@ -15,13 +15,13 @@ Load a source only when its trigger fires; pass its absolute path in that invest
 ## Workflow
 
 1. **Target.** Name the target (code, pattern, feature, decision) and the question. Vague → best guess from conversation context; state it so the requester can redirect. *Done when* target and question are explicit.
-2. **Anchor.** Spawn one `whyy` with Investigator brief and `source-control.md`, task = build the anchor: files and line ranges, key symbols, recent commits touching the target, PR numbers from merge subjects, linked work item IDs, and the substantive PR bodies and discussion via *Load and follow the `github` skill to read pull requests in read-only mode and review threads*. Start from any PR or commit the caller supplied. At anchor depth, deliver the anchor and stop. *Done when* the anchor is cited or its gaps are named.
+2. **Anchor.** Spawn one `why` with Investigator brief and `source-control.md`, task = build the anchor: files and line ranges, key symbols, recent commits touching the target, PR numbers from merge subjects, linked work item IDs, and the substantive PR bodies and discussion via *Load and follow the `github` skill to read pull requests in read-only mode and review threads*. Start from any PR or commit the caller supplied. At anchor depth, deliver the anchor and stop. *Done when* the anchor is cited or its gaps are named.
 3. **Investigate.** Evaluate the triggers against the anchor and request. Spawn in one parallel batch, each with Investigator brief, the anchor, and its source resource:
    - **Source control** — deeper history. Always.
    - **Jira**, **Confluence** — only when triggered. Before the first, *Load and follow the `preflight-atlassian` skill to resolve the credentialed atl launcher and site* using **Resolve** once; pass launcher and site to each. Skills missing, `tokenAvailable` false, or launcher/site missing → mark the triggered sources inaccessible with the exact prerequisite; never read credentials, start login, or switch identity.
 
    Additional Leads naming another product's key or link trigger that source as a follow-up scoped to those leads. *Done when* every spawned investigator returned findings, a null result, or a blocker, and no trigger is left unevaluated.
-4. **Present.** Merge investigator outputs per Report, with light edits only: keep each claim's tier label and confidence wording; merge duplicate citations; keep contradictions with both sources. Synthesize only evidence the investigators supplied; every inference traces to cited evidence. A deciding citation in doubt or a material gap → one bounded `whyy` follow-up in the owning source, never direct source reading. Apply Delivery. *Done when* the report pointer is returned.
+4. **Present.** Merge investigator outputs per Report, with light edits only: keep each claim's tier label and confidence wording; merge duplicate citations; keep contradictions with both sources. Synthesize only evidence the investigators supplied; every inference traces to cited evidence. A deciding citation in doubt or a material gap → one bounded `why` follow-up in the owning source, never direct source reading. Apply Delivery. *Done when* the report pointer is returned.
 
 ## Investigator brief
 

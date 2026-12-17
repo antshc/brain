@@ -13,9 +13,9 @@ def test_subagents_owns_model_selection_and_every_role_row():
     assert {path.name for path in (SKILLS / "subagents").iterdir() if path.suffix == ".md"} == {"SKILL.md"}
     for retired in ("Arena", "## Dispatch", "Swarm", "## Fresh subagents"):
         assert retired not in skill, retired
-    assert "| codebase |" in skill
+    assert "| how |" in skill
     consumers = {
-        "research/SKILL.md": "whyy",
+        "research/SKILL.md": "why",
         "challenge-this/SKILL.md": "adversary",
         "design/playbooks/architect.md": "architect runner",
         "prototype/playbooks/code.md": "prototype designers",
@@ -40,8 +40,9 @@ def test_subagents_owns_model_selection_and_every_role_row():
     }
     assert configured_models == valid_models
     assert "| implementer | mai-code-2 medium | claude-sonnet-5.5 medium | |" in skill
-    assert "| codebase | claude-haiku-5.5 high | mai-code-2 medium | long_context |" in skill
-    for agent in ("codebase", "codey"):
+    assert "| how | claude-haiku-5.5 high | mai-code-2 medium | long_context |" in skill
+    assert re.search(r"^\| code reviewer \| \S+ high \| \S+ high \|", skill, re.MULTILINE)
+    for agent in ("how", "codey"):
         frontmatter = (SKILLS.parent / f"agents/{agent}.agent.md").read_text().split("---", 2)[1]
         assert not re.search(r"^(model|reasoningEffort):", frontmatter, flags=re.MULTILINE)
 
@@ -90,7 +91,7 @@ def test_research_preserves_why_and_routes_system_evidence_to_codebase():
     assert "## Routing" in skill
     how = (SKILLS / "research/how/how.md").read_text()
     assert "system/system-inspection.md" not in skill
-    assert "`codebase`" in how and "`explainy`" not in how
+    assert "`how`" in how and "`explainy`" not in how
     assert "## Delivery" in skill
 
 
@@ -157,3 +158,12 @@ def test_pr_review_routes_share_diff_acquisition_and_preserve_posting_contracts(
     assert 'GH_TOOL review discussion' in address
     assert (SKILLS / "github/tactics/reviews.md").is_file()
     assert all(path.is_file() for path in (root / "references").iterdir())
+
+
+def test_research_roles_share_models_and_require_task_titles():
+    skill = (SKILLS / 'subagents/SKILL.md').read_text()
+    for role in ('why', 'web'):
+        assert f'| {role} | claude-haiku-5.5 high | mai-code-2 medium | |' in skill
+    assert 'task-specific title for every subagent spawn' in skill
+    for retired in ('codebase', 'whyy', 'weby'):
+        assert f'| {retired} |' not in skill
