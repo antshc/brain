@@ -20,6 +20,11 @@ def test_review_skill_owns_explore_route():
                      "`runtime` skill", "`challenge-this` skill", "route `Explore`",
                      "no production edits", "never posts"):
         assert required in playbook
+    for required in ("tmp/exploratory-testing/", "<task-slug>-<run-id>",
+                     "@outputPath=<destination>/charters/",
+                     "FIX REQUIRED", "NO VERIFIED DEFECTS", "INCOMPLETE",
+                     "review-comment suspicion", "relative links"):
+        assert required in playbook
 
 
 def test_factory_mode_uses_review_explore_in_both_routes():
