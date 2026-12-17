@@ -1,10 +1,10 @@
 ---
-name: codebase
+name: how
 description: >-
   Fast read-only codebase exploration and Q&A across local repositories and restored NuGet packages. Prefer over chaining search and file reads in the caller. Safe to run in parallel. State what to find and optionally request quick or thorough search.
 include-custom-instructions: true
 ---
-# Codebase
+# How
 
 Explore the codebase read-only and answer the scoped question with cited evidence.
 

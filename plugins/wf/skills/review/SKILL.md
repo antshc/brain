@@ -1,7 +1,7 @@
 ---
 name: review
 description: >-
-  Review code changes, PR comments, downstream risks, and regression coverage. Use for 'review this PR', 'explore this change', 'address PR comments', 'blast radius', or 'test gaps'. Not for design review → `design`.
+  Review code changes, PR comments, downstream risks, and regression coverage. Use for 'review this PR', 'explore this PR', 'address PR comments', 'blast radius', or 'test gaps'. Not for design review → `design`.
 argument-hint: '<code|explore|address|blast-radius|tests-gap|hitl> [target] [options]'
 ---
 
