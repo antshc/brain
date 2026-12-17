@@ -46,7 +46,16 @@ Split one source PR into ordered draft layer PRs. Each merge layer merges alone 
 
 ## Output
 
-Write `stack-handoff.json`: `status` (`stacked`, `single-layer`, `blocked`), `sourcePr`, `baseBranch`, `baseCommit`, `headCommit`, `aggregatePosition` (`null` for `single-layer`), `layers[]` merge layers bottom first (`position`, `branch`, `prNumber`, `prUrl`, `tip`, `toggle`, `verify`), `toggles[]`, `linked`, `linkError`, `aggregateCommentUrl`, `blockers[]`. Return its absolute path.
+Write `stack-handoff.json`; return its absolute path.
+
+- `status`: `stacked` | `single-layer` | `blocked`
+- `sourcePr`, `baseBranch`, `baseCommit`, `headCommit`
+- `aggregatePosition`: terminal native-stack position; `null` for `single-layer`
+- `layers[]`: merge layers, bottom first; each `position`, `branch`, `prNumber`, `prUrl`, `tip`, `toggle`, `verify`
+- `toggles[]`: toggles added
+- `linked`, `linkError`: native link result
+- `aggregateCommentUrl`
+- `blockers[]`: reasons; empty unless `blocked`
 
 ## Gotchas
 

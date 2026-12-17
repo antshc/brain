@@ -120,7 +120,11 @@ Include only sections that change behavior; order:
 
 ## Output contract
 
-State artifacts, format, order, location, plus: **No result** ("No findings." after a complete pass), **Incomplete** (what is missing; never guess), **Unverified** (marked separately). Structured responses: field table (meaning, allowed values, empty case), one compact example with every field once, then the failure shape.
+State artifacts, format, order, location, plus: **No result** ("No findings." after a complete pass), **Incomplete** (what is missing; never guess), **Unverified** (marked separately). Structured responses: bulleted field list, no table; add an example only when the list is not enough. Format:
+
+- `status`: `ok` | `blocked`
+- `id`, `url`
+- `items[]`: each `name`, `tip`; empty when none
 
 ## Precision
 
