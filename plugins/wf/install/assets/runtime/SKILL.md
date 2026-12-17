@@ -1,7 +1,7 @@
 ---
 name: runtime
 description: >-
-  Operate the repo's running product: start and stop environments, navigate GUIs and APIs, arrange state, and prove outcomes through feature maps. Use for 'start the stack', 'smoke', 'verify', 'arrange state', 'navigate to', 'explore the running app', or 'regression run on the app'. Use testing for automated test suites.
+  Operate running environments, navigate GUIs and APIs, arrange state, and prove outcomes through feature maps. Use for 'start the stack', 'smoke', 'verify', 'arrange state', 'navigate to', 'explore the running app', or 'regression run on the app'. Use testing for automated test suites.
 ---
 
 # runtime
