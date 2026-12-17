@@ -231,7 +231,7 @@ def test_task_authoring_has_one_owner_without_granting_analysis_write_authority(
     design = REPO / 'plugins/wf/skills/design'
     assert not (design / 'references/issue-template.md').exists()
     assert '<issue-template>' not in TASKS
-    assert TASKS.count('`co-author` skill to draft and update task descriptions, using route `task`') == 1
+    assert TASKS.count('`co-author` skill: route `task`, draft and update task descriptions') == 1
     assert '`co-author` skill' not in ANALYSIS
     for section in ('## Parent Spec', '## What to build', '## Acceptance criteria',
                     '## Requirements addressed', '## Implementation Decisions',
