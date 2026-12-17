@@ -16,6 +16,6 @@ def test_layers_are_planned_for_safe_merge_not_by_commit():
 
 def test_source_branch_is_never_rewritten_and_top_layer_matches_it():
     assert "never rewrite it" in SKILL and "fast-forward only" in SKILL
-    assert "`git diff --quiet TOP_TIP HEAD`" in SKILL
+    assert "Tree equality" in SKILL and "top layer tip and the source head" in SKILL
     assert SKILL.index("6. **Prove equivalence.**") < SKILL.index("7. **Open PRs.**")
 
