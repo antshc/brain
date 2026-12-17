@@ -1,17 +1,17 @@
 # Skill invocation syntax
 
-Italicize executable calls: a verb that fits (Use, Run, Follow), the backticked `skill-name`, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
+Italicize executable calls: a verb that fits (Use, Run, Follow), `skill-name` skill, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
 
 | Case | Form |
 |---|---|
-| Whole skill | *Use `skill-name`: \<3–5 context words\>.* |
-| Route | *Run `skill-name`: route `route-name`, \<3–5 words\>.* Inferred: omit route. |
-| Items | *Follow `skill-name`: `Item A`, `Item B`.* Index match: \<3–5 words\> replace the names. Conditional: add a When → item table. |
-| Distributed | Declare once in **Follow skills**; steps cite `Item A`, loaded via `skill-name` at step start. |
+| Whole skill | *Use `skill-name` skill: \<3–5 context words\>.* |
+| Route | *Run `skill-name` skill: route `route-name`, \<3–5 words\>.* Inferred: omit route. |
+| Items | *Follow `skill-name` skill: `Item A`, `Item B`.* Index match: \<3–5 words\> replace the names. Conditional: add a When → item table. |
+| Distributed | Declare once in **Follow skills**; steps cite `Item A`, loaded via `skill-name` skill at step start. |
 
-Example (conditional): *Follow `principles`: `Fix root causes`, `Prove it works`.* `diagnosing` → `Fix root causes`; `before completion` → `Prove it works`.
+Example (conditional): *Follow `principles` skill: `Fix root causes`, `Prove it works`.* `diagnosing` → `Fix root causes`; `before completion` → `Prove it works`.
 
-**Repeated dependencies:** a **Follow skills** section names the dependency skills once: "For every call to the `a` or `b` skill, load and follow its skill content in full and the selected route procedure. Read required resources before acting. Reuse complete content already loaded for the same revision." Then use compact calls: *Run `skill-name`: route `route-name`, \<3–5 words\>.* Workers without that section in context get standalone calls.
+**Repeated dependencies:** a **Follow skills** section names the dependency skills once: "For every call to the `a` or `b` skill, load and follow its skill content in full and the selected route procedure. Read required resources before acting. Reuse complete content already loaded for the same revision." Then use compact calls: *Run `skill-name` skill: route `route-name`, \<3–5 words\>.* Workers without that section in context get standalone calls.
 
 - Item names are exact and backticked, as in the target's index. Re-evaluate index-match, conditional, and distributed items at phase changes. A missing item blocks only its dependent decision.
 - Honor an explicit valid route; unknown route → report it and the available routes; never substitute.
