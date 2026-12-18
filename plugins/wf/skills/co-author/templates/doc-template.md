@@ -1,13 +1,13 @@
-<!-- @: Rules: select one mode block; repeat topic subsections as needed; remove unused sections, placeholders and authoring directives from rendered pages. -->
-<!-- @: Rules: preserve caller-owned structures and markers; updates retain unaffected content unless restructuring was requested. -->
-<!-- @: Rules: standalone pages use one H1 and logical heading levels; fragments keep their owner's format; headings name navigable sections and short labels stay within sections. -->
-<!-- @: Rules: use language-tagged code fences, numbered sequences, bullets for unordered items and tables for comparisons or structured facts. -->
-<!-- @: Rules: for Confluence code-fence tags and unsupported-language replacements, apply the router's Confluence formatting; preserve code content. -->
-<!-- @: Rules: prefer relative repository links; preserve destination-specific link constraints and TOC markers; GitHub needs no literal [TOC] directive. -->
-<!-- @: Rules: unknown is not inapplicable; report missing facts separately; never invent content to fill optional sections. -->
-<!-- @: Rules: troubleshooting follows main content and verification, before related documentation; retain evidence-supported causes and conditional fixes only. -->
-<!-- @: Rules: each troubleshooting case needs symptom, diagnostic checks, conditional resolution and success verification; escalation requires a supplied path. -->
-<!-- @: Rules: link extensive troubleshooting separately; create additional pages only within caller scope. -->
+<!-- @: Select one mode block. Repeat subsections as needed. Strip unused sections and author hints. -->
+<!-- @: Preserve caller structure and markers. Update requested scope only. -->
+<!-- @: One H1 in standalone pages. Keep owner format for fragments. Use navigable headings. -->
+<!-- @: Tag code fences. Number sequences. Use bullets or tables for facts. -->
+<!-- @: Apply router Confluence fence mapping. Preserve code. -->
+<!-- @: Prefer repo-relative links. Honor destination link/TOC rules. No literal GitHub TOC. -->
+<!-- @: Report unknown facts separately. Keep applicable sections. -->
+<!-- @: Place troubleshooting after main content/verification, before related docs. Use supported causes and conditional fixes. -->
+<!-- @: Each case: symptom, checks, conditional resolution and success. Escalate via supplied path only. -->
+<!-- @: Link extensive troubleshooting. New pages within scope only. -->
 
 # {{title|Task or subject in sentence case}}
 

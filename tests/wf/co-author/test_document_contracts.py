@@ -37,8 +37,10 @@ def test_document_normalization_is_local_and_preserves_implemented_behavior():
     for phrase in ("domain glossary", "Preserve the hierarchy", "TOI",
                    "implemented behavior", "HLD decisions", "Never invent"):
         assert phrase in requirements
-    for route in ("spec", "hld", "toi"):
-        assert "normalize" in (ROOT / f"playbooks/{route}.md").read_text()
+    assert "Skip route playbook, template, producers and Tighten" in writing
+    assert "including normalize" in writing
+    assert "## Term swaps" in requirements
+    assert not (ROOT / "references/requirements-terms.md").exists()
 
 
 def test_design_retains_risk_and_publication_control():
@@ -49,7 +51,12 @@ def test_design_retains_risk_and_publication_control():
     hld = (design / "playbooks/hld.md").read_text()
     assert "Risk verification" in hld
     assert "publish-hld" in hld
-    updates = (ROOT / "references/hld-updates.md").read_text()
+    updates = (ROOT / "playbooks/hld.md").read_text().split("## Update behavior", 1)[1]
+    assert not (ROOT / "references/hld-updates.md").exists()
+    assert updates.count("Remove legacy research/proof/sketch appendices") == 1
+    template = (ROOT / "templates/hld-template.md").read_text()
+    assert "one bullet per skip: exact subsection name and reason" in template
+    assert "Keep unknown categories" in template
     for phrase in ("Open Questions", "verbatim", "Idempotency", "Source Material"):
         assert phrase in updates
 
@@ -59,9 +66,10 @@ def test_report_ownership_and_bottom_line_reuse():
     research = (ROOT / "playbooks/research.md").read_text()
     assert "disable-model-invocation" not in entry.split("---", 2)[1]
     assert "Bottom line procedure" in research
-    assert "do not recursively invoke this skill" in research
-    assert "Report language" in research
-    assert "| Document | `bottom-line` | A standalone conclusion" in entry
+    assert "do not recursively invoke this skill" in research.lower()
+    assert "Reporting" in research
+    assert "insert them unchanged" in research
+    assert "| `bottom-line` | Document | Standalone conclusion" in entry
     assert not (SKILLS / "co-author/references/bottom-line.md").exists()
     assert not (SKILLS.parent.parent.parent / "skills/engineering/bottom-line").exists()
     template = (ROOT / "templates/research-template.md").read_text()

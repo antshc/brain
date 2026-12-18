@@ -8,10 +8,6 @@ Render one specification (PRD) containing one or more Requirement sets from supp
 
 Problem, user-facing solution, Requirement sets, decisions, testing decisions, exclusions, notes and current context. A Requirement set groups a Stakeholder requirement with Functional requirements, Business rules and Edge cases. Optional: accepted design rationale, module map, selected sketch manifest, an accepted implementation plan as source context, and existing spec. The caller owns design selection, artifact packaging and publication metadata.
 
-## Required resources
-
-Read the router's Spec template and local requirements resources. For `normalize`, preserve the supplied fragment and return after Requirements rules.
-
 ## Workflow
 
 1. **Reconcile inputs.** Respect the domain glossary, applicable Concepts/ADRs and supplied decisions. Treat missing evidence or conflicting source obligations as gaps; do not interview or choose an architecture during authoring. Done when each Requirement set and known decision has a source.

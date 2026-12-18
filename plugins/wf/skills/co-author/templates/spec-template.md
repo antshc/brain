@@ -21,7 +21,7 @@ The solution to the problem, from the user's perspective.
 
 <!-- Writing style: non-technical, solution agnostic -->
 
-One subsection per Requirement set. Each groups a Stakeholder requirement with its own Functional Requirements, Business Rules, and Edge Cases. Repeat the `### {{n}}. {{stakeholderRequirement}}` heading and its `<details>` block for every Requirement set covering the Initiative.
+Repeat the `### {{n}}. {{stakeholderRequirement}}` heading and details block per Requirement set.
 
 <!-- @: every item opens with its behavior or condition, never a shared lead-in phrase; one obligation each; fewest items covering every obligation -->
 

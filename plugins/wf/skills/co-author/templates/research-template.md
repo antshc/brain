@@ -33,43 +33,7 @@ Place the bottom line first, before any method or evidence. Insert the Bottom li
 
 ## Example
 
-```markdown
-# [Research] Node.js 22 upgrade for (Checkout service, Product catalog, Order email worker)
-
-## Bottom line
-
-- **Only the Checkout service needs the Node.js 22 upgrade.** It runs on Node.js 18, which reaches end of life. Change the runtime setting. No code change is needed.
-- **The Product catalog does not run Node.js** (.NET 8). It has no Node.js end-of-life risk. Do not upgrade it.
-- **The Order email worker already runs Node.js 22.** It has no end-of-life risk. Do not upgrade it.
-- **The payment provider supports only up to Node.js 20.** Checkout may break on Node.js 22. Test the provider SDK on Node.js 22 before release. **Not confirmed**
-- **Checkout starts on Node.js 22, but the end-to-end purchase test timed out at the payment step.** A full purchase may not work after the upgrade. Find the cause of the time-out before release. **Not confirmed**
-
-## What we did
-
-- **Checkout service:** Checked how the service selects its Node.js version. The version comes from the base image `node:18-alpine`. Built the service on `node:22.9-alpine` in staging, and it started. Then the end-to-end purchase test timed out at the payment step. Did not check refunds or gift cards. **Not confirmed**
-- **Order email worker:** Checked the Node.js version on the running worker in production. The version is `v22.9.0`. **Confirmed**
-
-## Open questions / decisions
-
-- Wait until the payment provider supports Node.js 22, or upgrade now and test it?
-
-## Remaining work
-
-- Find the cause of the 30-second payment time-out in the end-to-end purchase test on Node.js 22.
-- Verify the payment provider SDK, the image-resizing library, and the TLS connection to the payment provider on Node.js 22.
-
-## Next steps
-
-1. Decide whether to wait for payment provider support or upgrade now.
-2. Run the open validation in Remaining work on Node.js 22 in staging.
-3. Upgrade the Checkout service and announce support after validation passes.
-
-## References
-
-- [Checkout staging build and purchase test results](reports/checkout-node22-staging.md)
-- [Order email worker production version check](reports/order-email-worker-node-version.md)
-- [Node.js release schedule](https://nodejs.org/en/about/previous-releases)
-```
+- **Export latency.** Checked staging. Production latency **Not confirmed**.
 
 ## Related terms
 

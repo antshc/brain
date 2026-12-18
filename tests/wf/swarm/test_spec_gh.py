@@ -315,7 +315,7 @@ class TestPrBody:
     def test_initiative_id_first_line_and_links(self):
         body = spec_gh.build_body("acme/specs#1", "- Cap retries, because duplicate charges must be prevented.",
                                   "- Integration: retry — passed.", ["acme/shop#3", "acme/specs#1"], "")
-        assert body.splitlines()[0] == "[acme/specs#1]"
+        assert body.splitlines()[0] == "TL;DR: [acme/specs#1]"
         assert "Refs acme/shop#3" in body and "Refs acme/specs#1" in body
         assert "<summary>Verification</summary>" in body and "## References" in body
         assert "Closes " not in body

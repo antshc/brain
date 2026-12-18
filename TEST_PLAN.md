@@ -1621,9 +1621,9 @@ Scenario: A scenario fails before the fix passes after it and goes stale on the 
 
 ```gherkin
 Scenario: Canonical calls resolve in every wf document
-  Given the scoped WF Markdown caller fixture for this scenario
+  Given WF Markdown callers using current italic calls and legacy full-load calls
   When skill invocations are checked
-  Then syntax, identity, exclusions and preserved non-WF behavior match the scenario
+  Then both syntaxes resolve known skills in every scoped location
 
 Scenario: Noncanonical wf calls are reported
   Given the scoped WF Markdown caller fixture for this scenario

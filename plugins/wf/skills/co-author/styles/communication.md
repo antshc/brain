@@ -8,12 +8,4 @@
 - Name the decision, the owner, and the date when the message asks for action.
 - Put links and logs last, each with a word that says what it holds.
 
-## Worked example
-
-Before:
-
-> Hi team! Hope everyone is doing well. I wanted to give a quick update on the migration. We ran into some issues with the schema yesterday, which we've been looking into, and it seems like the column rename is causing the build to fail. Could someone from data take a look when they get a chance? Thanks so much!
-
-After:
-
-> Can someone from data review the `orders.total` rename by Thursday? It fails the build: [CI run 4812](https://ci.example.com/runs/4812).
+> Data team, can you review the `orders.total` rename by Thursday? The build fails.

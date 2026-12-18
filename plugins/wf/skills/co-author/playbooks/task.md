@@ -8,10 +8,6 @@ Render one self-contained implementation work item. The caller selects scope, bo
 
 Task title, included outcome, exclusions, parent Spec when present, verbatim addressed requirements/rules/edge cases, merge-safety decisions when supplied, this task's module-map rows when supplied, implementation decisions, producer contracts/assumptions, relevant Concepts/ADRs, affected layers/modules, artifact excerpts and criteria-to-check mapping. Accept functional, structural, behavior-preserving and mixed work. Missing scope or unresolved decisions → return the precise gap.
 
-## Required resources
-
-Read the router's Task template and local requirements resources. For `normalize`, return after Requirements rules without rendering a full task.
-
 ## Workflow
 
 1. **Check coverage.** Match the supplied scope to source requirements, constraints and artifact pieces. Do not split or expand the task. Done when all supplied obligations have a destination or an explicit gap.

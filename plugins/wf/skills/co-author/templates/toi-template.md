@@ -50,37 +50,12 @@
 
 <Brief description of how the feature works: fewest sentences covering the trigger, the main steps across user-visible deployables, and the visible result. No classes, methods, or internal modules.>
 
-<!-- @: OPTIONAL diagram. Add only when it helps (for example handoffs between 2 or more deployables); otherwise delete this comment and the whole `<details>` block below. When added: *Load and follow the `doc-diagram` skill to create a Mermaid swimlane diagram of responsibility handoffs and who owns each step*: Swimlane Diagram, current mode, solution responsibility, TB, one lane per user-visible deployable plus the user, high level, 4–10 user-visible steps, no internals; Flowchart only when one deployable owns the flow; replace the scaffold below. -->
+<!-- @: Optional flow diagram, per TOI playbook. Solution Responsibility, current mode, TB, 4–10 visible steps, one lane per user-visible deployable plus user. Single deployable may use Flowchart. -->
 
 <details>
 <summary>Feature flow — Solution Responsibility</summary>
 
-```mermaid
-%%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
-%% diagram-id: toi-feature-flow
-swimlane-beta TB
-  accTitle: Feature flow
-  accDescr: Shows the feature steps and handoffs between the user and the deployables.
-
-  subgraph user [User]
-    start([Start])
-    request[/1 - User action/]
-    result[/4 - Visible result/]
-    endNode([End])
-  end
-
-  subgraph deployableA [Deployable A]
-    stepA[2 - Process step]
-  end
-
-  subgraph deployableB [Deployable B]
-    stepB[3 - Process step]
-  end
-
-  start --> request -->|request| stepA -->|handoff| stepB -->|outcome| result --> endNode
-
-  classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
-```
+{{featureFlowDiagram}}
 
 </details>
 
@@ -238,11 +213,7 @@ Try it in Swagger UI: `<host>/<swagger UI route>#/<tag>/<operationId>`
 - Where to look: `<log search string / table / field>`
 - Fix / action: `<…>`
 
-### `<Symptom 2>`
-
-- Likely cause: `<…>`
-- Where to look: `<…>`
-- Fix / action: `<escalate to DEV when …>`
+<!-- @: Repeat the symptom block per supported case. Include DEV escalation when applicable. -->
 
 ## FAQ / Open questions
 
