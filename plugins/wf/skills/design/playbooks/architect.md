@@ -26,7 +26,7 @@ Add a Scrap entry when Phase E triggers.
 
 ## Phase A: Ground the problem
 
-If installed, load and follow the `conventions` skill; re-evaluate selection as scope changes. If absent, continue with repository docs.
+If installed, *Use `conventions` skill: apply architectural conventions during grounding*; re-evaluate selection as scope changes. If absent, continue with repository docs.
 
 Repo docs are the design basis; code research fills in how the documented architecture is realized. Build the mental model from docs first, then code.
 
