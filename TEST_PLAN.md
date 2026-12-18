@@ -672,6 +672,92 @@ Scenario: PR URL with numeric owner/repo
 
 ---
 
+## Feature: Main Harness
+
+> Manual test — no resolver script; the `harness` skill runs inline Python copied from a template
+
+```gherkin
+Scenario: The harness skill derives its own repo path
+  Given the generated `harness` skill installed at `<H>/.github/skills/harness/SKILL.md`
+  When the skill runs
+  Then it reports `harnessRepoPath` as `<H>`, derived from its own folder's location, with no filesystem search
+
+Scenario: Settings are emitted verbatim
+  Given a sibling `.harness.json.user` holding a `repos` key
+  When the skill runs
+  Then it reports every top-level key from that file unchanged, alongside `harnessRepoPath`
+
+Scenario: A missing settings file is reported as missing
+  Given no sibling `.harness.json.user`
+  When the skill runs
+  Then it exits with an error reporting `missing`, and the caller falls back to cwd as the Harness Repo Path
+
+Scenario: An unparseable settings file is reported as invalid
+  Given a sibling `.harness.json.user` that is not valid JSON, or not a JSON object
+  When the skill runs
+  Then it exits with an error reporting `invalid` and the parse detail, and the caller stops rather than falling back
+
+Scenario: Setup copies the skill and the pull command, creating settings only when missing
+  Given a harness root with no `.github/skills/harness/`
+  When the Ralph installer runs
+  Then `SKILL.md` and `pull-repos.py` are copied byte-identical to their sources, `.harness.json.user` is created holding `{}`, and the file (not the folder) is confirmed gitignored
+
+Scenario: Rerunning setup refreshes the skill and script but never the settings
+  Given an existing `.github/skills/harness/` with a `.harness.json.user` already holding values
+  When the Ralph installer runs again
+  Then `SKILL.md` and `pull-repos.py` are overwritten and the settings file is left untouched
+```
+
+## Feature: Pull Repos
+
+> Script CLI unit test, using local bare git repositories as `origin`
+
+```gherkin
+Scenario: No repos configured succeeds
+  Given a Harness user settings file with no `repos` entries, or none at all
+  When the pull command runs
+  Then it reports "no repos configured" and exits successfully
+
+Scenario: Configuration errors abort before any repository is touched
+  Given a malformed `repos` entry, a duplicated repository name, an entry equal to the harness's own origin, or an unknown name argument
+  When the pull command runs
+  Then it exits with an error before touching any repository
+
+Scenario: A read repository is force-reset keeping untracked files
+  Given a read repository with dirty tracked files and untracked files, and a newer commit on its remote branch
+  When the pull command runs
+  Then the tracked files match the remote branch and the untracked files are kept
+
+Scenario: A write repository with dirty tracked changes fails naming the files
+  Given a write repository with uncommitted tracked changes
+  When the pull command runs
+  Then that repository fails naming the dirty files and the command exits with an error
+
+Scenario: A write repository fast-forwards when clean
+  Given a clean write repository behind its configured branch
+  When the pull command runs
+  Then it switches to the configured branch and fast-forwards it
+
+Scenario: A write repository that has diverged is skipped
+  Given a write repository with a local commit not on the remote branch, and the remote branch has also moved
+  When the pull command runs
+  Then that repository is skipped naming the divergence and its local commit is kept
+
+Scenario: A branch missing on the remote is skipped
+  Given a repository whose configured branch does not exist on its remote
+  When the pull command runs
+  Then that repository is skipped naming the missing branch
+
+Scenario: A missing checkout with no clone tool available is skipped
+  Given a repository with no local checkout and no clone tool on PATH
+  When the pull command runs
+  Then that repository is skipped naming the missing clone tool
+```
+
+**Coverage:** Script CLI unit test
+
+---
+
 ## Feature: Execution Log
 
 > Unit: `ExecutionLog`
@@ -1012,6 +1098,522 @@ Scenario: All open issue pages are returned without a spec number
 ```
 
 **Coverage:** Unit test
+
+## Feature: Proof Surface Selection
+
+> Script unit test (Verify installer `scaffold.py`)
+
+```gherkin
+Scenario: Surface choice is normalised to canonical order
+  Given a surface choice of web, api, both, a comma list, or mixed case with spaces
+  When the choice is parsed
+  Then the surfaces are returned as web then api without duplicates
+
+Scenario: Unknown or empty surface choice is refused
+  Given an empty choice or a surface that is neither web nor api
+  When the choice is parsed
+  Then scaffolding is refused with an error
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Repository Gate
+
+```gherkin
+Scenario: Repo without package json is refused
+  Given a folder with no package.json
+  When scaffold runs
+  Then it is refused as not a pnpm repository
+
+Scenario: Npm repo is refused and untouched
+  Given a repository with package-lock.json only
+  When scaffold runs
+  Then it is refused pointing at the python language and no proof folder exists
+
+Scenario: Package manager field marks a pnpm repo
+  Given a package.json with packageManager pnpm
+  When the repository is checked
+  Then it is a pnpm repository
+
+Scenario: Missing Node is refused before scaffolding
+  Given a pnpm repository without Node.js on PATH
+  When scaffold runs for TypeScript
+  Then it is refused and creates no proof files
+
+Scenario: Node minimum version is enforced
+  Given Node.js versions below and at 20.12
+  When scaffold runs for TypeScript
+  Then versions below 20.12 are refused and 20.12 or newer is accepted
+
+Scenario: Cli exits 2 with error for non pnpm repo
+  Given a non-pnpm repository
+  When the scaffold command runs
+  Then it exits 2 and prints a JSON error
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Kit Independence
+
+```gherkin
+Scenario: Kit imports only its own files
+  Given the kit templates of a language
+  When their imports are read
+  Then none reaches the app, the mole, the commands or the runtime
+
+Scenario: Kit names no runner command
+  Given the kit templates of a language
+  When their text is read
+  Then no pnpm mole, python3 -m mole or other runner command appears
+
+Scenario: Mole uses the kit
+  Given the mole templates of a language
+  When their imports are read
+  Then they import the kit
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Scaffold Output
+
+```gherkin
+Scenario: Both surfaces create the api adapter and the web page object
+  Given a pnpm repository and surfaces web and api
+  When scaffold runs
+  Then the api adapter, the web page object, flow and example checks, the proof kit, the mole and the verify-mole skill are created and there is no proof/engine or proof/features/surfaces
+
+Scenario: Scaffold creates the scenario model layout
+  Given a pnpm repository and surfaces web and api
+  When scaffold runs
+  Then features, adapters, components, the self-test file, proof/AGENT.md and the skill's feature README, example map and references/component-extractor.md exist, and the skill has no scripts folder
+
+Scenario: Web only has no api adapter or api config
+  Given surfaces web only
+  When scaffold runs
+  Then there is no api adapter or api example check, no api config in app.ts, and the example feature names no api scenario
+
+Scenario: Api only has no web adapter or web config
+  Given surfaces api only
+  When scaffold runs
+  Then there is no web page object, flow or example check, no web config, and the skill mentions HTTP and no screenshot
+
+Scenario: No marker or placeholder is left in any file
+  Given any surface choice
+  When scaffold runs
+  Then no surface marker or placeholder remains in a created file
+
+Scenario: Skill drives the scenario loop with run flow and receipts
+  Given surfaces web and api
+  When scaffold runs
+  Then the verify-mole skill names mole run, flow, receipts, proof/AGENT.md and references/component-extractor.md, and no longer names prove --feature or --surface
+
+Scenario: App name is json escaped in app ts and plain in the skill
+  Given an app name containing quotes
+  When scaffold runs
+  Then app.ts holds it as a JSON string and the skill heading holds it as text
+
+Scenario: Example map has one scenario paragraph per chosen surface
+  Given surfaces api only
+  When scaffold runs
+  Then the example map has the four sections and an api scenario paragraph naming its evidence, and no web scenario paragraph
+
+Scenario: Kit and mole are copied byte for byte
+  Given any surface choice
+  When scaffold runs
+  Then every proof/kit file and every mole file equals its template
+
+Scenario: Unresolved todo markers remain for the research step
+  Given any surface choice
+  When scaffold runs
+  Then app.ts keeps TODO(proof) markers for the researcher
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Scaffold No Overwrite
+
+```gherkin
+Scenario: Existing files are kept and reported as skipped
+  Given a repository that already has proof/app.ts
+  When scaffold runs
+  Then the file is unchanged and reported as skipped, not created
+
+Scenario: Second run creates nothing
+  Given a repository scaffolded once
+  When scaffold runs again
+  Then nothing is created and everything from the first run is skipped
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Package Setup
+
+```gherkin
+Scenario: Scripts are added and indent is preserved
+  Given a package.json with its own scripts
+  When scaffold runs
+  Then mole, prove, test:proof and typecheck:proof are added and the file's indent and scripts are preserved
+
+Scenario: Conflicting script is kept and reported
+  Given a package.json whose mole script differs
+  When scaffold runs
+  Then the script is kept and reported as conflicting
+
+Scenario: Declared dev dependencies are not reinstalled
+  Given some required devDependencies already declared
+  When scaffold runs without installing
+  Then only the missing ones are reported and install is skipped
+
+Scenario: Workspace root installs with dash w
+  Given a pnpm-workspace.yaml at the repository root
+  When the missing packages are installed
+  Then pnpm add -D -w is used
+
+Scenario: Ignored build scripts are approved
+  Given pnpm refusing an install with ignored build scripts
+  When the packages are installed
+  Then the blocked packages are approved and the install is reported as installed
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Gitignore
+
+```gherkin
+Scenario: Missing gitignore is created
+  Given a repository without .gitignore
+  When scaffold runs
+  Then .gitignore holds /proof/.runs/
+
+Scenario: Line is appended once to an existing file
+  Given an existing .gitignore without the entry
+  When scaffold runs twice
+  Then the entry is appended once, and the second run finds it present
+
+Scenario: Equivalent existing entry is respected
+  Given a .gitignore with proof/.runs/
+  When scaffold runs
+  Then it is reported present and not changed
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Surface Markers
+
+```gherkin
+Scenario: Ts block markers
+  Given a TypeScript block guarded by an api marker
+  When it is rendered for web only and for api
+  Then the block is dropped or kept without markers
+
+Scenario: Markdown inline and block markers
+  Given Markdown guarded inline by web+api and as a block by web-only
+  When it is rendered for both surfaces and for web
+  Then only the sections whose expression holds remain
+
+Scenario: Language block and inline markers
+  Given Markdown guarded by python and typescript markers, inline and as a block
+  When it is rendered for python and for typescript
+  Then only the sections of the chosen language remain, without markers
+
+Scenario: Unknown language marker is an error
+  Given a marker naming an unknown language
+  When it is rendered
+  Then rendering fails
+
+Scenario: Unknown marker expression is an error
+  Given a marker naming an unknown surface
+  When it is rendered
+  Then rendering fails
+
+Scenario: Unresolved placeholder is an error
+  Given a template with an unknown placeholder
+  When it is rendered
+  Then rendering fails
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Plugin Layout
+
+```gherkin
+Scenario: Only playwright cli carries a skill md
+  Given the verify plugin folder
+  When SKILL.md files are listed
+  Then only playwright-cli has one
+
+Scenario: Plugin manifest points at the skills folder
+  Given the verify plugin manifest
+  When it is read
+  Then it names verify and ./skills
+
+Scenario: Marketplace lists the plugin
+  Given the marketplace file
+  When the verify entry is read
+  Then it points at ./plugins/verify
+
+Scenario: Template skill is renamed on scaffold
+  Given a scaffolded repository
+  When the verify-<app> and maintain-verify-<app> folders are listed
+  Then each holds SKILL.md and no template-named file
+
+Scenario: One shared verify-mole template serves both languages
+  Given the Verify installer templates and a typescript scaffold
+  When the templates and the scaffolded files are listed
+  Then verify-mole exists once with AGENT.md and references/component-extractor.md, no per-language verify-mole folder exists, and the typescript wording lands in proof/AGENT.md and the extractor
+
+Scenario: Playwright cli has name and description frontmatter
+  Given each proof skill
+  When its frontmatter is read
+  Then it has the skill's name and a description
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Language Selection
+
+> Script unit test (Verify installer `scaffold.py`, `--language`)
+
+```gherkin
+Scenario: Language choice is normalised
+  Given a language of typescript, ts, python or py in any case with spaces
+  When the choice is parsed
+  Then typescript or python is returned
+
+Scenario: Unknown language is refused
+  Given an empty language or one that is neither typescript nor python
+  When the choice is parsed
+  Then scaffolding is refused saying to use typescript or python
+
+Scenario: Language defaults to typescript on the command line
+  Given the scaffold command without --language in a non-pnpm folder
+  When it runs
+  Then it exits 2 with the pnpm repository error
+
+Scenario: Python language is accepted on the command line
+  Given the scaffold command with --language python
+  When it runs
+  Then it exits 0 and reports the language python
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Python Kit Gate
+
+```gherkin
+Scenario: Any folder without package json is accepted
+  Given a folder with no package.json
+  When scaffold runs for python
+  Then the kit is created and no package.json exists
+
+Scenario: Old python is refused and untouched
+  Given Python older than 3.10
+  When scaffold runs for python
+  Then it is refused naming Python 3.10 and no proof folder exists
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Python Kit Scaffold Output
+
+```gherkin
+Scenario: Both surfaces create the kit, mole, adapters and skill
+  Given a repository and surfaces web and api
+  When scaffold runs for python
+  Then the python kit, mole, app config, both adapters, requirements, tests, flows, pages, checks, components, evidence adapters, the verify-mole skill, proof/AGENT.md with the scenario-authoring rules and the references/component-extractor.md subagent prompt are created and no TypeScript file is
+
+Scenario: Web only has no api adapter or api config
+  Given surfaces web only
+  When scaffold runs for python
+  Then there is no api adapter, no ApiConfig in app.py and no api_surface in the adapter index
+
+Scenario: Api only has no web adapter or web config
+  Given surfaces api only
+  When scaffold runs for python
+  Then there is no web adapter, no WebConfig in app.py and the skill speaks of HTTP without screenshots
+
+Scenario: No marker or placeholder is left in any file
+  Given each surface choice
+  When scaffold runs for python
+  Then no surface marker or {{PLACEHOLDER}} remains in any file
+
+Scenario: Every scaffolded python file is valid python
+  Given each surface choice
+  When scaffold runs for python
+  Then every scaffolded .py file parses
+
+Scenario: Verify mole skill and maps use the python commands
+  Given a python scaffold
+  When the verify-mole files are read
+  Then they name python3 -m mole run, proof/app.py and the scenario-authoring rules, and never pnpm or prove --feature
+
+Scenario: Maintain skill uses the python commands
+  Given a python scaffold for both surfaces
+  When .github/skills/maintain-verify-<app>/SKILL.md is read
+  Then it names python3 -m mole, APP.source_paths and proof/features/__init__.py, points at the verify-<app> skill and its maps, and names no pnpm or TypeScript
+
+Scenario: The component extractor prompt is embedded in the skill
+  Given a python scaffold
+  When references/component-extractor.md, the skill and proof/AGENT.md are read
+  Then the prompt writes python controls to proof/components/ and explores with Playwright CLI, and the skill and AGENT.md tell the agent to launch a subagent with it
+
+Scenario: Kit and mole are copied byte for byte
+  Given a python scaffold
+  When the files in proof/kit and mole are compared with the templates
+  Then they are identical and there is no proof/engine
+
+Scenario: App name is json escaped in app py and plain in the skill
+  Given an app name with quotes
+  When scaffold runs for python
+  Then app.py holds it as a valid string literal and the skill holds it plain
+
+Scenario: Example map lists exactly the chosen surfaces
+  Given surfaces api only
+  When scaffold runs for python
+  Then the example map names only the API response as evidence, the example feature lists api and the check does not use the network log
+
+Scenario: Unresolved todo markers remain for the research step
+  Given a python scaffold
+  When app.py is read
+  Then it still holds TODO(proof) markers
+
+Scenario: Typescript scaffold is unchanged by the python templates
+  Given a pnpm repository
+  When scaffold runs for typescript
+  Then no python file is created and the skill uses pnpm mole
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Python Kit No Overwrite
+
+```gherkin
+Scenario: Existing files are kept and reported as skipped
+  Given a repository that already has proof/app.py
+  When scaffold runs for python
+  Then app.py is untouched and reported as skipped
+
+Scenario: Second run creates nothing
+  Given a repository scaffolded for python
+  When scaffold runs again
+  Then nothing is created
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Python Kit Install
+
+```gherkin
+Scenario: Requirements list the kit dependencies
+  Given a python scaffold
+  When proof/requirements.txt is read
+  Then it lists playwright, pytest and mypy
+
+Scenario: Install is skipped on request and never touches package json
+  Given scaffold runs for python with install off
+  When the result is read
+  Then install is skipped, no scripts were added and no package.json exists
+
+Scenario: Install runs pip with the requirements file
+  Given scaffold runs for python with install on
+  When it installs
+  Then it runs python -m pip install -r proof/requirements.txt and reports installed
+
+Scenario: Failed install is reported not raised
+  Given pip fails
+  When scaffold runs for python
+  Then the result says the install failed with the last output line and the files are still created
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Python Kit Gitignore
+
+```gherkin
+Scenario: Runs folder and bytecode are ignored
+  Given a repository without .gitignore
+  When scaffold runs for python
+  Then .gitignore holds /proof/.runs/ and __pycache__/
+
+Scenario: Existing entries are respected and missing ones appended
+  Given a .gitignore with an equivalent __pycache__ entry
+  When scaffold runs for python
+  Then only /proof/.runs/ is appended
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Python Kit Engine
+
+> Runs the scaffolded kit; needs playwright installed
+
+```gherkin
+Scenario: Scaffolded selftest passes
+  Given a python scaffold for web, api or both
+  When proof/test_features.py runs
+  Then it passes
+
+Scenario: Selftest catches a map that drifted from the registry
+  Given a map with no feature
+  When proof/test_features.py runs
+  Then it fails on the map and feature pairing
+
+Scenario: Deep equality does not treat true as one
+  Given the kit's equality helper
+  When it compares True with 1, lists of different length and different keys
+  Then only equal values match
+
+Scenario: Help lists commands with the python invocation
+  Given a python scaffold
+  When mole help runs
+  Then it prints usage with python3 -m mole, the run and flow commands and no prove --feature
+
+Scenario: Unknown command exits 2 with a next step
+  Given a python scaffold
+  When mole runs an unknown command
+  Then it exits 2 and the JSON error names the help command
+
+Scenario: Commands that need a session say nothing is running
+  Given no mole session
+  When mole snapshot runs
+  Then it exits 2 with "Nothing is running."
+```
+
+**Coverage:** Unit test
+
+## Feature: Proof Python Kit End To End
+
+> Needs playwright and its Chromium
+
+```gherkin
+Scenario: Up start doctor run receipts stale and down
+  Given a python scaffold in a git repo with a small HTTP app
+  When mole up --start runs, then doctor, run, run by sub-feature, run with an unknown id, prove, flow, api get, receipts and features
+  Then doctor is ok and the run is PASS with a screenshot, no page errors and every check's evidence on disk
+  And an unknown id is refused with the valid ids and prove points to run
+  And flow shows the page and receipts and features list the scenario
+  And after the source changes, run refuses, doctor and receipts report STALE
+  And down stops mole and removes the session
+
+Scenario: A failing check is a fail receipt with its hint and kept evidence
+  Given a feature whose check expects the wrong value
+  When mole run runs
+  Then it exits 1 with verdict FAIL, the check's hint as the first next step and the failing check's evidence on disk
+
+Scenario: A check that declares no evidence cannot pass
+  Given a check built with no evidence
+  When the registry is loaded
+  Then it is refused naming the check as declaring no evidence
+
+Scenario: A scenario fails before the fix passes after it and goes stale on the next edit
+  Given a demo shop whose sort by price is wrong and scenarios built from the dropdown, table and modal components
+  When mole run shop runs before the fix, after the fix and after a further edit
+  Then the sorting scenario is FAIL with the actual prices and the details scenario is PASS
+  And after the fix on a fresh build both are PASS and the trace shows the flows in order
+  And after a further edit run refuses because the build is stale
+```
+
+**Coverage:** Integration test
 
 ## Feature: WF Skill Invocation Loading
 

@@ -26,7 +26,7 @@ Check that `architecture-records` and `github` are available before writing targ
 ## Configure the selected topology
 
 - **Single repo** → copilot instructions in `.github/copilot-instructions.md`. No `workspace/` split.
-- **Wrapping repo** → preserve existing harness tooling. Require the source checkout under `workspace/`; if missing, ask the user to clone it there before continuing. Put copilot instructions in the reporoot's `.github/copilot-instructions.md`. If `workspace/` isn't git-ignored:
+- **Wrapping repo** → first follow [the Ralph installer](../../ralph/install/install.md) with the same explicit harness root. If the Brain `plugins/` source directory is unavailable to the session, ask the user to allow it with `/add-dir`. Stop on failed Ralph installation. Then put copilot instructions in the reporoot's `.github/copilot-instructions.md`. If `workspace/` isn't set up or git-ignored:
 
   ```bash
   echo "workspace/" >> .gitignore
@@ -75,6 +75,7 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to add a ru
 ## Completion criteria
 
 - Topology confirmed; `workspace/` split (if any) set up.
+- For a wrapping repo, `.github/skills/harness/` exists (the `harness` skill, its settings file, and its pull command) at the harness root.
 - Copilot instructions seeded in `.github/copilot-instructions.md`, placeholders resolved, no duplicate sections.
 - `ARCHITECTURE.md` and `GLOSSARY.md` exist.
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
