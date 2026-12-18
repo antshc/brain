@@ -2,7 +2,7 @@
 
 ## Goal
 
-Separate Architect orchestration from Design procedures. Move design red flags to Principles; retain rationale as part of the sketch contract. Preserve existing behavior.
+Separate Architect orchestration from Design procedures. Move design red flags to Principles as Avoid design red flags; retain rationale as part of the sketch contract. Preserve existing behavior.
 
 ## Dependencies
 
@@ -17,8 +17,8 @@ flowchart TD
     D --> S[Sketch playbook]
     S --> K[Sketch contract]
     K --> T[Rationale template]
-    S -->|Design red flags| P
-    P --> G[Design red flags]
+    S -->|Avoid design red flags| P
+    P --> G[Avoid design red flags]
 ```
 
 ## Target structure
@@ -42,7 +42,7 @@ plugins/wf/skills/
 └── principles/
     ├── SKILL.md
     └── principles/
-        └── design-red-flags.md
+        └── avoid-design-red-flags.md
 ```
 
 Unlisted files and routes remain unchanged.
@@ -53,9 +53,9 @@ Unlisted files and routes remain unchanged.
 |---|---|---|---|
 | Factory Mode | Architect | Requirements, routing inputs, design-only handoff, caller-auto, optional checkpoint | Verified spec ref and artifact paths |
 | Architect runner | Design, route `sketch` | Candidate context, task, grounding, docs index, selected principles, isolated checkout, assigned output path | Rationale, module map, language-native sketch files or blocker |
-| Architect screening | Principles | Design red flags, selected design principles | Applied screening criteria |
+| Architect screening | Principles | Avoid design red flags, selected design principles | Applied screening criteria |
 | Architect handoff | Design, route `spec` | Accepted synthesis package, requirements, decisions, evidence, routing inputs, caller-auto if supplied | Verified spec ref and artifact paths |
-| Design sketch | Principles | Design red flags and applicable principles | Applied sketch criteria |
+| Design sketch | Principles | Avoid design red flags and applicable principles | Applied sketch criteria |
 
 Design owns its internal resources. Architect does not read Design's playbooks, templates or reference files directly. Design does not invoke Architect; an explicit subsequent user request may start Architect with a completed standalone sketch.
 
@@ -65,8 +65,8 @@ Design owns its internal resources. Architect does not read Design's playbooks, 
 - [ ] Preserve Ground, Sketch, Review, Spec handoff, Implement and Scrap phases; default implementation, opt-in checkpoint, one initial runner, bounded fresh-runner retries, docs drift handling, and parent-owned screening.
 - [ ] Replace runner's direct reads of Design internals with the Design skill, route `sketch`, candidate context. Preserve worker isolation, no nested subagents or Research, and independent principle loading.
 - [ ] Define candidate sketch inputs and outputs in Design. Preserve standalone and Wayfinder contexts. Keep sketch contract and rationale template internal; retain candidate-specific synthesis decision and principles-applied output where required.
-- [ ] Move `design/references/red-flags.md` to `principles/principles/design-red-flags.md`. Preserve all eight checks: shallow module, information leakage, temporal decomposition, pass-through method, split ownership, two ways to do one task, importable internals, hand-synced list.
-- [ ] Index Design red flags in Principles: load when creating or reviewing code shape, module boundaries or interfaces. Replace direct red-flags file reads with Principles skill calls in sketch generation, Architect screening and correction rounds. Remove redundant references; defer consolidation with other principles.
+- [ ] Move `design/references/red-flags.md` to `principles/principles/avoid-design-red-flags.md`. Rename the principle heading to `Avoid design red flags`. Remove sketch-specific wording from the principle body: replace the opening instruction with `Screen designs for these red flags. Revise or reject the shape when a red flag is found.` Keep the principle applicable to design and implementation reviews, independent of any skill, route or artifact. Preserve all eight checks: shallow module, information leakage, temporal decomposition, pass-through method, split ownership, two ways to do one task, importable internals, hand-synced list.
+- [ ] Index Avoid design red flags in Principles: load when creating or reviewing code shape, module boundaries or interfaces. Replace direct red-flags file reads with Principles skill calls in sketch generation, Architect screening and correction rounds. Remove redundant references; defer consolidation with other principles.
 - [ ] Keep existing `tmp/design-<slug>/` and `synthesis/` artifact contract; pass exact paths across skill boundaries. Spec accepts the completed, accepted package independently of its producer. Preserve approval and caller-auto semantics.
 - [ ] Remove Architect route, options and trigger wording from Design. Update explicit sketch routing, follow-up instructions, conditional resources and shared rules. Preserve standalone Sketch, Wayfinder, Grill, HLD, Publish HLD, Spec, Tasks and Review.
 - [ ] Update Factory Mode feature and execution references, Subagents role ownership, README diagrams, skill discovery/installation metadata if required, tests and other active callers. Ignore `_backup/` and `_in-progress/`.
@@ -75,7 +75,7 @@ Design owns its internal resources. Architect does not read Design's playbooks, 
 
 - No stale `design architect` invocations or links to moved files in active repository content.
 - No direct Architect reads of Design internal resources, or Design-to-Architect skill calls.
-- All eight red flags preserved; both sketch and independent Architect screening load them through Principles.
+- All eight red flags preserved under Avoid design red flags; its body contains no sketch-specific instructions. Both sketch and independent Architect screening load it through Principles.
 - Candidate, standalone and Wayfinder sketch behavior preserved; accepted artifact package and Spec publication contract unchanged.
 - Verify default implementation, checkpoint, design-only handoff, caller-auto, runner failure and retry, correction and scrap paths.
 - Run relevant skill tests, repository consistency, Markdown lint and installer/discovery checks.
