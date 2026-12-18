@@ -10,6 +10,7 @@
 |---|---|
 | **bold** | Required rule, label, warning |
 | *italic* | Skill call |
+| `**Done when:**` | Correct bold-label form for an observable completion check; never a Markdown heading |
 | `@camelCase` | Agent-resolved value |
 | `{{camelCase}}` | Placeholder; optional hint after pipe |
 | `[optional]` | Optional input |
@@ -17,22 +18,7 @@
 | `literal` | Fixed value, path, command |
 | `$snake_case`, `$UPPER_CASE`, `${UPPER}` | Shell variables |
 
-- Templates MAY use one-sentence HTML comments to clarify or override higher-level authoring rules when needed; otherwise keep rules visible.
-
-## Conditional sections
-
-Prefer a compact applicability table naming sections when rules load conditionally; omit it for unconditional or dynamically selected probes.
-
-```markdown
-| Section | Apply when |
-|---|---|
-| {{section A}} | {{condition A}} |
-| {{section B}} | {{condition B}} |
-
-## {{section A}}
-
-{{rules}}
-```
+- Templates use `{{camelCase|hint}}` placeholders for required fill guidance and optional omission decisions. Replace every placeholder in rendered output; remove optional placeholders with no value. Use one-sentence HTML comments only for hidden structural or rendering directives.
 
 ## Skill calls
 
@@ -52,7 +38,7 @@ Example (conditional): *Follow `principles` skill: `Fix root causes`, `Prove it 
 - Item names are exact and backticked, as in the target's index. Re-evaluate index-match, conditional, and distributed items at phase changes. A missing item blocks only its dependent decision.
 - Honor an explicit valid route; unknown route → report it and the available routes; never substitute.
 - Loading means reading the full skill and selected route procedure through the runtime; names, descriptions, or summaries are not loading. Missing required content blocks dependent work; report it. Reload after context loss or file changes.
-- **Placement:** call at the step that needs the skill, behind an observable condition ("Before completion, …"), never only in a preamble; that step's *Done when* includes the skill and selected route fully read.
+- **Placement:** call at the step that needs the skill, behind an observable condition ("Before completion, …"), never only in a preamble; that step's `**Done when:**` includes the skill and selected route fully read.
 - **Deterministic triggers:** a skill that must always apply gets a stronger trigger than its description: path-scoped instruction stub (`applyTo` → call), `AGENTS.md` rule, or runtime hook.
 - **Rationale:** optional `(because …)` in plain text after the italicized call, applying to every form; one short clause only for a non-obvious skill or route choice, unusual constraint, or required evidence. It explains, never carries requirements: conditions go before the call, mandatory behavior in the call or adjacent constraints. Omit generic benefits.
 - Human slash examples, descriptions, and citations keep natural form.
