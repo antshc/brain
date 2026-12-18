@@ -1,7 +1,7 @@
 ---
 name: test-matrix
 description: >-
-  Create compact TEST matrices from stories, Epics and feature requirements. Select project-defined sub-features and define ordered API, GUI or Rollout cases with prerequisites, configuration, test data, evidence and cleanup. Use for 'create test matrix', 'write a test matrix', 'feature test plan', or 'testing matrix'.
+  Create TEST matrices from stories, Epics and requirements. Select sub-features and define ordered API, GUI or Rollout cases with prerequisites, configuration, test data, evidence and cleanup. Use for 'create test matrix', 'write a test matrix', 'feature test plan', or 'testing matrix'.
 ---
 
 # Test matrix
