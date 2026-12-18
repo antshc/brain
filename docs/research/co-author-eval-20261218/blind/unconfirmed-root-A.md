@@ -1,0 +1,1 @@
+Root cause is not established. H1 is blocked because the trace is missing, and H2 is falsified. No hypothesis is confirmed.

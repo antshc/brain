@@ -1,0 +1,256 @@
+--- baseline
++++ candidate
+@@ -5,16 +5,16 @@
+ 
+ | **Role** | **Name** |
+ |---|---|
+-| Author (Feature Lead) | |
+-| Reviewers (Architect \ TL) | |
+-| PO | |
++| Author (Feature Lead) | Pending |
++| Reviewers (Architect \ TL) | Pending |
++| PO | Pending |
+ </details>
+ 
+ <!-- adf:toc -->
+ 
+ # Problem Statement and Goals
+ 
+-An agent needs the existing export for a selected order. The Export Service must authorize the agent before returning the export.
++An agent needs to retrieve the existing export for a selected order. The Export Service must authorize the agent before returning the export.
+ 
+ # Glossary and Abbreviations
+ 
+@@ -23,7 +23,9 @@
+ 
+ | **Term** | **Description** |
+ |---|---|
+-| Export Service | The deployable that authorizes the agent and returns the selected order's existing export. |
++| Agent | The caller that requests an order export. |
++| Export | The existing export prepared for the selected order. |
++| Export Service | The deployable that authorizes the agent and returns the export. |
+ 
+ </details>
+ 
+@@ -35,30 +37,30 @@
+ <!-- adf:wide-table -->
+ | **#** | **Requirement** | **Priority** | **Details** | **Source** |
+ |---|---|---|---|---|
+-| 1 | An agent can prepare a selected order for export. | Unknown |  | Unknown |
+-| 1.1 | *The system authorizes the agent before returning the selected order's existing export.* | Unknown | • The system reuses the existing authorizer.<br>• The behavior when authorization fails is unknown. | Unknown |
++| 1 | An agent can retrieve the existing export for a selected order. | Pending |  | Pending |
++| 1.1 | *The Export Service authorizes the agent before returning the existing export.* | Pending | • Reuse the existing authorizer.<br>• Unauthorized-agent handling is not yet specified. | Pending |
+ 
+ </details>
+ 
+ # Assumptions and Limitations
+ 
+-- The selected order already has an export.
+-- The existing authorizer can authorize the agent.
+-- The solution adds no contracts or schema.
++- The export already exists when the Export Service receives the request.
+ - No material risk has been identified.
++- Other design details are not yet specified.
+ 
+ # Out of Scope
+ 
++- Creating or modifying export contracts or schemas.
+ - Retry behavior.
+ - Undo behavior.
+ 
+ # Solution Overview
+ 
+-The Export Service owns the functional slice. It receives an export request from the UI, authorizes the agent with the existing authorizer and returns the selected order's existing export. The solution adds no deployables, contracts or schema.
++The Export Service owns one functional slice: prepare the selected order for export. It authorizes the requesting agent with the existing authorizer and returns the existing export. The change introduces no contracts or schema changes.
+ 
+ ## Use cases
+ 
+-- **Prepare an order for export**: An authorized agent requests and receives the existing export for a selected order.
++- **Retrieve an order export**: An authorized agent requests and receives the existing export for the selected order.
+ 
+ ## Prepare the selected order for export
+ 
+@@ -68,16 +70,17 @@
+ ```mermaid
+ sequenceDiagram
+     actor UI
+-    participant ExportService as Export Service
+-    UI->>ExportService: Request export
+-    ExportService-->>UI: Return export
++    participant ES as Export Service
++    UI->>ES: Request export
++    ES-->>UI: Return export
+ ```
+ 
+ </details>
+ 
+ **Decisions**
+ 
+-- **Reuse the existing authorizer**: The Export Service must authorize the agent before returning an export. It uses the existing authorizer and introduces no permissions change, avoiding a separate authorization mechanism.
++- **Reuse the existing authorizer**: The Export Service must authorize the requesting agent. It uses the existing authorizer and introduces no permissions change.
++- **Preserve existing contracts and schemas**: The slice returns the existing export. It introduces no contract or schema changes.
+ 
+ # Testing Guidelines
+ 
+@@ -86,15 +89,15 @@
+ 
+ ## Testing by Dev
+ 
+-Verify that the Export Service uses the existing authorizer before returning the selected order's existing export. Further unit, integration and end-to-end coverage is unknown.
++Verify that an authorized agent receives the existing export for the selected order and that an unauthorized agent does not receive the export. Additional unit, integration, and end-to-end coverage is not yet specified.
+ 
+ ## QA Testing Focus Areas
+ 
+-Verify that an authorized agent receives the existing export for the selected order. The expected result when authorization fails and other regression areas are unknown.
++Verify export retrieval and regression coverage for the existing authorization behavior. Additional QA focus areas are not yet specified.
+ 
+ ## Scale
+ 
+-Scale scenarios, thresholds and regression requirements are unknown.
++No Initiative-specific scale requirements or thresholds are specified.
+ 
+ </details>
+ 
+@@ -105,19 +108,19 @@
+ 
+ ## Feature Flag
+ 
+-Unknown.
++Not yet specified.
+ 
+ ## Backward Compatibility
+ 
+-The solution changes no contracts or schema. Other compatibility considerations are unknown.
++No contract or schema changes are introduced. Previous-version testing is not yet specified.
+ 
+ ## Upgrade Considerations
+ 
+-The solution requires no schema migration. Other upgrade considerations are unknown.
+-
+-## Platform - Public Cloud Cost Estimation
+-
+-Unknown.
++No schema changes or removed components are planned. Other upgrade effects are not yet specified.
++
++## Platform not yet specified - Public Cloud Cost Estimation
++
++Not yet specified.
+ 
+ </details>
+ 
+@@ -131,79 +134,65 @@
+ 
+ </details>
+ 
++# Detailed Design
++
++No detailed-design artifacts apply because the slice introduces no contract, schema, visual, prototype, research, or low-level diagram changes.
++
+ # Checklists
+ 
+ <details>
+ <summary>Checklists</summary>
+ 
+-## Main Workflows
+-
+-| **Item** | **Applicable** | **Details** |
+-|---|---|---|
+-| VPG Workflows | not applicable | No VPG workflow changes. |
+-| VRA Workflows | not applicable | Main Workflows are outside this design. |
+-| Undo | not applicable | Undo is outside scope. |
++- **Main Workflows**: Not applicable because the slice introduces no VPG workflows or undo behavior.
++- **Security**: Not applicable because the Export Service reuses the existing authorizer and introduces no permissions change.
+ 
+ ## Interfaces & Operations
+ 
+ | **Item** | **Applicable** | **Details** |
+ |---|---|---|
+-| Alerts / Events / Tasks | Unknown | The subsection is affected, but the impact is not specified. |
+-| API | applicable | The UI requests an export from the Export Service. The existing contract is unchanged. |
++| Alerts / Events / Tasks | Not applicable | No alerts, events, or tasks are introduced. |
++| API | Not applicable | No contracts or schemas change. |
+ 
+ ## Resiliency
+ 
+ | **Item** | **Applicable** | **Details** |
+ |---|---|---|
+-| ZVM Restart | Unknown | |
+-| VRA Restart | Unknown | |
+-| Network Disconnections | Unknown | |
+-| Locking, Synchronization | Unknown | |
++| ZVM Restart | Unknown | Not yet specified. |
++| VRA Restart | Unknown | Not yet specified. |
++| Network Disconnections | Unknown | Not yet specified. |
++| Locking, Synchronization | Unknown | Not yet specified. |
+ 
+ ## Supportability
+ 
+ | **Item** | **Applicable** | **Details** |
+ |---|---|---|
+-| Analytics (CallHome, Transmitter, Google Analytics) | Unknown | The subsection is affected, but the impact is not specified. |
+-| Tweaks | Unknown | The subsection is affected, but the impact is not specified. |
+-| Log Collection | Unknown | The subsection is affected, but the impact is not specified. |
+-| Log Parser | Unknown | The subsection is affected, but the impact is not specified. |
+-
+-## Security
+-
+-| **Item** | **Applicable** | **Details** |
+-|---|---|---|
+-| STRIDE analysis, Passwords, Data Validations | not applicable | No security behavior changes. |
+-| Authentication, Authorization | not applicable | The Export Service reuses the existing authorizer and adds no permissions. |
+-| New endpoints created and their security features | not applicable | No new contracts. |
+-| Used unauthenticated endpoints | not applicable | |
+-| Used unencrypted endpoints | not applicable | |
+-| New server endpoints | not applicable | No new contracts. |
+-| New secrets (incl. new places for existing secrets) | not applicable | |
+-| FIPS compliance | not applicable | No security behavior changes. |
+-
+-## Containers \ Appliance Changes
+-
+-| **Item** | **Applicable** | **Details** |
+-|---|---|---|
+-| Was new container added? [New Container Checklist](https://site.atlassian.net/wiki/spaces/ZA/pages/2241921025) | Unknown | |
+-| New container expected resources (storage, CPU, Memory) | Unknown | |
+-| Any other appliance related changes | Unknown | |
++| Analytics (CallHome, Transmitter, Google Analytics) | Not applicable | No analytics changes are introduced. |
++| Tweaks | Not applicable | No tweaks are introduced. |
++| Log Collection | Not applicable | No log-collection changes are introduced. |
++| Log Parser | Not applicable | No log-parser changes are introduced. |
++
++## Containers \\ Appliance Changes
++
++| **Item** | **Applicable** | **Details** |
++|---|---|---|
++| Was new container added? [New Container Checklist](https://site.atlassian.net/wiki/spaces/ZA/pages/2241921025) | Unknown | Not yet specified. |
++| New container expected resources (storage, CPU, Memory) | Unknown | Not yet specified. |
++| Any other appliance related changes | Unknown | Not yet specified. |
+ 
+ ## 3rd Party & Open Source Review & Deliverables
+ 
+ | **Component** | **Version** | **License** | **URL** | **Usage** |
+ |---|---|---|---|---|
+-| Unknown | Unknown | Unknown | Unknown | Unknown |
++| Unknown | Unknown | Unknown | Unknown | Not yet specified. |
+ 
+ ## External Deliverables Change
+ 
+ | **Item** | **Applicable** | **Details** |
+ |---|---|---|
+-| Requires Change to Documentation? | Unknown | |
+-| Requires or affects Swagger? Was this executed? | Unknown | No contract changes are planned. |
+-| New Permissions or change in policies? | not applicable | The existing authorizer is reused without a permissions change. |
+-| Involves scripts or anything that isn't part of the binaries of the application? | Unknown | |
++| Requires Change to Documentation? | Unknown | Not yet specified. |
++| Requires or affects Swagger? Was this executed? | Unknown | Not yet specified. |
++| New Permissions or change in policies? | Not applicable | The existing authorizer and permissions are unchanged. |
++| Involves scripts or anything that isn't part of the binaries of the application? | Unknown | Not yet specified. |
+ 
+ </details>
+ 
+@@ -213,6 +202,4 @@
+ 
+ | **Source** | **Kind** | **Contribution** |
+ |---|---|---|
+-| Current conversation | Grill conversation | Resolved the functional slice, deployable ownership, authorization choice, scope, diagram flow, checklist impact and material-risk assessment. |
+-
+ <!-- adf:ignore:end -->

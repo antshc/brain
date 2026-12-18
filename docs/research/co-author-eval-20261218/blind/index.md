@@ -1,0 +1,27 @@
+# Blind review
+
+Score each pair on fidelity, clarity, and concision before opening the labeled comparison.
+
+- story: [A](story-A.md) · [B](story-B.md)
+- task: [A](task-A.md) · [B](task-B.md)
+- bug: [A](bug-A.md) · [B](bug-B.md)
+- spec: [A](spec-A.md) · [B](spec-B.md)
+- hld: [A](hld-A.md) · [B](hld-B.md)
+- hld-update: [A](hld-update-A.md) · [B](hld-update-B.md)
+- toi: [A](toi-A.md) · [B](toi-B.md)
+- research: [A](research-A.md) · [B](research-B.md)
+- bottom-line: [A](bottom-line-A.md) · [B](bottom-line-B.md)
+- root-cause: [A](root-cause-A.md) · [B](root-cause-B.md)
+- unconfirmed-root: [A](unconfirmed-root-A.md) · [B](unconfirmed-root-B.md)
+- doc: [A](doc-A.md) · [B](doc-B.md)
+- guide: [A](guide-A.md) · [B](guide-B.md)
+- steps: [A](steps-A.md) · [B](steps-B.md)
+- findings: [A](findings-A.md) · [B](findings-B.md)
+- message: [A](message-A.md) · [B](message-B.md)
+- github-pr: [A](github-pr-A.md) · [B](github-pr-B.md)
+- github-routine: [A](github-routine-A.md) · [B](github-routine-B.md)
+- github-commit: [A](github-commit-A.md) · [B](github-commit-B.md)
+- github-review: [A](github-review-A.md) · [B](github-review-B.md)
+- tighten: [A](tighten-A.md) · [B](tighten-B.md)
+- normalize: [A](normalize-A.md) · [B](normalize-B.md)
+- implementation-only: [A](implementation-only-A.md) · [B](implementation-only-B.md)

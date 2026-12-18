@@ -1,0 +1,94 @@
+{
+  "story": [
+    "baseline",
+    "candidate"
+  ],
+  "task": [
+    "candidate",
+    "baseline"
+  ],
+  "bug": [
+    "candidate",
+    "baseline"
+  ],
+  "spec": [
+    "baseline",
+    "candidate"
+  ],
+  "hld": [
+    "candidate",
+    "baseline"
+  ],
+  "hld-update": [
+    "baseline",
+    "candidate"
+  ],
+  "toi": [
+    "candidate",
+    "baseline"
+  ],
+  "research": [
+    "candidate",
+    "baseline"
+  ],
+  "bottom-line": [
+    "baseline",
+    "candidate"
+  ],
+  "root-cause": [
+    "baseline",
+    "candidate"
+  ],
+  "unconfirmed-root": [
+    "baseline",
+    "candidate"
+  ],
+  "doc": [
+    "baseline",
+    "candidate"
+  ],
+  "guide": [
+    "candidate",
+    "baseline"
+  ],
+  "steps": [
+    "candidate",
+    "baseline"
+  ],
+  "findings": [
+    "candidate",
+    "baseline"
+  ],
+  "message": [
+    "baseline",
+    "candidate"
+  ],
+  "github-pr": [
+    "candidate",
+    "baseline"
+  ],
+  "github-routine": [
+    "candidate",
+    "baseline"
+  ],
+  "github-commit": [
+    "candidate",
+    "baseline"
+  ],
+  "github-review": [
+    "candidate",
+    "baseline"
+  ],
+  "tighten": [
+    "baseline",
+    "candidate"
+  ],
+  "normalize": [
+    "candidate",
+    "baseline"
+  ],
+  "implementation-only": [
+    "baseline",
+    "candidate"
+  ]
+}

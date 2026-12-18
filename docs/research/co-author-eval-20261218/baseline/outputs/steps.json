@@ -1,0 +1,12 @@
+{
+  "route": "steps",
+  "reads": [
+    "SKILL.md",
+    "references/ambiguity-global-english.md",
+    "references/sentences-google.md",
+    "references/steps-ste.md",
+    "references/tighten.md"
+  ],
+  "writes": null,
+  "output": "## Export an order\n\n1. Sign in as an agent with **Export** access.\n2. If you do not have access, ask the owner to grant it before you retry.\n3. Open **Orders**.\n4. Select an existing order.\n5. Choose **Export**.\n6. Verify that one CSV file downloads."
+}

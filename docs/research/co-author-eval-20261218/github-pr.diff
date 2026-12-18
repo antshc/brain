@@ -1,0 +1,14 @@
+--- baseline
++++ candidate
+@@ -5,8 +5,8 @@
+ <details>
+ <summary>Verification</summary>
+ 
+-- Integration payment retry: passed.
+-- API duplicate rejection: passed.
+-- Upgrade history retention: failed.
++- Integration: payment retry — passed.
++- API: duplicate rejection — passed.
++- Upgrade: history retained — failed.
+ 
+ </details>

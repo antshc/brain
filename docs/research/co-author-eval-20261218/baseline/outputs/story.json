@@ -1,0 +1,14 @@
+{
+  "route": "story",
+  "reads": [
+    "SKILL.md",
+    "playbooks/story.md",
+    "references/artifacts.md",
+    "references/requirements-terms.md",
+    "references/requirements.md",
+    "references/tighten.md",
+    "templates/story-template.md"
+  ],
+  "writes": null,
+  "output": "**Title:** [BE] An administrator can set the session lifetime.\n\n**Requirements:**\n- Accept 1 hour through 30 days.\n\n**Acceptance Criteria**\n- Session lifetimes from 1 hour through 30 days are accepted.\n- A session lifetime of 0 hours is rejected."
+}

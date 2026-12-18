@@ -1,0 +1,25 @@
+--- baseline
++++ candidate
+@@ -1,6 +1,6 @@
+ # `orders export`
+ 
+-Writes one CSV file.
++Exports one order to a CSV file.
+ 
+ ## Syntax
+ 
+@@ -10,12 +10,8 @@
+ 
+ ## Options
+ 
+-| Option | Required | Value |
+-|---|---|---|
+-| `--order-id` | Yes | Order ID |
++- `--order-id <ID>`: Required order ID.
+ 
+-## Permission failure
++## Errors
+ 
+-```text
+-EXPORT_DENIED
+-```+Permission failures print `EXPORT_DENIED`.
