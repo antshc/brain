@@ -7,6 +7,8 @@ Write the body for Product Owners and QA in plain business language, without cod
 
 ```text
 **Title:** {{[initiativeTag]|optional}}{{deployableKind|[FE] or [BE]}} {{stakeholderRequirement|verbatim Stakeholder requirement}}
+**Feature:** {{feature|verbatim supplied Feature}}
+**Functional slice:** {{functionalSlice|verbatim supplied Functional slice}}
 
 **Requirements:**
 <!-- @: fewest bullets stating what must change -->

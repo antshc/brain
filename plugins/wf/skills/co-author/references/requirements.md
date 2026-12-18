@@ -10,6 +10,8 @@ Preserve authoritative verbatim text, identifiers, implementation scope, structu
 
 Name a **behavior and entity**: what the system does and the actor's outcome, never its implementation (widget, screen, table, endpoint, flag, access role). Apply to behavioral **capability titles**, **feature descriptions**, **functional slice descriptions**, **stakeholder requirements**, **functional requirements**, **business rules**, **edge cases**, **acceptance criteria**, behavioral constraints, authored **story titles**, **Bug expected behavior** and **definition of fixed**. In work items, supplied Feature and slice descriptions remain domain context; preserve supplied source fields verbatim.
 
+Story Acceptance Criteria and Bug Expected Results **MUST** start with the behavior/entity or condition, never a generated shared lead-in. Do not generate `The system`, `The application`, `The service` or `It must`; preserve protected caller wording when the source requires that exact text.
+
 ## Preserve requirement structure
 
 Keep this requirement structure intact while normalizing:

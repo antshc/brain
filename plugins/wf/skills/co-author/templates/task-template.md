@@ -132,6 +132,9 @@ Inline authoritative Contracts producer output verbatim, one block per kind.
 
 ## Affected layers & modules
 
+<details>
+<summary>Affected layers & modules</summary>
+
 <affected-layers-rule>
 - Name touched/relocated layers and constraining Cross-Module Dependency Rules.
 - Prefer supplied or verified Concept/ADR. Fall back to structural sections of `ARCHITECTURE.md`.
@@ -139,6 +142,8 @@ Inline authoritative Contracts producer output verbatim, one block per kind.
 </affected-layers-rule>
 
 - {{layerOrModuleName}}: {{crossModuleDependencyRule}}
+
+</details>
 
 ## Verify section
 
