@@ -19,7 +19,11 @@ _CALL = re.compile(
     re.IGNORECASE,
 )
 _BARE_CALL = re.compile(r"\*(?:the\s+)?`(?P<name>[\w-]+)`\s+skill\b")
-_CANONICAL = re.compile(r"\*Load and follow the `[a-z][a-z0-9{}-]*` skill to\s+\S")
+# Current authoring syntax coexists with full-load calls during migration.
+_CANONICAL = re.compile(
+    r"\*(?:Load and follow the `[a-z][a-z0-9{}-]*` skill to|"
+    r"(?:Use|Run|Follow) `[a-z][a-z0-9{}-]*` skill:)\s+[^*\s]"
+)
 _EXTERNAL = re.compile(r"<!-- skill-dependency: ([a-z][a-z0-9-]*); [^\n]+ -->")
 _GUARD = re.compile(
     r"(?:never|do not|must not|ask the user to|tell the user to)\s+(?:\*\*)?$",
@@ -63,7 +67,7 @@ def _wf_violations(doc: Path, root: Path, known: set[str]) -> list[Violation]:
             remainder = re.sub(r"\*\*[^\n]*?\*\*", "", remainder)
             closing = re.search(r"(?<!\*)\*(?!\*)", remainder[1:]) if remainder.startswith("*") else None
             if not _CANONICAL.match(remainder) or closing is None:
-                violations.append(Violation(str(doc.relative_to(root)), f"line {number}: use italic Load and follow the `{name}` skill to <task>"))
+                violations.append(Violation(str(doc.relative_to(root)), f"line {number}: use italic Use `{name}` skill: <task> or Load and follow the `{name}` skill to <task>"))
             if not is_dynamic and name not in known and name not in declared:
                 violations.append(Violation(str(doc.relative_to(root)), f"line {number}: unresolved skill invocation `{name}`"))
     return violations

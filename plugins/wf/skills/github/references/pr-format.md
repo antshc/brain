@@ -6,7 +6,7 @@ Use a canonical initiative ID when available, such as a Jira key or qualified Gi
 
 Title example: `[PAY-42] fix(retry): cap retry delay`. The portion after the marker is a conventional commit subject.
 
-Start with `TL;DR: [ID]` or `TL;DR:` when no ID is available. Follow with decision bullets (omit if none), a collapsed Verification section and optional References. Apply `co-author` skill's GitHub text rules.
+Start with `TL;DR: [ID]` or `TL;DR:` when no ID is available. Follow with decision bullets (omit if none), a collapsed Verification section and optional References. *Run `co-author` skill: route `github`, edit PR text.*
 
 ```md
 TL;DR: [PAY-42]

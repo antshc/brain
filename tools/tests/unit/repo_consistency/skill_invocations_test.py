@@ -91,12 +91,18 @@ class TestWfSkillInvocationLoading:
     """Feature: WF Skill Invocation Loading"""
 
     @pytest.mark.parametrize("location", ["SKILL.md", "references/worker.md", "templates/body.md", "playbooks/code.md", "assets/nested/prompt.md"])
-    def test_canonical_calls_resolve_in_every_wf_document(self, tmp_path, location):
+    @pytest.mark.parametrize("call", [
+        "*Load and follow the `target` skill to test the target behavior.*",
+        "*Use `target` skill: test the target behavior.*",
+        "*Run `target` skill: route `test`, test the target behavior.*",
+        "*Follow `target` skill: `Test the target behavior`.*",
+    ])
+    def test_canonical_calls_resolve_in_every_wf_document(self, tmp_path, location, call):
         # Scenario: Canonical calls resolve in every WF document
         _write_skill(tmp_path, "wf", "target", "# Target")
         doc = tmp_path / "plugins/wf/skills/caller" / location
         doc.parent.mkdir(parents=True, exist_ok=True)
-        doc.write_text("<!-- *Load and follow the `target` skill to test the target behavior.* -->")
+        doc.write_text(f"<!-- {call} -->")
         assert find_dangling_skill_invocations(tmp_path) == []
 
     @pytest.mark.parametrize("call", ["Run `target` skill to test.", "*Use `target` skill to test.*", "*Load and follow the `/target` skill to test.*", "Load and follow the `target` skill to test.", "*Load and follow the `target` skill.*", "*Run `target` tactic **Inspect***", "*Load and follow the `target` skill to test."])

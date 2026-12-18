@@ -1,10 +1,10 @@
 # Requirements
 
-Normalize authored story outcomes, task acceptance criteria, Bug expected behavior and definition of fixed, behavioral requirements in specifications and HLDs, and statements of required behavior in TOI documents. Preserve implementation scope, structural relocation constraints, exact reproduction, actual observations, HLD decisions, responsibilities, contracts, evidence and TOI descriptions of implemented behavior.
+Normalize authored story outcomes, task acceptance criteria, Bug expected behavior and definition of fixed, Spec/HLD behavioral requirements and TOI required-behavior statements.
 
 ## Protected content
 
-Preserve authoritative verbatim source text and identifiers; report implementation leaks in protected source text as source conflicts. Keep technical decisions, structural relocation paths/symbols/project references, contracts, reproduction steps, observations and evidence exact. Never invent requirements, constraints, facts or expected outcomes.
+Preserve authoritative verbatim text, identifiers, implementation scope, structural relocation constraints, reproduction, actual observations, HLD decisions and responsibilities, contracts, evidence and TOI implemented behavior. Report implementation leaks in protected sources as conflicts. Never invent requirements, constraints, facts or outcomes.
 
 ## The rule
 
@@ -13,15 +13,6 @@ Name a **behavior and entity**: what the system does and the actor's outcome, ne
 ## Preserve requirement structure
 
 Keep this requirement structure intact while normalizing:
-
-```text
-Stakeholder requirement
- ↓
-Functional requirement
- ├── Business rules
- ├── Edge cases
- └── Acceptance criteria
-```
 
 - A **Stakeholder requirement** states the desired outcome: *An administrator can control session lifetime.*
 - A **Functional requirement** states the required system behavior: *The system lets an administrator configure session lifetime.*
@@ -33,22 +24,8 @@ Normalize each item at its existing level: preserve scope and hierarchy. Do not 
 
 ## Preserve the hierarchy
 
-```mermaid
-%%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
-%% diagram-id: requirement-to-story-hierarchy
-flowchart TD
- stakeholderRequirement["Stakeholder requirement: desired outcome"] -->|decomposes into| functionalRequirement["Functional requirement: required system behavior"]
- functionalRequirement -->|governed by| businessRules["Business rules: governing constraints"]
- functionalRequirement -->|qualified by| edgeCases["Edge cases: boundary and failure scenarios"]
- functionalRequirement -->|proven by| acceptanceCriteria["Acceptance criteria: observable proof"]
-
- capability["Capability: stable system ability"] -->|realized by| feature["Feature: user-meaningful behavior"]
- feature -->|implemented by| functionalSlice["Functional slice: deployable-local end-to-end behavior"]
- functionalRequirement -.->|specifies| functionalSlice
- functionalSlice -->|delivered through| userStory["User story: atomic work toward the slice"]
-
- classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
-```
+- Stakeholder requirements decompose into Functional requirements. Business rules constrain them, Edge cases qualify them, and criteria prove them.
+- Features realize Capabilities and are implemented through Functional slices. Functional requirements specify slices. User stories deliver slice work.
 
 - A **Deployable** is an independently runnable or deployed production unit.
 - A **Capability** is a stable, coarse-grained system ability. A Capability may be realized by multiple Features, and a Feature may contribute to multiple Capabilities.
@@ -60,14 +37,13 @@ Do not replace a defined **Feature** or **Functional slice** with a generic capa
 
 ## The domain glossary exception
 
-Use supplied **domain glossary** terms verbatim for entities, states and behaviors, even when they resemble artifacts. Every glossary-defined term is allowed domain language: do not de-reference it. Scrub terms absent from the glossary with the swap test and Requirements terms tables.
+Use supplied **domain glossary** terms verbatim for entities, states and behaviors, even when they resemble artifacts. Every glossary-defined term is allowed domain language: do not de-reference it. Scrub terms absent from the glossary with the swap test and Term swaps.
 
 ## The swap test
 
-If swapping the UI or the technology would force a reword, the statement is over-specified. Apply the test to every line:
+Test every line: would a UI or technology swap force a reword?
 
-- Reject: *Surface active alerts in the page header* · *Manage tasks on the Monitoring page* · *Store the soft-delete flag*.
-- Prefer: *Surface the count of active alerts* · *Manage tasks* · *Keep a deleted item recoverable for its retention window*.
+- *Store the soft-delete flag* → *Keep the deleted item recoverable for its retention window*.
 
 ## The de-referencing move
 
@@ -77,10 +53,80 @@ Raise artifacts **one level** to the behavior they enable; keep implementation i
 2. Ask what the actor actually gets from it — what they perceive, can do, or are told.
 3. Rewrite the statement as that behavior + entity; drop the artifact.
 
-## Apply the de-referencing tables
-
-**Always** apply the router's Requirements terms tables for UI, data, API, domain-state, process and access leaks.
-
 ## Output
 
 Return text with every leak corrected, preserving structure, levels and relationships. Add a short correction note (each leaked term → behavior); no leaks → say so.
+
+## Term swaps
+
+Use as wording prompts. Preserve source facts, limits and uncertainty. A bounded retry stays bounded.
+
+### UI / presentation
+
+| Leaked artifact | Behavior to state instead |
+|---|---|
+| badge / banner in the header | let the user see the current count or status at a glance |
+| dropdown / picker | let the user choose from the allowed options |
+| grid / table / list view | let the user review the set of items |
+| modal / dialog | prompt the user to confirm or supply the missing input |
+| tab / page / screen | give the user access to the behavior (name the behavior, not the placement) |
+
+### Persistence / data
+
+| Leaked artifact | Behavior to state instead |
+|---|---|
+| column / field | keep … recorded so a later read returns the same value |
+| record / row / document | describe what persists and across which supported events |
+| serialized blob / metadata blob | keep … attached to the operation it describes |
+| TTL / `ExpiresAt` / expiry column | let finished … drop out automatically once they no longer matter |
+| table / DynamoDB / repository | describe what stays available and the supported durability boundary |
+| null / missing value | treat an absent … as "the user gave no value" |
+
+### API / protocol
+
+| Leaked artifact | Behavior to state instead |
+|---|---|
+| endpoint / route / URL | let the client ask the system to … |
+| GET / POST / PUT / DELETE | let the client read / start / change / remove a … |
+| request body / payload | let the client hand the system the … it needs to do the work |
+| response field / JSON key | tell the client the resulting … |
+| query parameter / filter | let the client narrow the results down to … |
+| status code / HTTP error | tell the client whether … worked, or why it failed |
+| identifier in response | give the client a handle to come back to the same … later |
+
+### Domain-state / enum
+
+| Leaked artifact | Behavior to state instead |
+|---|---|
+| status / state enum value | let the user see which phase a … has reached |
+| boolean flag (e.g. `isDismissed`) | let the user tell an active … from one already handled |
+| derived / computed state | surface to the user that a … now needs their action |
+| level / severity value | let the user judge how urgent a … is |
+| completion / outcome value | tell the user how a … ended — success or failure |
+
+### Process / infrastructure
+
+| Leaked artifact | Behavior to state instead |
+|---|---|
+| background service / worker | get … done for the user without them waiting |
+| queue / job / task record | describe the job outcome and any supported ordering guarantee |
+| retry / backoff | describe the supported retry behavior, including any limit or final failure |
+| lock / mutex | stop two … from clashing when they run at once |
+| cache | give the user … back fast |
+| scheduled run / cron | do … for the user at the right time, unprompted |
+| usage report / CallHome / metering | account for each customer's usage of … so they can be billed |
+| license / entitlement type | let the user unlock the … they have paid for |
+
+### Access / identity
+
+| Leaked artifact | Behavior to state instead |
+|---|---|
+| access role / permission | let only authorized actors perform the behavior |
+| grant / delegated access | let the owner give another party controlled access |
+| account / tenant scope | keep each owner's data separate from every other owner's |
+
+## Verb → component hints
+
+Map behavior verbs to the component types they imply, so design can pick up where the requirement stops:
+
+`persist → repository/accessor · validate → validator · create → provisioner · external API → client/gateway · emit alert → alert service · process async → worker · expose API → controller`

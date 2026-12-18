@@ -14,8 +14,9 @@ def test_every_route_is_in_the_routing_table_and_its_references_exist():
         assert f'| `{route}` |' in entry
     for retired in ('how-to', 'report', 'documentation', 'unslop'):
         assert f'| `{retired}` |' not in entry
-    for link in ('references/github-text.md', 'references/messages.md',
-                 'references/artifacts.md', 'references/tighten.md'):
+    for link in ('styles/contributing.md', 'styles/communication.md',
+                 'styles/ambiguity-global-english.md', 'styles/reporting.md',
+                 'references/artifacts.md', 'references/decisions.md', 'styles/tighten.md'):
         assert f']({link})' in entry
         assert (ROOT / link).is_file()
     assert not (ROOT / 'references/docs-and-prs.md').exists()
@@ -33,7 +34,7 @@ def test_one_writing_skill_owns_every_route():
 def test_resources_are_local_and_directly_disclosed():
     entry = (ROOT / 'SKILL.md').read_text()
     linked = {target.split('#', 1)[0] for target in re.findall(r'\]\(([^)]+)\)', entry)}
-    resources = {path.relative_to(ROOT).as_posix() for folder in ('playbooks', 'references', 'templates')
+    resources = {path.relative_to(ROOT).as_posix() for folder in ('playbooks', 'references', 'styles', 'templates')
                  for path in (ROOT / folder).glob('*.md')}
     assert resources <= linked
     for target in linked:
@@ -57,18 +58,22 @@ def test_artifact_routes_refine_prose_without_reloading_the_skill():
     entry = (ROOT / 'SKILL.md').read_text()
     doc = (ROOT / 'playbooks/doc.md').read_text()
     assert 'MUST NOT** reload this skill' in entry
-    assert 'An artifact route stays active while it applies a prose route internally' in entry
+    assert 'Internal prose hand-offs keep the artifact active' in entry
     assert '`co-author` skill' not in doc
     for route in ('`guide`', '`steps`'):
         assert route in doc
     assert "router's Internal hand-offs" in doc
+    assert "nonprocedural prose" in doc
+    assert "Tighten each passage once" in doc
 
 
 def test_artifact_routes_always_tighten_and_keep_formatting():
     entry = (ROOT / 'SKILL.md').read_text()
-    tighten = (ROOT / 'references/tighten.md').read_text()
+    tighten = (ROOT / 'styles/tighten.md').read_text()
     assert 'Every artifact `draft` or `update` **MUST** apply `tighten`' in entry
-    assert "apply the router's Tighten pass" in (ROOT / 'references/artifacts.md').read_text()
+    assert "router's Tighten pass" in (ROOT / 'references/artifacts.md').read_text()
+    assert "once per authored passage" in entry
+    assert "Read [Ambiguity](styles/ambiguity-global-english.md) once" in entry
     assert '**Formatting is structure, not wording.**' in tighten
 
 
