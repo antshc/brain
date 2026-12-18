@@ -32,11 +32,17 @@ Missing kind, ownership, or stage → report missing input without a posting bod
 - Never call an idea "obvious", "simply", "just", or "naive".
 - Never argue against a change the author did not propose; frame alternatives as options ("One option is …").
 - Match certainty to evidence: a finding from reading code that wasn't run says "would affect" or "could fail", not "would break".
-- End a finding that asks for action with a question ("Could we …?", "What do you think?").
+- Never wrap a request as a question ("Could we …?", "Can we …?", "What do you think?"); a question asks only what the author knows.
 
 ## Message content
 
-**Finding** — one concern → concrete impact → smallest viable improvement, offered as an option or question. Start with the issue; include relevant triggers. Distinguish suggestions from demonstrated defects. No title or headings.
+**Finding** — one concern → concrete impact → improvement in one style picked from context. Start with the issue; include relevant triggers. Distinguish suggestions from demonstrated defects. No title or headings. Vary styles across a review's findings; never default to one.
+
+| Context | Style |
+|---|---|
+| Fix clear; evidence firm | Statement: name the smallest change and its effect as an option. |
+| Author may hold missing context (intent, requirement, constraint) | Question about that context; no proposed fix. |
+| Mismatch self-evident once stated | Observation: state the effect and expected state; no ask. |
 
 **Reply** — outcome → decisive reason → focused question, when needed. The visible body names no commit SHA. Adapt to the situation:
 
@@ -69,8 +75,10 @@ Examples illustrate tone, not mandatory wording. Code Review and HITL share the 
 
 | Case | Visible body |
 |---|---|
-| Finding | `ReadAsync` receives no cancellation token, so cancelling the job leaves the read running. Could we pass the job token to this call? |
-| Tone | Before: "The obvious next step is to switch that method to a filter as well, and that would break other callers." After: "Switching `X` to a filter would also affect its other callers. One option is to filter only at this call site. What do you think?" |
+| Finding: statement | `ReadAsync` receives no cancellation token, so cancelling the job leaves the read running. Passing the job token here would stop it with the job. |
+| Finding: question | `assign_role` grants `Admin`, which adds write and failover privileges. Is a requirement driving that beyond the `Viewer` target state? |
+| Finding: observation | `timeout` is in seconds here, but `RetryPolicy` reads it as milliseconds, so retries fire after 30 ms. |
+| Tone | Before: "The obvious next step is to switch that method to a filter as well, and that would break other callers." After: "Switching `X` to a filter would also affect its other callers. One option is to filter only at this call site." |
 | Fixed | Fixed. Empty batches now return before opening a connection. |
 | No change | This already runs under the per-object lock, so writes to the same entry cannot overlap. |
 | Question | Should cancellation stop the whole job, or only the current read? |
@@ -93,7 +101,7 @@ Fixed in abc1234. `RunAsync` now passes its token to `StorageClient.ReadAsync`.
 Final agent finding:
 
 ```markdown
-`ReadAsync` receives no cancellation token, so cancelling the job leaves the read running. Could we pass the job token to this call?
+`ReadAsync` receives no cancellation token, so cancelling the job leaves the read running. Passing the job token here would stop it with the job.
 
 <!-- agent:comment
 The job token reaches the queue but not this call.
