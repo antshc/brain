@@ -194,6 +194,7 @@ swimlane-beta TB
 | Initialize docs | `/architecture-records route: initialize` |
 | Story, bug report, or TOI | `/polish story`, `/polish bug`, `/polish toi` |
 | Frontend design and React bootstrap | `/frontend-design` |
+| Load reusable architectural concepts | [`/concepts`](skills/concepts/SKILL.md) |
 | High-level feature design | `/design hld` |
 | Split one PR into draft layers | [GitHub: Stack a PR](skills/github/SKILL.md) |
 | Jira work items, Confluence pages, and Atlassian setup | [`/atlassian`](skills/atlassian/SKILL.md) and `/atlassian install` |
@@ -205,7 +206,7 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 | Group | Skills |
 |---|---|
 | Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge`, agent `how`, `research` (route roles `why`, `web`; spawns `how`) |
-| Design and backlog | `design` (`architect`, `sketch`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
+| Design and backlog | `concepts`, `design` (`architect`, `sketch`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
 | Documentation and drafting | `doc-contracts`, `doc-diagram`, `polish`, `sharpen`, `architecture-records`, `suggest` |
 | Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `principles`, `show-me-your-work`, `subagents` |
 
