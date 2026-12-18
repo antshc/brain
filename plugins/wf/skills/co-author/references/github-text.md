@@ -19,8 +19,7 @@ This file owns PR format and GitHub prose. Other caller formats own structure, s
 - Body: `TL;DR: [initiative ID]`.
 - Initiative ID: canonical, matching title/body; omit if unavailable; required for managed initiatives.
 - Include: TL;DR of hard-to-reverse decisions or non-obvious effects.
-- Omit: scope, requirements, routine changes, obvious explanations, empty decision lists and unused References.
-- File links: filename labels, repository-relative paths.
+- Omit: scope, requirements, routine changes, obvious explanations, empty decision lists.
 - Verification: 3–7 critical feature-scoped results when available; test kind, scenario, observed result. Report failures/gaps; no invented results. Evidence labels: last 1–2 path elements.
 
 Example:
@@ -39,13 +38,7 @@ TL;DR: [PAY-42]
 - Lifecycle: upgrade — failed.
 
 </details>
-
-## References
-
-Refs owner/repo#42
 ```
-
-References use plain links or qualified refs, without issue-closing keywords.
 
 Preserve user-authored text on managed updates. The caller verifies the head and base and owns publication and tracker state.
 
