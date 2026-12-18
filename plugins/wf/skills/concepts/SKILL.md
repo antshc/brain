@@ -30,3 +30,6 @@ Report missing or unreadable concepts; do not invent their contents. Fresh worke
 | Resilience boundaries | designing failure isolation or unreliable dependencies | [concepts/resilience-boundaries.md](concepts/resilience-boundaries.md) |
 | Policy-mechanism separation | separating decision rules from execution mechanics | [concepts/policy-mechanism-separation.md](concepts/policy-mechanism-separation.md) |
 | Anemic domain models | separating domain data from business behavior | [concepts/anemic-domain-models.md](concepts/anemic-domain-models.md) |
+| Contract-first design | defining component interaction contracts | [concepts/contract-first-design.md](concepts/contract-first-design.md) |
+| Modular architecture | decomposing systems into cohesive modules | [concepts/modular-architecture.md](concepts/modular-architecture.md) |
+| Anti-corruption layer | integrating systems with different models or semantics | [concepts/anti-corruption-layer.md](concepts/anti-corruption-layer.md) |
