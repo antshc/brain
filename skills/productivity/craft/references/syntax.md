@@ -1,5 +1,6 @@
 # Syntax
 
+- Use YAML folded scalar `description: >-` for skill frontmatter; indent the description by two spaces.
 - Rule first; imperative, active, observable, terse. Sacrifice grammar for concision; delete sentences that do not change behavior.
 - One term per concept; one owner per rule. Prefer positive instructions; MUST/MUST NOT for hard constraints only. Name actor when not caller.
 - Critical constraints: mechanism, failure policy (stop, named fallback or partial result), rationale only when non-obvious. Set freedom by risk.
