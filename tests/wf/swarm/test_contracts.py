@@ -68,25 +68,25 @@ def test_wf_codey_is_registered_for_implementation_tasks():
     assert plugin['agents'] == ['./agents']
     frontmatter = CODEY.read_text().split('---', 2)[1]
     assert 'name: codey' in frontmatter
-    assert 'Implement and verify code in any programming language' in frontmatter
+    assert 'Implement and verify code in .NET (C#), Python, JavaScript (.js, .mjs), TypeScript, and any other language' in frontmatter
     assert "Use for /implement, 'implement this'" in frontmatter
 
 
 def test_codey_infers_task_context_without_a_session_plan_fallback():
     agent = CODEY.read_text()
-    context = agent.split('## Task context', 1)[1].split('## Implementation', 1)[0]
+    context = agent.split('## Constraints & Rules', 1)[1].split('## Workflow', 1)[0]
     assert 'from the request and any supplied task or plan' in context
     assert 'session plan' not in agent and '/memories/session/plan.md' not in agent
     assert '## TASK' not in context
-    assert 'Use the task JSON when the caller requests a workflow task result' in agent
+    assert 'Return JSON only:' in agent
 
 
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
     boundary = agent.split('### Integration boundary', 1)[1].split('### Failure handling', 1)[0]
     assert 'If there is no material integration gap, skip boundary tests' in boundary
-    assert '*Load and follow the `testing` skill to select and run focused unit tests*' in agent
-    assert '*Load and follow the `testing` skill to pick the minimal seam for a DB or cloud integration test or a service-level component test*' in boundary
+    assert '*Use `testing` skill: discover available test seams, write and run focused tests.*' in agent
+    assert '*Use `testing` skill: minimal seam for DB or cloud integration, service-level component test.*' in boundary
     assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in boundary
     assert "repository's documented equivalent and safety rules" in boundary
 
@@ -126,18 +126,16 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     assert 'Serialize integration writes' in GRAPH
     assert 'same material risk' in agent and 'same material risk' in launch
 
-    agent_results = re.findall(r"```json\n(.*?)\n```", agent, re.S)
-    outcomes = {result['status']: result['result'] for result in map(json.loads, agent_results)}
     completed = json.loads(re.search(r"```json\n(.*?)\n```", launch, re.S)[1])
     failed = json.loads(re.search(r'Failure: `(\{.*\})`', launch)[1])
     assert completed['status'] == 'completed'
-    assert set(completed['result']) == set(outcomes['completed']) | {'commit'}
     assert failed['status'] == 'failed'
-    assert set(failed['result']) == set(outcomes['failed'])
+    for key in set(completed['result']) | set(failed['result']):
+        assert f'`result.{key}`' in agent
     assert isinstance(completed['result']['gotchas'], list)
     assert isinstance(failed['result']['gotchas'], list)
-    for contract in (agent, launch):
-        assert '| `result.commit` |' in contract and 'Omit in edit-only mode' in contract
+    assert '| `result.commit` |' in launch and 'Omit in edit-only mode' in launch
+    assert '`result.commit`:' in agent and 'omitted in edit-only mode' in agent
 
 
 def test_swarm_resolves_model_settings_for_both_registered_and_fallback_agents():
@@ -153,8 +151,10 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
     assert 'integration HEAD at launch (`historyTip`)' in IMPLEMENTER
     assert '`BASE_COMMIT..historyTip`' in IMPLEMENTER
+    assert 'tactic `Commits`' in agent
+    assert 'Commits tactic' in IMPLEMENTER
     for body in (agent, IMPLEMENTER):
-        for value in ('Commits tactic', r'`^ccode\([^)]*\):`', 'subjects', 'oldest first'):
+        for value in (r'`^ccode\([^)]*\):`', 'subjects', 'oldest first'):
             assert value in body
     assert 'commitsFile' not in agent + MAIN
 
