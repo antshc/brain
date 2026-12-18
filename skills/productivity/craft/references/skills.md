@@ -13,3 +13,73 @@
 Resolve links and placeholders; remove duplicated meaning and secrets; verify applicable repository checks and plugin registration.
 
 Evaluation on request: baseline without skill, smallest fixing instruction, rerun; judge traces/artifacts. Test ~20 positive, near-miss and sibling prompts, repeated runs and held-out prompts; cover correctness, constraint compliance, recovery, efficiency and target models.
+
+## Examples
+
+### Simple
+
+```markdown
+---
+name: changelog
+description: >-
+  Summarize released changes. Use for 'write a changelog'.
+---
+
+# Changelog
+
+## Workflow
+
+1. Read changes since the last release. *Done when* the release range is known.
+2. Group user-visible changes by type. *Done when* every relevant change is covered.
+
+## Output
+
+Return grouped bullets; report missing release history.
+```
+
+### Routed
+
+- Each playbook defines inputs, procedure, failure behavior and output.
+
+```markdown
+---
+name: release
+description: >-
+  Prepare or verify releases. Use for 'prepare release' or 'verify release'.
+---
+
+# Release
+
+| Route | Select when | Read fully |
+|---|---|---|
+| prepare | Draft release notes | [Prepare](playbooks/prepare.md) |
+| verify | Check release readiness | [Verify](playbooks/verify.md) |
+
+Honor explicit routes; resume pending routes on replies. Unknown or ambiguous → ask. Both requested → prepare, then verify.
+```
+
+### Probes
+
+- Apply relevant techniques as the session evolves; no fixed sequence or selection table.
+
+```markdown
+---
+name: domain-language
+description: >-
+  Sharpen domain terminology. Use for 'refine domain terms'.
+---
+
+# Domain language
+
+## Challenge terminology
+
+Surface conflicting meanings; ask which is canonical.
+
+## Probe boundaries
+
+Invent concrete edge cases to expose ambiguous relationships.
+
+## Capture decisions
+
+Update the glossary as terms become clear.
+```
