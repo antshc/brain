@@ -21,7 +21,7 @@ Discover the project's test levels, select effective seams for each behavior, an
 | Explore | `explore <charter>` or caller route `Explore` | Discover → Choose the type (API first) → Exercise the charter → Report |
 | Run selected | caller route `Run selected` + a selection | check it still applies (claim, target, suite, environment), run it, report; stale → Select again and return, never substitute |
 
-Choose by requested outcome; combined requests follow Design → Write → Run as applicable. Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Design, Select and Run selected never add tests, fix code, or run Challenge this; Explore adds only throwaway tests; unknown behavior → return the missing observation and next check.
+Choose by requested outcome; combined requests follow Design → Write → Run as applicable. Honor an explicitly requested type, environment, suite, category or full scope. An integration request cannot become a unit or component substitute; a full suite cannot become a filtered subset. Blocked by policy, safety or prerequisites → report the unrun scope. Design, Select and Run selected never add tests, fix code, or run Challenge; Explore adds only throwaway tests; unknown behavior → return the missing observation and next check.
 
 **Caller inputs:** claim/criteria and boundary; target revision and `@repoRoot`; supplied discovery; limits, output destination and cleanup owner. Preserve caller-owned runnable state until coordinator verification finishes.
 
@@ -131,7 +131,7 @@ E2E: resolve `localInstance` (skill by name), preflight, start and poll health u
 
 Optional; change how the chosen type runs, never which type.
 
-- **reproduce** — pin test + first error line; get red at the chosen seam; flaky → run N (5–10) times, vary one factor; 2–3 hypotheses, eliminate with runtime evidence (product vs test bug); contested cross-boundary fix → *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples*; fix, then green with the same command, filter and run count; run the area filter once for neighbors. No fix without red.
+- **reproduce** — pin test + first error line; get red at the chosen seam; flaky → run N (5–10) times, vary one factor; 2–3 hypotheses, eliminate with runtime evidence (product vs test bug); contested cross-boundary fix → *Load and follow the `challenge` skill to adversarially test a change or design for reproducible counterexamples*; fix, then green with the same command, filter and run count; run the area filter once for neighbors. No fix without red.
 - **regression** — scope from changed paths (repo source → test map if documented) or requested area; optional baseline on base branch or last CI; run types bottom-up (unit → integration → component → e2e), cloud/real only when in scope; classify each failure new / known / flaky; report delta vs baseline. Do not fix inside; new failures → reproduce.
 
 ## Autonomy

@@ -89,7 +89,7 @@ Maintain `Source Material`:
 
 Leave Open Questions empty on creation; preserve user entries verbatim, including blank answers. Return precise questions/risks to their owning topic/proposal; only unframeable concerns belong in the caller's root Not yet specified. Do not populate presentation questions with agent discovery gaps.
 
-Consume only supported integrated results and explicit human decisions. Approval-gated prototype conclusions remain Pending until approved integration; Contract Options additionally require the caller's Choice and selected-only integration. Challenge this evidence follows the caller's automatic integration policy. Authoring never grants integration authority.
+Consume only supported integrated results and explicit human decisions. Approval-gated prototype conclusions remain Pending until approved integration; Contract Options additionally require the caller's Choice and selected-only integration. Challenge evidence follows the caller's automatic integration policy. Authoring never grants integration authority.
 
 Remove legacy research/proof/sketch appendices only after the caller confirms evidence inventories are retained locally/on their owning issues. Repair appendix references and return required metadata repairs to the caller. Move unambiguously agent-owned legacy presentation questions to their precise owner or coarse fog only through the caller; preserve user entries and report ambiguous ownership.
 

@@ -521,7 +521,7 @@ def test_pr_and_block_flags_accept_space_separated_refs():
 
 class TestInstructionsUseRealCommands:
     SKILLS = Path(__file__).resolve().parents[3] / "plugins" / "wf" / "skills"
-    ROOTS = (SKILLS / "swarm", SKILLS / "pr-stack", SKILLS / "design" / "references")
+    ROOTS = (SKILLS / "swarm", SKILLS / "github", SKILLS / "design" / "references")
 
     def commands(self) -> list[tuple[str, ...]]:
         import re

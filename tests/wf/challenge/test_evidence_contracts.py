@@ -21,7 +21,7 @@ def bundled_links(path: Path) -> Iterator[Path]:
             yield (path.parent / unquote(parts.path)).resolve()
 
 
-@pytest.mark.parametrize('name', ['challenge-this', 'prototype'])
+@pytest.mark.parametrize('name', ['challenge', 'prototype'])
 def test_standalone_skill_resources_are_discoverable_and_local(name: str) -> None:
     root = SKILLS / name
     entry = root / 'SKILL.md'
@@ -43,6 +43,7 @@ def test_removed_entry_points_and_testing_kind_have_no_live_consumers() -> None:
                 'interrogate/SKILL.md', 'kinds/experiment.md']
     assert not (SKILLS / 'experiment').exists()
     assert not (SKILLS / 'interrogate').exists()
+    assert not (SKILLS / 'challenge-this').exists()
     assert not (TESTING / 'kinds/experiment.md').exists()
     for path in list(SKILLS.rglob('*.md')) + list(TESTING.rglob('*.md')):
         content = path.read_text()
@@ -51,13 +52,13 @@ def test_removed_entry_points_and_testing_kind_have_no_live_consumers() -> None:
 
 
 def test_execution_calls_are_one_way() -> None:
-    adversary = (SKILLS / 'challenge-this/SKILL.md').read_text()
+    adversary = (SKILLS / 'challenge/SKILL.md').read_text()
     assert 'method skill' in adversary and '`testing`' not in adversary
     assert 'Execute' not in adversary
     assert not (SKILLS / 'prove').exists()
     for resource in TESTING.rglob('*.md'):
-        assert not re.search(r'\b(?:run|invoke|load|use)\s+`challenge-this`\s+skill', resource.read_text(), re.I), resource
-    for resource in (SKILLS / 'challenge-this').rglob('*.md'):
+        assert not re.search(r'\b(?:run|invoke|load|use)\s+`challenge`\s+skill', resource.read_text(), re.I), resource
+    for resource in (SKILLS / 'challenge').rglob('*.md'):
         if resource.name != 'SKILL.md':
             assert 'prototype' not in resource.read_text().lower(), resource
 
@@ -114,10 +115,10 @@ def test_cloud_exception_remains_narrow() -> None:
 
 
 def test_one_adversary_per_target_in_parallel() -> None:
-    root = SKILLS / 'challenge-this'
+    root = SKILLS / 'challenge'
     entry = (root / 'SKILL.md').read_text()
     assert {p.name for p in root.rglob('*') if p.is_file()} == {'SKILL.md', 'README.md'}
     assert re.search(r'`subagents` skill.*role `adversary`', entry)
     assert re.search(r'`git` skill.*Worktrees', entry)
     assert re.search(r'one parallel response', entry)
-    assert re.search(r'`challenge-this` skill[^\n]*batch', (SKILLS / 'review/playbooks/blast-radius.md').read_text())
+    assert re.search(r'`challenge` skill[^\n]*batch', (SKILLS / 'review/playbooks/blast-radius.md').read_text())

@@ -1,6 +1,6 @@
 # Blast-radius proof framing
 
-Coordinator: fill placeholders and pass the sections below verbatim as the `challenge-this` request fields. Challenge this runs the claims; the coordinator owns risk judgment, aggregation and delivery.
+Coordinator: fill placeholders and pass the sections below verbatim as the `challenge` request fields. Challenge runs the claims; the coordinator owns risk judgment, aggregation and delivery.
 
 ## Claims
 
@@ -18,15 +18,15 @@ One Claim per risk or safety claim from the behavior inventory:
 - Target identity: head SHA or recorded local-state identity — {TARGET_IDENTITY}
 - Original launch/harness root and source checkout — {ROOTS}
 - Research grounding paths and central safety assumptions — {GROUNDING}
-- Suite commands and prerequisites already cited in grounding, or none; method skill `testing` route `Select` supplied to Challenge this — {KNOWN_SUITES}
+- Suite commands and prerequisites already cited in grounding, or none; method skill `testing` route `Select` supplied to Challenge — {KNOWN_SUITES}
 
 ## Limits
 
-Permitted edits: tests and temporary production instrumentation only inside Challenge this-owned worktrees. Do not modify the user's checkout, post comments, commit, push, deploy, or reset/clean that checkout. Redact secrets, credentials and customer data. {EXECUTION_CONSTRAINTS}
+Permitted edits: tests and temporary production instrumentation only inside Challenge-owned worktrees. Do not modify the user's checkout, post comments, commit, push, deploy, or reset/clean that checkout. Redact secrets, credentials and customer data. {EXECUTION_CONSTRAINTS}
 
 ## Framing
 
-Apply the How sure are you ladder at {PROOF_CONTRACT}. Return per claim, in addition to Challenge this's fields:
+Apply the How sure are you ladder at {PROOF_CONTRACT}. Return per claim, in addition to Challenge's fields:
 
 - **Finding:** failure mechanism, source `file:line`, likelihood, impact, verdict (`confirmed | cleared | unresolved`), highest supported ladder level, and scope of the conclusion.
 - **Unproven:** without executable proof, write `unproven`, reason, consequence, and exact next check. Keep supported source findings as grounding only; they cannot confirm or clear a claim. Distinguish regression attribution from defect existence.

@@ -16,7 +16,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
     assert "| how |" in skill
     consumers = {
         "research/SKILL.md": "why",
-        "challenge-this/SKILL.md": "adversary",
+        "challenge/SKILL.md": "adversary",
         "design/playbooks/architect.md": "architect runner",
         "prototype/playbooks/code.md": "prototype designers",
         "swarm/references/execution.md": "implementer",
@@ -55,9 +55,9 @@ def test_subagents_owns_model_selection_and_every_role_row():
         assert not re.search(r"\bArena\b|arena-agents|cross-judge", text), path
 
 
-def test_challenge_this_adversaries_prove_their_own_findings():
-    skill = (SKILLS / "challenge-this/SKILL.md").read_text()
-    assert "Load and follow the `challenge-this` skill" not in skill
+def test_challenge_adversaries_prove_their_own_findings():
+    skill = (SKILLS / "challenge/SKILL.md").read_text()
+    assert "Load and follow the `challenge` skill" not in skill
     assert "`git` skill to create one detached worktree per target" in skill
     assert "Rerun each finding's command" in skill
     assert "one adversary per target" in skill.lower()
@@ -119,7 +119,7 @@ def test_review_impact_and_tests_keep_their_analysis_contracts():
     impact = (root / "blast-radius.md").read_text()
     assessment = (root / "tests-gap.md").read_text()
     assert re.findall(r"\*(?:Load and follow the|Run) `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
-        "research", "research", "challenge-this", "research", "challenge-this", "polish",
+        "research", "research", "challenge", "research", "challenge", "polish",
     ]
     for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`polish` skill: route `findings`, tighten blast-radius report prose"):
         assert action in impact

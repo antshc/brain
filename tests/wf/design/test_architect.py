@@ -71,7 +71,7 @@ def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():
     assert "## Auto" not in playbook
     assert "Select mode" not in playbook
     assert "arena" not in playbook.lower()
-    assert "Request one overall `challenge-this`" in playbook
+    assert "Request one overall `challenge`" in playbook
     assert "design-only handoff" in playbook
     assert "Forward `checkpoint` only when explicitly requested" in playbook
     assert 'research the affected subsystem' not in playbook

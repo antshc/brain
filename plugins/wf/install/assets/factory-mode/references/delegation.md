@@ -11,7 +11,7 @@ Before nontrivial work, record four todos and update at phase changes. Use `n/a:
 
 ## Dispatch workers
 
-Factory mode owns orchestration. This chat owns calls to `research`, `challenge-this`, `design`, `swarm`, and `review` (`code`, `blast-radius`, `tests-gap`, `hitl`). Pass constraints and let those skills dispatch their own workers. Combine claims from multiple steps into one Challenge this batch.
+Factory mode owns orchestration. This chat owns calls to `research`, `challenge`, `design`, `swarm`, and `review` (`code`, `blast-radius`, `tests-gap`, `hitl`). Pass constraints and let those skills dispatch their own workers. Combine claims from multiple steps into one Challenge batch.
 
 Delegate independent execution that calls none of those skills to skill-capable `general-purpose` workers with separate output paths and harness defaults unless overridden by the user.
 
