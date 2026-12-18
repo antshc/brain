@@ -23,10 +23,11 @@
 
 ## Output format
 
+- **Audience:** agent → agent, no human reader → JSON under `Output`. Human reader → Markdown table under `Reply`.
 - **Output section:** Match the heading level to the document. Name the format and delivery: inline or saved with path returned. Name the file only if required. Bullet each shape or condition.
 - **Single line:** In the producing step or section, write `Return <type> only:` plus the shape in backticks and semicolon-separated conditions. No new heading.
 
-List Markdown table columns. For JSON, return one raw object without fences or prose. Specify types, allowed values, and blocked or incomplete results. Use dotted paths, `[]` for arrays, `?` for omission, and `| null` for nullability. Name shapes only as needed; whitespace is unrestricted.
+For Markdown tables, list columns in order after `Columns:` as one backticked CSV line, e.g. `a,b,c`; then one bullet per column needing allowed values, content or conditions. For JSON, return one raw object without fences or prose. Specify types, allowed values, and blocked or incomplete results. Use dotted paths, `[]` for arrays, `?` for omission, and `| null` for nullability. Name shapes only as needed; whitespace is unrestricted.
 
 ```markdown
 ## Output
