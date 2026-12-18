@@ -6,4 +6,4 @@ Make the compiler reject impossible states, mismatched primitives, and unhandled
 - **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
 - **Derive types from authoritative schemas.** When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.
 
-For TypeScript syntax, discover the optional `typescript-best-practices` skill in the installed roster and use its current description to frame the call. If unavailable, report the gap; do not invent its instructions.
+In case of conflict, coding skill takes precedence.
