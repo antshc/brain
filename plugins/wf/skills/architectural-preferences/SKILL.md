@@ -27,3 +27,6 @@ Report missing or unreadable preferences. Fresh workers load for themselves; rel
 | Modular architecture | defining module boundaries | [preferences/modular-architecture.md](preferences/modular-architecture.md) |
 | Contract-first design | defining component interactions | [preferences/contract-first-design.md](preferences/contract-first-design.md) |
 | Composition over inheritance | designing reusable or interchangeable components | [preferences/composition-over-inheritance.md](preferences/composition-over-inheritance.md) |
+| External system encapsulation | designing external system access | [preferences/external-system-encapsulation.md](preferences/external-system-encapsulation.md) |
+| Application orchestration | coordinating use cases or workflows | [preferences/application-orchestration.md](preferences/application-orchestration.md) |
+| Policy-mechanism separation | separating decisions from execution | [preferences/policy-mechanism-separation.md](preferences/policy-mechanism-separation.md) |
