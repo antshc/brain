@@ -1,12 +1,29 @@
 # Python code style
 
-Confirm each rule against neighboring files in the same package before trusting it over what the codebase does; the codebase wins on conflict.
+Follow neighboring conventions for unspecified style; repository overrides win. Existing untyped code does not justify new unsafe typing.
 
 ## Typing & imports
 
 - MUST start every module with `from __future__ import annotations`.
-- MUST use PEP 604/585 hints (`str | None`, `list[str]`, `dict[str, Any]`); MUST NOT use `typing.Optional`/`List`/`Dict`.
+- MUST use PEP 604/585 hints (`str | None`, `list[str]`, `dict[str, int]`); MUST NOT use `typing.Optional`/`List`/`Dict`.
 - SHOULD keep imports at module scope unless the file already uses lazy in-function imports for an expensive/optional dependency.
+
+## Type safety
+
+- Type parameters, returns and domain state.
+- Use `NewType` for distinct semantic primitives; validated value objects when runtime invariants matter.
+- Use `TypedDict` for structured dictionaries and `Protocol` for behavioral contracts.
+- Model variants with tagged unions and exhaustive handling.
+- Parse external data into typed models at boundaries; derive types from authoritative schemas where supported.
+- Avoid `Any`, unchecked casts and diagnostic suppression.
+
+## Object-oriented design
+
+- Encapsulate invariants and state transitions.
+- Prefer composition over inheritance.
+- Keep behavior with the domain data it governs.
+- Prefer functions over stateless service classes.
+- Separate domain, transport and persistence models when responsibilities differ.
 
 ## Naming & structure
 
@@ -27,6 +44,11 @@ Confirm each rule against neighboring files in the same package before trusting 
 
 - MUST print user-facing errors to `sys.stderr`.
 - SHOULD reuse the module's existing `logging` pattern for diagnostic detail when one already exists.
+
+## Verification
+
+- Run repository-configured quality gates for affected code.
+- Fix new violations without weakening rules or suppressing diagnostics.
 
 ## Scope discipline
 
