@@ -3,30 +3,7 @@
 <!-- Evidence tables intentionally use HTML details. -->
 <!-- markdownlint-disable MD033 -->
 
-## Contents
-
-- Map
-- Business language
-- Writing style
-- Template
-- Redact
-
-## Map
-
-Fill the Template:
-
-- **Summary of issue** — setup, reported symptom vs actual behavior, current system behaviour per surface, assessment against design, and verdict.
-- **Impact** — who and what is affected, how much, business consequence, and what is not affected.
-- **Root cause & mechanism** — confirmed hypothesis plus ordered mechanism chain.
-- **Evidence** — deciding facts and their evidence.
-- **Ruled out** — falsified hypotheses and their deciding evidence.
-- **Artifacts** — every analysis input artifact, including ones found not relevant.
-- **Known gap / tracking** — only when supported by current evidence.
-- **Prevention** — other instances of the same fault and a cheap always-on signal that would have shown the deciding fact; only when supported by current evidence.
-
-Every mechanism claim MUST cite re-checkable evidence via its Evidence row id (`E1`, `E2`, …). Unsupported claims are omitted or marked `Unknown`.
-
-If an authoritative source was used, preserve its canonical URL.
+Every mechanism claim MUST cite re-checkable evidence via an Evidence row ID. Omit unsupported claims or mark Unknown. Preserve canonical URLs.
 
 ## Business language
 
@@ -34,7 +11,7 @@ If an authoritative source was used, preserve its canonical URL.
 
 - **Allowed:** business terms; affected cloud resources (queue, bucket, table, function); public contracts (REST endpoint names, event names); page names; user-visible page elements (button, field, tab, message) and how the user reaches them.
 - **MUST NOT:** class, method, or variable names; file paths or `path:line`; internal component, module, or service-class names.
-- Code-level references belong only in Evidence, Ruled out, and Known gap / tracking.
+- Code-level references belong in Evidence, Ruled out, and Known gap / tracking. Artifact locators and Prevention evidence fields may use exact paths.
 
 ## Writing style
 

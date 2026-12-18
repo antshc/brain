@@ -5,7 +5,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 ````markdown
 # {{initiativeName}}
 
-<!-- The epic link (JIRA) in format [jira item id: title](link). -->
+<!-- Jira epic link in [ID: title](link) format. -->
 
 <details>
 <summary>Reviewers</summary>
@@ -21,7 +21,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 # Problem Statement and Goals
 
-<!-- The problem that the user is facing, from the user's perspective, detail the motivation for the change, the issue or enhancement being addressed. Writing style: terse, concise, non-technical -->
+<!-- User-facing problem, motivation and goal. Terse and nontechnical. -->
 
 {{problemAndGoals}}
 
@@ -41,7 +41,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 <details>
 <summary>Requirements</summary>
 
-<!-- Keep this section fully synchronized with the PO. Make every requirement clear and self-explanatory; distinguish product requirements from technical requirements, and obtain PO approval for requirements from the development team. Use a top-level row for each stakeholder requirement and numbered sub-rows for its functional requirements. Italicize every functional sub-requirement. Leave Details empty on stakeholder requirement rows; only functional sub-requirement rows have Details. Render business rules as bullets and edge cases as bullets as unlabeled bullets lists in each functional sub-requirement's Details cell. Source is the requirement category (PO / Dev team), not source provenance. -->
+<!-- Sync with PO. Obtain PO approval for Dev team requirements. Top-level stakeholder rows, numbered italic functional sub-rows. Details only on functional rows: unlabeled Business rule and Edge case bullets. Source: PO or Dev team. -->
 
 <!-- adf:wide-table -->
 | **#** | **Requirement** | **Priority** | **Details** | **Source** |
@@ -55,19 +55,19 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 # Assumptions and Limitations
 
-<!-- List limitations: requirements the solution cannot meet because of constraints or drawbacks, such as high memory consumption or uncovered use cases. List assumptions: criteria that must be fully met for the solution to remain valid. -->
+<!-- Limitations: requirements unmet. Assumptions: conditions required for validity. -->
 
 {{assumptionsAndLimitations}}
 
 # Out of Scope
 
-<!-- List items the proposed solution does not address but that the PO or other stakeholders might reasonably assume are included. -->
+<!-- Expected scope explicitly excluded. -->
 
 {{outOfScope}}
 
 # Current State
 
-<!-- Include the section only on user demand, otherwise remove section completely. if applicable, describe and diagram the application, component, or code area before the change. Visually distinguish components that this solution can change. -->
+<!-- Explicit request only. Describe and diagram pre-change state. Highlight affected components. -->
 
 <details>
 <summary>Current State</summary>
@@ -78,11 +78,11 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 # Solution Overview
 
-<!-- The solution to the problem, from the user's perspective. Writing style: terse, concise, non-technical -->
+<!-- User-facing solution. Terse and nontechnical. -->
 
 {{solutionOverview}}
 
-<!-- A diagram is optional. This section is arc42's Building Block View. Include it when the solution spans multiple components and teams across the organization; otherwise include it only when the user explicitly requests it. *Load and follow the `doc-diagram` skill to create Mermaid architecture diagrams to show system structure in a current Mermaid C4 Container Diagram* of deployable building blocks. Beneath the representation, describe every shown building block's responsibility in a bullet with the building block name in bold. -->
+<!-- Building Block View when enabled by the HLD playbook. Give each block a bold-named responsibility bullet. -->
 
 <details>
 <summary>Building Block View</summary>
@@ -96,7 +96,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 **{{the flow title| Cross Deployable Flow}}**
 
-<!-- An optional section. Include only when a flow crosses multiple deployables. *Load and follow the `doc-diagram` skill to create a Mermaid swimlane diagram to show responsibility handoffs in a Mermaid swimlane diagram* across deployables, one lane per deployable, 1-5 major steps per lane. Do not compose a Mermaid skeleton from this template. -->
+<!-- Cross Deployable Flow only when multiple deployables participate. Use producer output. -->
 
 <details>
 <summary>Cross Deployable Flow</summary>
@@ -106,15 +106,15 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 </details>
 
 ## Use cases
-<!-- Add one bullet per actor goal within a Feature. Include relevant circumstances; an interaction point alone is not a Use case. -->
+<!-- One bullet per actor goal, with relevant circumstances. -->
 
 - **{{Use case title}}**: {{Use case description}}
 
 ## {{functionalSliceTitle}}
 
-<!-- Repeat the complete functional-slice block once or many times. Each slice owns one behavior and its decisions. Method-level behavior, Contracts details remains in Detailed Design. -->
+<!-- One block per distinct behavior. Keep method/contract details in Detailed Design. -->
 
-<!-- Include exactly one current-mode behavior diagram for this slice. *Load and follow the `doc-diagram` skill to show call order in a current Mermaid Sequence Diagram* of the slice. The diagram title names the behavior without a `Flow Diagram:` or `Sequence Diagram:` prefix. Do not compose a Mermaid skeleton from this template. -->
+<!-- One current-mode sequence diagram. Title names behavior without a diagram-type prefix. Use producer output. -->
 
 <details>
 <summary>{{functionalSliceTitle}}</summary>
@@ -125,7 +125,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 **Decisions**
 
-{{compactDecisions| one or more compact bullets rendered from this skill's decision-bullet.md reference }}
+{{compactDecisions| one or more compact bullets rendered from the Decisions reference }}
 
 # Testing Guidelines
 
@@ -134,19 +134,19 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 ## Testing by Dev
 
-<!-- Describe the development team's manual and automated testing, including unit, integration, and end-to-end coverage. -->
+<!-- Dev manual, unit, integration and end-to-end coverage. -->
 
 {{unitIntegrationAndEndToEndCoverage}}
 
 ## QA Testing Focus Areas
 
-<!-- Identify QA focus areas and regression areas. If testing can proceed incrementally through mocks, integrations, or other methods, explain the testing stages. -->
+<!-- QA focus, regressions and stages, including mocks/integration where relevant. -->
 
 {{qaFocusAndRegressionAreas}}
 
 ## Scale
 
-<!-- Define scale-testing requirements and whether the Initiative can affect memory consumption, RPO/RTO, or system performance. Include concrete scenarios, quantities, thresholds, and test types such as protected and unprotected VM counts, hosts, volumes, and I/O rate. State whether QA scale regression and Initiative-specific scale testing are required. -->
+<!-- Scale impact: memory, RPO/RTO, performance. Scenarios, VM/host/volume counts, I/O, thresholds. State QA regression and Initiative-specific scale needs. -->
 
 {{scaleScenariosAndThresholds}}
 
@@ -159,26 +159,26 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 ## Feature Flag
 
-<!-- Contains the decision if the functionality will be disabled using the feature flag or tweak.  -->
-<!-- If configuration tweaks added, modified, deleted during the design, add the table with the columns (Tweak name, Default, Description) -->
+<!-- Decision and rationale for disabling via flag or tweak. -->
+<!-- Added/changed/deleted tweaks: Tweak name, Default, Description. -->
 
 {{featureFlagAndReason}}
 
 ## Backward Compatibility
 
-<!-- Describe backward compatibility, whether the Initiative must be tested against previous versions, and any special compatibility considerations. -->
+<!-- Backward compatibility and previous-version testing. -->
 
 {{backwardCompatibility}}
 
 ## Upgrade Considerations
 
-<!-- Describe how the Initiative affects upgrades, including new or changed database schemas and removed components. -->
+<!-- Upgrade effects, schema changes and removed components. -->
 
 {{upgradeConsiderations}}
 
 ## {{Platform}} - Public Cloud Cost Estimation
-<!-- List of affected platforms, such as VC, VCD, AWS, Azure, AVS, SCVMM, VME, and GCVe. -->
-<!-- Estimate public-cloud development costs in $500 increments to support planning and avoid unexpected charges. Include compute, storage, and other hidden costs; round a lower estimate up to the applicable $500 increment. -->
+<!-- Affected platforms, e.g. VC, VCD, AWS, Azure, AVS, SCVMM, VME, GCVe. -->
+<!-- Public-cloud dev compute, storage and other costs. Round up to $500 increments. -->
 
 {{costEstimateInFiveHundredDollarIncrements}}
 
@@ -189,7 +189,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 <details>
 <summary>Open Questions</summary>
 
-<!-- User-owned presentation questions. Leave empty on creation; preserve user entries verbatim on updates, including unanswered cells. Store precise agent questions/risks on owning topics/proposals; only concerns too vague to frame as a topic belong in root Not yet specified, never here. -->
+<!-- User-owned. Leave empty on creation and preserve entries on update. -->
 
 | **Question** | **Answer** |
 |---|---|
@@ -197,7 +197,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 </details>
 
 # Detailed Design
-<!-- Repeat the complete artifact block below once per independently reviewable implementation artifact, ordered by GUI/visual artifact, contract delta, low-level diagram, prototype finding, then research summary. Preserve source order within a type unless an existing design has a stable order. Remove this instruction and all child blocks when no artifacts apply. Supported content is a supplied GUI mockup, screenshot, or other visual; an API, GUI, database, resource, or other contract delta; an opt-in Class Diagram or implementation-level Sequence Diagram; an evidence-triggered Deployment View Delta; existing prototype findings; or an existing research summary. Embed repository images with useful alt text and repository-relative paths; link supplied non-image or external visuals. Contract and diagram producer skills own their complete artifact-specific output. Prototype/research content states only supported design consequences; reports, proof logs and retained sketch packages stay local and indexed by root/child issues. No artifact appendix, report/package inventory or duplicated full evidence in the design. Omit local evidence links from reader-facing prose; ignored Source Material retains provenance. Remove the Artifact line when the block has no link. -->
+<!-- One block per reviewable artifact in playbook order. Omit empty children and unused Artifact links. Use producer output and supported design consequences. -->
 
 ## {{artifactTitle}}
 
@@ -217,7 +217,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 <details>
 <summary>Checklists</summary>
 
-<!-- For each row, keep only the correct value (applicable / not applicable) and fill in details in the empty box if relevant. Remove a subsection only when the whole category is not applicable, and note that in Details. -->
+<!-- Keep one status per row and fill Details when relevant. Omit fully inapplicable subsections. Under Checklists, add one bullet per skip: exact subsection name and reason. Keep unknown categories. -->
 
 ## Main Workflows
 
@@ -275,7 +275,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 ## 3rd Party & Open Source Review & Deliverables
 
-<!-- If a new third-party resource is used, list it here. You may exclude Microsoft and .NET default NuGets (System.* or Microsoft.*). Include relevant open-source projects even if already OSRB-approved elsewhere. -->
+<!-- New third-party resources and relevant OSS, including previously OSRB-approved. May omit default Microsoft/.NET NuGets. -->
 
 | **Component** | **Version** | **License** | **URL** | **Usage** |
 |---|---|---|---|---|
@@ -283,7 +283,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 ## External Deliverables Change
 
-<!-- If any of the below applies to your work, state it clearly and ensure everything is delivered, updated, and acknowledged, handing it over as necessary. -->
+<!-- State applicable deliverables, updates, acknowledgment and handoff. -->
 
 | **Item** | **Applicable** | **Details** |
 |---|---|---|
@@ -298,7 +298,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 # Source Material
 
-<!-- Record each consumed source once. Use a repository-relative path or canonical issue URL. Update the matching row when reprocessing a source. Do not infer provenance for legacy content. -->
+<!-- One row per consumed source. Repo-relative path or canonical issue URL. Update matching rows. No inferred legacy provenance. -->
 
 | **Source** | **Kind** | **Contribution** |
 |---|---|---|
