@@ -4,7 +4,7 @@ import pytest
 
 
 SKILLS = Path(__file__).resolve().parents[3] / "plugins/wf/skills"
-ROOT = SKILLS / "co-author"
+ROOT = SKILLS / "polish"
 
 
 @pytest.mark.parametrize("route", ["story", "task", "bug"])
@@ -74,4 +74,4 @@ def test_design_tasks_delegates_one_task_to_the_work_author():
     tasks = (SKILLS / "design/playbooks/tasks.md").read_text()
     publication = tasks.split("### 5. Publish tasks\n", 1)[1].split("\n## ", 1)[0]
     assert "route `task`, draft and update task descriptions*, once per slice" in publication
-    assert "`co-author` skill" in publication
+    assert "`polish` skill" in publication

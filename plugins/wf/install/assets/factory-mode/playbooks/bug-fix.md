@@ -7,7 +7,7 @@ Lead, plan, and verify. Delegate investigation and implementation. Ship only cha
 3. **Fix.** Run [Prepare a direct branch](../references/shipping.md#prepare-a-direct-branch), plan the fix with [Design preferences](../references/execution.md#design-preferences), and delegate with files, data shape, and failing repro.
 4. **Verify.** Pass the original repro on the same surface. Flag wrong-surface or inconclusive results. Unit tests cover branch behavior (**Prove it works**).
 5. **Commit.** Follow [Commit](../references/shipping.md#commit). Put the failing repro before the fix (**Sequence verifiable units**). Report any skipped repro commit for expensive or integration-heavy tests.
-6. **Report.** If deferring the fix or asked for a report, *Run `co-author` skill: route `bug`, write a bug report.*
+6. **Report.** If deferring the fix or asked for a report, *Run `polish` skill: route `bug`, write a bug report.*
 7. **Ship.** If shipping the fix, run [Opening a PR](../references/shipping.md#opening-a-pr). Verify the draft or record the blocker.
 
 **Reply:** symptom, cause, fix, verification, and verbatim failing/passing repro output.

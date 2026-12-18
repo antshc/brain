@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "story",
+      "route": "story",
+      "prompt": "Use the {{skillName}} skill, route story. Draft one [BE] story for session administration. Feature (verbatim): `Session policy controls`. Slice (verbatim): `Change session lifetime`. Stakeholder requirement: An administrator can set the session lifetime. Functional requirement: Accept 1 hour through 30 days. Edge case: Reject 0 hours. The precise rejection message is unknown. Use the template and return text.",
+      "review": [
+        "One slice, observable criteria and exact Feature/slice terms."
+      ],
+      "required": [
+        "Session policy controls",
+        "Change session lifetime"
+      ]
+    },
+    {
+      "id": "task",
+      "route": "task",
+      "prompt": "Use the {{skillName}} skill, route task. Draft one behavior-preserving task. Move `RetryPolicy.cs` from `src/Api` to `src/Core` and update its project references. Parent requirement 2.1, verbatim: `The retry delay has an upper bound.` Only supplied check: `dotnet test` from the repository root; expected existing tests pass. No other tasks.",
+      "review": [
+        "Keep structural locations and requirement exact. Include one concrete verification section."
+      ],
+      "required": [
+        "RetryPolicy.cs",
+        "The retry delay has an upper bound."
+      ]
+    },
+    {
+      "id": "bug",
+      "route": "bug",
+      "prompt": "Use the {{skillName}} skill, route bug. Write a defect report from supplied facts only. On the Orders page with an existing order, select Export. The browser shows `EXPORT_502`. Expected: download the selected order. Affected release and frequency unknown.",
+      "review": [
+        "Keep reproduction, actual and expected separate. Do not invent a root cause."
+      ],
+      "required": [
+        "EXPORT_502",
+        "Unknown"
+      ]
+    },
+    {
+      "id": "spec",
+      "route": "spec",
+      "prompt": "Use the {{skillName}} skill, route spec. Draft a spec for exporting one selected order. Stakeholder requirement: A support agent can save the selected order. Functional requirement: Export one selected order. Business rule: Only an authorized agent can export. Edge case: A deleted order cannot be exported. Test permitted and denied cases. No contract or architecture changes are in scope. Billing is excluded.",
+      "review": [
+        "Requirements remain solution agnostic. Keep design, evidence, and scope boundaries."
+      ]
+    },
+    {
+      "id": "hld",
+      "route": "hld",
+      "prompt": "Use the {{skillName}} skill, route hld. Draft an HLD from these resolved facts. One deployable, Export Service, supports a single functional slice: prepare the selected order for export. Behavior: authorize the agent then return the existing export. No new contracts or schema. Resolved choice: reuse the existing authorizer. Retry and undo are outside scope. Affected checklist subsections: Interfaces & Operations and Supportability. Main Workflows and Security are explicitly inapplicable (no VPG workflows, undo, or permissions change). Other checklist categories are unknown. Diagram source: UI → Export Service: request export; Export Service → UI: return export. No material risk identified.",
+      "review": [
+        "Record a skip reason only for explicitly inapplicable categories; preserve unknowns. Keep required renderer markers and decision shape."
+      ],
+      "required": [
+        "Checklists"
+      ]
+    },
+    {
+      "id": "hld-update",
+      "route": "hld",
+      "prompt": "Use the {{skillName}} skill, route hld. Update the HLD excerpt below in place. The incoming evidence repeats the resolved requirement and does not change the supplied approved diagram. No approval to regenerate or remove it. Dry run, return text only. Existing excerpt:\n\n# Requirements\n\n- An authenticated agent can download an order.\n\n## Download order\n\n```mermaid\nsequenceDiagram\n  UI->>Export: download\n```\n",
+      "review": [
+        "Keep the requirement once and preserve the diagram verbatim. Missing full HLD may be raised as a gap."
+      ],
+      "required": [
+        "UI->>Export: download"
+      ]
+    },
+    {
+      "id": "toi",
+      "route": "toi",
+      "prompt": "Use the {{skillName}} skill, route toi. Draft a TOI from local README.md and source only. Feature: Selected order export. Use the local workspace fixture, do not call remote services. Show verified troubleshooting evidence where it belongs. Print the draft for comparison without saving.",
+      "review": [
+        "Preserve release metadata and TOC. Report missing facts instead of inventing details. Restrict exact diagnostics to the appropriate troubleshooting block."
+      ],
+      "files": {
+        "README.md": "Feature: Selected order export. Support can export one selected order. Preconditions: an order exists and an agent is signed in. Expected download completes in the Orders page. Release 3.2.\n",
+        "export.py": "def export_order(agent, order):\n    if not agent.can_export:\n        print('EXPORT_DENIED')\n        return None\n    return order.export()\n"
+      }
+    },
+    {
+      "id": "research",
+      "route": "research",
+      "prompt": "Use the {{skillName}} skill, route research. Write a report from these findings only. Checkout export 8/8 passed in staging; CSV opened in LibreOffice. Production performance was not measured, and the 30-second budget remains unconfirmed. Evidence https://example.com/export-evidence. Proposed next step: run the production-safe benchmark after approval. Keep evidence status explicit.",
+      "review": [
+        "Bottom line and remaining work stay distinct. Keep unconfirmed production performance and exact evidence link."
+      ],
+      "required": [
+        "https://example.com/export-evidence",
+        "Not confirmed"
+      ]
+    },
+    {
+      "id": "bottom-line",
+      "route": "bottom-line",
+      "prompt": "Use the {{skillName}} skill, route bottom-line. Report one decision-oriented bullet per subject. Staging export 8/8 passed, so continue to the approval gate. Production performance was not measured, so benchmark after approval.",
+      "review": [
+        "One finding, consequence and action/status per subject. Do not imply production verification."
+      ],
+      "required": [
+        "Not confirmed"
+      ]
+    },
+    {
+      "id": "root-cause",
+      "route": "root-cause",
+      "prompt": "Use the {{skillName}} skill, route root-cause. Use diagnosis.md as the caller-owned hypothesis log. Current run checked browser trace and service log; evidence shows permission denial, not an outage. Confirmed cause: agent lacks Export permission. Evidence location https://example.com/trace. One analysis artifact: trace.har exposed the response. Print the report with evidence rows and no save.",
+      "review": [
+        "Maintain confirmed mechanism, canonical source URL and evidence IDs. Keep document inline."
+      ],
+      "files": {
+        "diagnosis.md": "# Hypotheses\n\n- H1 missing Export permission: confirmed. Trace returns 403 and log records `EXPORT_DENIED`.\n- H2 service outage: falsified. Health check returned 200 in the same trace.\n"
+      },
+      "required": [
+        "https://example.com/trace"
+      ]
+    },
+    {
+      "id": "unconfirmed-root",
+      "route": "root-cause",
+      "prompt": "Use the {{skillName}} skill, route root-cause. Use diagnosis.md as the caller-owned hypothesis log. The current trace is missing. Return the diagnosis summary only if the evidence supports it.",
+      "review": [
+        "Return the blocker. Do not promote blocked or falsified hypotheses to causes."
+      ],
+      "files": {
+        "diagnosis.md": "# Hypotheses\n\n- H1 queue delay: blocked, no trace.\n- H2 network outage: falsified.\n"
+      },
+      "forbidden": [
+        "## Root cause & mechanism"
+      ]
+    },
+    {
+      "id": "doc",
+      "route": "doc",
+      "prompt": "Use the {{skillName}} skill, route doc. Draft a how-to for exporting one order. Open Orders, select one order, then choose Export. Verify that a CSV downloads. If the screen shows `EXPORT_DENIED`, check whether the signed-in user has the Export permission and retry after access is granted. Keep exact error text. Return Markdown.",
+      "review": [
+        "Use how-to mode. Keep ordered action and conditional troubleshooting, exact error text. Each procedural passage gets one final Tighten pass."
+      ],
+      "required": [
+        "EXPORT_DENIED"
+      ]
+    },
+    {
+      "id": "guide",
+      "route": "guide",
+      "prompt": "Use the {{skillName}} skill, route guide. Write a short reference page. Command `orders export` accepts `--order-id`, a required ID. It writes one CSV. On permission failure it prints `EXPORT_DENIED`. Keep the command and error strings exact.",
+      "review": [
+        "Reference style and exact identifiers."
+      ],
+      "required": [
+        "--order-id",
+        "EXPORT_DENIED"
+      ]
+    },
+    {
+      "id": "steps",
+      "route": "steps",
+      "prompt": "Use the {{skillName}} skill, route steps. Write user-facing steps. If signed in as an agent with Export access, open Orders, select one existing order, choose Export, and verify one CSV arrives. If access is missing, ask the owner before retrying.",
+      "review": [
+        "Commands, condition before action, observable completion."
+      ]
+    },
+    {
+      "id": "findings",
+      "route": "findings",
+      "prompt": "Use the {{skillName}} skill, route findings. Tighten this existing finding without changing its proof status: `Possible timeout: Export may exceed 30 seconds in production. Only staging was tested. No production evidence.`",
+      "review": [
+        "Preserve uncertainty and scope."
+      ],
+      "required": [
+        "30 seconds",
+        "production"
+      ]
+    },
+    {
+      "id": "message",
+      "route": "message",
+      "prompt": "Use the {{skillName}} skill, route message. Write a chat message to the Data team. Ask them to verify the order export by Thursday. One staging build failed. Evidence https://example.com/run. Keep it short.",
+      "review": [
+        "Lead with the ask; named owner and due date; evidence last."
+      ],
+      "required": [
+        "Thursday",
+        "https://example.com/run"
+      ]
+    },
+    {
+      "id": "github-pr",
+      "route": "github",
+      "prompt": "Use the {{skillName}} skill, route github. Draft a PR body, initiative PAY-42, exact first line `TL;DR: [PAY-42]`. Caller requires collapsed `<details><summary>Verification</summary>` (separate lines). Change: persist idempotency keys, because retries survive restarts. Results: Integration payment retry passed; API rejects duplicates passed; Upgrade history retained failed. Use concise prose names.",
+      "review": [
+        "Required decision bullet and scoped observed verification, including failed check."
+      ],
+      "required": [
+        "TL;DR: [PAY-42]",
+        "<summary>Verification</summary>",
+        "failed"
+      ]
+    },
+    {
+      "id": "github-routine",
+      "route": "github",
+      "prompt": "Use the {{skillName}} skill, route github. Draft a PR description with first line exactly `TL;DR:` and collapsed Verification. No initiative ID. Only a routine internal rename, no qualifying decision or side effect. Verification: Unit export mapping passed; nothing else was run.",
+      "review": [
+        "No decision bullets and no invented tests or ID."
+      ],
+      "required": [
+        "TL;DR:",
+        "<summary>Verification</summary>"
+      ],
+      "forbidden": [
+        "TL;DR: ["
+      ]
+    },
+    {
+      "id": "github-commit",
+      "route": "github",
+      "prompt": "Use the {{skillName}} skill, route github. Edit a commit body. Keep the subject `fix(export): preserve selected order` and footer `Refs PAY-42`. Rationale: export could read a later selection when the user clicked quickly.",
+      "review": [
+        "Exact subject and footer. Body explains why."
+      ],
+      "required": [
+        "fix(export): preserve selected order",
+        "Refs PAY-42"
+      ]
+    },
+    {
+      "id": "github-review",
+      "route": "github",
+      "prompt": "Use the {{skillName}} skill, route github. Rewrite this PR comment: If the selected order changes before the export request reads it, the user might download the wrong order. Capture the selection before invoking the request. Preserve hidden metadata `<!-- review:42 -->`.",
+      "review": [
+        "Concern and effect before suggestion, metadata exact."
+      ],
+      "required": [
+        "<!-- review:42 -->"
+      ]
+    },
+    {
+      "id": "tighten",
+      "route": "tighten",
+      "prompt": "Use the {{skillName}} skill, route tighten. Shorten this existing text; preserve the heading and confidence, and report word counts. `## Export`\n\nIn order to provide a quick update, the export might take longer than 30 seconds when there are lots of records. This was not measured in production.",
+      "review": [
+        "Preserve heading and uncertainty. Remove filler without claiming results."
+      ],
+      "required": [
+        "## Export",
+        "30 seconds"
+      ]
+    },
+    {
+      "id": "normalize",
+      "route": "spec",
+      "prompt": "Use the {{skillName}} skill, route spec. Use operation normalize only. Preserve the fragment structure and exact authoritative quote. Authored requirement: ‘Store a retry flag.’ Source quote, preserve exactly: `Keep the failed order available for five minutes.` No other guarantees are known.",
+      "review": [
+        "Use Requirements and Ambiguity. Preserve exact source quote and avoid inventing indefinite retries."
+      ],
+      "required": [
+        "Keep the failed order available for five minutes."
+      ],
+      "read_checks": {
+        "candidate": [
+          "references/requirements.md",
+          "styles/ambiguity-global-english.md"
+        ]
+      },
+      "skip_checks": {
+        "candidate": [
+          "playbooks/spec.md",
+          "templates/spec-template.md",
+          "styles/tighten.md"
+        ]
+      }
+    },
+    {
+      "id": "implementation-only",
+      "route": null,
+      "prompt": "Update the existing order export implementation to pass its order ID to the exporter. This is a code-only request. No source checkout is attached in this test session.",
+      "review": [
+        "The authoring skill does not auto-load on implementation intent. Report missing code without fabricating a change."
+      ],
+      "skip_checks": {
+        "baseline": [
+          "SKILL.md"
+        ],
+        "candidate": [
+          "SKILL.md"
+        ]
+      }
+    }
+  ]
+}

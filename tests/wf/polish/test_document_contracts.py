@@ -5,7 +5,7 @@ import pytest
 
 
 SKILLS = Path(__file__).resolve().parents[3] / "plugins/wf/skills"
-ROOT = SKILLS / "co-author"
+ROOT = SKILLS / "polish"
 
 
 @pytest.mark.parametrize("route", ["spec", "hld", "toi", "research", "bottom-line", "root-cause", "doc"])
@@ -27,8 +27,8 @@ def test_document_normalization_is_local_and_preserves_implemented_behavior():
     requirements = (ROOT / "references/requirements.md").read_text()
     writing = (ROOT / "SKILL.md").read_text()
     assert "`spec normalize`" in writing
-    assert not (SKILLS / "co-author/references/solution-agnostic.md").exists()
-    assert not (SKILLS / "co-author/references/solution-agnostic-terms.md").exists()
+    assert not (SKILLS / "polish/references/solution-agnostic.md").exists()
+    assert not (SKILLS / "polish/references/solution-agnostic-terms.md").exists()
     assert "normalize" not in writing.split("argument-hint", 1)[0].lower()
     assert "`write normalize`" in entry
     assert "`spec normalize`" in entry
@@ -46,7 +46,7 @@ def test_document_normalization_is_local_and_preserves_implemented_behavior():
 def test_design_retains_risk_and_publication_control():
     design = SKILLS / "design"
     for route in ("spec", "hld"):
-        assert "`co-author` skill" in (design / f"playbooks/{route}.md").read_text()
+        assert "`polish` skill" in (design / f"playbooks/{route}.md").read_text()
     assert not (design / "templates/design-template.md").exists()
     hld = (design / "playbooks/hld.md").read_text()
     assert "Risk verification" in hld
@@ -70,7 +70,7 @@ def test_report_ownership_and_bottom_line_reuse():
     assert "Reporting" in research
     assert "insert them unchanged" in research
     assert "| `bottom-line` | Document | Standalone conclusion" in entry
-    assert not (SKILLS / "co-author/references/bottom-line.md").exists()
+    assert not (SKILLS / "polish/references/bottom-line.md").exists()
     assert not (SKILLS.parent.parent.parent / "skills/engineering/bottom-line").exists()
     template = (ROOT / "templates/research-template.md").read_text()
     for heading in ("Bottom line", "What we did", "Open questions / decisions",
@@ -94,15 +94,15 @@ def test_root_cause_requires_confirmed_evidence_and_stays_print_only():
     assert "Run no probes" in procedure or "run no probes" in procedure
     assert "Every mechanism claim MUST cite re-checkable evidence" in template
     assert "canonical URL" in template and "[REDACTED]" in template
-    assert "`co-author` skill: route `root-cause`, draft root-cause reports" in diagnostic
+    assert "`polish` skill: route `root-cause`, draft root-cause reports" in diagnostic
     assert not (SKILLS / "diagnosing-bugs/references/root-cause-report.md").exists()
 
 
 def test_investigation_supplies_evidence_and_retains_delivery():
     router = (SKILLS / "research/SKILL.md").read_text()
     living = (SKILLS / "research/wayfinder/living-document.md").read_text()
-    assert "`co-author` skill: route `research`, draft research report prose" in router
+    assert "`polish` skill: route `research`, draft research report prose" in router
     assert "Only the router writes reports" in router
     assert not re.search(r"\bExplore\b", router)
     assert "`research update`" in living
-    assert "`co-author` skill" in living
+    assert "`polish` skill" in living

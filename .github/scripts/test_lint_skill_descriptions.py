@@ -66,8 +66,8 @@ def test_flags_overlong_description() -> None:
 
 
 def test_override_raises_the_limit_for_one_skill_only() -> None:
-    assert lint([skill("co-author", "x" * 500)], {"co-author"}) == []
-    errors = lint([skill("co-author", "x" * 501), skill("a", "x" * 301)], {"co-author", "a"})
+    assert lint([skill("polish", "x" * 500)], {"polish"}) == []
+    errors = lint([skill("polish", "x" * 501), skill("a", "x" * 301)], {"polish", "a"})
     assert len(errors) == 2 and "max 500" in errors[0] and "max 300" in errors[1]
 
 

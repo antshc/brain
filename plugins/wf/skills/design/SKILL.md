@@ -1,7 +1,7 @@
 ---
 name: design
 description: >-
-  Design architecture, resolve decisions, and coordinate specs, HLDs and task breakdowns. Use for 'architect this', 'grill this', 'publish HLD to Confluence', or 'design review'. Drafting belongs to `co-author`; PR review belongs to `review`.
+  Design architecture, resolve decisions, and coordinate specs, HLDs and task breakdowns. Use for 'architect this', 'grill this', 'publish HLD to Confluence', or 'design review'. Drafting belongs to `polish`; PR review belongs to `review`.
 ---
 
 # Design
@@ -24,7 +24,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 2. Select `tasks`, `wayfinder`, or `review` only on an explicit user request, including clear natural language relayed by a caller. A calling skill can select `tasks` explicitly with pinned run context for `caller-auto` publication. Swarm owns worker graph analysis and scheduling. Other task publication requires separate approval of the breakdown. Wayfinder automatically runs in-scope factual research and proof; human choices stay interactive. Publication requires an explicit `publish-hld` request; HLD synthesis and Wayfinder completion never select it automatically.
 3. Select `sketch` for an explicit standalone request or as a Wayfinder helper without implementation. General code-shape work selects `architect`. Comparing interface options, deepening a module or placing a seam belongs to the `prototype` skill's `code` route; Wayfinder invokes it for Contract design. Wayfinder retains Experiment, interface prototypes and sketch prototypes in owned result worktrees until explicit user approval; Challenge this verification integrates automatically and updates fog/HLD without approval; Contract Options require user Choice. Runnable prototypes belong to the `prototype` skill; risks, unknowns and adversarial review to Challenge this.
 4. Select `hld` only for an explicit request to create or update a high-level design or feature design, including `/design hld`. Wayfinder may select it for its living HLD and subsequent updates. A spec or design supplied as input alone does not select it.
-5. Read the selected playbook fully before acting and required resources fully before use. For `hld`, the playbook prepares evidence and invokes `co-author hld`; Co-author owns template loading, rendering and merge checks. Wayfinder loads Grill for separate destination and breadth-first frontier interviews, one question at a time, then applies its small-effort decision before map setup. Continue standalone Grill to Spec only after a requested handoff and closing sweep. Wayfinder synchronizes confirmed outcomes automatically and retains control.
+5. Read the selected playbook fully before acting and required resources fully before use. For `hld`, the playbook prepares evidence and invokes `polish hld`; Polish owns template loading, rendering and merge checks. Wayfinder loads Grill for separate destination and breadth-first frontier interviews, one question at a time, then applies its small-effort decision before map setup. Continue standalone Grill to Spec only after a requested handoff and closing sweep. Wayfinder synchronizes confirmed outcomes automatically and retains control.
 
 ## Conditional resources
 
@@ -46,7 +46,7 @@ Read triggered resources fully before use; resolve from this skill directory.
 
 Wayfinder keeps only concerns too vague to frame as a topic in Not yet specified; precise questions/risks belong to typed topics or retained pending proposals; HLD Open Questions are user-owned presentation content. Evidence is local-only: no research/proof/sketch appendices, Confluence subpages or artifact attachments.
 
-Wayfinder additionally reads the full Grill playbook for interviews and, after the mapped-effort decision, the full HLD orchestration playbook for the Co-author handoff, using the route table above. Spec remains a separate explicitly requested route; Wayfinder does not select it as an output format.
+Wayfinder additionally reads the full Grill playbook for interviews and, after the mapped-effort decision, the full HLD orchestration playbook for the Polish handoff, using the route table above. Spec remains a separate explicitly requested route; Wayfinder does not select it as an output format.
 
 ## Work item approval
 
@@ -82,4 +82,4 @@ For standalone Architect, Sketch and their evidence calls, use `<repo-root>/tmp/
 - `sketch/` contains language-native source files with `not implemented` bodies, not Markdown with embedded code; `module-map.md` maps them to repo-relative targets. `rationale.md` contains usage, decisions, alternatives, and open questions. The complete `synthesis/` package is the only accepted design handed to Spec; never publish prototype options or scratch.
 - Before grounding, read present repository architecture, relevant ADRs, Concepts, and glossary; Architect runs the Repo docs scan, which also covers deployment, contributor and service docs: an `explore` subagent finds them, Architect loads each once and records it in `docs-index.md` so it never reloads. After user answers, a Delta scan loads newly relevant ones. Preserve their terms and boundaries; document conflicts as open questions and raise them during review. `rationale.md` references each Concept, ADR and service doc used. Pass `docs-index.md` to the delegated runner.
 - Wayfinder retains accepted sketches and proof evidence under `docs/prototype/<initiative-slug>/`, Research under `docs/research/<initiative-slug>/`; its playbook owns exact destinations, prototype approval and local integration. Experiment and sketch prototypes require owned worktrees and explicit payload approval before local merge. Challenge this requires no approval: isolate code changes/test execution in an owned worktree, then integrate evidence and update fog/HLD automatically. Standalone temporary roots remain unchanged.
-- `hld` coordinates Co-author authoring of authoritative feature-design documents in `docs/ongoing/{{initiativeSlug}}.md`; `factory-mode stories` owns story breakdown.
+- `hld` coordinates Polish authoring of authoritative feature-design documents in `docs/ongoing/{{initiativeSlug}}.md`; `factory-mode stories` owns story breakdown.

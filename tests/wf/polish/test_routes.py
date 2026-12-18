@@ -3,7 +3,7 @@ import re
 
 
 SKILLS = Path(__file__).resolve().parents[3] / 'plugins/wf/skills'
-ROOT = SKILLS / 'co-author'
+ROOT = SKILLS / 'polish'
 PROSE_ROUTES = ('tighten', 'guide', 'steps', 'findings', 'github', 'message')
 ARTIFACT_ROUTES = ('story', 'task', 'bug', 'spec', 'hld', 'toi', 'research', 'bottom-line', 'root-cause', 'doc')
 
@@ -59,7 +59,7 @@ def test_artifact_routes_refine_prose_without_reloading_the_skill():
     doc = (ROOT / 'playbooks/doc.md').read_text()
     assert 'MUST NOT** reload this skill' in entry
     assert 'Internal prose hand-offs keep the artifact active' in entry
-    assert '`co-author` skill' not in doc
+    assert '`polish` skill' not in doc
     for route in ('`guide`', '`steps`'):
         assert route in doc
     assert "router's Internal hand-offs" in doc
@@ -85,16 +85,16 @@ def test_callers_select_the_authoring_route():
     for caller in callers:
         text = (SKILLS / caller).read_text()
         route = 'findings' if caller.endswith('blast-radius.md') else 'github'
-        assert '`co-author` skill' in text and f'route `{route}`, ' in text
+        assert '`polish` skill' in text and f'route `{route}`, ' in text
         assert '**Unslop only**' not in text
         assert '**Write a PR description or commit message**' not in text
 
 
-def test_co_author_description_scopes_automatic_invocation():
+def test_polish_description_scopes_automatic_invocation():
     entry = (ROOT / 'SKILL.md').read_text()
     frontmatter = entry.split('---', 2)[1]
     description = ' '.join(frontmatter.split('description: >-', 1)[1].split('argument-hint:', 1)[0].split())
-    assert 'name: co-author' in frontmatter
+    assert 'name: polish' in frontmatter
     assert 'write a user story' in description
     assert 'draft a task' in description
     assert 'implementation tasks' not in description
