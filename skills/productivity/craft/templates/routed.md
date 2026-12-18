@@ -17,5 +17,4 @@ description: >-
 
 Honor explicit route; resume active route on replies; unknown → report choices. {{ambiguity and combined order}}
 
-<!-- @: For indexed rules, replace Route with Item, Select when with Apply when, and omit route-specific continuation; keep short rules inline under named headings. -->
-<!-- @: Each playbook contains inputs, procedure with failure policy and Done when, output; link longer rules and conditional resources here. -->
+<!-- @: Each playbook contains inputs, procedure with failure policy and Done when, output; link conditional resources here. -->
