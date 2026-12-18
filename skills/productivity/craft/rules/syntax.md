@@ -18,6 +18,21 @@
 
 - Templates MAY use one-sentence HTML comments to clarify or override higher-level authoring rules when needed; otherwise keep rules visible.
 
+## Conditional sections
+
+Prefer a compact applicability table naming sections when rules load conditionally; omit it for unconditional or dynamically selected probes.
+
+```markdown
+| Section | Apply when |
+|---|---|
+| {{section A}} | {{condition A}} |
+| {{section B}} | {{condition B}} |
+
+## {{section A}}
+
+{{rules}}
+```
+
 ## Skill calls
 
 Italicize executable calls: a verb that fits (Use, Run, Follow), `skill-name` skill, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
