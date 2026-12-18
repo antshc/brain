@@ -55,8 +55,8 @@ For draft/update, read selected playbook, then its template and applicable extra
 | `spec` | Document | Spec/PRD from supplied requirements and decisions | [Spec](playbooks/spec.md) | [Spec template](templates/spec-template.md) |
 | `hld` | Document | HLD from evidence and resolved decisions | [HLD](playbooks/hld.md) | [HLD template](templates/hld-template.md), [Decisions](references/decisions.md) for decision bullets |
 | `toi` | Document | Developed feature handoff | [TOI](playbooks/toi.md) | [TOI template](templates/toi-template.md) |
-| `research` | Document | Report from supplied findings | [Research](playbooks/research.md) | [Research template](templates/research-template.md), Bottom line playbook/template below, [Reporting](styles/reporting.md) |
-| `bottom-line` | Document | Standalone conclusion, finding or action | [Bottom line](playbooks/bottom-line.md) | [Bottom line template](templates/bottom-line-template.md), Reporting |
+| `research` | Document | Report from supplied findings | [Research](playbooks/research.md) | [Research template](templates/research-template.md), [Bottom line](playbooks/bottom-line.md), [Reporting](styles/reporting.md) |
+| `bottom-line` | Document | Standalone conclusion, finding or action | [Bottom line](playbooks/bottom-line.md) | Reporting |
 | `root-cause` | Document | Confirmed diagnosis from supplied log and evidence | [Root cause](playbooks/root-cause.md) | [Root-cause template](templates/root-cause-template.md) |
 | `doc` | Document | Standalone README/tutorial/how-to/reference/explanation or page structure | [Doc](playbooks/doc.md) | [Doc template](templates/doc-template.md) |
 
