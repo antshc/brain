@@ -61,7 +61,7 @@ Render applicable sections. Omit Parent Spec for standalone tasks.
 - Omit this section when the spec has no artifacts relevant to this slice.
 - Bounded excerpt or exact binary location/description, canonical source/anchor and available revision, requirement/criterion relationship.
 - Repeat shared pieces in related tasks. Keep readable links and embeds. No invented image excerpts.
-- Fence exact sketch excerpt; name path, artifact and URL. Use with Module map.
+- Design sketch artifacts: fence the exact excerpt and name path, artifact and URL. Use with Module map.
 </related-spec-artifacts-rule>
 
 - {{artifactPiece}} ([{{sourceAnchor}}]({{canonicalSource}}), {{revision}}): {{requirementOrCriterionRelationship}}
