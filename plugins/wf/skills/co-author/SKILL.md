@@ -7,7 +7,7 @@ description: >-
   'rephrase this text', 'unslop this' or 'write the spec'.
   Auto-load only for requested prose authoring or editing.
   Not for code implementation, tests or workflow execution; explicit authoring calls allowed.
-  Design decisions → `design`; ADRs → `architecture-records`; skills → `skill-author`.
+  Design decisions → `design`; ADRs → `architecture-records`; skills → `craft`.
 argument-hint: "tighten · guide|steps|findings|github|message · story|task|bug · spec|hld|toi|research|bottom-line|root-cause|doc [draft|update|normalize]"
 ---
 
@@ -81,7 +81,7 @@ Combined requests → author artifacts in dependency order, then request order f
 | New investigation | *Load and follow the `research` skill to investigate the question and return cited findings; select the applicable route.* |
 | New diagnosis | *Load and follow the `diagnosing-bugs` skill to reproduce and isolate the failure's root cause.* |
 | ADR, Concept, or glossary term | *Load and follow the `architecture-records` skill to record the architecture decision, Concept, or term; select the applicable route.* |
-| `SKILL.md`, agent, or instructions file | *Load and follow the `skill-author` skill to apply authoring rules to the agent-facing document, using route `write`.* |
+| `SKILL.md`, agent, or instructions file | *Load and follow the `craft` skill to apply authoring rules to the agent-facing document, using route `author`.* |
 | Product UI strings | Report that the product's copy guidelines own them. |
 
 ## Internal hand-offs

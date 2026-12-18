@@ -1,4 +1,23 @@
-# Skill invocation syntax
+# Syntax
+
+- Rule first; imperative, active, observable, terse. Sacrifice grammar for concision; delete sentences that do not change behavior.
+- One term per concept; one owner per rule. Prefer positive instructions; MUST/MUST NOT for hard constraints only. Name actor when not caller.
+- Critical constraints: mechanism, failure policy (stop, named fallback or partial result), rationale only when non-obvious. Set freedom by risk.
+- One physical line per paragraph, bullet or table cell. Use exact heading titles. Gotchas only for undiscoverable quirks.
+
+| Syntax | Meaning |
+|---|---|
+| **bold** | Required rule, label, warning |
+| *italic* | Skill call |
+| `@camelCase` | Agent-resolved value |
+| `{{camelCase}}` | Placeholder; optional hint after pipe |
+| `<!-- @: … -->` | Hidden template directive |
+| `[optional]` | Optional input |
+| `a \| b` | Allowed values |
+| `literal` | Fixed value, path, command |
+| `$snake_case`, `$UPPER_CASE`, `${UPPER}` | Shell variables |
+
+## Skill calls
 
 Italicize executable calls: a verb that fits (Use, Run, Follow), `skill-name` skill, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
 
