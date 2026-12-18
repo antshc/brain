@@ -8,7 +8,7 @@ SKILLS = Path(__file__).resolve().parents[3] / "plugins/wf/skills"
 ROOT = SKILLS / "polish"
 
 
-@pytest.mark.parametrize("route", ["spec", "hld", "toi", "research", "bottom-line", "root-cause", "doc"])
+@pytest.mark.parametrize("route", ["spec", "hld", "toi", "research", "root-cause", "doc"])
 def test_routes_disclose_their_procedure_and_template(route):
     entry = (ROOT / "SKILL.md").read_text()
     assert f"](playbooks/{route}.md)" in entry
@@ -71,6 +71,8 @@ def test_report_ownership_and_bottom_line_reuse():
     assert "insert them unchanged" in research
     assert "| `bottom-line` | Document | Standalone conclusion" in entry
     assert not (SKILLS / "polish/references/bottom-line.md").exists()
+    assert not (ROOT / "templates/bottom-line-template.md").exists()
+    assert "{{finding|" in (ROOT / "playbooks/bottom-line.md").read_text()
     assert not (SKILLS.parent.parent.parent / "skills/engineering/bottom-line").exists()
     template = (ROOT / "templates/research-template.md").read_text()
     for heading in ("Bottom line", "What we did", "Open questions / decisions",
