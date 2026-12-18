@@ -17,17 +17,21 @@ copilot --add-dir="/path/to/brain/plugins" \
   -i 'Follow /path/to/brain/plugins/wf/install/install.md in this repository.'
 ```
 
-Replace `wf` with `ms` to set up Azure CLI, which can run outside a repository. For Jira or Confluence setup, run `/atlassian install` after installing `wf@brain`. In an open Copilot session, use `/add-dir /path/to/brain/plugins` and ask Copilot to follow the matching installer by absolute path. Each installer checks the plugin version against the source checkout before setup.
+Replace `wf` with `crew`, `ms`, `ralph`, or `verify`. For Jira or Confluence setup, run `/atlassian install` after installing `wf@brain`. In an open Copilot session, use `/add-dir /path/to/brain/plugins` and ask Copilot to follow the matching installer by absolute path. The MS installer sets up Azure CLI and can run outside a repository. Each installer checks the plugin version against the source checkout before setup.
 
 ### Install only the plugins
 
 Pick the plugin bundles you need. Each block uninstalls any stale version first, then installs the current one.
 
-### Workflow plugin (wf)
+### Workflow plugins (wf, crew, ralph)
 
 ```sh
 (copilot plugin uninstall wf@brain >/dev/null 2>&1 || true) && \
-copilot plugin install wf@brain
+copilot plugin install wf@brain && \
+(copilot plugin uninstall crew@brain >/dev/null 2>&1 || true) && \
+copilot plugin install crew@brain && \
+(copilot plugin uninstall ralph@brain >/dev/null 2>&1 || true) && \
+copilot plugin install ralph@brain
 ```
 
 <details>
@@ -40,10 +44,7 @@ copilot plugin install wf@brain
 (copilot plugin uninstall learn-aws@brain >/dev/null 2>&1 || true) && \
 (copilot plugin uninstall aws-platform@brain >/dev/null 2>&1 || true) && \
 (copilot plugin uninstall azure-platform@brain >/dev/null 2>&1 || true) && \
-(copilot plugin uninstall skill@brain >/dev/null 2>&1 || true) && \
-(copilot plugin uninstall crew@brain >/dev/null 2>&1 || true) && \
-(copilot plugin uninstall ralph@brain >/dev/null 2>&1 || true) && \
-(copilot plugin uninstall verify@brain >/dev/null 2>&1 || true)
+(copilot plugin uninstall skill@brain >/dev/null 2>&1 || true)
 ```
 
 </details>
@@ -61,6 +62,13 @@ copilot plugin install ms@brain
 (copilot plugin uninstall aws-platform@brain >/dev/null 2>&1 || true) && \
 (copilot plugin uninstall aws@brain >/dev/null 2>&1 || true) && \
 copilot plugin install aws@brain
+```
+
+### Verify plugin (verify)
+
+```sh
+(copilot plugin uninstall verify@brain >/dev/null 2>&1 || true) && \
+copilot plugin install verify@brain
 ```
 
 ### Brain engineering skills
@@ -130,7 +138,7 @@ gh skill search writing-great-skills --owner mattpocock
 
 ## Reference
 
-Plugins bundle related skills and agents. Follow a link to read a skill's full `SKILL.md`.
+Plugins bundle related skills (and, for `crew`, agents). Follow a link to read a skill's full `SKILL.md`.
 
 ### wf
 
@@ -167,6 +175,27 @@ Common everyday workflow automation skills. Expected to be useful to all develop
 
 **Migration:** install or update `wf@brain` and remove any standalone `atlassian` copy. If you still use the retired plugin, run `copilot plugin uninstall atl@brain`. `fetch-work`, `publish-work`, `fetch-page`, `publish-page`, `map-markdown-adf`, `address-page-comments`, and `twg` are now tactics of the `atlassian` skill; old slash commands become requests to `/atlassian` (e.g. `/atlassian fetch PROJ-123`). `fix-confluence-comments` is retired: ordinary page edits use the Publish page tactic, review-thread replies the Address page comments tactic. `brief-daily` moved to the engineering skill [daily-briefing](skills/engineering/daily-briefing/SKILL.md). Scripts that called `plugins/atl/skills/<old-skill>/scripts/*.py` call `python3 plugins/wf/skills/atlassian/scripts/atl.py <command>` instead. Re-run `/atlassian install` to refresh `preflight-atlassian` and migrate generated `pub-*` wrappers.
 
+### crew
+
+Technology-agnostic autonomous coding crew (Codey, Chorey) and conventions.
+
+Agents: [codey-py](plugins/crew/agents/codey-py.agent.md), [codey-dotnet](plugins/crew/agents/codey-dotnet.agent.md), [chorey](plugins/crew/agents/chorey.agent.md). Crew agents return gotchas in their reports.
+
+- [to-crew](plugins/crew/skills/to-crew/SKILL.md): run the Codey subagent for an implementation task.
+- [crew-commit](plugins/crew/skills/crew-commit/SKILL.md): commit staged/unstaged changes using the agent's status report.
+- [chorey-diff](plugins/crew/skills/chorey-diff/SKILL.md) owns Chorey's commit/uncommitted review bundle, aggregate stack detection, and exact restoration mechanics; Chorey passes the manifest stacks to `/crew-chore` and owns behavior-preserving cleanup, scoped checks, the revert decision, and its status report.
+- [Crew installer](plugins/crew/install/install.md): copy stack-specific Copilot instructions and install per-stack Chorey rules.
+
+### ralph
+
+AFK PR review and autonomous development loop.
+
+- [dev](plugins/ralph/skills/dev/SKILL.md): pick the next open issue, implement it, and commit the result.
+- [fix](plugins/ralph/skills/fix/SKILL.md): apply suggested changes from review comments.
+- [create-worktree](plugins/ralph/skills/create-worktree/SKILL.md) / [delete-worktree](plugins/ralph/skills/delete-worktree/SKILL.md): create/reuse or remove an isolated git worktree per feature branch.
+- [ralph-build](plugins/ralph/skills/ralph-build/SKILL.md): build the project in a worktree before implementation.
+- [Ralph installer](plugins/ralph/install/install.md): copy the `harness` skill from template into `.github/skills/harness/`, ensure its settings file exists, and install its pull command.
+
 ### ms
 
 Microsoft documentation, SDK reference, Azure CLI setup, authentication, and resource operation skills.
@@ -181,6 +210,13 @@ Microsoft documentation, SDK reference, Azure CLI setup, authentication, and res
 AWS documentation and SDK reference skills.
 
 - [AWS research](plugins/wf/skills/research/web/aws.md): AWS service documentation and SDK for .NET package contracts.
+
+### verify
+
+Agent-driven proof of app behavior for TypeScript (pnpm) or Python repos: a `mole` CLI that drives the app in a real Chrome, receipts with a revision-bound verdict, web and API surface adapters, and feature maps.
+
+- [Verify installer](plugins/verify/install/install.md): install the TypeScript or Python kit into a repo, research the codebase, ask which surfaces to prove (web, api, both), and generate starter cases plus repository-local `verify-<app>` and `maintain-verify-<app>` skills (the latter keeps maps, adapters and proofs honest as the app changes and re-proves on a fresh build).
+- [playwright-cli](plugins/verify/skills/playwright-cli/SKILL.md): browser driving helper for ad-hoc exploration and Playwright tests.
 
 ### productivity
 
