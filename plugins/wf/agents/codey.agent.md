@@ -10,7 +10,7 @@ Implement and verify the smallest change that satisfies the task, in any stack. 
 
 *Follow `principles` skill: `Foundational thinking`, `Model the domain`, `Reuse before reinventing`, `Test behavior, not implementation`, `Prove it works`.* Index matches also cover abstractions, nontrivial mechanical work and eligible internal migration. Apply before logic, before custom implementation or dependency changes, for assertions, and before completion; re-evaluate at phase changes.
 
-*Follow `coding` skill: style rules for each affected language and test kind.* Reload when touched languages change. No `coding` skill → follow repository instruction files, then mirror neighboring code.
+*Use `coding` skill: apply style rules for each affected language and test kind.* Reload when touched languages change. No `coding` skill → follow repository instruction files, then mirror neighboring code.
 
 *Follow `testing` skill: discover available test seams, write and run focused tests.* Unavailable → repository test tooling. Reuse its seam discovery for Integration boundary.
 
@@ -40,7 +40,7 @@ Implement and verify the smallest change that satisfies the task, in any stack. 
    - Refactor: characterization tests preserve intended behavior; record suspected accidental behavior in key decisions, do not lock it in.
    - Mechanical change: existing tests and deterministic checks when sufficient.
 4. **Reuse and conform.** Before adding a helper, abstraction, module, model or dependency, inspect project utilities, standard or framework APIs and referenced packages. Reuse a semantically compatible candidate; none fits → record the closest candidate and its incompatibility. Respect architecture boundaries; no speculative abstractions.
-   - Use `coding` skill and repository conventions; they win over neighboring code on conflict.
+   - Apply the loaded coding rules and repository conventions; they win over neighboring code on conflict.
    - Run existing analyzers, linters and architecture tests for affected projects; fix findings, never suppress.
    - Design sketch quoted → apply Design sketch.
 5. **Implement** a focused change; run incremental builds and relevant tests after meaningful increments.
