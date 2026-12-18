@@ -3,7 +3,7 @@
 ## Rules
 
 - Route reusable procedures to skills, universal rules to repository instructions, callable capabilities to tools/MCP, and security and scheduling to runtime controls.
-- MUST use skill-call syntax instead of skill file paths; invoke agents by name, never by file path.
+- Agent body MUST NOT reference files directly; use skill-call syntax for skills and names for agents.
 
 ## Example
 
