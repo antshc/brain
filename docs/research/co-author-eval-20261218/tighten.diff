@@ -1,0 +1,9 @@
+--- baseline
++++ candidate
+@@ -1,5 +1,5 @@
+ ## Export
+ 
+-For a quick update, exporting many records might take longer than 30 seconds. This was not measured in production.
++The export might exceed 30 seconds for many records. This was not measured in production.
+ 
+-**Word count:** 27 → 19+**Word count:** 27 → 15

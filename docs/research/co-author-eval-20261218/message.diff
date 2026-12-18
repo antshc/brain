@@ -1,0 +1,6 @@
+--- baseline
++++ candidate
+@@ -1 +1,3 @@
+-Data team, please verify the order export by Thursday. One staging build failed: [evidence](https://example.com/run).+Data team, please verify the order export by Thursday. One staging build failed.
++
++Evidence: https://example.com/run

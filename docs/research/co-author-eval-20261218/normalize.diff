@@ -1,0 +1,7 @@
+--- baseline
++++ candidate
+@@ -2,4 +2,4 @@
+ 
+ Source quote: `Keep the failed order available for five minutes.`
+ 
+-Correction note: `retry flag` → failed order availability for five minutes.+Correction: retry flag → failed order availability.

@@ -1,0 +1,14 @@
+{
+  "route": "task",
+  "reads": [
+    "SKILL.md",
+    "playbooks/task.md",
+    "references/artifacts.md",
+    "references/requirements.md",
+    "styles/ambiguity-global-english.md",
+    "styles/tighten.md",
+    "templates/task-template.md"
+  ],
+  "writes": null,
+  "output": "# Move `RetryPolicy.cs` to Core\n\n## What to build\n\nMove `RetryPolicy.cs` from `src/Api` to `src/Core`. Update the project references required by the relocation. Do not change retry behavior or policy logic.\n\n## Acceptance criteria\n\n- [ ] When `dotnet test` runs from the repository root, all projects compile with `RetryPolicy.cs` in `src/Core` and the updated project references.\n- [ ] When the existing retry tests run, all tests pass without changes to retry behavior, including the retry delay upper bound.\n\n## Requirements addressed\n\n**Functional Requirements:**\n\n- 2.1. The retry delay has an upper bound.\n\n## Implementation Decisions\n\n- Relocate `RetryPolicy.cs` without changing its logic.\n- Remove obsolete project references and add the references required for existing consumers to use the Core project.\n\n## Affected layers & modules\n\n<details>\n<summary>Affected layers & modules</summary>\n\n- `src/Api`: No longer owns `RetryPolicy.cs`.\n- `src/Core`: Owns `RetryPolicy.cs` after the relocation.\n- Project references: Preserve existing dependency behavior after the relocation.\n\n</details>\n\n## Verify section\n\n- **Criteria:** All acceptance criteria.\n- **Command:** Run `dotnet test` from the repository root.\n- **Prerequisites:** None supplied.\n- **Expected result:** All existing tests pass."
+}

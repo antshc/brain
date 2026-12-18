@@ -1,0 +1,13 @@
+{
+  "route": "guide",
+  "reads": [
+    "SKILL.md",
+    "styles/ambiguity-global-english.md",
+    "styles/modes-diataxis.md",
+    "styles/rhythm.md",
+    "styles/sentences-google.md",
+    "styles/tighten.md"
+  ],
+  "writes": null,
+  "output": "# `orders export`\n\nExports one order to a CSV file.\n\n## Syntax\n\n```text\norders export --order-id <ID>\n```\n\n## Options\n\n- `--order-id <ID>`: Required order ID.\n\n## Errors\n\nPermission failures print `EXPORT_DENIED`."
+}

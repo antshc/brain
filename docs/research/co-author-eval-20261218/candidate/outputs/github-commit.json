@@ -1,0 +1,11 @@
+{
+  "route": "github",
+  "reads": [
+    "SKILL.md",
+    "styles/ambiguity-global-english.md",
+    "styles/contributing.md",
+    "styles/tighten.md"
+  ],
+  "writes": null,
+  "output": "fix(export): preserve selected order\n\nRapid clicks could make the export read a later selection than the one the user chose.\n\nRefs PAY-42"
+}

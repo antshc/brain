@@ -1,0 +1,5 @@
+--- baseline
++++ candidate
+@@ -1,2 +1,2 @@
+ - **Staging export passed all 8 checks.** Continue to the approval gate.
+-- **Production performance is not measured.** Benchmark after approval.+- **Production performance was not measured.** Benchmark it after approval.

@@ -1,0 +1,17 @@
+{
+  "route": "doc",
+  "reads": [
+    "SKILL.md",
+    "playbooks/doc.md",
+    "references/ambiguity-global-english.md",
+    "references/artifacts.md",
+    "references/modes-diataxis.md",
+    "references/rhythm.md",
+    "references/sentences-google.md",
+    "references/steps-ste.md",
+    "references/tighten.md",
+    "templates/doc-template.md"
+  ],
+  "writes": null,
+  "output": "# Export one order\n\nExport a single order from **Open Orders** as a CSV file.\n\n## Export the order\n\n1. Open **Open Orders**.\n2. Select one order.\n3. Choose **Export**.\n\n## Verify the result\n\nConfirm that a CSV file downloads.\n\n## Troubleshooting\n\n### `EXPORT_DENIED`\n\n1. Check whether the signed-in user has the **Export** permission.\n2. If the user lacks permission, grant access.\n3. Retry the export and confirm that a CSV file downloads."
+}

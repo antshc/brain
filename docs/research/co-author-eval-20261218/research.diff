@@ -1,0 +1,35 @@
+--- baseline
++++ candidate
+@@ -1,25 +1,23 @@
+-# [Research] Checkout export validation (staging correctness, production performance)
++# Research: Checkout export validation
+ 
+ ## Bottom line
+ 
+-- **The checkout export passed 8 of 8 staging checks, and the CSV opened in LibreOffice.** Production performance was not measured. Run the production-safe benchmark after approval. **Not confirmed**
++- **Checkout export passed all 8 staging checks, and LibreOffice opened the CSV.** The staging result is **Confirmed**.
++- **Production performance was not measured.** The 30-second budget remains unverified. Run the production-safe benchmark after approval. **Not confirmed**
+ 
+ ## What we did
+ 
+-- **Checkout export:** Ran 8 staging checks; all 8 passed. Opened the CSV in LibreOffice. Did not measure production performance. The 30-second budget remains unconfirmed. [Evidence](https://example.com/export-evidence). **Not confirmed**
+-
+-## Open questions / decisions
+-
+-- Approve the production-safe benchmark?
++- **Checkout export:** Ran 8 staging checks. All 8 passed, and the CSV opened in LibreOffice. [Evidence](https://example.com/export-evidence). **Confirmed**
++- **Production performance:** Did not measure performance in production. The 30-second budget remains unconfirmed. **Not confirmed**
+ 
+ ## Remaining work
+ 
+-- Run the production-safe benchmark to confirm whether the checkout export meets the 30-second budget.
++- Measure production performance against the 30-second budget with the production-safe benchmark.
+ 
+ ## Next steps
+ 
+-1. After approval, run the production-safe benchmark and record the result.
++1. After approval, run the production-safe benchmark.
+ 
+ ## References
+ 
+-- [Checkout export staging evidence](https://example.com/export-evidence)+- [Checkout export evidence](https://example.com/export-evidence)

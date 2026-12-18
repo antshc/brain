@@ -1,0 +1,12 @@
+{
+  "route": "root-cause",
+  "reads": [
+    "SKILL.md",
+    "playbooks/root-cause.md",
+    "references/artifacts.md",
+    "references/tighten.md",
+    "templates/root-cause-template.md"
+  ],
+  "writes": null,
+  "output": "# Export fails for an agent without Export permission\n\n## Summary of issue\n\nAn agent attempted an export and received an HTTP 403 response. The browser trace and service log show a permission denial, while the service remained healthy.\n\n**Current system behaviour.** Export access depends on the agent's permissions.\n- **Export:** The system denies the request when the agent has **no** Export permission.\n\n**Assessment.** The permission check works as designed.\n- **Access configuration:** Grant the agent Export permission.\n\nThis reads as **works as designed**, not a service outage.\n\n## Impact\n\nThe agent cannot export data (E1, E2). The number of affected agents and business impact are Unknown. Service availability is not affected (E3).\n\n## Root cause & mechanism\n\nThe agent lacks Export permission (E1, E2).\n\n**Why this fails:**\n\n1. **Permission missing:** The agent starts an export without Export permission (E1, E2).\n2. **Export denied:** The system rejects the request with HTTP 403 and records `EXPORT_DENIED` (E1, E2).\n\n## Evidence\n\n<details>\n<summary>Evidence table</summary>\n\n| Id | Check | Finding | Source / Reference |\n|---|---|---|---|\n| E1 | Browser trace export response | The export request returned HTTP 403 with a permission denial. | [Browser trace](https://example.com/trace) |\n| E2 | Service log for the export request | The service recorded `EXPORT_DENIED`. | `service log` → `EXPORT_DENIED` |\n| E3 | Health check during the failed export | The health check returned HTTP 200. | [Browser trace](https://example.com/trace) |\n\n</details>\n\n## Ruled out\n\n- **Service outage** — The health check returned HTTP 200 in the same trace (E3).\n\n## Artifacts\n\n| Artifact | Type | Used for |\n|---|---|---|\n| `trace.har` | HAR | Exposed the HTTP 403 export response and successful health check (E1, E3). |"
+}

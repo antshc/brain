@@ -1,0 +1,11 @@
+{
+  "route": "message",
+  "reads": [
+    "SKILL.md",
+    "styles/ambiguity-global-english.md",
+    "styles/communication.md",
+    "styles/tighten.md"
+  ],
+  "writes": null,
+  "output": "Data team, please verify the order export by Thursday. One staging build failed.\n\nEvidence: https://example.com/run"
+}

@@ -1,0 +1,16 @@
+{
+  "route": "bug",
+  "reads": [
+    "SKILL.md",
+    "playbooks/bug.md",
+    "references/artifacts.md",
+    "references/requirements.md",
+    "styles/ambiguity-global-english.md",
+    "styles/sentences-google.md",
+    "styles/steps-ste.md",
+    "styles/tighten.md",
+    "templates/bug-template.md"
+  ],
+  "writes": null,
+  "output": "**Impact**\nA user cannot download the selected order in the observed case. Selecting **Export** displays `EXPORT_502` instead of downloading the order.\n\n**Preconditions**\n- An existing order is selected on the **Orders** page.\n\n**User Actions**\n1. Select **Export**.\n\n**Actual Results:**\nThe browser displays `EXPORT_502`.\n\n**Expected Results:**\nSelecting **Export** downloads the selected order.\n\n---\n<details>\n<summary>Technical notes</summary>\n\n**Technical notes**\nAffected release: Unknown  \nFrequency: Unknown\n</details>"
+}

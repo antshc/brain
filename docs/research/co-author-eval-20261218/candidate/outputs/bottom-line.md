@@ -1,0 +1,2 @@
+- **Staging export passed all 8 checks.** Continue to the approval gate.
+- **Production performance was not measured.** Benchmark it after approval.

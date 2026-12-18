@@ -1,0 +1,33 @@
+--- baseline
++++ candidate
+@@ -1,23 +1,23 @@
+ **Impact**
+-Users cannot download an existing order from the Orders page. Export fails with `EXPORT_502`. The defect is fixed when the selected order downloads successfully.
++A user cannot download the selected order in the observed case. Selecting **Export** displays `EXPORT_502` instead of downloading the order.
+ 
+ **Preconditions**
+-- An order exists on the Orders page.
++- An existing order is selected on the **Orders** page.
+ 
+ **User Actions**
+-1. Select **Export** for the order.
++1. Select **Export**.
+ 
+ **Actual Results:**
+-The browser shows `EXPORT_502`. The order does not download.
++The browser displays `EXPORT_502`.
+ 
+ **Expected Results:**
+-The selected order downloads.
++Selecting **Export** downloads the selected order.
+ 
+ ---
+ <details>
+ <summary>Technical notes</summary>
+ 
+ **Technical notes**
+-- Affected release: Unknown
+-- Frequency: Unknown
++Affected release: Unknown  
++Frequency: Unknown
+ </details>

@@ -1,0 +1,10 @@
+{
+  "route": "tighten",
+  "reads": [
+    "SKILL.md",
+    "styles/ambiguity-global-english.md",
+    "styles/tighten.md"
+  ],
+  "writes": null,
+  "output": "## Export\n\nThe export might exceed 30 seconds for many records. This was not measured in production.\n\n**Word count:** 27 → 15"
+}

@@ -1,0 +1,11 @@
+{
+  "route": "github",
+  "reads": [
+    "SKILL.md",
+    "references/ambiguity-global-english.md",
+    "references/github-text.md",
+    "references/tighten.md"
+  ],
+  "writes": null,
+  "output": "TL;DR:\n\n<details>\n<summary>Verification</summary>\n\n- Unit test: export mapping passed.\n- No other verification was run.\n\n</details>"
+}

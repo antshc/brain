@@ -1,0 +1,11 @@
+{
+  "route": "spec",
+  "reads": [
+    "SKILL.md",
+    "references/artifacts.md",
+    "references/requirements.md",
+    "styles/ambiguity-global-english.md"
+  ],
+  "writes": null,
+  "output": "Authored requirement: Keep the failed order available for five minutes.\n\nSource quote: `Keep the failed order available for five minutes.`\n\nCorrection: retry flag → failed order availability."
+}

@@ -1,0 +1,12 @@
+--- baseline
++++ candidate
+@@ -3,7 +3,7 @@
+ <details>
+ <summary>Verification</summary>
+ 
+-- Unit test: export mapping passed.
+-- No other verification was run.
++- Unit: export mapping — passed.
++- Other verification — not run.
+ 
+ </details>

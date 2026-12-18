@@ -1,0 +1,12 @@
+{
+  "route": "root-cause",
+  "reads": [
+    "SKILL.md",
+    "playbooks/root-cause.md",
+    "references/artifacts.md",
+    "references/tighten.md",
+    "templates/root-cause-template.md"
+  ],
+  "writes": null,
+  "output": "Root cause is not established. H1 is blocked because the trace is missing, and H2 is falsified. No hypothesis is confirmed."
+}

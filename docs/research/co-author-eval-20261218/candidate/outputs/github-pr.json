@@ -1,0 +1,11 @@
+{
+  "route": "github",
+  "reads": [
+    "SKILL.md",
+    "styles/ambiguity-global-english.md",
+    "styles/contributing.md",
+    "styles/tighten.md"
+  ],
+  "writes": null,
+  "output": "TL;DR: [PAY-42]\n\n- Persist idempotency keys so retries survive restarts.\n\n<details>\n<summary>Verification</summary>\n\n- Integration: payment retry — passed.\n- API: duplicate rejection — passed.\n- Upgrade: history retained — failed.\n\n</details>"
+}

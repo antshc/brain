@@ -1,0 +1,12 @@
+{
+  "route": "root-cause",
+  "reads": [
+    "SKILL.md",
+    "playbooks/root-cause.md",
+    "references/artifacts.md",
+    "styles/ambiguity-global-english.md",
+    "templates/root-cause-template.md"
+  ],
+  "writes": null,
+  "output": "## Root cause unestablished\n\nNo hypothesis is confirmed. The current trace is missing, so the evidence does not support a diagnosis summary."
+}

@@ -1,0 +1,9 @@
+--- baseline
++++ candidate
+@@ -1,5 +1,5 @@
+ fix(export): preserve selected order
+ 
+-Export could read a later selection when the user clicked quickly.
++Rapid clicks could make the export read a later selection than the one the user chose.
+ 
+ Refs PAY-42

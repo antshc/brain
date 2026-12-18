@@ -1,0 +1,14 @@
+{
+  "route": "story",
+  "reads": [
+    "SKILL.md",
+    "playbooks/story.md",
+    "references/artifacts.md",
+    "references/requirements.md",
+    "styles/ambiguity-global-english.md",
+    "styles/tighten.md",
+    "templates/story-template.md"
+  ],
+  "writes": null,
+  "output": "**Title:** [BE] An administrator can set the session lifetime.\n**Feature:** Session policy controls\n**Functional slice:** Change session lifetime\n\n**Requirements:**\n- Accept 1 hour through 30 days.\n- Reject 0 hours.\n\n**Acceptance Criteria**\n- A session lifetime change is accepted when an administrator specifies any duration from 1 hour through 30 days.\n- If an administrator specifies 0 hours, the change is rejected with a message whose exact text is **Unknown**."
+}

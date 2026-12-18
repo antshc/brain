@@ -1,0 +1,19 @@
+{
+  "route": "research",
+  "reads": [
+    "SKILL.md",
+    "playbooks/bottom-line.md",
+    "playbooks/research.md",
+    "references/artifacts.md",
+    "styles/ambiguity-global-english.md",
+    "styles/modes-diataxis.md",
+    "styles/reporting.md",
+    "styles/rhythm.md",
+    "styles/sentences-google.md",
+    "styles/tighten.md",
+    "templates/bottom-line-template.md",
+    "templates/research-template.md"
+  ],
+  "writes": null,
+  "output": "# Research: Checkout export validation\n\n## Bottom line\n\n- **Checkout export passed all 8 staging checks, and LibreOffice opened the CSV.** The staging result is **Confirmed**.\n- **Production performance was not measured.** The 30-second budget remains unverified. Run the production-safe benchmark after approval. **Not confirmed**\n\n## What we did\n\n- **Checkout export:** Ran 8 staging checks. All 8 passed, and the CSV opened in LibreOffice. [Evidence](https://example.com/export-evidence). **Confirmed**\n- **Production performance:** Did not measure performance in production. The 30-second budget remains unconfirmed. **Not confirmed**\n\n## Remaining work\n\n- Measure production performance against the 30-second budget with the production-safe benchmark.\n\n## Next steps\n\n1. After approval, run the production-safe benchmark.\n\n## References\n\n- [Checkout export evidence](https://example.com/export-evidence)"
+}

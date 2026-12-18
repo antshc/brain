@@ -1,0 +1,14 @@
+{
+  "route": "bottom-line",
+  "reads": [
+    "SKILL.md",
+    "playbooks/bottom-line.md",
+    "references/artifacts.md",
+    "styles/ambiguity-global-english.md",
+    "styles/reporting.md",
+    "styles/tighten.md",
+    "templates/bottom-line-template.md"
+  ],
+  "writes": null,
+  "output": "- **Staging export passed all 8 checks.** Continue to the approval gate.\n- **Production performance was not measured.** Benchmark it after approval."
+}
