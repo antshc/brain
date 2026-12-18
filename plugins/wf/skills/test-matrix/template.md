@@ -15,8 +15,6 @@ Use for one observable workflow per row. Copy one block per feature.
 | Surface / deployable | `{{surface}} / {{componentOrDeployable}}` |
 | Run / evidence | `{{runId}} / {{evidencePath}}` |
 
-Target example: `Checkout service / https://staging.shop.example / staging / 2026.12.18.1`.
-
 </details>
 
 ## Prerequisites
