@@ -1,0 +1,17 @@
+{
+  "route": "bug",
+  "reads": [
+    "SKILL.md",
+    "playbooks/bug.md",
+    "references/ambiguity-global-english.md",
+    "references/artifacts.md",
+    "references/requirements-terms.md",
+    "references/requirements.md",
+    "references/sentences-google.md",
+    "references/steps-ste.md",
+    "references/tighten.md",
+    "templates/bug-template.md"
+  ],
+  "writes": null,
+  "output": "**Impact**\nUsers cannot download an existing order from the Orders page. Export fails with `EXPORT_502`. The defect is fixed when the selected order downloads successfully.\n\n**Preconditions**\n- An order exists on the Orders page.\n\n**User Actions**\n1. Select **Export** for the order.\n\n**Actual Results:**\nThe browser shows `EXPORT_502`. The order does not download.\n\n**Expected Results:**\nThe selected order downloads.\n\n---\n<details>\n<summary>Technical notes</summary>\n\n**Technical notes**\n- Affected release: Unknown\n- Frequency: Unknown\n</details>"
+}

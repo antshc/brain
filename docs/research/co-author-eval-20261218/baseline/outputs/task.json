@@ -1,0 +1,14 @@
+{
+  "route": "task",
+  "reads": [
+    "SKILL.md",
+    "playbooks/task.md",
+    "references/artifacts.md",
+    "references/requirements-terms.md",
+    "references/requirements.md",
+    "references/tighten.md",
+    "templates/task-template.md"
+  ],
+  "writes": null,
+  "output": "**Title:** Move `RetryPolicy.cs` to Core\n\n## Parent Spec\n\nRequirement 2.1\n\n## What to build\n\nMove `RetryPolicy.cs` from `src/Api` to `src/Core` and update its project references. Preserve existing retry behavior and logic.\n\n## Acceptance criteria\n\n- [ ] `RetryPolicy.cs` exists in `src/Core` and no longer exists in `src/Api`.\n- [ ] All affected project references use `RetryPolicy.cs` from `src/Core`.\n- [ ] When an operation retries, the retry delay retains its existing upper bound.\n- [ ] When `dotnet test` runs from the repository root, all existing tests pass.\n\n## Requirements addressed\n\n**Business Rule:**\n\n- 2.1. The retry delay has an upper bound.\n\n## Implementation Decisions\n\n- Relocate `RetryPolicy.cs` without changing its retry logic or behavior.\n- Update only the project references required by the relocation.\n\n## Affected layers & modules\n\n- `src/Api`: Remove `RetryPolicy.cs` and update affected project references.\n- `src/Core`: Own `RetryPolicy.cs`.\n\n## Verify section\n\n- Run `dotnet test` from the repository root.\n- Expected result: All existing tests pass."
+}

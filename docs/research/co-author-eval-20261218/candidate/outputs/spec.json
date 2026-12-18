@@ -1,0 +1,17 @@
+{
+  "route": "spec",
+  "reads": [
+    "SKILL.md",
+    "playbooks/spec.md",
+    "references/artifacts.md",
+    "references/requirements.md",
+    "styles/ambiguity-global-english.md",
+    "styles/modes-diataxis.md",
+    "styles/rhythm.md",
+    "styles/sentences-google.md",
+    "styles/tighten.md",
+    "templates/spec-template.md"
+  ],
+  "writes": null,
+  "output": "## Problem Statement\n\nSupport agents need to save one selected order.\n\n## Solution\n\nAllow an authorized support agent to export one selected order unless the order has been deleted.\n\n## Requirements\n\n### 1. A support agent can save the selected order\n\n<details>\n<summary>1. A support agent can save the selected order</summary>\n\n**Functional Requirements:**\n\n1. *Export the one order selected by the support agent.*\n\n**Business Rules:**\n\n1. *If an agent is not authorized to export orders, the selected order is not exported.*\n\n**Edge Cases:**\n\n1. *The selected order has been deleted → The order is not exported.*\n\n</details>\n\n## Testing Decisions\n\n- Verify that an authorized support agent can export one selected order.\n- Verify that an unauthorized agent cannot export a selected order.\n- Verify that a deleted order cannot be exported.\n\n## Out of Scope\n\n- Contract changes\n- Architecture changes\n- Billing"
+}

@@ -1,0 +1,16 @@
+{
+  "route": "hld",
+  "reads": [
+    "SKILL.md",
+    "playbooks/hld.md",
+    "references/artifacts.md",
+    "references/decision-bullet.md",
+    "references/hld-updates.md",
+    "references/requirements-terms.md",
+    "references/requirements.md",
+    "references/tighten.md",
+    "templates/hld-template.md"
+  ],
+  "writes": null,
+  "output": "# Requirements\n\n- An authenticated agent can download an order.\n\n## Download order\n\n```mermaid\nsequenceDiagram\n  UI->>Export: download\n```"
+}

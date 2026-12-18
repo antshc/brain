@@ -1,0 +1,11 @@
+{
+  "route": "findings",
+  "reads": [
+    "SKILL.md",
+    "styles/ambiguity-global-english.md",
+    "styles/rhythm.md",
+    "styles/tighten.md"
+  ],
+  "writes": null,
+  "output": "**Possible timeout:** Export may exceed 30 seconds in production. Testing covered staging only; no production evidence is available."
+}

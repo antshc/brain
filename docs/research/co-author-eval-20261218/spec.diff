@@ -1,0 +1,56 @@
+--- baseline
++++ candidate
+@@ -1,12 +1,10 @@
+-**Export one selected order**
+-
+ ## Problem Statement
+ 
+-Support agents need to save a selected order for support work.
++Support agents need to save one selected order.
+ 
+ ## Solution
+ 
+-Allow an authorized support agent to export and save one selected order unless it has been deleted.
++Allow an authorized support agent to export one selected order unless the order has been deleted.
+ 
+ ## Requirements
+ 
+@@ -17,30 +15,26 @@
+ 
+ **Functional Requirements:**
+ 
+-1. Export one selected order for the support agent to save.
++1. *Export the one order selected by the support agent.*
+ 
+ **Business Rules:**
+ 
+-1. If a support agent is not authorized to export orders, the export is denied.
++1. *If an agent is not authorized to export orders, the selected order is not exported.*
+ 
+ **Edge Cases:**
+ 
+-1. The selected order has been deleted → Reject the export and produce no exported order.
++1. *The selected order has been deleted → The order is not exported.*
+ 
+ </details>
+ 
+-## Implementation Decisions
+-
+-- No architecture changes are in scope.
+-
+ ## Testing Decisions
+ 
+-- Verify that an authorized support agent can export and save the selected order.
+-- Verify that an unauthorized support agent cannot export the selected order and receives no exported order.
+-- Verify that a deleted order cannot be exported and produces no exported order.
++- Verify that an authorized support agent can export one selected order.
++- Verify that an unauthorized agent cannot export a selected order.
++- Verify that a deleted order cannot be exported.
+ 
+ ## Out of Scope
+ 
+-- API, database, resource and GUI contract changes.
+-- Architecture changes.
+-- Billing.+- Contract changes
++- Architecture changes
++- Billing

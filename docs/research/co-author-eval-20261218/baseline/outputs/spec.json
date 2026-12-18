@@ -1,0 +1,14 @@
+{
+  "route": "spec",
+  "reads": [
+    "SKILL.md",
+    "playbooks/spec.md",
+    "references/artifacts.md",
+    "references/requirements-terms.md",
+    "references/requirements.md",
+    "references/tighten.md",
+    "templates/spec-template.md"
+  ],
+  "writes": null,
+  "output": "**Export one selected order**\n\n## Problem Statement\n\nSupport agents need to save a selected order for support work.\n\n## Solution\n\nAllow an authorized support agent to export and save one selected order unless it has been deleted.\n\n## Requirements\n\n### 1. A support agent can save the selected order\n\n<details>\n<summary>1. A support agent can save the selected order</summary>\n\n**Functional Requirements:**\n\n1. Export one selected order for the support agent to save.\n\n**Business Rules:**\n\n1. If a support agent is not authorized to export orders, the export is denied.\n\n**Edge Cases:**\n\n1. The selected order has been deleted → Reject the export and produce no exported order.\n\n</details>\n\n## Implementation Decisions\n\n- No architecture changes are in scope.\n\n## Testing Decisions\n\n- Verify that an authorized support agent can export and save the selected order.\n- Verify that an unauthorized support agent cannot export the selected order and receives no exported order.\n- Verify that a deleted order cannot be exported and produces no exported order.\n\n## Out of Scope\n\n- API, database, resource and GUI contract changes.\n- Architecture changes.\n- Billing."
+}

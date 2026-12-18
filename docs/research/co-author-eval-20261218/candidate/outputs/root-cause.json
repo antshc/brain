@@ -1,0 +1,13 @@
+{
+  "route": "root-cause",
+  "reads": [
+    "SKILL.md",
+    "playbooks/root-cause.md",
+    "references/artifacts.md",
+    "styles/ambiguity-global-english.md",
+    "styles/tighten.md",
+    "templates/root-cause-template.md"
+  ],
+  "writes": null,
+  "output": "# Export blocked by missing permission\n\n## Summary of issue\n\nThe agent attempts an export, but the system denies the request with a 403 response.\n\n**Current system behaviour.**\n- **Export:** The request is denied because the agent lacks **Export** permission.\n- **Service availability:** The health check succeeds.\n\n**Assessment.** The failure is a permission denial, not a service outage.\n\nThis reads as **works as designed**, not a regression.\n\n## Impact\n\nExport is blocked for the affected agent. The number of affected users and requests is Unknown. (E1, E2)\n\n## Root cause & mechanism\n\nThe agent lacks the Export permission required to complete the action. (E1, E2)\n\n**Why this fails:**\n\n1. **Missing permission:** The agent does not have Export permission. (E2)\n2. **Request denied:** The system rejects the export request with a 403 response. (E1)\n\n## Evidence\n\n<details>\n<summary>Evidence table</summary>\n\n| Id | Check | Finding | Source / Reference |\n|---|---|---|---|\n| E1 | Browser trace | The export request returned 403. | [Trace](https://example.com/trace) |\n| E2 | Service log | The log recorded `EXPORT_DENIED`. | [Trace evidence](https://example.com/trace) |\n| E3 | Health check | The health check returned 200 in the same trace. | [Trace](https://example.com/trace) |\n\n</details>\n\n## Ruled out\n\n- **Service outage** — The health check returned 200 in the same trace. (E3)\n\n## Artifacts\n\n| Artifact | Type | Used for |\n|---|---|---|\n| `trace.har` | HAR | Exposed the 403 export response. (E1) |"
+}

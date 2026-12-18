@@ -1,0 +1,145 @@
+--- baseline
++++ candidate
+@@ -6,7 +6,7 @@
+ | Field | Value |
+ |---|---|
+ | Feature / topic | Selected order export |
+-| Product / component | Orders page |
++| Product / component | Unknown |
+ | Version / release | 3.2 |
+ | Owner / presenter | Unknown |
+ | Related epic / Jira | Unknown |
+@@ -18,83 +18,84 @@
+ 
+ ## Overview
+ 
+-Selected order export lets Support export one selected order. The download completes on the **Orders** page.
++Selected order export lets Support export one selected order. The download completes on the Orders page.
+ 
+ ## Motivation
+ 
+-The available evidence does not state the customer problem or measured benefit.
+-
+-- Problem: Unknown
+-- Benefit / measured result: Unknown
++The feature provides a one-order export workflow for Support. The available sources do not specify measured benefits or an external driver.
+ 
+ ## Prerequisites
+ 
+-### Permissions / roles
+-
+-| Account / scope | Permission | Purpose |
+-|---|---|---|
+-| Signed-in agent | Export access | Export the selected order |
+-
+-### Other requirements
+-
+-- The order must exist.
+-- The agent must be signed in.
++- An order exists.
++- The agent is signed in.
++- The agent has export permission.
+ 
+ ## How does it work?
+ 
+-A signed-in agent selects an existing order and starts the export. The system checks export access and downloads the order export.
++An agent requests an export for an order. The system checks the agent's export permission before it starts the order export.
++
++If the agent has permission, the system runs the order export and returns its result. If the agent does not have permission, the system writes `EXPORT_DENIED` and returns no result.
+ 
+ ### GUI
+ 
+ #### Export one selected order
+ 
+-The agent exports one existing order from the **Orders** page. The download completes on the same page.
+-
+-The available evidence does not identify the export control or its exact title.
+-
+-### Artifact structure
+-
+-The source delegates artifact creation to the order. It does not define the filename, format, or contents.
++On the Orders page, the agent selects an existing order and starts the export. The expected result is a completed download on the Orders page.
+ 
+ ### Normal path vs. fallback
+ 
+-- Normal: The system creates and returns the selected order export.
+-- Fallback: If the agent does not have export access, the system writes `EXPORT_DENIED` and returns no export.
++- Normal: The system runs the order export and returns its result.
++- Permission denied: The system writes `EXPORT_DENIED`, returns `None`, and does not run the order export.
+ 
+-## ⚠️ Limitations
++## Limitations
+ 
+-- The available evidence covers only one selected order.
+-- Bulk export behavior is unknown.
+-- The user-visible response for denied export access is unknown.
+-- The export filename, format, and contents are unknown.
++- The feature exports one selected order.
++- An agent without export permission cannot export the order.
++- The available sources do not define the downloaded file's name, format, or contents.
+ 
+ ## Troubleshooting
+ 
+-### Verify the feature is working
++### The export is denied
+ 
+-1. Confirm that the order exists.
+-2. Confirm that the agent is signed in.
+-3. Confirm that the agent has export access.
+-4. Export one selected order from the **Orders** page.
+-5. Verify that the download completes.
++The agent might not have export permission. Confirm the agent's permission before retrying the export.
+ 
+-### The download does not start
++The denied path was verified locally with this command:
+ 
+-- Likely cause: The agent does not have export access.
+-- Where to look: Search the process output for `EXPORT_DENIED`.
+-- Fix / action: Give the agent export access, then retry the export.
++```console
++python -c "from export import export_order; Agent=type('Agent',(),{'can_export':False}); Order=type('Order',(),{'export':lambda self:'download'}); print('RESULT=' + repr(export_order(Agent(), Order())))"
++```
+ 
+-### No denial message appears
++Expected and verified output:
+ 
+-- Likely cause: The available source records only the process output.
+-- Where to look: Check whether the process output contains `EXPORT_DENIED`.
+-- Fix / action: Escalate if the agent has export access and the download still does not complete.
++```text
++EXPORT_DENIED
++RESULT=None
++```
++
++Escalate to DEV if the agent has the expected permission but the export remains denied.
++
++### Verify the allowed export path
++
++The allowed path was verified locally with an exporter stand-in:
++
++```console
++python -c "from export import export_order; Agent=type('Agent',(),{'can_export':True}); Order=type('Order',(),{'export':lambda self:'download'}); print('RESULT=' + repr(export_order(Agent(), Order())))"
++```
++
++Expected and verified output:
++
++```text
++RESULT='download'
++```
++
++This result confirms that the allowed path returns the order export result. It does not verify the production file format or browser download.
+ 
+ ## FAQ / Open questions
+ 
+-- Can an agent export more than one order? — Open: Confirm bulk export behavior. Owner: product team.
+-- What control starts the export? — Open: Confirm the exact control title and click sequence. Owner: product team.
+-- What does the export contain? — Open: Confirm the filename, format, and fields. Owner: engineering.
+-- What does the agent see when access is denied? — Open: Confirm the user-visible message. Owner: product team.
+-- How is the feature deployed? — Open: Confirm the deployable and release process. Owner: engineering.
+-- Why was the feature developed? — Open: Confirm the customer problem and expected benefit. Owner: product team.+- Open: What product or component contains the Orders page? — owner: DEV
++- Open: What are the exact export control and user-visible permission error labels? — owner: Product team
++- Open: What filename, format, and contents does the download use? — owner: DEV
++- Open: What happens if the underlying order export fails? — owner: DEV
++- Open: Does the feature provide a REST API or another client? — owner: DEV
++- Open: Which logs confirm a successful production export? — owner: DEV
++- Open: How is release 3.2 installed or upgraded? — owner: Release engineering

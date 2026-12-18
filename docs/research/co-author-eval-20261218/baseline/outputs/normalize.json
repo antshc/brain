@@ -1,0 +1,12 @@
+{
+  "route": "spec",
+  "reads": [
+    "SKILL.md",
+    "playbooks/spec.md",
+    "references/artifacts.md",
+    "references/requirements-terms.md",
+    "references/requirements.md"
+  ],
+  "writes": null,
+  "output": "Authored requirement: Keep the failed order available for five minutes.\n\nSource quote: `Keep the failed order available for five minutes.`\n\nCorrection note: `retry flag` → failed order availability for five minutes."
+}
