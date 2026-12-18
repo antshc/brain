@@ -15,20 +15,15 @@ This file owns PR format and GitHub prose. Other caller formats own structure, s
 
 ### Draft
 
-Use a canonical initiative ID when available, such as a Jira key or qualified GitHub issue reference. Use the same ID in title and body; omit it from both when unavailable. Managed initiative workflows still require their ID.
-
-Title example: `[PAY-42] fix(retry): cap retry delay`. The portion after the marker is a conventional commit subject.
-
-Start with `TL;DR: [initiative ID]` or `TL;DR:` when no ID is available. Use the example below.
-
+- Title: `[initiative ID] <conventional commit subject>`.
+- Body: `TL;DR: [initiative ID]`.
+- Initiative ID: canonical, matching title/body; omit if unavailable; required for managed initiatives.
 - Include: TL;DR of hard-to-reverse decisions or non-obvious effects.
-- Omit: user story scope, requirements, routine changes and obvious explanations.
-- Verification: select 3–7 most critical feature-scoped results when available. Use test kind, human-readable scenario and observed result; exclude unrelated regression tests. Report failures and gaps; never invent results. Link evidence using the last 1–2 path elements as labels.
+- Omit: scope, requirements, routine changes, obvious explanations, empty decision lists and unused References.
+- File links: filename labels, repository-relative paths.
+- Verification: 3–7 critical feature-scoped results when available; test kind, scenario, observed result. Report failures/gaps; no invented results. Evidence labels: last 1–2 path elements.
 
-- Omit initiative ID if unavailable, decision bullets if none qualify, and References if unused.
-- File links use repository-relative paths.
-
-Example (illustrative paths):
+Example:
 
 ```md
 TL;DR: [PAY-42]
