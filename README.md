@@ -93,7 +93,7 @@ gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent
 ### Brain productivity skills
 
 ```sh
-gh skill install antshc/brain productivity/skill-author --agent github-copilot --scope user -f
+gh skill install antshc/brain productivity/craft --agent github-copilot --scope user -f
 gh skill install antshc/brain productivity/doc-flow --agent github-copilot --scope user -f
 ```
 
@@ -221,7 +221,7 @@ Agent-driven proof of app behavior for TypeScript (pnpm) or Python repos: a `mol
 
 ### productivity
 
-- [skill-author](skills/productivity/skill-author/SKILL.md): four modes. Grill interviews one question at a time and hands the confirmed brief to Write. Write creates, edits, or reviews skills and agent-facing docs; a new skill is then shrunk in a fresh subagent. Shrink tightens files on request. Agent writes or rewrites a custom coding agent, including planners.
+- [craft](skills/productivity/craft/SKILL.md): Author skills and agents with a sketch-first workflow, or shrink instructions. Both run in the caller agent.
 - [doc-flow](skills/productivity/doc-flow/SKILL.md): draft or revise a workflow as compact numbered pseudocode with named subflows.
 
 ### engineering
