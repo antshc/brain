@@ -1,5 +1,5 @@
 ---
-name: co-author
+name: polish
 description: >-
   Write, draft, rephrase, tighten or edit prose: messages, guides, PR text,
   user stories, task descriptions, bug reports, specs and docs.
@@ -11,11 +11,11 @@ description: >-
 argument-hint: "tighten · guide|steps|findings|github|message · story|task|bug · spec|hld|toi|research|bottom-line|root-cause|doc [draft|update|normalize]"
 ---
 
-# Co-author
+# Polish
 
 First matching route wins. Resolve resources from this skill directory. Read selected files fully, in order. Reuse resources already read in this session.
 
-1. Explicit route → honor it. Unknown → report it and list routes by family. `unslop` → `tighten`. Bare `/co-author normalize` → `spec normalize`.
+1. Explicit route → honor it. Unknown → report it and list routes by family. `unslop` → `tighten`. Bare `/polish normalize` → `spec normalize`.
 2. Reply → continue active route unless redirected. Internal prose hand-offs keep the artifact active.
 3. Tighten-only request → `tighten`.
 4. Redirects → follow the matching rule below.

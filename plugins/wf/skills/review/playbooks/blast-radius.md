@@ -83,6 +83,6 @@ Report **coverage complete | incomplete** with omitted or inaccessible scope, se
 
 ## Final prose check
 
-*Run `co-author` skill: route `findings`, tighten blast-radius report prose.* Edit prose only. Preserve citations, commands, observed output, proof status, and risk judgments. Strip private details before sharing publicly.
+*Run `polish` skill: route `findings`, tighten blast-radius report prose.* Edit prose only. Preserve citations, commands, observed output, proof status, and risk judgments. Strip private details before sharing publicly.
 
 **Reply:** one final report following the loaded report contract, not concatenated claim reports.

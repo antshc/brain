@@ -1,4 +1,6 @@
-"""Prepare, run and compare isolated co-author evaluations on demand."""
+"""Prepare, run and compare isolated Polish evaluations on demand."""
+
+from __future__ import annotations
 
 import argparse
 from difflib import unified_diff
@@ -14,7 +16,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
-SKILL = Path("plugins/wf/skills/co-author")
+SKILL = Path("plugins/wf/skills/polish")
+LEGACY_NAME = "co-author"
 BASELINE = "709e10d5101a447084a4a26f0357a4d486605cac"
 VARIANTS = ("baseline", "candidate")
 
@@ -41,18 +44,21 @@ def manifest(directory):
 
 def prepare(output, baseline):
     revision = git("rev-parse", "--verify", f"{baseline}^{{commit}}").decode().strip()
-    files = git("ls-tree", "-r", "--name-only", "-z", revision, "--", SKILL.as_posix())
-    if not files:
-        raise ValueError(f"No co-author skill at {revision}")
+    for source in (SKILL, SKILL.with_name(LEGACY_NAME)):
+        files = git("ls-tree", "-r", "--name-only", "-z", revision, "--", source.as_posix())
+        if files:
+            break
+    else:
+        raise ValueError(f"No {SKILL.name} skill at {revision}")
     output.mkdir(parents=True)
     for variant in VARIANTS:
         (output / variant / "outputs").mkdir(parents=True)
-    baseline_skill = output / "baseline" / "co-author"
+    baseline_skill = output / "baseline" / source.name
     for name in files.decode().rstrip("\0").split("\0"):
-        path = baseline_skill / Path(name).relative_to(SKILL)
+        path = baseline_skill / Path(name).relative_to(source)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(git("show", f"{revision}:{name}"))
-    candidate = output / "candidate" / "co-author"
+    candidate = output / "candidate" / SKILL.name
     shutil.copytree(ROOT / SKILL, candidate)
     shutil.copyfile(HERE / "cases.json", output / "cases.json")
     write_json(output / "manifest.json", {
@@ -62,6 +68,14 @@ def prepare(output, baseline):
         "baseline_files": manifest(baseline_skill),
         "candidate_files": manifest(candidate),
     })
+
+
+def snapshot(output: Path, variant: str) -> Path:
+    for name in (SKILL.name, LEGACY_NAME):
+        skill = output / variant / name
+        if (skill / "SKILL.md").is_file():
+            return skill
+    raise ValueError(f"No skill snapshot in {output / variant}")
 
 
 def validate_record(record):
@@ -85,16 +99,18 @@ def run(output, command):
             if dest.exists():
                 continue
             # Copy for every case so model side effects cannot leak to the next arm or case.
-            with tempfile.TemporaryDirectory(prefix="co-author-eval-") as directory:
+            skill = snapshot(output, variant)
+            prompt = case["prompt"].replace("{{skillName}}", skill.name)
+            with tempfile.TemporaryDirectory(prefix="polish-eval-") as directory:
                 workspace = Path(directory)
-                shutil.copytree(output / variant / "co-author", workspace / "co-author")
+                shutil.copytree(skill, workspace / skill.name)
                 for name, content in case.get("files", {}).items():
                     path = workspace / name
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(content, encoding="utf-8")
                 before = manifest(workspace)
                 completed = subprocess.run(
-                    command, cwd=workspace, input=case["prompt"], text=True, capture_output=True,
+                    command, cwd=workspace, input=prompt, text=True, capture_output=True,
                     check=False, timeout=600,
                 )
                 if completed.stderr:
@@ -143,7 +159,7 @@ def assess(case, record, variant):
 def read_bytes(output, variant, reads):
     if reads is None:
         return "unknown"
-    skill = output / variant / "co-author"
+    skill = snapshot(output, variant)
     resources = {(skill / name).resolve() for name in reads}
     return str(sum(path.stat().st_size for path in resources if path.is_relative_to(skill) and path.is_file()))
 
@@ -159,7 +175,7 @@ def compare(output):
         rng = random.SystemRandom()
         mapping = {case["id"]: rng.sample(VARIANTS, k=2) for case in cases}
         write_json(mapping_path, mapping)
-    report = ["# Co-author comparison", "", "Check the blind copies first. Use the review criteria in the eval README.", ""]
+    report = ["# Polish comparison", "", "Check the blind copies first. Use the review criteria in the eval README.", ""]
     blind_index = ["# Blind review", "", "Score each pair on fidelity, clarity, and concision before opening the labeled comparison.", ""]
     complete = True
     for case in cases:
@@ -238,8 +254,8 @@ def main():
             run(output, args.adapter)
         elif not compare(output):
             return 1
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
-        print(f"co-author eval: {error}", file=sys.stderr)
+    except (OSError, ValueError, subprocess.SubprocessError) as exception:
+        print(f"polish eval: {exception}", file=sys.stderr)
         return 2
     return 0
 

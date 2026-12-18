@@ -119,9 +119,9 @@ def test_review_impact_and_tests_keep_their_analysis_contracts():
     impact = (root / "blast-radius.md").read_text()
     assessment = (root / "tests-gap.md").read_text()
     assert re.findall(r"\*(?:Load and follow the|Run) `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
-        "research", "research", "challenge-this", "research", "challenge-this", "co-author",
+        "research", "research", "challenge-this", "research", "challenge-this", "polish",
     ]
-    for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`co-author` skill: route `findings`, tighten blast-radius report prose"):
+    for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`polish` skill: route `findings`, tighten blast-radius report prose"):
         assert action in impact
     assert "Prove every claim" in impact
     for name in ("blast-radius-proof-framing.md", "blast-radius-report.md"):
