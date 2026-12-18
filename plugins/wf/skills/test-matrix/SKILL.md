@@ -18,8 +18,6 @@ Read [the scenario template](template.md) fully before drafting. Read [the e-com
 - Project-defined feature and sub-feature inventory, when available.
 - Optional destination. Use the caller path or the repository's existing test-plan folder.
 
-Target format: `<system-or-service> / <URL-or-endpoint> / <environment> / <deployed-version>`. Example: `Checkout service / https://staging.shop.example / staging / 2026.12.18.1`.
-
 Before drafting, read repository instructions and relevant product, architecture, configuration, and source documents. Discover the project's evidence-path convention. Never assume a runtime feature map, CLI, deployable, or evidence directory.
 
 ## Create
@@ -28,15 +26,15 @@ Before drafting, read repository instructions and relevant product, architecture
 2. Select only the sub-features that prove the requested behavior. Reuse the project's inventory and exact IDs. If no inventory exists, state the inferred sub-feature names.
 3. Preserve selected sub-feature order. Put IDs in `Feature / version` parentheses and list them after `Close`.
 4. Fill `Run` with story or Epic IDs, target/environment/version, deployable or component, and the project evidence path.
-5. Fill `Prerequisites` with only `Configuration` and `Test data`. Record key values, original state, restore method, identities, fixtures, IDs, boundaries, invalid values, and cleanup ownership.
+5. Fill `Prerequisites` with only `Configuration` and `Test data`. Record key values, original state, restore method, identities, fixtures, IDs, and cleanup ownership.
 6. Add `Acceptance criteria` immediately after `Prerequisites`. Copy supplied criteria verbatim. For multiple stories, group rows by `User story` and keep the same grouping in `Cases`. Omit only when no criteria were supplied.
 7. Add one `User story / AC IDs` field to every case. Add one row per observable workflow. Use prose only in `Scenario`; omit sub-feature IDs and keep state, data and config in the sentence.
 8. Set `Driver` to `API`, `GUI`, or `Rollout`. Use one action in `Act` and one observable outcome in `Expected`.
 9. Put required proof IDs in `Scenario` or `Expected`. Set `Result / Observed` to `NOT RUN / pending run`; populate it only from the run.
-10. Exclude environment readiness, sign-in, and generic navigation unless the feature covers them.
+10. Select the minimum high-level cases that prove the acceptance criteria. Test feature functionality only. Exclude edge cases. Exclude infrastructure, auth, environment readiness, sign-in and generic navigation unless the feature covers them.
 11. Close with proof capture, configuration restore, test-state cleanup, and residual risk. Treat cleanup failure as `FAIL`.
 
-**Done when:** every criterion maps to a case, every case has a driver and observable proof, every prerequisite has a source and cleanup owner, and no selected sub-feature is unlisted.
+**Done when:** every criterion maps to a case, every case has a driver and observable proof, every prerequisite has a source and cleanup owner, every case is needed to prove a criterion, and no selected sub-feature is unlisted.
 
 ## Hard constraints
 
