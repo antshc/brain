@@ -18,7 +18,7 @@ This file owns PR format and GitHub prose. Other caller formats own structure, s
 - Title: `[initiative ID] <conventional commit subject>`.
 - Body: `TL;DR: [initiative ID]`.
 - Initiative ID: canonical, matching title/body; omit if unavailable; required for managed initiatives.
-- Include: TL;DR of hard-to-reverse decisions, non-obvious effects, or changes the diff doesn't show.
+- Include: TL;DR of hard-to-reverse decisions, non-obvious effects, backward-compatibility issues, or changes the diff doesn't show.
 - Omit: scope, requirements, routine changes, obvious explanations, empty decision lists.
 - Verification: 3–7 critical feature-scoped results when available; test kind, scenario, observed result. Report failures/gaps; no invented results. Evidence labels: last 1–2 path elements.
 
