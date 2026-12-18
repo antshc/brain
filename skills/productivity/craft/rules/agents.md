@@ -1,5 +1,12 @@
 # Agents
 
+## Rules
+
+- Route reusable procedures to skills, universal rules to repository instructions, callable capabilities to tools/MCP, and security and scheduling to runtime controls.
+- MUST use skill-call syntax instead of skill file paths; invoke agents by name, never by file path.
+
+## Example
+
 ```markdown
 ---
 name: reviewer
@@ -33,8 +40,6 @@ Missing evidence → report limitations.
 ```
 
 <!-- @: One role per agent; use exclusive triggers, least-privilege tools and platform-native metadata verified against current documentation. -->
-<!-- @: Route reusable procedures to skills, universal rules to repository instructions, callable capabilities to tools/MCP, and security and scheduling to runtime controls. -->
-<!-- @: MUST use skill-call syntax instead of skill file paths; invoke agents by name, never by file path. -->
 <!-- @: Add inputs, constraints, verification and completion sections only when they change behavior. -->
 <!-- @: Coding agents verify changed behavior with risk-based tests, never weaken valid tests, and report commands, evidence, status and unrun checks. -->
 <!-- @: Planner agents produce grounded, acyclic, independently verifiable task graphs with requirement coverage, bounded write ownership, blocker edges and separate conflicts; reuse the native ticket schema and report unresolved decisions. -->
