@@ -11,7 +11,6 @@
 | *italic* | Skill call |
 | `@camelCase` | Agent-resolved value |
 | `{{camelCase}}` | Placeholder; optional hint after pipe |
-| `<!-- @: … -->` | Hidden template directive |
 | `[optional]` | Optional input |
 | `a \| b` | Allowed values |
 | `literal` | Fixed value, path, command |

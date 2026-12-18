@@ -1,17 +1,22 @@
+# Simple
+
+## Example
+
+```markdown
 ---
-name: {{name}}
+name: changelog
 description: >-
-  {{outcome}}. Use for '{{trigger}}'.
+  Summarize released changes. Use for 'write a changelog'.
 ---
 
-# {{title}}
-
-{{scope and writable surface}}
+# Changelog
 
 ## Workflow
 
-1. {{action, inputs and failure handling}}. *Done when* {{observable result}}.
+1. Read changes since the last release. *Done when* the release range is known.
+2. Group user-visible changes by type. *Done when* every relevant change is covered.
 
 ## Output
 
-{{artifact, format, location, no-result and incomplete behavior}}
+Return grouped bullets; report missing release history.
+```

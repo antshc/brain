@@ -1,20 +1,25 @@
+# Routed
+
+## Rules
+
+- Each playbook defines inputs, procedure, failure behavior and output.
+- Link conditional resources directly from SKILL.md.
+
+## Example
+
+```markdown
 ---
-name: {{name}}
+name: release
 description: >-
-  {{outcome}}. Use for '{{trigger A}}' or '{{trigger B}}'.
+  Prepare or verify releases. Use for 'prepare release' or 'verify release'.
 ---
 
-# {{title}}
-
-{{shared scope and constraints}}
-
-## Routing
+# Release
 
 | Route | Select when | Read fully |
 |---|---|---|
-| `{{routeA}}` | {{trigger}} | [{{playbook A}}]({{path A}}) |
-| `{{routeB}}` | {{trigger}} | [{{playbook B}}]({{path B}}) |
+| prepare | Draft release notes | [Prepare](playbooks/prepare.md) |
+| verify | Check release readiness | [Verify](playbooks/verify.md) |
 
-Honor explicit route; resume active route on replies; unknown → report choices. {{ambiguity and combined order}}
-
-<!-- @: Each playbook contains inputs, procedure with failure policy and Done when, output; link conditional resources here. -->
+Honor explicit routes; resume pending routes on replies. Unknown or ambiguous → ask. Both requested → prepare, then verify.
+```

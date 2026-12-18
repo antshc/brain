@@ -1,19 +1,29 @@
+# Probes
+
+## Rules
+
+- Apply relevant techniques as the session evolves; no fixed sequence or selection table.
+
+## Example
+
+```markdown
 ---
-name: {{name}}
+name: domain-language
 description: >-
-  {{outcome}}. Use for '{{trigger}}'.
+  Sharpen domain terminology. Use for 'refine domain terms'.
 ---
 
-# {{title}}
+# Domain language
 
-{{purpose and scope}}
+## Challenge terminology
 
-## {{Technique A}}
+Surface conflicting meanings; ask which is canonical.
 
-{{Action and expected result.}}
+## Probe boundaries
 
-## {{Technique B}}
+Invent concrete edge cases to expose ambiguous relationships.
 
-{{Action and expected result.}}
+## Capture decisions
 
-<!-- @: Apply relevant techniques as the session evolves; no fixed sequence or selection table. -->
+Update the glossary as terms become clear.
+```
