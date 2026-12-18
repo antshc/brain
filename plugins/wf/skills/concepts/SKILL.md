@@ -26,3 +26,6 @@ Report missing or unreadable concepts; do not invent their contents. Fresh worke
 | Application orchestration | coordinating use cases, transactions or workflows | [concepts/application-orchestration.md](concepts/application-orchestration.md) |
 | Dependency inversion | designing contracts, dependency direction or composition | [concepts/dependency-inversion.md](concepts/dependency-inversion.md) |
 | IDesign method | decomposing systems around volatility or assigning manager, engine and accessor roles | [concepts/idesign.md](concepts/idesign.md) |
+| Composition over inheritance | designing reusable or interchangeable behaviors | [concepts/composition-over-inheritance.md](concepts/composition-over-inheritance.md) |
+| Resilience boundaries | designing failure isolation or unreliable dependencies | [concepts/resilience-boundaries.md](concepts/resilience-boundaries.md) |
+| Policy-mechanism separation | separating decision rules from execution mechanics | [concepts/policy-mechanism-separation.md](concepts/policy-mechanism-separation.md) |
