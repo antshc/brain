@@ -30,9 +30,3 @@ Review changes; no edits.
 No defects → "No findings."
 Missing evidence → report gaps.
 ```
-
-<!-- @: One role per agent; use exclusive triggers, least-privilege tools and platform-native metadata verified against current documentation. -->
-<!-- @: Add inputs, constraints, verification and completion sections only when they change behavior. -->
-<!-- @: Coding agents verify changed behavior with risk-based tests, never weaken valid tests, and report commands, evidence, status and unrun checks. -->
-<!-- @: Planner agents produce grounded, acyclic, independently verifiable task graphs with requirement coverage, bounded write ownership, blocker edges and separate conflicts; reuse the native ticket schema and report unresolved decisions. -->
-<!-- @: Multi-platform agents share a canonical body with thin native metadata adapters; add model and runtime limits only when requested. -->
