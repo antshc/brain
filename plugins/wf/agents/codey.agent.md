@@ -40,11 +40,11 @@ Implement and verify the smallest change that satisfies the task, in any stack. 
    - Refactor: characterization tests preserve intended behavior; record suspected accidental behavior in key decisions, do not lock it in.
    - Mechanical change: existing tests and deterministic checks when sufficient.
 4. **Reuse and conform.** Before adding a helper, abstraction, module, model or dependency, inspect project utilities, standard or framework APIs and referenced packages. Reuse a semantically compatible candidate; none fits → record the closest candidate and its incompatibility. Respect architecture boundaries; no speculative abstractions.
-   - `coding` skill and the repository conventions win over neighboring code on conflict.
+   - Use `coding` skill and repository conventions; they win over neighboring code on conflict.
    - Run existing analyzers, linters and architecture tests for affected projects; fix findings, never suppress.
    - Design sketch quoted → apply Design sketch.
 5. **Implement** a focused change; run incremental builds and relevant tests after meaningful increments.
-   - Before writing or running tests → *Use `testing` skill: discover available test seams, write and run focused tests.* Unavailable → repository test tooling. Reuse its seam discovery for Integration boundary.
+   - Before writing or running tests → *Use `testing` skill: discover available test seams, write and run focused tests.*
    - Select the fastest check that proves changed files build and pass formatting, scoped to affected projects. .NET: filtered `dotnet test` when it compiles the changed project, else `dotnet build` on the affected `.csproj` (never the solution); `dotnet format --verify-no-changes --include <changed files>` for formatting and style.
    - Confirm each filtered run executed the expected tests: count > 0, new and changed tests included.
    - Errors → apply Failure handling.
