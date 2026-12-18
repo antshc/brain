@@ -7,7 +7,7 @@ description: >-
   'rephrase this text', 'unslop this' or 'write the spec'.
   Auto-load only for requested prose authoring or editing.
   Not for code implementation, tests or workflow execution; explicit authoring calls allowed.
-  Design decisions → `design`; ADRs → `architecture-records`; skills → `craft`.
+  Design decisions → `design`; ADRs → `architecture-records`.
 argument-hint: "tighten · guide|steps|findings|github|message · story|task|bug · spec|hld|toi|research|bottom-line|root-cause|doc [draft|update|normalize]"
 ---
 
@@ -83,5 +83,4 @@ Artifact stays active. Run `guide` on page prose and `steps` on procedures/troub
 |New investigation|*Use `research` skill: investigate and cite findings.* Then select route.|
 |New diagnosis|*Use `diagnosing-bugs` skill: isolate the root cause.*|
 |ADR, Concept or glossary term|*Use `architecture-records` skill: record decisions or concepts.* Then select route.|
-|Skill, agent or instructions|*Run `craft` skill: route `author`, author agent-facing documents.*|
 |Product UI strings|Refer to product copy guidelines.|
