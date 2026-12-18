@@ -19,31 +19,14 @@ Use a canonical initiative ID when available, such as a Jira key or qualified Gi
 
 Title example: `[PAY-42] fix(retry): cap retry delay`. The portion after the marker is a conventional commit subject.
 
-Start with `TL;DR: [initiative ID]` or `TL;DR:` when no ID is available. Use the template below.
+Start with `TL;DR: [initiative ID]` or `TL;DR:` when no ID is available. Use the example below.
 
 - Include: TL;DR of hard-to-reverse decisions or non-obvious effects.
 - Omit: user story scope, requirements, routine changes and obvious explanations.
 - Verification: select 3–7 most critical feature-scoped results when available. Use test kind, human-readable scenario and observed result; exclude unrelated regression tests. Report failures and gaps; never invent results. Link evidence using the last 1–2 path elements as labels.
 
-Template (omit initiative ID if unavailable, decision bullets if none qualify, and References if unused; file links use repository-relative paths):
-
-```md
-TL;DR: [initiative ID]
-
-- <change>, because <rationale>. ([filename](path), [filename](path))
-- <change>, causing <effect>. ([filename](path))
-
-<details>
-<summary>Verification</summary>
-
-- <test kind>: <scenario> — <result>.
-
-</details>
-
-## References
-
-<references>
-```
+- Omit initiative ID if unavailable, decision bullets if none qualify, and References if unused.
+- File links use repository-relative paths.
 
 Example (illustrative paths):
 
