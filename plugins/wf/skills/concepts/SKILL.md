@@ -29,3 +29,4 @@ Report missing or unreadable concepts; do not invent their contents. Fresh worke
 | Composition over inheritance | designing reusable or interchangeable behaviors | [concepts/composition-over-inheritance.md](concepts/composition-over-inheritance.md) |
 | Resilience boundaries | designing failure isolation or unreliable dependencies | [concepts/resilience-boundaries.md](concepts/resilience-boundaries.md) |
 | Policy-mechanism separation | separating decision rules from execution mechanics | [concepts/policy-mechanism-separation.md](concepts/policy-mechanism-separation.md) |
+| Anemic domain models | separating domain data from business behavior | [concepts/anemic-domain-models.md](concepts/anemic-domain-models.md) |
