@@ -20,6 +20,8 @@ Produce **questions** and **records**. Writable surface: `GLOSSARY.md`, `ARCHITE
 
 ## Session start
 
+If installed, load and follow the `conventions` skill before interviewing; re-evaluate selection as scope changes. Use conventions to shape recommendations, not to bypass the Decision states gates. If absent, continue with repository records.
+
 1. **Claim state** — load [track-ledger.md](../references/track-ledger.md) before ledger access. Resolve session storage and ownership using its protocol; restore the frontier, answers, pending writes, and blockers. An unknown owner starts fresh without overwriting the old ledger.
 2. **Check docs** — existence-check `ARCHITECTURE.md` and `GLOSSARY.md`. If either is missing, *Load and follow the `architecture-records` skill to initialize missing docs* with route `initialize` at the same docs root. Proceed only when both exist; otherwise apply *Gotchas*.
 3. **Load the index** — *Load and follow the `architecture-records` skill to load an index and maintain architecture indexes*, route `index`, action `load` on `ARCHITECTURE.md` with `Summary` omitted (visible text only; each row's hidden trigger and default remain); this covers every row of `Deployables`, `Architecture Decision Records`, and `Crosscutting Concepts`. MUST use that operation's Python loader and consume every returned row; MUST NOT substitute manual reads, search, or counts-only output, even if simpler. Rationale: script counts and validation make completeness observable. Log per-table total/loaded counts and source in the ledger's `Index loaded` header. MUST NOT scan/match until every row is loaded; script unavailable or incomplete output → Index failure. Missing sections are optional, not gaps.
