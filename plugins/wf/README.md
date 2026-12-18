@@ -184,6 +184,8 @@ swimlane-beta TB
 
 ## Skills
 
+[Architectural preferences](skills/architectural-preferences/SKILL.md) loads preferred architectural styles on demand.
+
 [Frontend design](skills/frontend-design/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
 
 | Task | Entry |
