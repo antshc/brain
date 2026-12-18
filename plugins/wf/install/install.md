@@ -72,6 +72,16 @@ gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent
 
 Already installed → skip; never overwrite (no `-f`). Tell the user to add a runtime facts file (`<repo>-runtime.md`) and `features/` maps beside it (start commands, safety rules, feature obligations), and to run `/sync-skill` for upstream improvements.
 
+## 7. Install coding
+
+Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules, loaded on demand by `codey` and the swarm chore. Yes → run from the reporoot:
+
+```bash
+gh skill install antshc/brain plugins/wf/install/assets/coding/SKILL.md --agent github-copilot --scope project
+```
+
+Already installed → skip; never overwrite (no `-f`), the repo copy carries user edits. Then tell the user to put repo-specific differences (`.editorconfig` path, line-ending/encoding recipe, package architecture, deliberate deviations from the baseline) in `overrides/<style file name>.md` beside the matching `styles/` file, to drop `styles/` files for stacks the repo lacks, and to run `/sync-skill` to pull upstream improvements. Existing `.github/instructions/*.instructions.md` style files migrate to overrides plus a one-line pointer to the skill.
+
 ## Completion criteria
 
 - Topology confirmed; `workspace/` split (if any) set up.
@@ -80,5 +90,6 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to add a ru
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
+- User asked about `coding`; if accepted, it is installed at project scope.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.

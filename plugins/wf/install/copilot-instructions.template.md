@@ -67,7 +67,7 @@ Consult these before searching the code:
 - **REST API/contracts:** [`{{proejctName}}-service.swagger.json`](../docs/building-blocks/{{proejctName}}-service.swagger.json) — request/response shapes, endpoint paths, status codes, schema definitions.
 - **Support REST API/contracts:** [`support-service.swagger.json`](../docs/building-blocks/support-service.swagger.json) — request/response shapes, endpoint paths, status codes, schema definitions for the Support Service.
 - **Configurations/tweaks:** [`{{proejctName}}-service.configuration-tweaks.md`](../docs/building-blocks/{{proejctName}}-service.configuration-tweaks.md) — available configurations/tweaks.
-- **Code and Tests Conventions:** follow [CODE.md](../.crew/CODE.md) when writing or reviewing code or tests.
+- **Code and Tests Conventions:** *Load and follow the `coding` skill to load the style rules* when writing or reviewing code or tests.
 
 ## 4. Navigation policy
 
@@ -125,7 +125,7 @@ Docs, contracts, ADRs, and semantic search results are leads, not proof: confirm
 
 ### Available skills:
 
-`preflight-atlassian`, `search-{{proj}}`, `search-infra-nuget`, `search-aws-sdk-nuget`, `search-aws-docs`, `lsp-recover`, `query-aws` — see each skill's own frontmatter `description` for full trigger conditions; do not restate them here.
+`preflight-atlassian`, `coding`, `search-{{proj}}`, `search-infra-nuget`, `search-aws-sdk-nuget`, `search-aws-docs`, `lsp-recover`, `query-aws` — see each skill's own frontmatter `description` for full trigger conditions; do not restate them here.
 
 ## 8. Tools
 

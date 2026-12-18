@@ -2,8 +2,7 @@
   "plugins/wf/install/copilot-instructions.template.md": {
     "../GLOSSARY.md": "Resolves relative to the installed or generated document in the consuming repository.",
     "../ARCHITECTURE.md": "Resolves relative to the installed or generated document in the consuming repository.",
-    "../docs/building-blocks/support-service.swagger.json": "Resolves relative to the installed or generated document in the consuming repository.",
-    "../.crew/CODE.md": "Resolves relative to the installed or generated document in the consuming repository."
+    "../docs/building-blocks/support-service.swagger.json": "Resolves relative to the installed or generated document in the consuming repository."
   },
   "plugins/wf/skills/architecture-records/templates/DEPLOYMENT-VIEW-FORMAT.md": {
     "./ARCHITECTURE.md": "Resolves relative to the installed or generated document in the consuming repository."
