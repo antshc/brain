@@ -35,7 +35,7 @@ def test_agent_is_read_only_and_never_nests():
     assert 'per-user `rg` or `ilspycmd` install when missing' in rules
     assert 'official sources without sudo' in rules and 'verify release checksums' in rules
     assert '**MUST NOT** spawn subagents' in rules
-    assert 'Never load the `research` or `challenge-this` skill' in rules
+    assert 'Never load the `research` or `challenge` skill' in rules
     assert 'quick | thorough' in rules and 'default `thorough`' in rules
     assert 'medium' not in AGENT
 

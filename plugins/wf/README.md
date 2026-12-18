@@ -20,7 +20,7 @@ The [HLD route](skills/design/SKILL.md) renders slice decision bullets from its 
 
 ## Skill flow
 
-1. **Discovery loop** — [`/design wayfinder`](skills/design/SKILL.md) alternates human decisions with autonomous helpers. Confirm the destination, then interview breadth-first one question at a time. Check for a clear one-session effort before map/worktree setup. Root Not yet specified holds concerns too vague to frame as a topic; child issues own precise questions/risks and progress. Helpers use their own worker dispatch. Git skill worktrees isolate source sketches/mutating checks. Contract design retains 3+ Code Sketch options and individual rationales until user selection; only the chosen package and considered-option notes merge locally. Research evidence stays local; embedded Challenge this has no dedicated tracking issue. Supported conclusions update `docs/ongoing/`; Open Questions belong to users during presentation. No automatic push/PR. Explicit `/design publish-hld` publishes the HLD page only, without evidence appendices, research subpages or report/sketch attachments. Smaller efforts can use `/design grill`, followed by a requested Spec or HLD handoff.
+1. **Discovery loop** — [`/design wayfinder`](skills/design/SKILL.md) alternates human decisions with autonomous helpers. Confirm the destination, then interview breadth-first one question at a time. Check for a clear one-session effort before map/worktree setup. Root Not yet specified holds concerns too vague to frame as a topic; child issues own precise questions/risks and progress. Helpers use their own worker dispatch. Git skill worktrees isolate source sketches/mutating checks. Contract design retains 3+ Code Sketch options and individual rationales until user selection; only the chosen package and considered-option notes merge locally. Research evidence stays local; embedded Challenge has no dedicated tracking issue. Supported conclusions update `docs/ongoing/`; Open Questions belong to users during presentation. No automatic push/PR. Explicit `/design publish-hld` publishes the HLD page only, without evidence appendices, research subpages or report/sketch attachments. Smaller efforts can use `/design grill`, followed by a requested Spec or HLD handoff.
 2. **Spec synthesis** — `/design spec` synthesizes a spec from resolved decisions or a Grill conversation; Wayfinder maintains HLD output directly; standalone Spec synthesis remains a separate requested handoff; a spec can feed `/design tasks` directly or go on into design synthesis.
 3. **Design synthesis** — `/design hld` combines resolved Wayfinder decisions and one or more specs into an authoritative feature design, reconciling capabilities and merging stronger evidence into an existing design.
 4. **Story breakdown** — `/factory-mode stories` ([Stories playbook](install/assets/factory-mode/playbooks/stories.md), installed per repo) accepts requirements, `/design spec` output, or `/design hld` output and assembles an approved ordered story list with numbered headings, dependencies, and Jira metadata; it runs [`polish`](skills/polish/SKILL.md) using the `story` route once per approved row. Use `/polish story` for a standalone User story.
@@ -195,6 +195,7 @@ swimlane-beta TB
 | Story, bug report, or TOI | `/polish story`, `/polish bug`, `/polish toi` |
 | Frontend design and React bootstrap | `/frontend-design` |
 | High-level feature design | `/design hld` |
+| Split one PR into draft layers | [GitHub: Stack a PR](skills/github/SKILL.md) |
 | Jira work items, Confluence pages, and Atlassian setup | [`/atlassian`](skills/atlassian/SKILL.md) and `/atlassian install` |
 | Deepen a task prompt | `/sharpen sharpen` |
 | Restate your ask in the agent's own words | `/sharpen in your own words` |
@@ -203,10 +204,10 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 
 | Group | Skills |
 |---|---|
-| Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge-this`, agent `how`, `research` (route roles `why`, `web`; spawns `how`) |
+| Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge`, agent `how`, `research` (route roles `why`, `web`; spawns `how`) |
 | Design and backlog | `design` (`architect`, `sketch`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
 | Documentation and drafting | `doc-contracts`, `doc-diagram`, `polish`, `sharpen`, `architecture-records`, `suggest` |
-| Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `pr-stack`, `principles`, `show-me-your-work`, `subagents` |
+| Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `principles`, `show-me-your-work`, `subagents` |
 
 Research Wayfinder confirms the destination, then interviews breadth-first one question at a time directly in session, without Decision topics. Clear one-session efforts can choose standalone research before map/worktree setup. Mapped efforts keep coarse fog in the GitHub root, precise questions/risks in explicitly approved sub-issues, and uncreated proposals in retained drafts/pending state. It maintains `docs/ongoing/<slug>-research.md` on `wayfinder/<slug>`, gathers reports in owned `research/<slug>` worktrees, and retains experiment prototypes in `prototype/<slug>` until exact-payload approval. Evidence routes retain their standalone delivery defaults. Results and the Bottom line update incrementally; no automatic push, PR, base merge or Confluence publication.
 

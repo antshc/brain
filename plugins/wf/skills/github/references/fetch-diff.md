@@ -34,6 +34,6 @@ Use `DIFF_DIR/_manifest.tsv` as `MANIFEST`. Anchor inline comments to exact mani
 
 After retaining findings and evidence, leave `REVIEW_REPO` and *Load and follow the `git` skill to run verified worktree lifecycle and removal using Worktrees* with its saved ownership record and pinned `REVIEW_HEAD`. Retain the temporary refs until removal is verified so the pinned snapshot remains recoverable. Preserve/report dirty worktrees or failed removal; never recursively delete a registered worktree. After successful removal (or if creation never occurred), delete only this run's temporary refs using `git update-ref -d REF EXPECTED_SHA`, then remove its diff/temp directory. Preserve caller worktrees, branch refs, HEAD and files; report any unexpected change. Keep fetched Git objects in the shared database; no pruning/GC.
 
-## Chore
+## Split a PR diff
 
-Read the qualified PR snapshot, then use `GH_TOOL pr diff-split --pr URL --expected HEAD --base BASE` for pr-stack analysis. Retain the returned per-file manifest outside all checkouts. Stop on failed or empty acquisition and remove only the run's diff directory after the worker returns.
+Read the qualified PR snapshot, then use `GH_TOOL pr diff-split --pr URL --expected HEAD --base BASE`. Retain the returned per-file manifest outside all checkouts. Stop on failed or empty acquisition. Remove only the run's diff directory after its last consumer finishes.

@@ -405,7 +405,7 @@ def test_feature_workflow_verifies_and_reviews_after_implementation():
     for text in ('stale', 'Pending', 'failed', '`git` skill', 'Worktrees', 'RUN_DIR/worktrees/integration.json'):
         assert text in finalize
     assert 'Do not rerun Review or Address' in finalize
-    assert '## PR stack' not in post and 'pr-stack' not in playbook
+    assert all(stack_route not in post + playbook for stack_route in ('## PR stack', 'pr-stack', '/github stack'))
     attention = post.split('## Attention list\n')[1].split('\n## ')[0]
     assert 'attention.md' in attention and 'Never post this list to a PR' in attention
     assert 'Diagnose' not in finalize
@@ -430,10 +430,10 @@ def test_factory_routes_help_and_loads_review_dependencies_from_playbook():
     for dependency in ('(../references/automated-review.md)', 'route `blast-radius`', 'route `hitl`', '`github` skill'):
         assert dependency in playbook
     evidence_entry = next(line for line in router.splitlines() if '[Evidence](references/evidence.md)' in line)
-    assert 'before every `challenge-this` call' in evidence_entry
+    assert 'before every `challenge` call' in evidence_entry
     evidence = (FACTORY / 'references/evidence.md').read_text()
-    challenge = evidence.split('## Challenge this\n', 1)[1].split('\n## ', 1)[0]
-    assert '`challenge-this` skill' in challenge
+    challenge = evidence.split('## Challenge\n', 1)[1].split('\n## ', 1)[0]
+    assert '`challenge` skill' in challenge
     assert '/factory-mode review https://' in help_text
 
 
@@ -442,7 +442,7 @@ def test_factory_proof_summary_precedes_human_review():
     review = (FACTORY / 'references/automated-review.md').read_text()
     code = review.index('route `code`')
     read_back = review.index('read back published comments')
-    proof_call = 'run *Challenge this* in Evidence'
+    proof_call = 'run *Challenge* in Evidence'
     prove = review.index(f'{proof_call} once')
     proof_summary = review.index('**Proof report**')
     assert code < read_back < prove < proof_summary

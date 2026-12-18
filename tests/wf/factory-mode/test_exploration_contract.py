@@ -17,7 +17,7 @@ def test_review_skill_owns_explore_route():
     assert "(playbooks/explore.md)" in row
     playbook = read(SKILLS / "review/playbooks/explore.md")
     for required in ("`REQUIREMENTS`", "`derived`", "API first", "UI-only", "route `Select`",
-                     "`runtime` skill", "`challenge-this` skill", "route `Explore`",
+                     "`runtime` skill", "`challenge` skill", "route `Explore`",
                      "no production edits", "never posts"):
         assert required in playbook
     for required in ("tmp/exploratory-testing/", "<task-slug>-<run-id>",
@@ -33,15 +33,15 @@ def test_factory_mode_uses_review_explore_in_both_routes():
     assert "using route `explore`" in auto
     review = read(FACTORY / "playbooks/review.md")
     assert "Automated review **Explore changed behavior**" in review
-    assert review.index("**Prove once with `challenge-this`.**") < review.index("**Explore.**")
+    assert review.index("**Prove once with `challenge`.**") < review.index("**Explore.**")
     assert "Explore changed behavior" in read(FACTORY / "playbooks/feature.md")
 
 
-def test_caller_supplies_method_skills_to_challenge_this():
+def test_caller_supplies_method_skills_to_challenge():
     testing = read(TESTING)
     assert "| Explore |" in testing
     assert "\n## Explore\n" in testing
-    skill = read(SKILLS / "challenge-this/SKILL.md")
+    skill = read(SKILLS / "challenge/SKILL.md")
     assert "method skills" in skill
     assert "route `Explore`" not in skill
     assert "route `Explore`" in read(SKILLS / "review/playbooks/explore.md")

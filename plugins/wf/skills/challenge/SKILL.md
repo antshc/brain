@@ -1,10 +1,10 @@
 ---
-name: challenge-this
+name: challenge
 description: >-
   Try to break a change, design or claim with one adversary per target in its own worktree; keep only what a rerun reproduces. Use for 'challenge this', 'find blind spots', 'stress test this', 'prove this', 'try it and see'. Not for PR review → `review`; showing a shape → `prototype`.
 ---
 
-# Challenge this
+# Challenge
 
 One adversary per target tries to break it in its own worktree. A finding survives only when a rerun reproduces it. Report findings; do not apply fixes. No findings means no counterexample within coverage, not proof of correctness. Example requests: [Examples](README.md).
 
@@ -18,7 +18,7 @@ A target is what the caller names: a change (default: branch diff from merge bas
 2. *Load and follow the `git` skill to create one detached worktree per target, plus one per baseline ref, from the pinned revision with the scope's uncommitted changes, using route `Worktrees`.* Keep evidence folders outside the worktrees. No isolation → that target is blocked.
 3. Spawn one `general-purpose` adversary per target in one parallel response, `name` `adversary-<id>`, writes limited to its worktree and evidence folder. Targets sharing a mutable resource run one after another. Give each: target (intent or criteria), worktree, baseline worktree, evidence folder, known facts, suites, limits, caller method skills, this brief. *Done when* every adversary returned or is blocked.
 
-> Break this target. Never spawn subagents; never load `research` or `challenge-this`. Load each caller method skill by name and route, in order. Run or extend an existing check; else write the smallest throwaway code calling the real code, in your worktree only. Prove each finding with a run against the real code: a failing test, repro script, or command output showing the wrong behavior. Claim: try to refute it; report the deciding run either way. Design: probe the current tree; state the limit. Leave out anything not run. No findings is valid. Return per finding or claim: title, `path:line` cause, exact command and working directory, actual output, required output, evidence paths; then coverage (scenarios and conditions exercised, also with no findings; unexercised scope) and blockers. Save repros and throwaway tests in the evidence folder.
+> Break this target. Never spawn subagents; never load `research` or `challenge`. Load each caller method skill by name and route, in order. Run or extend an existing check; else write the smallest throwaway code calling the real code, in your worktree only. Prove each finding with a run against the real code: a failing test, repro script, or command output showing the wrong behavior. Claim: try to refute it; report the deciding run either way. Design: probe the current tree; state the limit. Leave out anything not run. No findings is valid. Return per finding or claim: title, `path:line` cause, exact command and working directory, actual output, required output, evidence paths; then coverage (scenarios and conditions exercised, also with no findings; unexercised scope) and blockers. Save repros and throwaway tests in the evidence folder.
 
 ## Verify
 

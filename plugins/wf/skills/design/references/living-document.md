@@ -6,7 +6,7 @@ Wayfinder owns dispatch, fog, progress and local integration; Design HLD coordin
 
 Pass the exact document worktree/path, `@evolvingDraft=true`, source identities, stable unknown/risk IDs, canonical owners, supported integrated evidence, explicit human decisions and user presentation/diagram protections to the HLD orchestration.
 
-Pending approval-gated prototypes remain outside integration/HLD until explicit approval and verified integration; Contract Options additionally require Choice. While awaiting approval, update fog/progress only. Challenge this evidence integrates automatically, including verification through isolated code changes/tests. Return new gaps here rather than authoring launching research.
+Pending approval-gated prototypes remain outside integration/HLD until explicit approval and verified integration; Contract Options additionally require Choice. While awaiting approval, update fog/progress only. Challenge evidence integrates automatically, including verification through isolated code changes/tests. Return new gaps here rather than authoring launching research.
 
 ## Incremental reconciliation
 

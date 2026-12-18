@@ -7,7 +7,7 @@ Several **radically different, runnable** interfaces for one module, built in pa
 - "What should the interface for this module be?"
 - "This cluster is shallow; show me ways to deepen it."
 - "Where should the seam go between X and Y?"
-- "Challenge this broke this contract; what should replace it?"
+- "Challenge broke this contract; what should replace it?"
 
 If the question is about behaviour of one state model, use the Logic branch.
 
@@ -18,7 +18,7 @@ If the question is about behaviour of one state model, use the Logic branch.
 Write `problem.md` at the top of the prototype folder, for the user:
 
 - The module, its real callers (`path:line`) and the question.
-- The constraints any new interface must satisfy. A broken contract from Challenge this → its command, output and broken intent are hard constraints.
+- The constraints any new interface must satisfy. A broken contract from Challenge → its command, output and broken intent are hard constraints.
 - Each dependency and its category per Deep modules *Dependency categories*.
 - A rough illustrative code sketch that makes the constraints concrete; not a proposal.
 

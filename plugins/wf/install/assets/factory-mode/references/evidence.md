@@ -3,12 +3,12 @@
 ## Select the evidence
 
 - Behavior, code location, rationale, or read-only investigation → Research.
-- Observable uncertainty reading cannot settle → run *Challenge this* with the deciding observation as criteria; apply the result.
+- Observable uncertainty reading cannot settle → run *Challenge* with the deciding observation as criteria; apply the result.
 - Competing designs → use the owning design loop or [Design playbook](../playbooks/design.md). Ask about preferences only if evidence cannot decide and the route permits it. Use the question tool with a recommended default.
 
-## Challenge this
+## Challenge
 
-*Load and follow the `challenge-this` skill to try to break a change, design, or claim, one adversary per target in its own worktree, and keep only what a rerun reproduces.* Run it in this session. Pass:
+*Load and follow the `challenge` skill to try to break a change, design, or claim, one adversary per target in its own worktree, and keep only what a rerun reproduces.* Run it in this session. Pass:
 
 - **Targets:** one per claim, risk, hypothesis, or design; each with an ID, explicit intent, and confirm/refute criteria. Merge targets sharing a mechanism first. At most 8 targets per batch; the rest go in the next batch.
 - **Revision:** source checkout and pinned SHA, dirty inputs to replay, optional baseline ref. It creates and removes its own worktrees; create none for it.

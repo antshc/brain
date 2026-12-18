@@ -51,7 +51,7 @@ Exactly one runner subagent creates the design; this session screens it. Both ap
 
 ## Phase C: Review (optional checkpoint)
 
-Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Challenge newly discovered material risks. For a design-only handoff, show absolute paths to the sketch, module map, rationale, and challenge report after review and before any checkpoint, including when no checkpoint is requested. Never write production code during this phase; proof code remains disposable evidence in a worktree.
+Before continuing, run [Evidence routing](../references/evidence-routing.md) on open questions and material claims. When the caller requests one overall adversarial review, *Load and follow the `challenge` skill to adversarially test a change or design for reproducible counterexamples* before checkpoint/handoff, passing current intent/scope, safe target, facts, limits, `@outputPath=<artifact-root>/challenge-this.md` and repository root as `@outputBase`; reuse existing coverage. Shape each verified finding's proposed correction with the loaded design principles. Without checkpoint, apply supported corrections; with checkpoint, present proposals for approval. Record decisions in the sketch, rationale, and `review-log.md`. Challenge newly discovered material risks. For a design-only handoff, show absolute paths to the sketch, module map, rationale, and challenge report after review and before any checkpoint, including when no checkpoint is requested. Never write production code during this phase; proof code remains disposable evidence in a worktree.
 
 **Default: no checkpoint.** Continue to Phase D automatically. When the caller explicitly requests a **design-only handoff** (as Factory Mode does), run *Spec handoff* instead. Do not wait for an `accept` or `handoff` reply.
 
@@ -63,7 +63,7 @@ Before continuing, run [Evidence routing](../references/evidence-routing.md) on 
    ```text
    Reply with one:
    - **corrections**: `Q2 → keep per-tenant tables` (edits sketch, design, rationale)
-   - **challenge-this**: `risk 1; intent: ...; target: DynamoDB Local` (an adversary tries to break it)
+   - **challenge**: `risk 1; intent: ...; target: DynamoDB Local` (an adversary tries to break it)
    - **ask**: `why does X own Y?` (grounds the answer, then corrections)
    - **accept**: no corrections; continue to implementation in this working tree
    - **handoff**: create the spec from this sketch instead of implementing
@@ -71,7 +71,7 @@ Before continuing, run [Evidence routing](../references/evidence-routing.md) on 
 
 3. Act on the reply:
    - **Corrections** → run the Delta scan from Phase A (*After user answers*) on the correction text, then apply it directly. Rewrite `synthesis/sketch/` in place under the [shared sketch contract](../references/sketch-contract.md), then update `synthesis/module-map.md` and `synthesis/rationale.md` (usage sketch, affected sections, Docs basis references for any newly loaded Concept, ADR or service, synthesis decision, alternatives, open questions) so all three agree. Screen the rewrite against the loaded design principles, [red flags](../references/red-flags.md) and the constraints of the docs `docs-index.md` marks `loaded`; surface hits as questions. Append the correction and resulting changes to `review-log.md` in the artifact root. Start the next round.
-   - **Challenge this** → *Load and follow the `challenge-this` skill to adversarially test a change or design for reproducible counterexamples* on the current sketch, using the Phase C handoff. Shape each verified finding's correction with the loaded design principles. Present findings as proposed corrections; apply only those the user accepts, as above. Start the next round.
+   - **Challenge** → *Load and follow the `challenge` skill to adversarially test a change or design for reproducible counterexamples* on the current sketch, using the Phase C handoff. Shape each verified finding's correction with the loaded design principles. Present findings as proposed corrections; apply only those the user accepts, as above. Start the next round.
    - **Ask** → run the Delta scan on the question, answer from the loaded docs and Phase A grounding, using Phase A’s default Research or **Why** call when needed, with a distinct grounding output for the new question; present the answer, then start the next round.
    - **Accept** → go to Phase D.
    - **Handoff** → run *Spec handoff*.

@@ -1,7 +1,7 @@
 ---
 name: github
 description: >-
-  Run GitHub platform mechanics for repositories, specs, issues, pull requests, review threads, and checks. Use for 'publish a spec', 'fetch a PR', 'post a reply', or 'inspect checks'. Branches, commits and worktrees belong to `git`; review judgment belongs to `review`.
+  Run GitHub mechanics for repositories, specs, issues, pull requests, review threads, and checks. Use for 'publish a spec', 'fetch a PR', 'stack this PR', 'post a reply', or 'inspect checks'. Branches, commits and worktrees belong to `git`.
 ---
 
 # GitHub
@@ -16,9 +16,8 @@ Select one operation below. Load its tactic only, then follow any reference it s
 | Publish a spec or issue, read a graph, or handle issue artifacts | [Specs and issues](tactics/specs-and-issues.md) |
 | Draft or read PR metadata, publish, get a diff, or post a conversation comment | [Pull requests](tactics/pull-requests.md) |
 | Draft or finalize a review comment, inspect discussion, post, reply, or resolve | [Reviews](tactics/reviews.md) |
+| Split one pull request into independently mergeable draft layers | [Stack a PR](tactics/stack-pr.md), [Stacks](tactics/stacks.md), [Pull requests](tactics/pull-requests.md), [Split a PR diff](references/fetch-diff.md#split-a-pr-diff) |
 | Open, link, or read a stack of PRs | [Stacks](tactics/stacks.md) |
 | Verify checks at a pinned head | [Checks](tactics/checks.md) |
-
-`github` owns mechanics only. *Load and follow the `review` skill to review code changes, PR comments, and downstream blast radius risks*; long-running review and CI monitoring is the caller's loop.
 
 For CLI operations, resolve `GH_TOOL` as `python3 <installed github skill directory>/scripts/github.py` before changing CWD. Use subcommand `--help` for flags and [CLI contract](references/cli-contract.md) when interpreting errors or adapting outputs. For remote operations, follow [Transports](references/transports.md). Explicit offline mode skips remote calls.

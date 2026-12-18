@@ -1,6 +1,6 @@
-# Challenge this examples
+# Challenge examples
 
-- `/challenge-this this PR; intent: preserve acknowledged writes`
+- `/challenge this PR; intent: preserve acknowledged writes`
 - Challenge this cache change for concurrent readers.
 - Find blind spots in this design using the existing integration environment.
 - Test whether this state machine can move from `Failed` directly to `Running`.
