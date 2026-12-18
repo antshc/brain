@@ -12,6 +12,7 @@ Rules for agent-facing documents: `SKILL.md` and bundled files, `*.agent.md`, in
 - **Positive.** State desired behavior; keep prohibitions for hard guardrails, paired with the desired behavior.
 - **Normative.** **MUST**/**MUST NOT** for hard rules only; plain imperative for steps; **Prefer**/**SHOULD** for defaults.
 - **Leading words.** Anchor behavior with a familiar word (*red*, *tight* loop, *relentless*); repeat the word, not its explanation. Weak words (*be thorough*) are no-ops.
+- **Example first.** Prefer a minimal template over less descriptive rules; prefer a minimal example over both. Delete redundant rules and rules that add no constraint to the output. Put necessary extra output instructions in one `<!-- @: … -->` sentence.
 - **Format.** One physical line per paragraph, bullet, or table cell. Cite sections by title without `#`. No time-sensitive facts unless dated.
 
 | Weak | Precise |
