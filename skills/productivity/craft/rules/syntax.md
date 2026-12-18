@@ -16,6 +16,8 @@
 | `literal` | Fixed value, path, command |
 | `$snake_case`, `$UPPER_CASE`, `${UPPER}` | Shell variables |
 
+- Templates MAY use one-sentence HTML comments to clarify or override higher-level authoring rules when needed; otherwise keep rules visible.
+
 ## Skill calls
 
 Italicize executable calls: a verb that fits (Use, Run, Follow), `skill-name` skill, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
