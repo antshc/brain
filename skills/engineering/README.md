@@ -32,3 +32,7 @@ gh skill update --all
 
 Copilot picks the skill automatically based on your prompt and the skill's description.
 To invoke explicitly: `Use the /<skill-name> skill to ...`
+
+## Python quality
+
+[python-quality](python-quality/README.md) installs CLI linting, formatting, strict typing and optional architecture checks into a target repository.

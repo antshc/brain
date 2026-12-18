@@ -83,6 +83,24 @@ gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent
 gh skill install antshc/brain plugins/wf/install/assets/coding/SKILL.md --agent github-copilot --scope project
 ```
 
+
+### Python quality
+
+Install [python-quality](skills/engineering/python-quality/README.md) to configure repository-local Ruff (Pythonic style and formatting), BasedPyright (strict typing), optional Import Linter (DDD dependency boundaries), and Poe the Poet (CLI quality gate). The [Python coding style](plugins/wf/install/assets/coding/styles/python.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
+
+```sh
+gh skill install antshc/brain engineering/python-quality --agent github-copilot --scope user -f
+```
+
+Run `/python-quality` from the target repository. For Brain itself, use its existing Python environment:
+
+```sh
+python -m pip install -e ".[dev]"
+poe check
+```
+
+Brain initially checks `tools/src` plus the GitHub domain dependency contract. CI reports the existing quality baseline as advisory; unit tests remain blocking. No repository-wide cleanup is performed during installation.
+
 ### Brain productivity skills
 
 ```sh
