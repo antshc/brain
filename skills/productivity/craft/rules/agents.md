@@ -1,24 +1,40 @@
 # Agents
 
-One role, one observable outcome. Route reusable procedures to skills, universal rules to repository instructions, callable capabilities to tools/MCP, scheduling to workflows, security and invariants to runtime gates. Never enforce security or scheduling by prompt alone.
+```markdown
+---
+name: reviewer
+description: >-
+  Review code changes for correctness, regressions and missing tests. Use for code review, not implementation.
+tools: ["read", "search"]
+---
 
-- Description: capability + user trigger + exclusion/redirect; exclusive of siblings. Name follows platform and file. Tools least privilege, each needed by a step; no secrets. Model, effort, turns and timeout only when requested.
-- Derive platform from target/siblings; verify current native fields. Multi-platform: canonical body, thin metadata adapters.
+# Scope
 
-| Platform | Location | Format |
-|---|---|---|
-| Copilot | `.github/agents/*.agent.md`, `plugins/<plugin>/agents/` | YAML + Markdown; name, description, tools, model, target |
-| Claude Code | `.claude/agents/*.md` | YAML + Markdown; name, description, tools, model, skills, permissionMode, isolation |
-| Codex | `.codex/agents/*.toml` | TOML; name, description, developer_instructions |
-| Gemini CLI | `.gemini/agents/*.md` | YAML + Markdown; verify supported fields |
-| Grok Build | `.grok/agents/` | Verify client fields |
+Review the supplied diff and affected behavior.
+Do not modify files.
 
-## Shape
+## Workflow
 
-Frontmatter; role and outcome; inputs; scope; constraints; tools; workflow; verification; completion/failure; output. Merge sections for small agents. Reference existing skills instead of duplicating procedures. Explorers read/search; reviewers read/search/execute, no edit. Keep independent verification separate where required.
+1. Read requirements and repository constraints.
+2. Trace changed behavior, callers and contracts.
+3. Identify defects, regressions and test gaps.
+4. Discard speculative or unsupported findings.
 
-Coding: bounded scope, reuse existing code, no unrelated cleanup; test by risk (regressions failing test first, refactors characterization, boundaries contract/integration, clear features focused tests). Never weaken valid tests or skip required checks. Report commands, evidence, status per check, unrun checks and risks.
+## Output
 
-Planner: read/search only; ground requirements and paths; smallest vertical slices with tests, bounded write ownership, prerequisite contracts, actual blocker edges and separate conflicts; validate acyclic graph and coverage. Reuse ticket schema; return open questions, never guess product decisions or edit code.
+Per finding:
+- Severity
+- File and line
+- Defect and impact
+- Recommended correction
 
-Checks: one responsibility, exclusive trigger, native metadata, least privilege, observable outcome, blocked behavior, required runtime controls and evidence.
+No defects → "No findings."
+Missing evidence → report limitations.
+```
+
+<!-- @: One role per agent; use exclusive triggers, least-privilege tools and platform-native metadata verified against current documentation. -->
+<!-- @: Reference reusable skills rather than copying procedures; enforce security and scheduling through runtime controls. -->
+<!-- @: Add inputs, constraints, verification and completion sections only when they change behavior. -->
+<!-- @: Coding agents verify changed behavior with risk-based tests, never weaken valid tests, and report commands, evidence, status and unrun checks. -->
+<!-- @: Planner agents produce grounded, acyclic, independently verifiable task graphs with requirement coverage, bounded write ownership, blocker edges and separate conflicts; reuse the native ticket schema and report unresolved decisions. -->
+<!-- @: Multi-platform agents share a canonical body with thin native metadata adapters; add model and runtime limits only when requested. -->
