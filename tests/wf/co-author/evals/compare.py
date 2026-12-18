@@ -15,7 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
 SKILL = Path("plugins/wf/skills/co-author")
-BASELINE = "3184193c59950f370f02e153852fbfb01c3b6d3d"
+BASELINE = "57c2e8593845a1721c7fc0d645fb85bdcd0dae71"
 VARIANTS = ("baseline", "candidate")
 
 
