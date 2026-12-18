@@ -10,16 +10,6 @@
             "description": "Common everyday workflow automation skills. Expected to be useful to all developers."
         },
         {
-            "name": "ralph",
-            "source": "./plugins/ralph",
-            "description": "ralph AFK PR review automation skills."
-        },
-        {
-            "name": "crew",
-            "source": "./plugins/crew",
-            "description": "Technology-agnostic autonomous coding crew (Codey, Chorey) and conventions."
-        },
-        {
             "name": "ms",
             "source": "./plugins/ms",
             "description": "Microsoft documentation, SDK reference, Azure CLI setup, authentication, and resource operation skills."
@@ -28,11 +18,6 @@
             "name": "aws",
             "source": "./plugins/aws",
             "description": "AWS documentation and SDK reference skills."
-        },
-        {
-            "name": "verify",
-            "source": "./plugins/verify",
-            "description": "Agent-driven proof of app behavior for TypeScript (pnpm) or Python repos: mole CLI, receipts, web and API surface adapters, and feature maps."
         }
     ]
 }
