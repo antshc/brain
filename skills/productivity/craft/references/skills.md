@@ -1,6 +1,7 @@
 # Skills
 
 - One purpose; separate shared capabilities into skills. Use loops for repeat-until work, tactics for situational techniques, scripts for fragile deterministic work.
+- Caller skills invoke capabilities; called skills own their internal procedures and rationale. Do not duplicate either in callers.
 - Description: unique trigger phrases; redirect overlapping requests. User-only → `disable-model-invocation: true`, outcome only. Follow repository description lint constraints.
 - Progressive disclosure: shared rules inline; branch-only material conditional. Link bundled resources directly from SKILL.md; read fully before use; no loading chains. Paths relative to skill root. Invoke other skills instead of reading their files. Files over 100 lines need contents; SKILL.md body under 300 lines.
 - Prefer minimal examples over placeholders; delete rules evident from examples. Keep non-obvious rules visible by default; template-specific exceptions follow Syntax.

@@ -1,8 +1,9 @@
 # Syntax
 
 - Use YAML folded scalar `description: >-` for skill frontmatter; indent the description by two spaces.
-- Rule first; imperative, active, observable, terse. Sacrifice grammar for concision; delete sentences that do not change behavior.
-- One term per concept; one owner per rule. Prefer positive instructions; MUST/MUST NOT for hard constraints only. Name actor when not caller.
+- Rule first; imperative, active, observable, terse. Sacrifice grammar for concision. Use sentence fragments. Omit filler, implied words and repeated context. Preserve meaning, facts and uncertainty.
+- Select the shortest clear wording. Select leading words once; repeat them consistently. One term per concept; one owner per rule.
+- Prefer positive instructions; MUST/MUST NOT for hard constraints only. Name actor when not caller.
 - Critical constraints: mechanism, failure policy (stop, named fallback or partial result), rationale only when non-obvious. Set freedom by risk.
 - One physical line per paragraph, bullet or table cell. Use exact heading titles. Gotchas only for undiscoverable quirks.
 
@@ -39,6 +40,8 @@ Example (conditional): *Follow `principles` skill: `Fix root causes`, `Prove it 
 - Honor an explicit valid route; unknown route → report it and the available routes; never substitute.
 - Loading means reading the full skill and selected route procedure through the runtime; names, descriptions, or summaries are not loading. Missing required content blocks dependent work; report it. Reload after context loss or file changes.
 - **Placement:** call at the step that needs the skill, behind an observable condition ("Before completion, …"), never only in a preamble; that step's `**Done when:**` includes the skill and selected route fully read.
+- **Caller boundary:** invoke the capability and pass caller-owned inputs, conditions and output needs. Never copy the called skill's internal workflow, rationale, resources, state or failure mechanics into the caller.
 - **Deterministic triggers:** a skill that must always apply gets a stronger trigger than its description: path-scoped instruction stub (`applyTo` → call), `AGENTS.md` rule, or runtime hook.
-- **Rationale:** optional `(because …)` in plain text after the italicized call, applying to every form; one short clause only for a non-obvious skill or route choice, unusual constraint, or required evidence. It explains, never carries requirements: conditions go before the call, mandatory behavior in the call or adjacent constraints. Omit generic benefits.
+- **Rationale:** caller-side only; optional `(because …)` after the italicized call. State one non-obvious reason for choosing the skill or route. Never carry called-skill requirements or internal rationale. Put conditions before the call and caller-owned constraints beside it. Omit generic benefits.
 - Human slash examples, descriptions, and citations keep natural form.
+- Skills are instruction documents, not programming languages. Do not invent control-flow syntax, pseudo-code, function signatures or hidden state machines.
