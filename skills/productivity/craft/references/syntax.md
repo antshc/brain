@@ -21,6 +21,24 @@
 
 - Templates use `{{camelCase|hint}}` placeholders for required fill guidance and optional omission decisions. Replace every placeholder in rendered output; remove optional placeholders with no value. Use one-sentence HTML comments only for hidden structural or rendering directives.
 
+## Output format
+
+- **Output section:** Match the heading level to the document. Name the format and delivery: inline or saved with path returned. Name the file only if required. Bullet each shape or condition.
+- **Single line:** In the producing step or section, write `Return <type> only:` plus the shape in backticks and semicolon-separated conditions. No new heading.
+
+List Markdown table columns. For JSON, return one raw object without fences or prose. Specify types, allowed values, and blocked or incomplete results. Use dotted paths, `[]` for arrays, `?` for omission, and `| null` for nullability. Name shapes only as needed; whitespace is unrestricted.
+
+```markdown
+## Output
+
+Return JSON only:
+- `{ status("complete" | "blocked"), user: { items({ name(string) }[]) }, reason?(string) }`.
+- `user.items` is `[]` if none.
+- `reason` is required when `status` is `blocked`, omitted otherwise.
+```
+
+Return JSON only: `{ status("complete" | "blocked"), user: { items({ name(string) }[]) }, reason?(string) }`; `user.items` is `[]` if none; `reason` is required when `status` is `blocked`, omitted otherwise.
+
 ## Skill calls
 
 Italicize executable calls: a verb that fits (Use, Run, Follow), `skill-name` skill, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
