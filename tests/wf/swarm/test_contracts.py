@@ -15,7 +15,8 @@ REFS = ROOT / 'references'
 DECOMPOSE = (REFS / 'decompose.md').read_text()
 ANALYSIS_FILE = (REFS / 'analysis.md').read_text()
 BREAKDOWN = DECOMPOSE + '\n' + ANALYSIS_FILE
-ANALYSIS = ANALYSIS_FILE.split('## Analyze the graph\n', 1)[1].split('\n## ', 1)[0]
+PLANNER_PROMPT = (ROOT / 'agents/planner-prompt.md').read_text()
+ANALYSIS = ANALYSIS_FILE.split('## Analyze the graph\n', 1)[1].split('\n## ', 1)[0] + PLANNER_PROMPT
 PREPARE = MAIN.split('## Phase A: Prepare the run\n')[1].split('## Phase B: Break down\n')[0]
 GRAPH = MAIN.split('## Phase C: Execute the task graph\n')[1].split('## Phase D: Chore\n')[0]
 FINALIZE = MAIN.split('## Phase D: Chore\n')[1].split('## Output\n')[0]
@@ -33,7 +34,7 @@ def test_exact_layout_and_local_links():
         'SKILL.md',
         *(f'references/{name}.md' for name in (
             'decompose', 'store', 'analysis', 'integration', 'publication', 'resume')),
-        'agents/coder-prompt.md', 'agents/chore-prompt.md',
+        'agents/coder-prompt.md', 'agents/chore-prompt.md', 'agents/planner-prompt.md',
     }
     for path in ROOT.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
@@ -245,9 +246,9 @@ def test_implementation_stops_at_handoff_and_factory_owns_completion():
     assert 'graph frontier' not in PARALLEL and 'mode=plan' not in PARALLEL
 
 
-def test_graph_analysis_runs_inline_without_publication_authority():
-    assert 'Analyze the graph in the Swarm orchestrator' in ANALYSIS
-    assert 'do not launch a separate worker' in ANALYSIS
+def test_graph_analysis_runs_in_planner_subagent_without_publication_authority():
+    assert '`general-purpose` agent with `planner` as its `name` parameter' in ANALYSIS
+    assert 'never analyze inline' in ANALYSIS
     assert '`planner`' in ANALYSIS
     assert 'no tracker writes, repository edits' in ANALYSIS
     assert 'Empty task input → stop' in ANALYSIS
@@ -283,7 +284,7 @@ def test_graph_only_outputs_and_scheduler_guards():
 
 
 def test_analysis_emits_complete_graph_without_worker_assignments():
-    shape = re.search(r'Save JSON only: `(\{.*\})`', ANALYSIS)[1]
+    shape = re.search(r'Return JSON only: `(\{.*\})`', ANALYSIS)[1]
     for field in ('specRef', 'tasks', 'ready', 'conflicts', 'criticalPath', 'deferred', 'coverage', 'notes',
                   'blockers', 'paths', 'hot', 'requirements', 'artifacts', 'sketch', 'kind("file" | "soft")'):
         assert field in shape

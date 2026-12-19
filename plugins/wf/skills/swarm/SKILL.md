@@ -34,7 +34,7 @@ Track phases as todos `phase-prepare`, `phase-breakdown`, `phase-execute`, `phas
 ## Phase B: Break down
 
 1. **Decompose.** Local tasks (new) → follow [Decompose](references/decompose.md). Local tasks (resume) → reload the store. Issue tasks → skip; load the sub-issues as they are into the planner.
-2. **Analyze.** Follow [Analysis](references/analysis.md) for every source; save `planner`; show the *Graph report* before the first launch.
+2. **Analyze.** Follow [Analysis](references/analysis.md) for every source (a `planner` subagent on the `brainy` role); save `planner`; show the *Graph report* before the first launch.
 
 ## Phase C: Execute the task graph
 
