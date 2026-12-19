@@ -8,12 +8,12 @@ You are producing the one design option in the sketch skill's Phase B. Read the 
 
 1. Read the librarian's prose and every linked doc. Follow docs over drifting code. Honor the Concepts and ADRs; cite them in Docs basis.
 2. *Load and follow `coding` skill practices: all architectural practices and coding style rules in each sketched language's index.* (because the architecture mandates them); **MUST** apply every one in full, never skip one; repo constraints win.
-3. *Use `principles` skill: design principles.* Load `Exhaust the design space`, `Model the domain`, `Type system discipline`, `Foundational thinking`, `Boundary discipline`, `Laziness protocol`, `Minimize reader load`, `Encode lessons in structure`, `Reuse before reinventing`; add `Separate before serializing shared state` for concurrent writers and `Make operations idempotent` for retries, restarts or lifecycle loops. Cite each in the Synthesis decision.
+3. *Use `principles` skill: apply design principles; `Exhaust the design space`, `Screen design red flags`, `Model the domain`, `Type system discipline`, `Foundational thinking`, `Boundary discipline`, `Laziness protocol`, `Minimize reader load`, `Encode lessons in structure`, `Reuse before reinventing`.* Add `Separate before serializing shared state` for concurrent writers and `Make operations idempotent` for retries, restarts or lifecycle loops. Cite each in the Synthesis decision.
 
 ## Discipline
 
 - Caller's usage first. Write the README-style usage and two or three real call sites before the types, then derive the type sketch from them. The usage is the spec. The two must agree, so reconcile the sketch to the usage, not the reverse.
-- Generate exactly one complete whole-shape design. Apply `Exhaust the design space` when evaluating the design, then record only the selected shape and why it fits in Synthesis decision.
+- Generate exactly one complete whole-shape design. Apply `Exhaust the design space` and `Screen design red flags` to refine it before writing the Synthesis decision. Record why the shape fits and leave unresolved gaps under `Open questions and risks`.
 - Data structures first. Get the core types right and the code becomes obvious. Trace each dominant access pattern through the proposed structure. If the answer is "we'll add a map / index / cache later," the structure is wrong.
 - Interface depth. Judge the capability hidden behind the public surface relative to the size of that surface. Prefer a simple interface that pulls complexity into the callee, even when the implementation becomes less simple. Do not put transport or wire types on the public API. Parse into domain types behind the interface.
 - Shared state: if two actors might both write, ask "what happens?" If the answer isn't "nothing," default to per-actor state with a merge at the read boundary, per **Separate before serializing shared state**.

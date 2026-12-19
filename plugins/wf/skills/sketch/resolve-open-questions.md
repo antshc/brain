@@ -1,6 +1,6 @@
 # Resolve open questions
 
-Sketch runs this in Phase C, after Challenge.
+Sketch runs this in Phase C, after screening the sketch.
 
 Run identically in both modes, before any human answer. Never call the ask-user tool. For each question, risk and unknown in `rationale.md`:
 
@@ -10,6 +10,6 @@ Run identically in both modes, before any human answer. Never call the ask-user 
 4. Decide:
    - Checkpoint mode: print the open questions and risks with their options as plain text in your reply; wait for the human's next message.
    - Autonomous mode: take each `(recommended)` option and record why.
-5. Fold the decisions into the sketch; rerun `challenge` when they change the shape.
+5. Fold the decisions into the sketch. If they change its shape, repeat Phase B's design-gap screen.
 
 Whatever stays unresolved remains under `Open questions and risks`.

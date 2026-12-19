@@ -28,7 +28,7 @@ The prose that ships alongside the type sketch, as `synthesis/rationale.md`. One
 
 ## Open questions and risks
 
-*Things you noticed during the sketch that the human needs to weigh in on, and risks worth flagging before implementation starts. Phrase as questions, not assertions, so the human's answer is the resolution rather than a comment. Architect appends `### Challenge` here.*
+*List unresolved design gaps, risks and decisions that need human input. Phrase them as questions so the answer can resolve them.*
 
 ## Next implementation step
 

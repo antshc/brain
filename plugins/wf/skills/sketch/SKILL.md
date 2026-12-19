@@ -34,13 +34,11 @@ Spawn exactly one `general-purpose` agent with `brainstorm` as its `name` parame
 
 Generate exactly one complete whole-shape design for the package.
 
-Evaluate that option's interface depth. Prefer a smaller, simpler public surface that hides complexity. A rich interface can keep call chains short by concentrating capability instead of scattering it across layers.
-
 Read the returned package end to end. It must hold the caller's usage first, the type sketch derived from it (one file with new types and signatures for small changes; module map plus type definitions for larger work), and `rationale.md` shaped per [rationale-template.md](rationale-template.md), including usage, Docs basis and Synthesis decision. A missing part, or a module without documented placement → spawn a fresh `brainstorm` with the original inputs, the package and the named defects, at most twice; remaining gaps become open questions.
 
-**Challenge the design.** *Use `challenge` skill* on the sketch itself, on the opposite model family to `brainstorm`, to find and fill its design gaps. *Use `principles` skill: `Exhaust the design space`, `Screen design red flags`* as the adversary's method. Fix what it finds in the sketch; rerun only to prove what is still unproven, at most 3 runs. Write the result into `rationale.md` under `Open questions and risks` as `Challenge`; residual risks stay open questions. Challenge always runs, in every mode, including checkpoint; a checkpoint resolving product behavior never replaces Challenge.
+**Fill design gaps.** Spawn a fresh `general-purpose` agent with `brainstorm` as its `name` parameter, on the opposite model family to the first `brainstorm`. From `subagents`, select the `brainstorm` role entry from that family. Pass the package path, its inputs and this paragraph; it edits only `synthesis/` and spawns no subagents. Spawn unavailable → stop and report the blocker; never fill gaps inline. The agent runs: *Use `principles` skill: refine the single candidate; `Exhaust the design space`, `Screen design red flags`.* Before finalizing synthesis, trace the sketched call sites through the public types and module owners. Check that copying the nearest example preserves repo-wide invariants. Hide coordination and policy behind the smallest public surface callers need. Revise the same sketch and record unresolved decisions or missing evidence under `Open questions and risks`. Do not invoke Challenge or run code in Phase B.
 
-*Done when* the `challenge` skill ran on the current sketch and `rationale.md` holds its `Challenge` verdict. Never start Phase C without it.
+**Done when:** the opposite-family `brainstorm` screened the single sketch and every gap is fixed or recorded in `rationale.md`. Complete this before Phase C, even with a checkpoint.
 
 ## Phase C: Agree
 
@@ -50,7 +48,7 @@ The sketch can ship as its own commit either way, as the "scaffold first" mode o
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 
-*Done when* [Resolve open questions](resolve-open-questions.md) finished on the challenged sketch. Never start Phase D, hand off, freeze a task graph or return without it.
+*Done when* [Resolve open questions](resolve-open-questions.md) finished on the screened sketch. Never start Phase D, hand off, freeze a task graph or return without it.
 
 ## Phase D: Implement against the sketch
 
@@ -80,4 +78,4 @@ When you scrap:
 
 ## Outputs
 
-The caller's usage is written first and the type sketch derived from it. One file with new types and signatures for small changes. Module map plus type definitions for larger work. The rationale ships alongside, shaped per [rationale-template.md](rationale-template.md), including the usage sketch, the synthesis decision and the Challenge result. Return the absolute artifact paths, the Challenge verdict, and the verified spec ref when handed off; implementation returns changed paths and verification.
+The caller's usage is written first and the type sketch derived from it. One file with new types and signatures for small changes. Module map plus type definitions for larger work. The rationale ships alongside, shaped per [rationale-template.md](rationale-template.md), including the usage sketch, the synthesis decision and any open questions. Return the absolute artifact paths and the verified spec ref when handed off; implementation returns changed paths and verification.
