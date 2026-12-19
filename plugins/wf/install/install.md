@@ -82,12 +82,12 @@ gh skill install antshc/brain plugins/wf/install/assets/coding/SKILL.md --agent 
 
 Already installed → skip; never overwrite (no `-f`), the repo copy carries user edits. Then tell the user to put repo-specific differences (`.editorconfig` path, line-ending/encoding recipe, package architecture, deliberate deviations from the baseline) in `overrides/<style file name>.md` beside the matching `styles/` file, to drop `styles/` files for stacks the repo lacks, and to run `/sync-skill` to pull upstream improvements. Existing `.github/instructions/*.instructions.md` style files migrate to overrides plus a one-line pointer to the skill.
 
-## 8. Install concepts
+## 8. Install practices
 
-Ask whether to install the `concepts` skill at repo level. Yes → run from the reporoot:
+Ask whether to install the `practices` skill at repo level. Yes → run from the reporoot:
 
 ```bash
-gh skill install antshc/brain plugins/wf/install/assets/concepts/SKILL.md --agent github-copilot --scope project
+gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
 ```
 
 Already installed → skip; never overwrite (no `-f`). Tell the user to tailor the references to the repository and use `/sync-skill` for upstream improvements.
@@ -101,6 +101,6 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to tailor t
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
 - User asked about `coding`; if accepted, it is installed at project scope.
-- User asked about `concepts`; if accepted, it is installed at project scope.
+- User asked about `practices`; if accepted, it is installed at project scope.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.

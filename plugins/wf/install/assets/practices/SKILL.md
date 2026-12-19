@@ -1,24 +1,24 @@
 ---
-name: concepts
+name: practices
 description: >-
   Load preferred architectural styles when designing or reviewing component responsibilities, module boundaries, domain models or contracts.
 ---
 
-# Concepts
+# Practices
 
-Technology-agnostic architectural preferences. Favor selected concepts when multiple valid designs exist. Respect explicit project constraints; do not introduce unnecessary layers.
+Technology-agnostic architectural preferences. Favor selected practices when multiple valid designs exist. Respect explicit project constraints; do not introduce unnecessary layers.
 
 When maintaining this skill, follow [AGENTS.md](AGENTS.md).
 
 ## Load
 
 1. Read this entire file before selection.
-2. Identify the repository's architectural style: anemic or DDD (rich domain models). If unclear, ask before applying style-specific concepts.
-3. Select named and matching concepts from Common and the chosen style only. Do not mix conflicting styles.
+2. Identify the repository's architectural style: anemic or DDD (rich domain models). If unclear, ask before applying style-specific practices.
+3. Select named and matching practices from Common and the chosen style only. Do not mix conflicting styles.
 4. Resolve paths relative to this skill's installation folder. Read selected files through EOF; do not load unmatched rows.
-5. Apply selected concepts. Re-evaluate selection when scope changes.
+5. Apply selected practices. Re-evaluate selection when scope changes.
 
-Report missing or unreadable concepts. Fresh workers load for themselves; reload after context loss.
+Report missing or unreadable practices. Fresh workers load for themselves; reload after context loss.
 
 ## Index
 

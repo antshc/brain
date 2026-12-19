@@ -184,7 +184,7 @@ swimlane-beta TB
 
 ## Skills
 
-[Concepts](install/assets/concepts/SKILL.md) is installed at project scope and loads architectural concepts on demand.
+[Practices](install/assets/practices/SKILL.md) is installed at project scope and loads architectural practices on demand.
 
 [Frontend design](skills/frontend-design/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
 
