@@ -21,9 +21,9 @@ Orchestrator is sole writer of `checkpoint`, outside the integration worktree. *
 
 ## Pull request
 
-Only a verified commit ahead of base with a confirmed pushed head. *Use `github` skill: draft PR metadata using the Pull requests tactic* from initiative ID, head/base, actual decisions, rationale, observed verification, plain references. Then *Use `github` skill: publish the managed draft PR using the Pull requests tactic* with source repository, base, head, title, initiative ID, changes file, evidence file, refs.
+Only a verified commit ahead of base with a confirmed pushed head. First *Run `polish` skill: route `github`, write PR bullets, PR description, TL;DR* for the changes file. *Use `github` skill: draft PR metadata using the Pull requests tactic* from initiative ID, head/base, actual decisions, rationale, observed verification, plain references. Then *Use `github` skill: publish the managed draft PR using the Pull requests tactic* with source repository, base, head, title, initiative ID, changes file, evidence file, refs.
 
-- Changes file: implementation-grounded decision bullets, local tasks by title. Evidence file: critical verification bullets. Refs: the spec and every integrated issue task only. Exclude no-change-verified, deferred, and skipped tasks from PR refs; track them separately from implemented coverage.
+- Changes file: *Run `polish` skill: route `github`, write PR bullets, PR description, TL;DR, decisions, non-obvious effects, outside-diff facts.* Never one bullet per task or file. Zero bullets is valid. Evidence file: critical verification bullets. Refs: the spec and every integrated issue task only. Exclude no-change-verified, deferred, and skipped tasks from PR refs; track them separately from implemented coverage.
 - **Read back:** *Use `github` skill: read the PR for source repository, head, initiative ID and expected refs using the Pull requests tactic*. Compare draft state, base, branch, pushed SHA, rationale, coverage. Checks `pending | failed | absent | passed`; required pending or failed checks block spec closure.
 
 ## Closure
