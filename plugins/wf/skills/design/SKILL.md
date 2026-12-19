@@ -52,7 +52,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 
 ## Principles
 
-*Load and follow the `sharpen` skill to restate intent, using route `in your own words`.* *Load and follow the `principles` skill to apply principles named in the request or matching the task, selected route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes.
+*Use `sharpen` skill: restate intent, using route `in your own words`.* *Use `principles` skill: apply principles named in the request or matching the task, selected route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes.
 
 ## Artifact and repository contract
 

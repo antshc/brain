@@ -8,7 +8,7 @@
 
 ## Challenge
 
-*Load and follow the `challenge` skill to try to break a change, design, or claim, one adversary per target in its own worktree, and keep only what a rerun reproduces.* Run it in this session. Pass:
+*Use `challenge` skill: try to break a change, design, or claim, one adversary per target in its own worktree, and keep only what a rerun reproduces.* Run it in this session. Pass:
 
 - **Targets:** one per claim, risk, hypothesis, or design; each with an ID, explicit intent, and confirm/refute criteria. Merge targets sharing a mechanism first. At most 8 targets per batch; the rest go in the next batch.
 - **Revision:** source checkout and pinned SHA, dirty inputs to replay, optional baseline ref. It creates and removes its own worktrees; create none for it.
@@ -20,7 +20,7 @@ Intent is always explicit; unclear intent → `inconclusive`, never ask the user
 
 ## Research
 
-*Load and follow the `research` skill to save cited findings.* Follow its default routing, including How for current behavior/lookups, Why for rationale, and Web for outside evidence such as AWS/Azure.
+*Use `research` skill: save cited findings.* Follow its default routing, including How for current behavior/lookups, Why for rationale, and Web for outside evidence such as AWS/Azure.
 
 Pass the original request verbatim and a separate grounded question naming the repo or external target, subsystem or symbol, exact unknown, and expected evidence. Preserve output and framing. Research owns sources, specialists, and delegation.
 

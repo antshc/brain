@@ -64,7 +64,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
 def test_challenge_adversaries_prove_their_own_findings():
     skill = (SKILLS / "challenge/SKILL.md").read_text()
     assert "Load and follow the `challenge` skill" not in skill
-    assert "`git` skill to create one detached worktree per target" in skill
+    assert "`git` skill: create one detached worktree per target" in skill
     assert "Rerun each finding's command" in skill
     assert "one adversary per target" in skill.lower()
     assert "adversaries=" not in skill
@@ -119,7 +119,7 @@ def test_review_impact_and_tests_keep_their_analysis_contracts():
     root = SKILLS / "review/playbooks"
     impact = (root / "blast-radius.md").read_text()
     assessment = (root / "tests-gap.md").read_text()
-    assert re.findall(r"\*(?:Load and follow the|Run) `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
+    assert re.findall(r"\*(?:Use|Run|Follow) `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
         "research", "research", "challenge", "research", "challenge", "polish",
     ]
     for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`polish` skill: route `findings`, tighten blast-radius report prose"):
@@ -137,7 +137,7 @@ def test_pr_review_routes_share_diff_acquisition_and_preserve_posting_contracts(
     root = SKILLS / "review"
     for route in ("code", "hitl"):
         playbook = (root / f"playbooks/{route}.md").read_text()
-        assert "*Load and follow the `github` skill to read pull requests and review evidence*" in playbook
+        assert "*Use `github` skill: read pull requests and review evidence*" in playbook
         assert f"using Pull requests, Diff, {route.upper() if route == 'hitl' else route.title()} setup" in playbook
         assert "../../github/" not in playbook
         assert f"](../references/posting.md#{route})" in playbook

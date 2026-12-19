@@ -10,7 +10,7 @@ Discover the project's test levels, select effective seams for each behavior, an
 
 ## Actions
 
-*Load and follow the `principles` skill to apply `Test behavior, not implementation` to test selection, design and assertions; `Prove it works` when executing or verifying tests; `Explain the number` when measuring or comparing test results; `Fix root causes` when reproducing or diagnosing failures; `Make operations idempotent` when designing restartable test setup or cleanup; and `Build the lever` when nontrivial verification needs a rerunnable check.* Load conditional principles only when their triggers apply.
+*Use `principles` skill: apply `Test behavior, not implementation` to test selection, design and assertions; `Prove it works` when executing or verifying tests; `Explain the number` when measuring or comparing test results; `Fix root causes` when reproducing or diagnosing failures; `Make operations idempotent` when designing restartable test setup or cleanup; and `Build the lever` when nontrivial verification needs a rerunnable check.* Load conditional principles only when their triggers apply.
 
 | Action | Trigger | Does |
 |---|---|---|
@@ -131,7 +131,7 @@ E2E: resolve `localInstance` (skill by name), preflight, start and poll health u
 
 Optional; change how the chosen type runs, never which type.
 
-- **reproduce** — pin test + first error line; get red at the chosen seam; flaky → run N (5–10) times, vary one factor; 2–3 hypotheses, eliminate with runtime evidence (product vs test bug); contested cross-boundary fix → *Load and follow the `challenge` skill to adversarially test a change or design for reproducible counterexamples*; fix, then green with the same command, filter and run count; run the area filter once for neighbors. No fix without red.
+- **reproduce** — pin test + first error line; get red at the chosen seam; flaky → run N (5–10) times, vary one factor; 2–3 hypotheses, eliminate with runtime evidence (product vs test bug); contested cross-boundary fix → adversarially test reproducible counterexamples; fix, then green with the same command, filter and run count; run the area filter once for neighbors. No fix without red.
 - **regression** — scope from changed paths (repo source → test map if documented) or requested area; optional baseline on base branch or last CI; run types bottom-up (unit → integration → component → e2e), cloud/real only when in scope; classify each failure new / known / flaky; report delta vs baseline. Do not fix inside; new failures → reproduce.
 
 ## Autonomy

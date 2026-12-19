@@ -10,7 +10,7 @@ Run the product the repo ships and prove outcomes on it. Installed per repo: dis
 
 ## Actions
 
-*Load and follow the `principles` skill to apply `Prove it works` to every outcome and `Make operations idempotent` to arrange, teardown and resume.* Load conditional principles only when their triggers apply.
+*Use `principles` skill: apply `Prove it works` to every outcome and `Make operations idempotent` to arrange, teardown and resume.* Load conditional principles only when their triggers apply.
 
 | Action | Trigger | Does |
 |---|---|---|

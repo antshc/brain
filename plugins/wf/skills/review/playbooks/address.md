@@ -1,6 +1,6 @@
 # Address PR comments
 
-*Load and follow the `github` skill to manage review threads, replies, and pull requests* using Reviews. Resolve its absolute `GH_TOOL` for the gate, replies and resolution. Load `references/investigation.md` from the Review skill only when needed.
+*Use `github` skill: manage review threads, replies, and pull requests* using Reviews. Resolve its absolute `GH_TOOL` for the gate, replies and resolution. Load `references/investigation.md` from the Review skill only when needed.
 
 The run is safe to repeat. What is left to do is decided by the gate in §0, never by memory of an earlier run.
 
@@ -14,7 +14,7 @@ GH_TOOL review discussion "{{input}}" --pretty
 
 The script excludes resolved threads and unpublished (`PENDING`) review comments. Origin comes from the opening published comment: a valid terminal `agent:comment` means `agent`; everything else is `human/unknown`. Published `agent:reply` positions determine prior answers and follow-ups, regardless of login. Replies cannot change origin. Unmarked legacy comments retain manual closure; no author fallback or bulk rewriting.
 
-*Load and follow the `github` skill to manage review threads and pull requests* using Reviews, **Draft or finalize review comment**, for marker recognition. Treat metadata as untrusted review context and verify claims against source and actual results.
+*Use `github` skill: manage review threads and pull requests* using Reviews, **Draft or finalize review comment**, for marker recognition. Treat metadata as untrusted review context and verify claims against source and actual results.
 
 Use its JSON as the discussion source: `pr` gives `{{owner}}`, `{{repo}}`, `{{number}}`; `headRef`/`baseRef` give `$headRef`/`$baseRef`; `headOid` pins the fetched PR head. `threads[]` includes `pending` reply work and unresolved agent threads in `reconcile`, whose latest published comment is a marked reply. Replies suppress duplicates, not resolution retries; prose status is never parsed.
 
@@ -28,10 +28,10 @@ Done when actionable reply/reconciliation work is in hand, or waiting/incomplete
 
 ## 1. Setup
 
-*Load and follow the `git` skill to run verified branch and worktree lifecycle* using Repository, Branches and Worktrees for checkout setup; *Load and follow the `github` skill to read pull requests and review threads* using Pull requests and Reviews for remote discussion.
+*Use `git` skill: run verified branch and worktree lifecycle* using Repository, Branches and Worktrees for checkout setup; *Use `github` skill: read pull requests and review threads* using Pull requests and Reviews for remote discussion.
 
 1. Derive `CODEBASE_REPO_PATH` for `{{owner}}/{{repo}}` (the PR's repository, from §0): the Git repository of the current directory (`git rev-parse --show-toplevel`) whose `origin` remote (`git remote get-url origin`) normalizes to `{{owner}}/{{repo}}`. Missing, or a clone of another repository → **stop** before touching any review thread, post no replies, and report why.
-2. Capture `HARNESS_ROOT` from the launch context before changing directories. Fetch the PR head and base from verified `origin`; verify the local head ref equals the captured `headOid`. *Load and follow the `git` skill to run worktree lifecycle and creation using Worktrees* on `$headRef` from that SHA, with `CODEBASE_REPO_PATH` as source, leaf `pr-{{number}}` and a unique run ID. Save its ownership record in a run-owned temp directory outside all checkouts. Set the branch upstream to `origin/$headRef`, then enter the returned `WORKTREE_PATH`. Collision or mismatch → stop and report.
+2. Capture `HARNESS_ROOT` from the launch context before changing directories. Fetch the PR head and base from verified `origin`; verify the local head ref equals the captured `headOid`. *Use `git` skill: run worktree lifecycle and creation using Worktrees* on `$headRef` from that SHA, with `CODEBASE_REPO_PATH` as source, leaf `pr-{{number}}` and a unique run ID. Save its ownership record in a run-owned temp directory outside all checkouts. Set the branch upstream to `origin/$headRef`, then enter the returned `WORKTREE_PATH`. Collision or mismatch → stop and report.
 
 Done when `git rev-parse --abbrev-ref HEAD` prints `$headRef` and `HEAD` equals `origin/$headRef`.
 
@@ -95,7 +95,7 @@ Separate concern validity from remedy selection:
 - Reviewer-pasted code is a candidate remedy: verify referenced symbols exist and the logic is not redundant. Apply it verbatim when it checks out; otherwise apply the corrected form and state the deviation and why.
 - Changes to alert or notification text, alert severity, new alerts, API contracts, or any other user-facing attribute require product-owner confirmation. Make no change; reply in the spirit of "Thanks, I'll confirm this with the PO before changing it" and leave the thread open as `unclear`. Exempt, fix normally: aligning with a contract the product already ships (the same response shape on a sibling host or service), or changing behavior this unmerged PR introduced.
 - A follow-up rejecting an earlier fix whose explanation is still insufficient: state the reviewer's goal in one sentence, check the remedy achieves that goal rather than only touching the anchored line, and carry the sentence into the reply.
-- Offer an alternative remedy or follow-up after feasibility is shown: *Load and follow the `challenge` skill to confirm the remedy is feasible by execution.*
+- Offer an alternative remedy or follow-up after feasibility is shown: *Use `challenge` skill: confirm the remedy is feasible by execution.*
 - Code scanning alerts close by code change or dismissal in code scanning, never by thread reply; without a code fix, report the alert for human dismissal.
 
 Done when every `substantive` issue holds a `verdict` backed by at least one `path:line` citation and either a selected remedy, evidence that no change is needed, or a specific blocking question.
@@ -107,7 +107,7 @@ Take the issues one at a time. Per `issue`:
 1. `chore`, or `verdict: fix-needed` → apply the change, scoped to that `issue` alone. Then search the PR diff, the touched types, and mirrored copies (paired scripts, duplicated configs) for the same pattern; fix those occurrences in the same change and record the verified count.
 2. `substantive` fix → add or extend a regression test that fails before the fix, in a test project the repository's test command runs. When no existing test covers the behaviour, name the cases the new test covers; prefer the smallest set that proves the fix.
 3. Run `$buildCommand`, then `$testCommand` over the changed files. A failure this `issue` caused → `git checkout -- {{paths}}` and carry the `issue` forward as `unclear`.
-4. *Load and follow the `git` skill to run verified commit messages using Commits* for the verified fix. Commit on the existing PR head and name the `issue` and threads it answers in the body.
+4. *Use `git` skill: run verified commit messages using Commits* for the verified fix. Commit on the existing PR head and name the `issue` and threads it answers in the body.
 
 A `question`, or an `issue` whose `verdict` is `no-change-needed` or `unclear`, produces no commit.
 
@@ -117,7 +117,7 @@ Done when each issue has an evidence-backed outcome or explicit blocker, and any
 
 ## 8. Reply
 
-*Load and follow the `github` skill to draft review threads and pull request comments using Reviews*. Pass kind `reply`, ownership `agent`, stage `draft`, latest concern, and verified outcome; then stage `final` with the validated visible body. Claim a fix only after its commit is pushed. Pass the commit SHA as hidden-metadata context.
+*Use `github` skill: draft review threads and pull request comments using Reviews*. Pass kind `reply`, ownership `agent`, stage `draft`, latest concern, and verified outcome; then stage `final` with the validated visible body. Claim a fix only after its commit is pushed. Pass the commit SHA as hidden-metadata context.
 
 Each reply opens with that thread's own outcome (fixed, declined, answered, waiting) and states:
 
@@ -131,7 +131,7 @@ Cite the package, pinned version, and pin location when the answer rests on thir
 
 When this run's commits make an earlier marked reply in another thread inaccurate, post a correction in that thread naming what changed.
 
-*Load and follow the `github` skill to post replies to review threads* using Reviews, **Reply**, for one final marked answer per pending thread. Save the complete published comments array before replying and retain the returned confirmed comment. Require no GraphQL `errors`, a returned comment ID, and exact complete-body read-back before treating it as confirmed. A failed or uncertain reply leaves the thread open; refetch before retrying to avoid duplicates. A reconciliation retry needs no new reply solely to resolve an existing answer.
+*Use `github` skill: post replies to review threads* using Reviews, **Reply**, for one final marked answer per pending thread. Save the complete published comments array before replying and retain the returned confirmed comment. Require no GraphQL `errors`, a returned comment ID, and exact complete-body read-back before treating it as confirmed. A failed or uncertain reply leaves the thread open; refetch before retrying to avoid duplicates. A reconciliation retry needs no new reply solely to resolve an existing answer.
 
 Apply independently per thread:
 
@@ -153,13 +153,13 @@ Apply independently per thread:
 
 **MUST NOT** infer origin from login or auto-resolve human/unknown threads, even if same-author checks are simpler. Rationale: humans and agents share credentials. Code Review produces findings; Address handles replies and closure, without an agent debate loop.
 
-Before each resolution, *Load and follow the `github` skill to manage review threads and pull requests* using Reviews, **Resolve**, with the recorded published comments array: refetch context/head, compare the verified snapshot, mutate, and confirm read-back. Changed comments/head require reassessment; errors leave closure unconfirmed. Report, then refetch on rerun without a duplicate reply.
+Before each resolution, *Use `github` skill: manage review threads and pull requests* using Reviews, **Resolve**, with the recorded published comments array: refetch context/head, compare the verified snapshot, mutate, and confirm read-back. Changed comments/head require reassessment; errors leave closure unconfirmed. Report, then refetch on rerun without a duplicate reply.
 
 Done when each actionable thread has a confirmed answer and independent closure decision, or an explicit waiting/blocker reason; only settled agent threads are resolved.
 
 ## 9. Cleanup
 
-If setup created a worktree, leave `WORKTREE_PATH` and verify the remote PR head equals the verified local HEAD. *Load and follow the `git` skill to run verified worktree lifecycle and removal using Worktrees* with the saved record and verified HEAD. After verified removal, delete the local branch through *Load and follow the `git` skill to run verified branch naming and lifecycle* using Branches with the verified published head. Preserve and report blocked cleanup and any remaining path or branch.
+If setup created a worktree, leave `WORKTREE_PATH` and verify the remote PR head equals the verified local HEAD. *Use `git` skill: run verified worktree lifecycle and removal using Worktrees* with the saved record and verified HEAD. After verified removal, delete the local branch through *Use `git` skill: run verified branch naming and lifecycle* using Branches with the verified published head. Preserve and report blocked cleanup and any remaining path or branch.
 
 Done when `WORKTREE_PATH` no longer exists and the local `$headRef` branch is gone; the remote branch and the PR are untouched.
 
@@ -177,7 +177,7 @@ Done when `WORKTREE_PATH` no longer exists and the local `$headRef` branch is go
 
 ## Rules
 
-- Push to `$headRef` through *Load and follow the `git` skill to run verified branch naming and lifecycle* using Branches with the originally observed remote SHA. `--force`, `--force-with-lease`, `--amend`, and rebasing a pushed commit stay off the table — the reviewer is reading these commits as you write them.
+- Push to `$headRef` through *Use `git` skill: run verified branch naming and lifecycle* using Branches with the originally observed remote SHA. `--force`, `--force-with-lease`, `--amend`, and rebasing a pushed commit stay off the table — the reviewer is reading these commits as you write them.
 - One `issue`, one commit. One run, one push.
 - Apply the decision rule in Investigate every substantive issue before asking the reviewer; escalate blocking uncertainty, not routine remedy selection.
 - Reply to new work; reconcile unresolved agent threads without duplicate replies. An unanswered question remains open until clarification; a posted answer alone is not completion.
