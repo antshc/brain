@@ -6,7 +6,9 @@ description: >-
 
 # Concepts
 
-Technology-agnostic architectural concepts. Respect explicit project constraints; do not introduce unnecessary layers.
+Technology-agnostic architectural preferences. Favor selected concepts when multiple valid designs exist. Respect explicit project constraints; do not introduce unnecessary layers.
+
+When maintaining this skill, follow [README.md](README.md).
 
 ## Load
 
