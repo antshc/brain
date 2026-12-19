@@ -38,13 +38,19 @@ Evaluate that option's interface depth. Prefer a smaller, simpler public surface
 
 Read the returned package end to end. It must hold the caller's usage first, the type sketch derived from it (one file with new types and signatures for small changes; module map plus type definitions for larger work), and `rationale.md` shaped per [rationale-template.md](rationale-template.md), including usage, Docs basis and Synthesis decision. A missing part, or a module without documented placement → spawn a fresh `brainstorm` with the original inputs, the package and the named defects, at most twice; remaining gaps become open questions.
 
-## Phase C: Agree (opt-in)
+**Challenge the design.** *Use `challenge` skill* on the sketch itself, on the opposite model family to `brainstorm`, to find and fill its design gaps. *Use `principles` skill: `Exhaust the design space`, `Screen design red flags`* as the adversary's method. Fix what it finds in the sketch; rerun only to prove what is still unproven, at most 3 runs. Write the result into `rationale.md` under `Open questions and risks` as `Challenge`; residual risks stay open questions. Challenge always runs, in every mode, including checkpoint; a checkpoint resolving product behavior never replaces Challenge.
 
-Default: proceed directly to implementation with the sketch. No human checkpoint.
+*Done when* the `challenge` skill ran on the current sketch and `rationale.md` holds its `Challenge` verdict. Never start Phase C without it.
 
-The sketch can ship as its own commit either way, as the "scaffold first" mode of the **Foundational thinking** principle. Planned and scoped breakage during fill-in is fine, per **Outcome-oriented execution**. For adversarial pressure on the design before implementing, run the **challenge** skill on the sketch, on the opposite model family to `brainstorm`. Fill the gaps and fix the risks it finds; rerun it only to clarify what is still unproven, at most 3 runs. *Use `principles` skill: `Exhaust the design space`, `Screen design red flags`* as the adversary's method. Residual risks stay open questions. Write the result into `rationale.md` under `Open questions and risks` as `Challenge`.
+## Phase C: Agree
+
+Run [Resolve open questions](resolve-open-questions.md). Only the human checkpoint is opt-in. Default: proceed directly to implementation. No human checkpoint.
+
+The sketch can ship as its own commit either way, as the "scaffold first" mode of the **Foundational thinking** principle. Planned and scoped breakage during fill-in is fine, per **Outcome-oriented execution**.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
+
+*Done when* [Resolve open questions](resolve-open-questions.md) finished on the challenged sketch. Never start Phase D, hand off, freeze a task graph or return without it.
 
 ## Phase D: Implement against the sketch
 
