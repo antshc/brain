@@ -44,10 +44,11 @@ def test_exact_layout_and_local_links():
 
 def test_input_detection_modes_and_read_only_existing_graph_analysis():
     assert 'mode=plan' not in MAIN
-    assert 'plan' not in MAIN.split('---', 2)[1].lower()
-    assert 'A plan file or inline plan is unsupported' in MAIN
+    assert 'inline request' in MAIN.split('---', 2)[1]
+    assert '**request mode**' in MAIN and 'request:<slug>' in MAIN
+    assert 'request-mode request' in (REFS / 'decompose.md').read_text()
     assert '`design`' not in MAIN and not (REFS / 'plan.md').exists()
-    assert 'sequential' not in MAIN and 'experimental' not in MAIN and 'max-parallel=' in MAIN
+    assert 'sequential' not in MAIN and 'experimental' not in MAIN and 'max-parallel' not in MAIN
     assert not (REFS / 'sequential.md').exists()
     assert 'follow [Decompose](references/decompose.md)' in MAIN
     assert '**Task source:**' in MAIN and '**issue tasks**' in MAIN and '**local tasks**' in MAIN
@@ -271,14 +272,14 @@ def test_graph_only_outputs_and_scheduler_guards():
     for text in ('before each task selection', 'after each verified publication or no-change result',
                  'recompute the frontier',
                  'Select from the ready frontier',
-                 'up to `MAX_PARALLEL`', 'Soft conflicts are advisory',
-                 'Capacity limits and file conflicts never become blocker edges',
+                 'Soft conflicts are advisory',
+                 'File conflicts never become blocker edges',
                  'As results arrive', 'Only verified publication or verified no-change evidence',
                  'conflict reservations through settlement', 'wait for a result'):
         assert text in GRAPH
     assert 'compute the effective graph and ready frontier' in MAIN
     assert 'Table of task, blocked by' in ANALYSIS_FILE.split('## Graph report\n', 1)[1]
-    assert 'default 3' in MAIN
+    assert 'default 3' not in MAIN
 
 
 def test_analysis_emits_complete_graph_without_worker_assignments():
