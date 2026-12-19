@@ -7,60 +7,73 @@ ARCHITECT = ROOT / "architect"
 FACTORY = Path(__file__).resolve().parents[3] / "plugins/wf/install/assets/factory-mode"
 
 
-def test_architect_checkpoint_is_opt_in_and_implementation_is_default():
+def phase(text: str, heading: str) -> str:
+    return text.split(heading, 1)[1].split("\n## ", 1)[0]
+
+
+def test_architect_is_flat_with_brainstorm_prompt_and_no_design_internals():
     skill = (ARCHITECT / "SKILL.md").read_text()
-    design = (ARCHITECT / "SKILL.md").read_text()
 
-    assert "checkpoint" in skill
-    assert "**Default: no checkpoint.**" in design
-    assert "continue to Phase D automatically" in design
-    assert "design-only handoff" in design
-    assert "then run Spec handoff" in design
-    assert "### Phase D: Hand off" not in design and "implementation-plan.md" not in design
-    assert "- **accept**: no corrections; continue to implementation" in design
-    assert "- **handoff**: create the spec from this sketch" in design
-    handoff = design.split("### Spec handoff", 1)[1].split("\n### ", 1)[0]
-    assert "route `spec`" in handoff and "`caller-auto`" in handoff
-    implement = design.split("### Phase D: Implement", 1)[1].split("\n### ", 1)[0]
+    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "brainstorm.md", "rationale-template.md"]
+    assert not DESIGN.joinpath("references/runner-prompt.md").exists()
+    for internal in ("design/playbooks/", "design/references/", "route `sketch`"):
+        assert internal not in skill
+    assert "route `spec`" not in skill
+    assert "arena" not in skill.lower() and "**why**" not in skill and "`why`" not in skill
+
+
+def test_ground_sharpens_then_librarian_scraps_docs_for_brainstorm():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    ground = phase(skill, "## Phase A")
+
+    assert ground.index("`sharpen` skill, route `sharpen`") < ground.index("`librarian`")
+    assert "glossary" in ground and "ubiquitous language" in ground
+    assert "`explore` subagent" in ground
+    for kind in ("ADRs", "Concepts", "architecture", "deployables", "services"):
+        assert kind in ground
+    assert "prose with links to the docs" in ground
+    for removed in ("Delta scan", "grounding.md", "doc-goblin", "Code evidence"):
+        assert removed not in skill, removed
+
+
+def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    brainstorm = (ARCHITECT / "brainstorm.md").read_text()
+    sketch = phase(skill, "## Phase B")
+
+    assert "exactly one `general-purpose` agent named `brainstorm`" in sketch
+    assert "`brainstorm` role's model and effort" in sketch
+    assert "librarian's prose and doc links" in sketch
+    assert "at most twice" in sketch
+    assert brainstorm.index("`coding` skill") < brainstorm.index("`principles` skill")
+    assert "architectural practices" in brainstorm and "coding style" in brainstorm
+    assert "design principles" in brainstorm
+    assert "Never spawn subagents" in brainstorm
+
+
+def test_challenge_runs_on_opposite_model_with_red_flags_and_caps_runs_at_three():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    challenge = phase(skill, "## Phase C")
+
+    for principle in ("Design it twice", "Exhaust the design space", "Screen design red flags"):
+        assert f"`{principle}`" in challenge
+    assert "`principles` skill" in challenge
+    assert "opposite model family" in challenge
+    assert "at most 3 runs" in challenge
+    assert "No human checkpoint" in phase(skill, "## Phase C")
+    assert "`rationale.md` under `Open questions and risks`" in challenge
+
+
+def test_agree_is_opt_in():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    agree = phase(skill, "## Phase C")
+
+    assert "Default: proceed directly to implementation" in agree
+    assert "`design` skill" not in skill
+    assert "design-only" not in skill
+    implement = phase(skill, "## Phase D")
     assert "never delegate to `swarm`" in implement
-    assert "**Checkpoint requested:**" in design
-    assert "Stop for the reply" in design
-
-
-def test_architect_grounds_in_repo_docs_before_code_research():
-    skill = (DESIGN / "SKILL.md").read_text()
-    design = (ARCHITECT / "SKILL.md").read_text()
-    runner = (ARCHITECT / "references/runner-prompt.md").read_text()
-    scan = (ARCHITECT / "references/repo-docs-scan.md").read_text()
-
-    phase_a = design.split("### Phase A", 1)[1].split("\n### ", 1)[0]
-    assert phase_a.index("repo-docs-scan.md") < phase_a.index("`research` skill")
-    assert "docs-index.md" in design.split("### Phase B", 1)[1].split("\n### ", 1)[0]
-    assert "docs-index.md" in runner and "docs-index.md" in design
-    assert "Follow docs over drifting code" in phase_a
-    assert "`explore`" in phase_a and "`docs-explorer`" in phase_a
-    assert "After any user answer" in phase_a and "Delta scan" in scan
-    assert "never reload" in scan and "docs/building-blocks" in scan
-    assert "contradicts docs" in phase_a
-    assert "## Docs basis" in (DESIGN / "references/rationale.template.md").read_text()
-    assert "ADR" in (DESIGN / "references/rationale.template.md").read_text()
-    for stale in (skill, design, runner, scan, (ARCHITECT / "references/evidence-routing.md").read_text()):
-        assert "grounding-docs.md" not in stale and "docs-scanner" not in stale
-    assert "docs basis" in (DESIGN / "references/sketch-contract.md").read_text()
-    for kind in ("ARCHITECTURE", "GLOSSARY", "DEPLOY", "AGENTS.md", "docs/adr"):
-        assert kind in scan
-
-    phase_b = design.split("### Phase B", 1)[1].split("\n### ", 1)[0]
-    assert "`Reuse before reinventing`" in phase_b
-    assert "closest candidate and its semantic incompatibility" in phase_b
-
-
-def test_evidence_corrections_do_not_require_approval_without_checkpoint():
-    evidence = (ARCHITECT / "references/evidence-routing.md").read_text()
-
-    assert "without checkpoint" in evidence.lower()
-    assert "with checkpoint" in evidence.lower()
-    assert "review-log.md" in evidence
+    assert "architectural practices" in implement and "`principles` skill" in implement
 
 
 def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():
@@ -72,13 +85,13 @@ def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():
     assert "## Auto" not in playbook
     assert "Select mode" not in playbook
     assert "arena" not in playbook.lower()
-    assert "Request one overall `challenge`" in playbook
-    assert "design-only handoff" in playbook
-    assert "Forward `checkpoint` only when explicitly requested" in playbook
+    assert "Do not request a separate one" in playbook and "Request one overall `challenge`" not in playbook
+    assert "design-only" not in playbook
+    assert "Run `design` skill: route `spec`" in playbook
     assert 'research the affected subsystem' not in playbook
     assert 'use `spec` mode' not in playbook
     assert playbook.index('`architect` skill') < playbook.index('`swarm` skill')
-    assert 'show absolute artifact paths after review and before any checkpoint' in playbook
+    assert 'show absolute artifact paths after review and before the checkpoint' in playbook
     assert "Auto adds" not in skill
     assert "architect auto" not in help_text
     assert "architect` vs `architect auto" not in help_text
@@ -95,6 +108,7 @@ def test_design_playbook_does_not_route_to_feature():
     assert "Feature playbook" not in review
     assert "Architect playbook" not in review
     assert "Workflow invocation:" not in review
+
 
 def test_removed_factory_playbooks_have_no_stale_links():
     skill = (FACTORY / "SKILL.md").read_text()

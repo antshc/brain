@@ -2,7 +2,7 @@
 
 Everyday workflow automation skills that carry an Initiative from an open-ended idea to agent-executable GitHub issues.
 
-[Architect](skills/architect/SKILL.md) owns full code-shape orchestration, implementation and accepted-package handoff. [Design](skills/design/SKILL.md) owns sketch generation internals plus Spec, Task and Wayfinder operations through a shared [GitHub reference](skills/design/references/github.md). [The WF installer](install/install.md) sets up baseline labels, including a labels-only repair mode. Spec and task publishing can explicitly fall back to local Markdown, reporting offline or partial publication rather than GitHub success. [research](skills/research/SKILL.md) and [architecture-records](skills/architecture-records/SKILL.md) initialization remain local-document workflows. Other skills' Jira metadata and workflows are unchanged.
+[Architect](skills/architect/SKILL.md) owns full code-shape orchestration (one `brainstorm` agent sketch, then Challenge), implementation and accepted-package handoff. [Design](skills/design/SKILL.md) owns standalone and Wayfinder sketches plus Spec, Task and Wayfinder operations through a shared [GitHub reference](skills/design/references/github.md). [The WF installer](install/install.md) sets up baseline labels, including a labels-only repair mode. Spec and task publishing can explicitly fall back to local Markdown, reporting offline or partial publication rather than GitHub success. [research](skills/research/SKILL.md) and [architecture-records](skills/architecture-records/SKILL.md) initialization remain local-document workflows. Other skills' Jira metadata and workflows are unchanged.
 
 [Subagents](skills/subagents/SKILL.md) owns WF's model, reasoning effort, and context tier settings. Callers resolve settings before spawning workers, including the registered [`how`](agents/how.agent.md) and [`codey`](agents/codey.agent.md) agents. Launches outside these workflows use host defaults unless the caller resolves and passes the role settings.
 
@@ -144,7 +144,7 @@ swimlane-beta TB
 
 ### Story to direct implementation
 
-Starts from one existing User story with no spec: `/sharpen sharpen` hardens it, `/architect` sketches the code, and its default path builds against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. An explicit **design-only handoff** creates the spec and follows Story to implementation.
+Starts from one existing User story with no spec: `/sharpen sharpen` hardens it, `/architect` sketches the code, and its default path builds against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. Taking the sketch to `/design spec` at the checkpoint creates the spec and follows Story to implementation.
 
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%

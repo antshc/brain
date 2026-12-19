@@ -17,7 +17,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
     consumers = {
         "research/SKILL.md": "why",
         "challenge/SKILL.md": "adversary",
-        "architect/SKILL.md": "architect runner",
+        "architect/SKILL.md": "brainstorm",
         "prototype/playbooks/code.md": "prototype designers",
         "swarm/references/execution.md": "implementer",
         "review/playbooks/code.md": "code reviewer",
@@ -65,19 +65,14 @@ def test_challenge_adversaries_prove_their_own_findings():
     assert "Prove each finding with a run against the real code" in skill
 
 
-def test_architect_spawns_exactly_one_runner_without_judge():
+def test_architect_spawns_exactly_one_brainstorm_without_judge():
     playbook = (SKILLS / "architect/SKILL.md").read_text()
-    assert "Exactly one runner subagent creates the design" in playbook
+    brainstorm = (SKILLS / "architect/brainstorm.md").read_text()
+    assert "exactly one `general-purpose` agent named `brainstorm`" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
-    assert "`principles` skill: `Redesign from first principles`, `Fix root causes`" in playbook
-    phase_b = playbook.split("### Phase B: Sketch")[1].split("### Phase C")[0]
-    runner = (SKILLS / "architect/references/runner-prompt.md").read_text()
-    assert "selected design principles" in phase_b
-    for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
-        assert f"`{name}`" in phase_b, name
-    assert "load every supplied design principle" in runner
-    assert "Principles applied" in runner
+    for name in ("Exhaust the design space", "Model the domain", "Type system discipline", "Design it twice"):
+        assert f"`{name}`" in brainstorm, name
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():

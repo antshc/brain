@@ -21,7 +21,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 
 1. Honor an explicit route from the user or caller. On replies to pending questions or checkpoints, continue the active route. Otherwise infer from clear intent. Ambiguous requests → ask which outcome the user wants and wait.
 2. Select `tasks`, `wayfinder`, or `review` only on an explicit user request, including clear natural language relayed by a caller. A calling skill can select `tasks` explicitly with pinned run context for `caller-auto` publication. Swarm owns worker graph analysis and scheduling. Other task publication requires separate approval of the breakdown. Wayfinder automatically runs in-scope factual research and proof; human choices stay interactive. Publication requires an explicit `publish-hld` request; HLD synthesis and Wayfinder completion never select it automatically.
-3. Select `sketch` for an explicit standalone request, a Wayfinder helper, or Candidate context requested by the external runner without implementation. Comparing interface options, deepening a module or placing a seam belongs to the `prototype` skill's `code` route; Wayfinder invokes it for Contract design. Wayfinder retains Experiment, interface prototypes and sketch prototypes in owned result worktrees until explicit user approval; Challenge verification integrates automatically and updates fog/HLD without approval; Contract Options require user Choice. Runnable prototypes belong to the `prototype` skill; risks, unknowns and adversarial review to Challenge.
+3. Select `sketch` for an explicit standalone request, or a Wayfinder helper, without implementation. Comparing interface options, deepening a module or placing a seam belongs to the `prototype` skill's `code` route; Wayfinder invokes it for Contract design. Wayfinder retains Experiment, interface prototypes and sketch prototypes in owned result worktrees until explicit user approval; Challenge verification integrates automatically and updates fog/HLD without approval; Contract Options require user Choice. Runnable prototypes belong to the `prototype` skill; risks, unknowns and adversarial review to Challenge.
 4. Select `hld` only for an explicit request to create or update a high-level design or feature design, including `/design hld`. Wayfinder may select it for its living HLD and subsequent updates. A spec or design supplied as input alone does not select it.
 5. Read the selected playbook fully before acting and required resources fully before use. For `hld`, the playbook prepares evidence and invokes `polish hld`; Polish owns template loading, rendering and merge checks. Wayfinder loads Grill for separate destination and breadth-first frontier interviews, one question at a time, then applies its small-effort decision before map setup. Continue standalone Grill to Spec only after a requested handoff and closing sweep. Wayfinder synchronizes confirmed outcomes automatically and retains control.
 
@@ -52,7 +52,7 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 
 ## Principles
 
-*Load and follow the `sharpen` skill to restate intent, using route `in your own words`.* *Load and follow the `principles` skill to apply principles named in the request or matching the task, selected route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes. Fresh runner workers apply this rule in their own context.
+*Load and follow the `sharpen` skill to restate intent, using route `in your own words`.* *Load and follow the `principles` skill to apply principles named in the request or matching the task, selected route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes.
 
 ## Artifact and repository contract
 
@@ -61,7 +61,6 @@ For standalone Sketch and its evidence calls, use `<repo-root>/tmp/design-<slug>
 ```text
 <artifact-root>/
   task.md
-  docs-index.md                  # optional standalone grounding index
   grounding-*.md
   synthesis/                     # accepted standalone Sketch package
     rationale.md
