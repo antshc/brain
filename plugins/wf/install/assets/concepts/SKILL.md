@@ -27,19 +27,18 @@ Report missing or unreadable concepts. Fresh workers load for themselves; reload
 | Concept | Load when | File |
 |---|---|---|
 | Contract-first design | defining component interactions | [common/contract-first-design.md](common/contract-first-design.md) |
-| Composition over inheritance | designing reusable or interchangeable components | [common/composition-over-inheritance.md](common/composition-over-inheritance.md) |
+| Composition over inheritance | combining business operations or designing reusable components | [common/composition-over-inheritance.md](common/composition-over-inheritance.md) |
 | Application orchestration | coordinating use cases or workflows | [common/application-orchestration.md](common/application-orchestration.md) |
 | Anti-corruption layer | integrating external systems | [common/anti-corruption-layer.md](common/anti-corruption-layer.md) |
+| Resource access encapsulation | designing resource access | [common/resource-access-encapsulation.md](common/resource-access-encapsulation.md) |
 
 ### Anemic
 
 | Concept | Load when | File |
 |---|---|---|
 | Data-behavior separation | assigning domain data and behavior | [anemic/data-behavior-separation.md](anemic/data-behavior-separation.md) |
-| Behavior composition | combining business operations | [anemic/behavior-composition.md](anemic/behavior-composition.md) |
 | IDesign method | decomposing responsibilities around volatility | [anemic/idesign.md](anemic/idesign.md) |
 | Modular architecture | defining module boundaries | [anemic/modular-architecture.md](anemic/modular-architecture.md) |
-| External system encapsulation | designing external system access | [anemic/external-system-encapsulation.md](anemic/external-system-encapsulation.md) |
 | Policy-mechanism separation | separating decisions from execution | [anemic/policy-mechanism-separation.md](anemic/policy-mechanism-separation.md) |
 
 ### DDD
