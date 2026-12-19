@@ -184,7 +184,7 @@ swimlane-beta TB
 
 ## Skills
 
-[Conventions](install/assets/conventions/SKILL.md) is installed at project scope and loads architectural conventions on demand.
+[Concepts](install/assets/concepts/SKILL.md) is installed at project scope and loads architectural concepts on demand.
 
 [Frontend design](skills/frontend-design/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
 
