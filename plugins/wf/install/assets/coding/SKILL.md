@@ -1,7 +1,7 @@
 ---
 name: coding
 description: >-
-  Load only the repository code and test style rules a change needs, from an indexed list with repo overrides. Use before writing, reviewing or simplifying Python or C# code or tests, or when a step cites `coding`. Not for design principles → `principles`; running tests → `testing`.
+  Load only the repository code and test style rules a change needs, from an indexed list with repo overrides. Use before writing, reviewing or simplifying Python or C# code or tests, when a task includes a design sketch or module map, for build, test and format commands, or when a step cites `coding`. Not for design principles → `principles`; running tests → `testing`.
 ---
 
 # Coding
@@ -23,9 +23,10 @@ Unknown style, unreadable file or missing skill → report the exact gap; block 
 | Style | Load when | File |
 |---|---|---|
 | Python | writing, reviewing or simplifying `.py` files | [styles/python.md](styles/python.md) |
-| .NET | writing, reviewing or simplifying `.cs` files | [styles/dotnet.md](styles/dotnet.md) |
+| .NET | writing, reviewing or simplifying `.cs` files; choosing .NET build, test or format commands | [styles/dotnet.md](styles/dotnet.md) |
 | .NET tests | adding, changing or reviewing C# tests, fakes or test data | [styles/dotnet-tests.md](styles/dotnet-tests.md) |
 | .NET API contracts | C# changing serialized types, REST controllers or response models | [styles/dotnet-api-contracts.md](styles/dotnet-api-contracts.md) |
+| Design sketch | the task includes or references a design sketch or module map | [styles/design-sketch.md](styles/design-sketch.md) |
 
 ## Repo overrides
 
