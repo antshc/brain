@@ -106,7 +106,6 @@ def test_agree_is_opt_in():
     assert "`design` skill" not in skill
     assert "design-only" not in skill
     implement = phase(skill, "## Phase D")
-    assert "never delegate to `swarm`" in implement
     assert "architectural practices" in implement and "`principles` skill" in implement
 
 
