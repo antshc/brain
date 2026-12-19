@@ -67,7 +67,7 @@ Consult these before searching the code:
 - **REST API/contracts:** [`{{proejctName}}-service.swagger.json`](../docs/building-blocks/{{proejctName}}-service.swagger.json) — request/response shapes, endpoint paths, status codes, schema definitions.
 - **Support REST API/contracts:** [`support-service.swagger.json`](../docs/building-blocks/support-service.swagger.json) — request/response shapes, endpoint paths, status codes, schema definitions for the Support Service.
 - **Configurations/tweaks:** [`{{proejctName}}-service.configuration-tweaks.md`](../docs/building-blocks/{{proejctName}}-service.configuration-tweaks.md) — available configurations/tweaks.
-- **Code and Tests Conventions:** *Use `coding` skill: load the style rules* when writing or reviewing code or tests.
+- **Code and Tests Conventions:** *Load and follow `coding` skill practices: style rules for code or tests being written or reviewed.* (because the architecture mandates them).
 
 ## 4. Navigation policy
 

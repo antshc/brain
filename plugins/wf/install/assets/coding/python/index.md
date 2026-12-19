@@ -1,6 +1,6 @@
 # Python index
 
-Load the matching style and practice rows for Python files and designs; read each file through EOF. Never mix with the .NET index.
+Load the matching style rows and every practice row for Python files and designs; read each file through EOF. Never mix with the .NET index.
 
 Styles:
 
@@ -8,7 +8,7 @@ Styles:
 |---|---|---|
 | Python | writing, reviewing or simplifying `.py` files | [styles/python.md](styles/python.md) |
 
-Architectural practices (DDD, rich domain models): favor them when multiple valid designs exist; load matching rows when working on component responsibilities, module boundaries, domain models or contracts. Explicit project constraints win.
+Architectural practices (DDD, rich domain models): favor them when multiple valid designs exist; load every row; `Load when` names where each applies. Explicit project constraints win.
 
 | Practice | Load when | File |
 |---|---|---|

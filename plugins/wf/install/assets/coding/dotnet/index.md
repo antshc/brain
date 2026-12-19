@@ -1,6 +1,6 @@
 # .NET index
 
-Load the matching style and practice rows for C# files and designs; read each file through EOF. Never mix with the Python index.
+Load the matching style rows and every practice row for C# files and designs; read each file through EOF. Never mix with the Python index.
 
 Styles:
 
@@ -10,7 +10,7 @@ Styles:
 | .NET tests | adding, changing or reviewing C# tests, fakes or test data | [styles/dotnet-tests.md](styles/dotnet-tests.md) |
 | .NET API contracts | C# changing serialized types, REST controllers or response models | [styles/dotnet-api-contracts.md](styles/dotnet-api-contracts.md) |
 
-Architectural practices (anemic, data-behavior separation): favor them when multiple valid designs exist; load matching rows when working on component responsibilities, module boundaries, domain models or contracts. Explicit project constraints win.
+Architectural practices (anemic, data-behavior separation): favor them when multiple valid designs exist; load every row; `Load when` names where each applies. Explicit project constraints win.
 
 | Practice | Load when | File |
 |---|---|---|
