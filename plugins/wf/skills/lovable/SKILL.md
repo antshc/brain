@@ -1,10 +1,10 @@
 ---
-name: frontend-design
+name: lovable
 description: Design a React GUI, select a design system and reusable components, then bootstrap the approved frontend architecture.
 disable-model-invocation: true
 ---
 
-# Frontend design
+# Lovable frontend design
 
 One interactive workflow from requirements to a verified frontend foundation. Subsequent business feature implementation is outside scope.
 

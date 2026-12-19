@@ -141,7 +141,7 @@ Agent: [Codey](plugins/wf/agents/codey.agent.md) implements requested coding tas
 
 Common everyday workflow automation skills. Expected to be useful to all developers.
 
-- [frontend-design](plugins/wf/skills/frontend-design/README.md): interview, reference-driven design system, component selection, optional prototype and approved React bootstrap.
+- [lovable](plugins/wf/skills/lovable/README.md): Lovable frontend design, reference-driven design system, component selection, optional prototype and approved React bootstrap.
 - [sketch](plugins/wf/skills/sketch/SKILL.md): ground the request in repo docs, sketch types and module boundaries with one brainstorm agent, challenge the sketch, then implement it.
 - [design](plugins/wf/skills/design/SKILL.md): `grill` for decision interviews, `sketch` for a usage-first code sketch, `spec` for GitHub or offline specs, `tasks` for approved implementation breakdowns, `wayfinder` for decision maps, and `review` for technical design review.
 - [factory-mode Stories playbook](plugins/wf/install/assets/factory-mode/playbooks/stories.md): turn requirements, `/design spec` output, or feature design into an approved ordered story list, with numbered headings, dependencies, Jira metadata, and one `write story` run per row. Requires repo-level `factory-mode` installation.
