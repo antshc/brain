@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Factory mode
 
-Installed by the [WF installer](https://github.com/antshc/brain/blob/main/plugins/wf/install/install.md). For updates, *Load and follow the `sync-skill` skill to merge upstream changes while preserving repo-local edits.*
+Installed by the [WF installer](https://github.com/antshc/brain/blob/main/plugins/wf/install/install.md). For updates, *Use `sync-skill` skill: merge upstream changes while preserving repo-local edits.*
 
 ## Select a route
 

@@ -4,7 +4,7 @@ One subagent per substantive `issue`, each returning a `verdict` backed by `evid
 
 ## Discover the investigation skills
 
-Resolve each exact skill name and description before rendering; never emit placeholders literally. Investigation skills are named `search-*`, `inspect-*`, and `explore-*`. The skills available to you are already enumerated in your system context. Filter that list to names matching those prefixes. Render each applicable call as *Load and follow the `skill-name` skill to <3–6 distinctive keywords from its description>*, using its exact plain name; never send the placeholder literally.
+Resolve each exact skill name and description before rendering; never emit placeholders literally. Investigation skills are named `search-*`, `inspect-*`, and `explore-*`. The skills available to you are already enumerated in your system context. Filter that list to names matching those prefixes. Render each applicable call as *Use `skill-name` skill: <3–6 distinctive keywords from its description>*, using its exact plain name; never send the placeholder literally.
 
 Prioritize these matched skills over generic search/read tools for any issue within their stated scope.
 
@@ -12,7 +12,7 @@ Prioritize these matched skills over generic search/read tools for any issue wit
 
 Spawn one subagent per substantive `issue`, in a single parallel batch of at most 3. Issues have separate `evidence` paths, so they never wait on each other.
 
-For an `issue` answerable from this codebase alone, spawn the `how` agent, passing the checkout path/ref and `thorough` coverage. *Load and follow the `subagents` skill to select the model, effort, and context tier for a named subagent role* with role `how`; pass the result to the spawn. The caller renders the calls from Discover the investigation skills, reads each full body, selected route and required resources, and briefs `how` on applicable instructions compatible with its read-only and no-subagent rules; report incompatible checks as gaps. `how` performs those checks with its available tools and reports capability gaps; do not ask it to invoke skills. Spawn unavailable → report the blocked investigation.
+For an `issue` answerable from this codebase alone, spawn the `how` agent, passing the checkout path/ref and `thorough` coverage. *Use `subagents` skill: select the model, effort, and context tier for a named subagent role* with role `how`; pass the result to the spawn. The caller renders the calls from Discover the investigation skills, reads each full body, selected route and required resources, and briefs `how` on applicable instructions compatible with its read-only and no-subagent rules; report incompatible checks as gaps. `how` performs those checks with its available tools and reports capability gaps; do not ask it to invoke skills. Spawn unavailable → report the blocked investigation.
 
 Omit `agentName` when the issue turns on an external fact — a package's real API, a framework's documented behaviour, a spec — so the general-purpose subagent inherits skill, web, docs, and package tools. Investigation workers never load `research` or spawn subagents.
 
@@ -33,7 +33,7 @@ WHAT THE REVIEWER SAID:
 INVESTIGATION SKILLS AVAILABLE TO YOU:
 {{investigationSkills}}
 
-For each applicable listed skill, resolve its exact name and description before rendering *Load and follow the `skill-name` skill to <task>* with 3–6 description keywords; never emit placeholders literally. Read its full body, selected route and required resources before raw search. Name the ones you used in your report.
+For each applicable listed skill, resolve its exact name and description before rendering *Use `skill-name` skill: <task>* with 3–6 description keywords; never emit placeholders literally. Read its full body, selected route and required resources before raw search. Name the ones you used in your report.
 
 Establish whether the reviewer is right by reading the code, its callers, and its tests. Report:
 

@@ -22,4 +22,4 @@ argument-hint: '<code|explore|address|blast-radius|tests-gap|hitl> [target] [opt
 
 Every route spawns its own workers or calls worker-owning skills (`research`, `challenge`). **MUST** run in the caller's session, never inside a wrapper subagent; a worker that receives this skill returns the request to its caller.
 
-`review` owns judgment; *Load and follow the `github` skill to manage review threads, posts, replies, and resolution mechanics*. Long-running review and CI monitoring is the caller's loop, not this skill. For technical design review, *Load and follow the `design` skill to review technical design architecture* using `review`.
+`review` owns judgment; *Use `github` skill: manage review threads, posts, replies, and resolution mechanics*. Long-running review and CI monitoring is the caller's loop, not this skill. For technical design review, *Use `design` skill: review technical design architecture* using `review`.

@@ -2,7 +2,7 @@
 
 Why investigator source for Jira and Confluence. Apply the Investigator brief; read only your product's section and search only that product.
 
-*Load and follow the `atlassian` skill to search and read Jira or Confluence content in read-only mode*, reusing the router-supplied Preflight result. Start from known keys and links; then search with the anchor's work item IDs, PR references, feature names, symbols, and business terms in several phrasings. Read every selected item in full with comments and revisions; a search snippet is not the item.
+*Use `atlassian` skill: search and read Jira or Confluence content in read-only mode*, reusing the router-supplied Preflight result. Start from known keys and links; then search with the anchor's work item IDs, PR references, feature names, symbols, and business terms in several phrasings. Read every selected item in full with comments and revisions; a search snippet is not the item.
 
 ## Jira
 

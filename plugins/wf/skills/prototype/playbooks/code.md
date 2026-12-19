@@ -26,7 +26,7 @@ Show it to the user, then immediately proceed. The user reads and thinks while t
 
 ### 2. Spawn subagents
 
-*Load and follow the `subagents` skill to resolve a `prototype designers` model panel of 3 seats, 4 when cross-seam dependencies exist, using route `Ordered panels`.* Spawn one skill-capable `general-purpose` subagent per seat, in parallel in one response, each with a fresh context window, its seat's model and effort, and writes limited to its own `option-<n>/` folder. Parallel spawn unavailable → run the briefs sequentially and say so.
+*Use `subagents` skill: resolve a `prototype designers` model panel of 3 seats, 4 when cross-seam dependencies exist, using route `Ordered panels`.* Spawn one skill-capable `general-purpose` subagent per seat, in parallel in one response, each with a fresh context window, its seat's model and effort, and writes limited to its own `option-<n>/` folder. Parallel spawn unavailable → run the briefs sequentially and say so.
 
 Give each subagent a separate technical brief: the `problem.md` path, file paths and coupling details, dependency categories, what sits behind the seam, the absolute paths of the Deep modules reference and the repository glossary, its output folder, and one design constraint:
 

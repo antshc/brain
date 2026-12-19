@@ -33,8 +33,8 @@ Simplify the integrated implementation without changing behavior.
 
 ### Constraints
 
-- Preserve behavior, contracts, requirements and test effectiveness. Load and apply relevant testing principles from the principles skill. Before consolidation or custom cleanup, *Load and follow the `principles` skill to apply `Reuse before reinventing`*. Prefer a semantically compatible project utility, standard or framework API, or referenced dependency; record a material candidate rejection in the result.
-- Repository `coding` skill present (`.github/skills/coding`) → *Load and follow the `coding` skill to load the style rules for the languages and test kinds in the assigned scope*; cleanup must conform to them. Absent → use the repository's instruction files.
+- Preserve behavior, contracts, requirements and test effectiveness. Load and apply relevant testing principles from the principles skill. Before consolidation or custom cleanup, *Use `principles` skill: apply `Reuse before reinventing`*. Prefer a semantically compatible project utility, standard or framework API, or referenced dependency; record a material candidate rejection in the result.
+- Repository `coding` skill present (`.github/skills/coding`) → *Use `coding` skill: load the style rules for the languages and test kinds in the assigned scope*; cleanup must conform to them. Absent → use the repository's instruction files.
 - Avoid unrelated refactoring. Prefer deletion and reuse over introducing abstractions.
 - Defer risky architectural changes to code review.
 - No staging, commits, branch changes, GitHub operations or delegation. Write only in the assigned workspace and approved test scratch. Cross-scope opportunity → report to orchestrator.

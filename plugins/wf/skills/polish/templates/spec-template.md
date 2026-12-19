@@ -109,7 +109,7 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 
 <!-- Omit only when the Contracts gate listed no kinds. -->
 
-*Load and follow the `doc-contracts` skill to write an API, database, resource, or GUI contract delta as a terse diff* once per touched kind (API, Database, Resource, other, GUI); inline its output verbatim, one block per kind, ordered API → Database → Resource → other → GUI.
+*Use `doc-contracts` skill: write an API, database, resource, or GUI contract delta as a terse diff* once per touched kind (API, Database, Resource, other, GUI); inline its output verbatim, one block per kind, ordered API → Database → Resource → other → GUI.
 
 ## Testing Decisions
 

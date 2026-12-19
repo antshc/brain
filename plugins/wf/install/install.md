@@ -46,7 +46,7 @@ Seed content: [copilot-instructions.template.md](./copilot-instructions.template
 
 ## 3. Bootstrap the docs
 
-*Load and follow the `architecture-records` skill to initialize missing docs* with route `initialize` at the docs root (reporoot for a wrapping repo). Read its entire `SKILL.md`, selected route playbook, and required or triggered resources before acting. Pass the confirmed topology and system/glossary context; preserve existing files. Continue after both files are confirmed present; otherwise report the bootstrap blocker.
+*Use `architecture-records` skill: initialize missing docs* with route `initialize` at the docs root (reporoot for a wrapping repo). Read its entire `SKILL.md`, selected route playbook, and required or triggered resources before acting. Pass the confirmed topology and system/glossary context; preserve existing files. Continue after both files are confirmed present; otherwise report the bootstrap blocker.
 
 ## 4. Set up GitHub labels
 

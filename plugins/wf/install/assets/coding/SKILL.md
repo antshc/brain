@@ -60,4 +60,4 @@ Load when designing or reviewing component responsibilities, module boundaries, 
 
 Installed copies add `overrides/<style file name>.md` beside the matching `styles/` file for repo facts: `.editorconfig` path, line-ending and encoding recipe, package architecture, and rules that deliberately differ from the baseline. Keep each override to differences only; never copy baseline rules into it. Add a row to the Index for a new stack and put its rules in `styles/`.
 
-Upstream updates: *Load and follow the `sync-skill` skill to merge upstream changes while preserving repo-local edits.*
+Upstream updates: *Use `sync-skill` skill: merge upstream changes while preserving repo-local edits.*
