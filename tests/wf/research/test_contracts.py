@@ -209,7 +209,7 @@ def test_standalone_lookups_bypass_research_through_builtin_explore():
 
 def test_research_and_existing_direct_callers_keep_the_registered_codebase_agent():
     assert CODEBASE_AGENT.is_file()
-    for caller in ('design/playbooks/grill.md', 'design/playbooks/sketch.md', 'design/playbooks/wayfinder.md', 'review/playbooks/hitl.md'):
+    for caller in ('design/playbooks/grill.md', 'design/playbooks/wayfinder.md', 'review/playbooks/hitl.md'):
         text = (SKILLS / caller).read_text()
         assert '`how` agent' in text and 'Explore route' not in text and 'Research Explore' not in text, caller
 

@@ -28,7 +28,7 @@ Use [Task operations](../references/github.md#task-operations) for GitHub operat
 Reject an explicit `auto` argument as unsupported.
 
 - Resolve `{{trackerRepository}}` once from the docs/harness root (current repository for single-repo work) through *Use `git` skill: run verified Git mechanics* using Repository. It is the tracker, not the source repository.
-- Fetch the spec with [Read spec](../references/github.md#read-spec): title, body, comments. Slicing source = that, or `[implementationDetails]` when supplied. A **Design sketch** decision → also [Read design sketch](../references/github.md#read-design-sketch).
+- Fetch the spec with [Read spec](../references/github.md#read-spec): title, body, comments. Slicing source = that, or `[implementationDetails]` when supplied.
 - Offline → follow [Offline task publishing](../references/github.md#offline-task-publishing); skip GitHub lookups.
 - `{{repoLabel}}` = the spec's single `repo:target:<owner>/<name>` label (offline: metadata).
 
@@ -66,8 +66,6 @@ Order the tasks as one **implementation sequence**: a topological order of the b
 
 Type each task `HITL` (needs a human: architectural decision, design review) or `AFK` (implementable without humans). Prefer AFK.
 
-Design sketch: files group by module; target paths come from `module-map.md` (else sketch paths are intended locations). Follow its module boundaries; scaffolding first. Every sketch file maps to a task; unmapped → uncovered in step 4. Conflict with a Requirement, Concept/ADR or code → Requirement wins, then Concepts/ADRs; surface it and record `Sketch deviation: {{what}} — {{chosen}} because {{reason}}` in the task's Implementation Decisions.
-
 **Done when:** every Functional Requirement, Business Rule and Edge Case maps to a task or is flagged uncovered.
 
 ### 4. Quiz the user
@@ -80,7 +78,7 @@ Present a numbered list in implementation sequence order; per task:
 - **What it delivers**: the end-to-end behavior it makes work.
 - **Requirements covered**: spec numbers.
 
-Then the blocker graph as `Slice | Blocked by` (`none` for roots), uncovered requirements and sketch files, source conflicts.
+Then the blocker graph as `Slice | Blocked by` (`none` for roots), uncovered requirements, source conflicts.
 
 Ask in conversation (**MUST NOT** use question/input tools):
 
@@ -117,7 +115,7 @@ Self-contained for an implementing agent. Omit sections that do not apply.
 - **What to build:** the end-to-end behavior this task makes work, from the user's perspective; exclusions. Structural work: moves and reference updates, logic unchanged.
 - **Acceptance criteria:** `- [ ]` one pass/fail check each, `When X, then Y` or `If X, then Y`; one per addressed Business Rule, Edge Case, error. Glossary terms.
 - **Requirements addressed:** number and verbatim spec text.
-- **Implementation decisions:** decisions, producer contracts, assumptions (unverified marked), sketch deviations.
+- **Implementation decisions:** decisions, producer contracts, assumptions (unverified marked).
 - **Concepts/ADRs:** each constraining rule as it applies here, with its record link.
 
 </issue-template>

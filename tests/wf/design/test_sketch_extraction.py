@@ -6,16 +6,13 @@ DESIGN = SKILLS / "design"
 PRINCIPLES = SKILLS / "principles"
 
 
-def test_design_owns_only_standalone_and_wayfinder_sketch_contexts():
+def test_design_has_no_sketch_playbook():
     router = (DESIGN / "SKILL.md").read_text()
-    sketch = (DESIGN / "playbooks/sketch.md").read_text()
 
     assert "playbooks/architect.md" not in router
-    for context in ("Standalone", "Wayfinder"):
-        assert f"**{context}**" in sketch
-    assert "Candidate" not in sketch + router + (DESIGN / "references/sketch-contract.md").read_text()
-    assert "Screen design red flags" in sketch
-    assert "Run `sketch` skill" not in sketch
+    assert "playbooks/sketch.md" not in router
+    assert not (DESIGN / "playbooks/sketch.md").exists()
+    assert "sketch" not in (DESIGN / "playbooks/tasks.md").read_text().lower()
 
 
 def test_red_flags_are_reusable_principles_without_workflow_copy():

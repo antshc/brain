@@ -30,15 +30,15 @@ The sharpened task, the librarian's prose and the doc links go straight into Pha
 
 ## Phase B: Sketch
 
-Spawn exactly one `general-purpose` agent with `brainstorm` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainstorm` role's model and effort.* Pass [Brainstorm prompt](brainstorm.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root and the assigned `synthesis/` path. Brainstorm loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
+Spawn exactly one `general-purpose` agent with `sketchy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `sketchy` role's model and effort.* Pass [Sketchy prompt](sketchy.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root and the assigned `synthesis/` path. Sketchy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
 
 Generate exactly one complete whole-shape design for the package.
 
-Read the returned package end to end. It must hold the caller's usage first, the type sketch derived from it (one file with new types and signatures for small changes; module map plus type definitions for larger work), and `rationale.md` shaped per [rationale-template.md](rationale-template.md), including usage, Docs basis and Synthesis decision. A missing part, or a module without documented placement → spawn a fresh `brainstorm` with the original inputs, the package and the named defects, at most twice; remaining gaps become open questions.
+Read the returned package end to end. It must hold the caller's usage first, the type sketch derived from it (one file with new types and signatures for small changes; module map plus type definitions for larger work), and `rationale.md` shaped per [rationale-template.md](rationale-template.md), including usage, Docs basis and Synthesis decision. A missing part, or a module without documented placement → spawn a fresh `sketchy` with the original inputs, the package and the named defects, at most twice; remaining gaps become open questions.
 
-**Fill design gaps.** Spawn a fresh `general-purpose` agent with `brainstorm` as its `name` parameter, on the opposite model family to the first `brainstorm`. From `subagents`, select the `brainstorm` role entry from that family. Pass the package path, its inputs and this paragraph; it edits only `synthesis/` and spawns no subagents. Spawn unavailable → stop and report the blocker; never fill gaps inline. The agent runs: *Use `principles` skill: refine the single candidate; `Exhaust the design space`, `Screen design red flags`.* Before finalizing synthesis, trace the sketched call sites through the public types and module owners. Check that copying the nearest example preserves repo-wide invariants. Hide coordination and policy behind the smallest public surface callers need. Revise the same sketch and record unresolved decisions or missing evidence under `Open questions and risks`. Do not invoke Challenge or run code in Phase B.
+**Fill design gaps.** Spawn a fresh `general-purpose` agent with `sketchy` as its `name` parameter, on the opposite model family to the first `sketchy`. From `subagents`, select the `sketchy` role entry from that family. Pass the package path, its inputs and this paragraph; it edits only `synthesis/` and spawns no subagents. Spawn unavailable → stop and report the blocker; never fill gaps inline. The agent runs: *Use `principles` skill: refine the single candidate; `Exhaust the design space`, `Screen design red flags`.* Before finalizing synthesis, trace the sketched call sites through the public types and module owners. Check that copying the nearest example preserves repo-wide invariants. Hide coordination and policy behind the smallest public surface callers need. Revise the same sketch and record unresolved decisions or missing evidence under `Open questions and risks`. Do not invoke Challenge or run code in Phase B.
 
-**Done when:** the opposite-family `brainstorm` screened the single sketch and every gap is fixed or recorded in `rationale.md`. Complete this before Phase C, even with a checkpoint.
+**Done when:** the opposite-family `sketchy` screened the single sketch and every gap is fixed or recorded in `rationale.md`. Complete this before Phase C, even with a checkpoint.
 
 ## Phase C: Agree
 
@@ -74,7 +74,7 @@ When you scrap:
 1. Trace what's been built; rerun the `librarian` with the friction evidence.
 2. Redesign as if the new constraints had been day-one assumptions, per **Redesign from first principles**.
 3. Subtract before adding, per **Subtract before you add**. The new sketch should be smaller than the old one before it grows.
-4. Return to Phase B with a fresh `brainstorm`.
+4. Return to Phase B with a fresh `sketchy`.
 
 ## Outputs
 

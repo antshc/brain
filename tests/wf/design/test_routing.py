@@ -12,7 +12,7 @@ def test_design_is_the_only_entry_point_for_its_routes():
     assert router.split("---", 2)[1].startswith("\nname: design\n")
     assert "disable-model-invocation: true" not in router
     assert list(DESIGN.rglob("SKILL.md")) == [DESIGN / "SKILL.md"]
-    for mode in ("sketch", "grill", "hld", "publish-hld", "spec", "tasks", "wayfinder", "review"):
+    for mode in ("grill", "hld", "publish-hld", "spec", "tasks", "wayfinder", "review"):
         assert f"](playbooks/{mode}.md)" in router
         assert not (DESIGN / f"playbooks/{mode}.md").read_text().startswith("---")
     for old_name in ("grill-design", "to-spec", "to-tickets", "wayfinder", "review-design"):
@@ -23,17 +23,15 @@ def test_design_is_the_only_entry_point_for_its_routes():
     assert "continue the active route" in router
 
 
-def test_one_shared_code_sketch_contract():
+def test_code_sketches_belong_to_the_sketch_skill_not_design():
     router = (DESIGN / "SKILL.md").read_text()
-    sketch = (DESIGN / "playbooks/sketch.md").read_text()
-    contract = DESIGN / "references/sketch-contract.md"
+    wayfinder = (DESIGN / "playbooks/wayfinder.md").read_text()
 
-    assert "Sketch](playbooks/sketch.md)" in router
-    assert contract.is_file()
-    assert "../references/sketch-contract.md" in sketch
-    assert "**Standalone**" in sketch
-    assert "synthesis/" in sketch
-    assert "sketch/" in contract.read_text()
+    assert "| `sketch` |" not in router
+    assert "Code sketches belong to the `sketch` skill" in router
+    for removed in ("playbooks/sketch.md", "references/sketch-contract.md", "references/rationale.template.md", "scripts/package_sketch.py"):
+        assert not (DESIGN / removed).exists(), removed
+    assert "Code Sketch" not in wayfinder + (DESIGN / "references/wayfinder-topic-types.md").read_text()
 
 
 def test_spec_accepts_both_design_packages():
@@ -84,7 +82,7 @@ def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
     assert "- **Create a topic**: only after Work item approval." in wayfinder
     assert "- **Create a sub-issue**: only after Work item approval." in wayfinder
     assert "**MUST NOT** wrap a helper in a subagent." in execution
-    assert "wide lookups via the `how` agent" in execution
-    for helper in ("Research", "Challenge", "Prototype", "Code Sketch", "Grill"):
+    assert "lookups via the `how` agent" in execution
+    for helper in ("Research", "Challenge", "Prototype", "Grill"):
         assert f"| {helper} |" in execution
     assert "`prove` skill" not in execution

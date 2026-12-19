@@ -11,10 +11,10 @@ def phase(text: str, heading: str) -> str:
     return text.split(heading, 1)[1].split("\n## ", 1)[0]
 
 
-def test_architect_is_flat_with_brainstorm_prompt_and_no_design_internals():
+def test_architect_is_flat_with_sketchy_prompt_and_no_design_internals():
     skill = (ARCHITECT / "SKILL.md").read_text()
 
-    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "brainstorm.md", "rationale-template.md", "resolve-open-questions.md"]
+    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "rationale-template.md", "resolve-open-questions.md", "sketchy.md"]
     assert not DESIGN.joinpath("references/runner-prompt.md").exists()
     for internal in ("design/playbooks/", "design/references/", "route `sketch`"):
         assert internal not in skill
@@ -22,7 +22,7 @@ def test_architect_is_flat_with_brainstorm_prompt_and_no_design_internals():
     assert "arena" not in skill.lower() and "**why**" not in skill and "`why`" not in skill
 
 
-def test_ground_sharpens_then_librarian_scraps_docs_for_brainstorm():
+def test_ground_sharpens_then_librarian_scraps_docs_for_sketchy():
     skill = (ARCHITECT / "SKILL.md").read_text()
     ground = phase(skill, "## Phase A")
 
@@ -36,24 +36,24 @@ def test_ground_sharpens_then_librarian_scraps_docs_for_brainstorm():
         assert removed not in skill, removed
 
 
-def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
+def test_sketch_is_one_sketchy_call_with_model_from_subagents_only():
     skill = (ARCHITECT / "SKILL.md").read_text()
-    brainstorm = (ARCHITECT / "brainstorm.md").read_text()
+    sketchy = (ARCHITECT / "sketchy.md").read_text()
     rationale = (ARCHITECT / "rationale-template.md").read_text()
     sketch = phase(skill, "## Phase B")
 
-    assert "exactly one `general-purpose` agent with `brainstorm` as its `name` parameter" in sketch
-    assert "`brainstorm` role's model and effort" in sketch
+    assert "exactly one `general-purpose` agent with `sketchy` as its `name` parameter" in sketch
+    assert "`sketchy` role's model and effort" in sketch
     assert "librarian's prose and doc links" in sketch
     assert "at most twice" in sketch
-    assert brainstorm.index("`coding` skill") < brainstorm.index("`principles` skill")
-    assert "architectural practices" in brainstorm and "coding style" in brainstorm
-    assert "design principles" in brainstorm
-    assert "Never spawn subagents" in brainstorm
-    combined = "\n".join((skill, brainstorm, rationale))
+    assert sketchy.index("`coding` skill") < sketchy.index("`principles` skill")
+    assert "architectural practices" in sketchy and "coding style" in sketchy
+    assert "design principles" in sketchy
+    assert "Never spawn subagents" in sketchy
+    combined = "\n".join((skill, sketchy, rationale))
     assert "Generate exactly one complete whole-shape design" in skill
-    assert "Generate exactly one complete whole-shape design" in brainstorm
-    assert "Exhaust the design space" in brainstorm
+    assert "Generate exactly one complete whole-shape design" in sketchy
+    assert "Exhaust the design space" in sketchy
     for removed in (
         "at least two",
         "Design it twice",
@@ -65,17 +65,17 @@ def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
 
 def test_sketch_screens_one_candidate_before_synthesis_without_execution():
     skill = (ARCHITECT / "SKILL.md").read_text()
-    brainstorm = (ARCHITECT / "brainstorm.md").read_text()
+    sketchy = (ARCHITECT / "sketchy.md").read_text()
     sketch = phase(skill, "## Phase B")
 
     for principle in ("Exhaust the design space", "Screen design red flags"):
-        assert f"`{principle}`" in sketch and f"`{principle}`" in brainstorm
+        assert f"`{principle}`" in sketch and f"`{principle}`" in sketchy
     assert "`principles` skill" in sketch
-    assert "before writing the Synthesis decision" in brainstorm
+    assert "before writing the Synthesis decision" in sketchy
     assert "Do not invoke Challenge or run code in Phase B" in sketch
     assert "`challenge` skill" not in sketch
     assert "every gap is fixed or recorded in `rationale.md`" in sketch
-    assert "opposite model family to the first `brainstorm`" in sketch
+    assert "opposite model family to the first `sketchy`" in sketch
     assert "never fill gaps inline" in sketch
     assert "Complete this before Phase C, even with a checkpoint" in sketch
     assert "Never start Phase D, hand off, freeze a task graph" in phase(skill, "## Phase C")

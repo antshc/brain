@@ -1,7 +1,7 @@
 ---
 name: design
 description: >-
-  Resolve design decisions and produce sketches, specs, HLDs and task breakdowns. Use for 'grill this', 'design a sketch', 'publish HLD to Confluence', or 'design review'. Drafting belongs to `polish`; PR review belongs to `review`.
+  Resolve design decisions and produce specs, HLDs and task breakdowns. Use for 'grill this', 'publish HLD to Confluence', or 'design review'. Drafting belongs to `polish`; PR review belongs to `review`.
 ---
 
 # Design
@@ -10,7 +10,6 @@ One entry point; route to one playbook. Do not load unrelated routes.
 
 | Route | Select for | Playbook |
 |---|---|---|
-| `sketch` | Explicit request for a usage-first code sketch only, without implementation. | [Sketch](playbooks/sketch.md) |
 | `grill` | Challenge a plan, interview domain decisions, or resolve a Wayfinder Decision topic. | [Grill](playbooks/grill.md) |
 | `hld` | Create or update an authoritative high-level feature design from specs and resolved decisions. | [HLD](playbooks/hld.md) |
 | `publish-hld` | Publish only the HLD Confluence page on explicit request; evidence remains local. | [Publish HLD](playbooks/publish-hld.md) |
@@ -21,7 +20,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 
 1. Honor an explicit route from the user or caller. On replies to pending questions or checkpoints, continue the active route. Otherwise infer from clear intent. Ambiguous requests → ask which outcome the user wants and wait.
 2. Select `tasks`, `wayfinder`, or `review` only on an explicit user request, including clear natural language relayed by a caller. Task publication requires explicit approval of the breakdown. Swarm decomposes its own work locally and does not use `tasks`. Wayfinder automatically runs in-scope factual research and proof; human choices stay interactive. Publication requires an explicit `publish-hld` request; HLD synthesis and Wayfinder completion never select it automatically.
-3. Select `sketch` for an explicit standalone request, or a Wayfinder helper, without implementation. Comparing interface options, deepening a module or placing a seam belongs to the `prototype` skill's `code` route; Wayfinder invokes it for Contract design. Wayfinder retains Experiment, interface prototypes and sketch prototypes in owned result worktrees until explicit user approval; Challenge verification integrates automatically and updates fog/HLD without approval; Contract Options require user Choice. Runnable prototypes belong to the `prototype` skill; risks, unknowns and adversarial review to Challenge.
+3. Code sketches belong to the `sketch` skill. Comparing interface options, deepening a module or placing a seam belongs to the `prototype` skill's `code` route; Wayfinder invokes it for Contract design. Wayfinder retains Experiment and interface prototypes in owned result worktrees until explicit user approval; Challenge verification integrates automatically and updates fog/HLD without approval; Contract Options require user Choice. Runnable prototypes belong to the `prototype` skill; risks, unknowns and adversarial review to Challenge.
 4. Select `hld` only for an explicit request to create or update a high-level design or feature design, including `/design hld`. Wayfinder may select it for its living HLD and subsequent updates. A spec or design supplied as input alone does not select it.
 5. Read the selected playbook fully before acting and required resources fully before use. For `hld`, the playbook prepares evidence and invokes `polish hld`; Polish owns template loading, rendering and merge checks. Wayfinder loads Grill for separate destination and breadth-first frontier interviews, one question at a time, then applies its small-effort decision before map setup. Continue standalone Grill to Spec only after a requested handoff and closing sweep. Wayfinder synchronizes confirmed outcomes automatically and retains control.
 
@@ -34,21 +33,19 @@ Read triggered resources fully before use; resolve from this skill directory.
 | Wayfinder tracker/local integration; Spec issue publication; Task publication | [GitHub operations](references/github.md) |
 | Wayfinder topic classification | [Topic types](references/wayfinder-topic-types.md) |
 | Wayfinder creation/update; HLD evolving draft | [Living document](references/living-document.md) |
-| Explicit standalone sketch packaging outside HLD publication | [Sketch packager](scripts/package_sketch.py); execute with `--help` from this skill directory |
 | HLD or Wayfinder material risks | [Risk verification](references/risk-verification.md); use Challenge before final synthesis or through the existing Wayfinder queue |
-| Sketch | [Code-sketch contract](references/sketch-contract.md), [Rationale template](references/rationale.template.md) |
 | Grill session state | [Session ledger](references/track-ledger.md) |
 | Grill verification-scope trigger | [Verification](references/tactics-verification.md) |
 | Grill external-source trigger | [External source](references/tactics-external-source.md) |
 | Grill closing/handoff | [Closing sweep](references/closing-sweep.md) |
 
-Wayfinder keeps only concerns too vague to frame as a topic in Not yet specified; precise questions/risks belong to typed topics or retained pending proposals; HLD Open Questions are user-owned presentation content. Evidence is local-only: no research/proof/sketch appendices, Confluence subpages or artifact attachments.
+Wayfinder keeps only concerns too vague to frame as a topic in Not yet specified; precise questions/risks belong to typed topics or retained pending proposals; HLD Open Questions are user-owned presentation content. Evidence is local-only: no research/proof appendices, Confluence subpages or artifact attachments.
 
 Wayfinder additionally reads the full Grill playbook for interviews and, after the mapped-effort decision, the full HLD orchestration playbook for the Polish handoff, using the route table above. Spec remains a separate explicitly requested route; Wayfinder does not select it as an output format.
 
 ## Work item approval
 
-**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, Wayfinder map, child, sub-issue, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Prototype topics (Experiment, Code Sketch Task, Contract design) also show the claim and deciding criteria or sketch/contract scope, planned artifact paths, owned worktree and the Prototype approval gate. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: `caller-auto` from a calling skill (`swarm` or `factory-mode feature`, including a passed orchestration handoff) authorizes Spec publication for that run without the approval stop; the playbooks name what still applies. A user-typed `auto` never grants it. Exception: Wayfinder writes temporary, explicitly unapproved Markdown review drafts before approval and presents clickable file links per Work item approval in its playbook. These drafts grant no tracker creation, offline backlog publication or evidence-dispatch authority.
+**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, Wayfinder map, child, sub-issue, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Prototype topics (Experiment, Contract design) also show the claim and deciding criteria or contract scope, planned artifact paths, owned worktree and the Prototype approval gate. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: `caller-auto` from a calling skill (`swarm` or `factory-mode feature`, including a passed orchestration handoff) authorizes Spec publication for that run without the approval stop; the playbooks name what still applies. A user-typed `auto` never grants it. Exception: Wayfinder writes temporary, explicitly unapproved Markdown review drafts before approval and presents clickable file links per Work item approval in its playbook. These drafts grant no tracker creation, offline backlog publication or evidence-dispatch authority.
 
 ## Principles
 
@@ -56,21 +53,6 @@ Wayfinder additionally reads the full Grill playbook for interviews and, after t
 
 ## Artifact and repository contract
 
-For standalone Sketch and its evidence calls, use `<repo-root>/tmp/design-<slug>/`, with a kebab-case task slug; never system `/tmp` or a session folder. Grounding, findings and package output stay under this root; Design names exact absolute Research destinations under this root. Production code is never changed by Sketch.
-
-```text
-<artifact-root>/
-  task.md
-  grounding-*.md
-  synthesis/                     # accepted standalone Sketch package
-    rationale.md
-    module-map.md
-    sketch/                      # real source files
-  challenge-this.md
-  review-log.md
-```
-
-- `sketch/` contains language-native source files with `not implemented` bodies, not Markdown with embedded code; `module-map.md` maps them to repo-relative targets. `rationale.md` contains usage, decisions, alternatives, and open questions. The complete `synthesis/` package is the only accepted design handed to Spec; never publish prototype options or scratch.
-- Before sketching, read present repository architecture, relevant ADRs, Concepts and glossary; preserve their terms and boundaries. Standalone may inspect relevant deployment and contributor docs. Document conflicts as open questions. `rationale.md` references each Concept, ADR and service doc used.
-- Wayfinder retains accepted sketches and proof evidence under `docs/prototype/<initiative-slug>/`, Research under `docs/research/<initiative-slug>/`; its playbook owns exact destinations, prototype approval and local integration. Experiment and sketch prototypes require owned worktrees and explicit payload approval before local merge. Challenge requires no approval: isolate code changes/test execution in an owned worktree, then integrate evidence and update fog/HLD automatically. Standalone temporary roots remain unchanged.
+- Spec accepts a completed `synthesis/` package from the `sketch` skill: `sketch/` holds language-native source files with `not implemented` bodies, `module-map.md` maps them to repo-relative targets, and `rationale.md` holds usage, decisions and open questions. Never publish prototype options or scratch.
+- Wayfinder retains proof evidence under `docs/prototype/<initiative-slug>/`, Research under `docs/research/<initiative-slug>/`; its playbook owns exact destinations, prototype approval and local integration. Experiment prototypes require owned worktrees and explicit payload approval before local merge. Challenge requires no approval: isolate code changes/test execution in an owned worktree, then integrate evidence and update fog/HLD automatically.
 - `hld` coordinates Polish authoring of authoritative feature-design documents in `docs/ongoing/{{initiativeSlug}}.md`; `factory-mode stories` owns story breakdown.

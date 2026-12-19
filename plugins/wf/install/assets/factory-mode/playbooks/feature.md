@@ -2,7 +2,7 @@
 
 Deliver a design through a spec, Swarm, and one reviewed PR. Never merge, force-push, or mark ready. After intake, pause only for an explicitly requested checkpoint, human review, or required authority. Decide routine and product choices from Principles and evidence.
 
-Include [Design preferences](../references/execution.md#design-preferences) in every architecture request and Sketch `brainstorm` brief.
+Include [Design preferences](../references/execution.md#design-preferences) in every architecture request and Sketch `sketchy` brief.
 
 ## Workflow
 
