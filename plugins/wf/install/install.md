@@ -74,23 +74,13 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to add a ru
 
 ## 7. Install coding
 
-Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules, loaded on demand by `codey` and the swarm chore. Yes → run from the reporoot:
+Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules and architectural practices, loaded on demand by `codey` and the swarm chore. Yes → run from the reporoot:
 
 ```bash
 gh skill install antshc/brain plugins/wf/install/assets/coding/SKILL.md --agent github-copilot --scope project
 ```
 
 Already installed → skip; never overwrite (no `-f`), the repo copy carries user edits. Then tell the user to put repo-specific differences (`.editorconfig` path, line-ending/encoding recipe, package architecture, deliberate deviations from the baseline) in `overrides/<style file name>.md` beside the matching `styles/` file, to drop `styles/` files for stacks the repo lacks, and to run `/sync-skill` to pull upstream improvements. Existing `.github/instructions/*.instructions.md` style files migrate to overrides plus a one-line pointer to the skill.
-
-## 8. Install practices
-
-Ask whether to install the `practices` skill at repo level. Yes → run from the reporoot:
-
-```bash
-gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
-```
-
-Already installed → skip; never overwrite (no `-f`). Tell the user to tailor the references to the repository and use `/sync-skill` for upstream improvements.
 
 ## Completion criteria
 
@@ -100,7 +90,6 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to tailor t
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
-- User asked about `coding`; if accepted, it is installed at project scope.
-- User asked about `practices`; if accepted, it is installed at project scope.
+- User asked about `coding`; if accepted, it is installed at project scope; it includes architectural practices.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.
