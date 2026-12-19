@@ -42,7 +42,7 @@ def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
     rationale = (ARCHITECT / "rationale-template.md").read_text()
     sketch = phase(skill, "## Phase B")
 
-    assert "exactly one `general-purpose` agent named `brainstorm`" in sketch
+    assert "exactly one `general-purpose` agent with `brainstorm` as its `name` parameter" in sketch
     assert "`brainstorm` role's model and effort" in sketch
     assert "librarian's prose and doc links" in sketch
     assert "at most twice" in sketch
