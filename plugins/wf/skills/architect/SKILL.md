@@ -49,7 +49,7 @@ Open one todo per phase: Ground, Sketch, Review, Implement or Spec handoff. Add 
 
 ### Phase A: Ground
 
-If available, *Use `practices` skill: apply architecture practices during grounding.* Repository docs are the design basis; code research explains their implementation.
+If available, *Use `coding` skill: index match, architectural practices during grounding.* Repository docs are the design basis; code research explains their implementation.
 
 1. Read [Repo docs scan](references/repo-docs-scan.md) and run Initial mode. Pass the task, known touched paths, repository root, out-of-scope folders and its absolute path to one read-only `explore` subagent named `docs-explorer`. Spawn unavailable → run the scan in this session. Load every Always/relevant candidate once, append absolute constraints or citations to `docs-index.md`, and put conflicts and gaps in `review-log.md`.
 2. Derive How scope from loaded components, layers and deployables. *Use `research` skill: investigate current behavior from codebase evidence.* Pass `docs-index.md`, one documented component list, and absolute `<artifact-root>/grounding-how.md`. Read the report; put each `contradicts docs` finding in `review-log.md`.
