@@ -54,7 +54,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Sketch and Tasks are optional. Task publication follows approval of the breakdown. Implement receives the spec URL, with its tasks when created.
+Sketch and Tasks are optional. Task publication follows approval of the breakdown. Implement (`/swarm`) receives the spec URL and breaks it down locally; published tasks are for human or tracker-driven work.
 
 ### Alternating loop
 
@@ -220,4 +220,4 @@ Record precise questions/risks on their owning topics or pending proposals; keep
 
 ## Artifact authoring ownership
 
-Design prepares decisions and evidence; `polish` owns Spec/HLD templates and rendering. The `spec` and `hld` routes invoke the corresponding authoring routes. Tasks invokes `polish task` for each approved slice. Wayfinder uses the HLD orchestration for living document updates. Design retains risk verification, approval gates, worktrees, integration and publication.
+Design prepares decisions and evidence; `polish` owns Spec/HLD templates and rendering. The `spec` and `hld` routes invoke the corresponding authoring routes. Tasks writes its own issue bodies. Wayfinder uses the HLD orchestration for living document updates. Design retains risk verification, approval gates, worktrees, integration and publication.

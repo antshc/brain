@@ -57,7 +57,7 @@ swimlane-beta TB
   end
 
   subgraph implementation [Implementation]
-    implementSpec[3 - swarm<br/>sequential or parallel]
+    implementSpec[3 - swarm<br/>parallel]
     done([Implementation])
   end
 
@@ -65,8 +65,8 @@ swimlane-beta TB
   choosePath -->|simple| sketchFirst
   sketchFirst -->|no| smplToSpec
   sketchFirst -->|yes| smplArchitect --> smplToSpec
-  smplToSpec --> smplSpec -->|parallel| implementSpec
-  choosePath -->|complex| toZdesign --> design --> toStories --> cmplxArchitect --> cmplxToSpec --> cmplxSpec -->|sequential or parallel| implementSpec
+  smplToSpec --> smplSpec --> implementSpec
+  choosePath -->|complex| toZdesign --> design --> toStories --> cmplxArchitect --> cmplxToSpec --> cmplxSpec --> implementSpec
   implementSpec --> done
 
   classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
