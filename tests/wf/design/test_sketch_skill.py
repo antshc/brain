@@ -14,7 +14,7 @@ def phase(text: str, heading: str) -> str:
 def test_architect_is_flat_with_brainstorm_prompt_and_no_design_internals():
     skill = (ARCHITECT / "SKILL.md").read_text()
 
-    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "brainstorm.md", "rationale-template.md"]
+    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "brainstorm.md", "rationale-template.md", "resolve-open-questions.md"]
     assert not DESIGN.joinpath("references/runner-prompt.md").exists()
     for internal in ("design/playbooks/", "design/references/", "route `sketch`"):
         assert internal not in skill
@@ -65,7 +65,7 @@ def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
 
 def test_challenge_runs_on_opposite_model_with_red_flags_and_caps_runs_at_three():
     skill = (ARCHITECT / "SKILL.md").read_text()
-    challenge = phase(skill, "## Phase C")
+    challenge = phase(skill, "## Phase B")
 
     for principle in ("Exhaust the design space", "Screen design red flags"):
         assert f"`{principle}`" in challenge
@@ -74,6 +74,28 @@ def test_challenge_runs_on_opposite_model_with_red_flags_and_caps_runs_at_three(
     assert "at most 3 runs" in challenge
     assert "No human checkpoint" in phase(skill, "## Phase C")
     assert "`rationale.md` under `Open questions and risks`" in challenge
+
+
+def test_challenge_is_mandatory_even_with_checkpoint():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    challenge = phase(skill, "## Phase B")
+
+    assert "Challenge always runs, in every mode, including checkpoint" in challenge
+    assert "never replaces Challenge" in challenge
+    assert "*Done when* the `challenge` skill ran on the current sketch" in challenge
+    assert "Never start Phase D, hand off, freeze a task graph" in phase(skill, "## Phase C")
+
+
+def test_open_questions_resolved_without_ask_user_tool():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    resolve = (ARCHITECT / "resolve-open-questions.md").read_text()
+
+    assert "Run identically in both modes, before any human answer" in resolve
+    assert "Never call the ask-user tool" in resolve
+    assert "mark the best one `(recommended)`" in resolve
+    assert "Checkpoint mode: print the open questions and risks" in resolve
+    assert "Autonomous mode: take each `(recommended)` option" in resolve
+    assert "[Resolve open questions](resolve-open-questions.md)" in phase(skill, "## Phase C")
 
 
 def test_agree_is_opt_in():
