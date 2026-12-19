@@ -65,6 +65,20 @@ Use the smallest template that proves the contract. Replace every placeholder wi
 Return grouped bullets; report missing release history.
 ```
 
+#### Multi-phase variant
+
+Use when requested or when an ordered workflow has distinct phase outcomes. Label phases `## Phase A: <verb phrase>`, restart step numbering in each phase, and end each phase with one observable `**Done when:**` check. Nest supporting actions as bullets under numbered steps. Copy the format, not Swarm's orchestration.
+
+```markdown
+## Phase A: Draft changelog
+
+1. **Collect and group changes.**
+   - Read changes since the last release.
+   - Group by user-visible impact.
+
+**Done when:** every relevant change appears once.
+```
+
 ### Routed and conditional sections
 
 - Use a compact applicability table when execution or section loading depends on a condition. Omit it for unconditional or dynamically selected probes.
