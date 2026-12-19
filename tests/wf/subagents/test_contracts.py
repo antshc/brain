@@ -77,8 +77,10 @@ def test_architect_spawns_exactly_one_brainstorm_without_judge():
     assert "exactly one `general-purpose` agent named `brainstorm`" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
-    for name in ("Exhaust the design space", "Model the domain", "Type system discipline", "Design it twice"):
+    for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
         assert f"`{name}`" in brainstorm, name
+    assert "Generate exactly one complete whole-shape design" in brainstorm
+    assert "Do not draft, compare, or retain alternatives" not in brainstorm
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():

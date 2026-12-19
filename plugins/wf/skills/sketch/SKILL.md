@@ -32,9 +32,9 @@ The sharpened task, the librarian's prose and the doc links go straight into Pha
 
 Spawn exactly one `general-purpose` agent named `brainstorm`, read-only except for `synthesis/`. *Use `subagents` skill: select the `brainstorm` role's model and effort.* Pass [Brainstorm prompt](brainstorm.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root and the assigned `synthesis/` path. Brainstorm loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
 
-Design it twice. Require at least two structurally distinct whole-shape alternatives inside the call before it settles on one, even when the first looks sufficient. This is the **Exhaust the design space** principle made concrete. Whole-shape alternatives, not point fixes inside one shape.
+Generate exactly one complete whole-shape design for the package.
 
-Compare on interface depth. Prefer the design that hides more complexity behind a smaller, simpler public surface. A rich interface can keep call chains short by concentrating capability instead of scattering it across layers.
+Evaluate that option's interface depth. Prefer a smaller, simpler public surface that hides complexity. A rich interface can keep call chains short by concentrating capability instead of scattering it across layers.
 
 Read the returned package end to end. It must hold the caller's usage first, the type sketch derived from it (one file with new types and signatures for small changes; module map plus type definitions for larger work), and `rationale.md` shaped per [rationale-template.md](rationale-template.md), including usage, Docs basis and Synthesis decision. A missing part, or a module without documented placement → spawn a fresh `brainstorm` with the original inputs, the package and the named defects, at most twice; remaining gaps become open questions.
 
@@ -42,7 +42,7 @@ Read the returned package end to end. It must hold the caller's usage first, the
 
 Default: proceed directly to implementation with the sketch. No human checkpoint.
 
-The sketch can ship as its own commit either way, as the "scaffold first" mode of the **Foundational thinking** principle. Planned and scoped breakage during fill-in is fine, per **Outcome-oriented execution**. For adversarial pressure on the design before implementing, run the **challenge** skill on the sketch, on the opposite model family to `brainstorm`. Fill the gaps and fix the risks it finds; rerun it only to clarify what is still unproven, at most 3 runs. *Use `principles` skill: `Design it twice`, `Exhaust the design space`, `Screen design red flags`* as the adversary's method. Residual risks stay open questions. Write the result into `rationale.md` under `Open questions and risks` as `Challenge`.
+The sketch can ship as its own commit either way, as the "scaffold first" mode of the **Foundational thinking** principle. Planned and scoped breakage during fill-in is fine, per **Outcome-oriented execution**. For adversarial pressure on the design before implementing, run the **challenge** skill on the sketch, on the opposite model family to `brainstorm`. Fill the gaps and fix the risks it finds; rerun it only to clarify what is still unproven, at most 3 runs. *Use `principles` skill: `Exhaust the design space`, `Screen design red flags`* as the adversary's method. Residual risks stay open questions. Write the result into `rationale.md` under `Open questions and risks` as `Challenge`.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 
