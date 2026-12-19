@@ -24,13 +24,13 @@ Artifacts live in `<repo-root>/tmp/design-<slug>/` (kebab-case slug; never syste
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
 1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill, route `sharpen`, on the user request,* in the glossary's ubiquitous language. The sharpened task is the task from here on.
-2. **Scrap the docs.** Spawn one read-only `explore` subagent named `librarian` (spawn unavailable → do it here) with the task, touched paths and repository root. It scraps the repo docs for architecture, deployables, services, ADRs and Concepts that touch the task, and returns prose with links to the docs. Follow docs over drifting code.
+2. **Scrap the docs.** Spawn one read-only `explore` subagent with `librarian` as its `name` parameter (spawn unavailable → do it here) with the task, touched paths and repository root. It scraps the repo docs for architecture, deployables, services, ADRs and Concepts that touch the task, and returns prose with links to the docs. Follow docs over drifting code.
 
 The sharpened task, the librarian's prose and the doc links go straight into Phase B.
 
 ## Phase B: Sketch
 
-Spawn exactly one `general-purpose` agent named `brainstorm`, read-only except for `synthesis/`. *Use `subagents` skill: select the `brainstorm` role's model and effort.* Pass [Brainstorm prompt](brainstorm.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root and the assigned `synthesis/` path. Brainstorm loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
+Spawn exactly one `general-purpose` agent with `brainstorm` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainstorm` role's model and effort.* Pass [Brainstorm prompt](brainstorm.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root and the assigned `synthesis/` path. Brainstorm loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
 
 Generate exactly one complete whole-shape design for the package.
 

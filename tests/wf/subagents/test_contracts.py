@@ -74,7 +74,7 @@ def test_challenge_adversaries_prove_their_own_findings():
 def test_architect_spawns_exactly_one_brainstorm_without_judge():
     playbook = (SKILLS / "sketch/SKILL.md").read_text()
     brainstorm = (SKILLS / "sketch/brainstorm.md").read_text()
-    assert "exactly one `general-purpose` agent named `brainstorm`" in playbook
+    assert "exactly one `general-purpose` agent with `brainstorm` as its `name` parameter" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
     for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
