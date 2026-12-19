@@ -2,7 +2,7 @@
 
 Everyday workflow automation skills that carry an Initiative from an open-ended idea to agent-executable GitHub issues.
 
-[Design](skills/design/SKILL.md) keeps Spec, Task, and Wayfinder operations in separate sections of a shared [GitHub reference](skills/design/references/github.md). [The WF installer](install/install.md) sets up baseline labels, including a labels-only repair mode. Spec and task publishing can explicitly fall back to local Markdown, reporting offline or partial publication rather than GitHub success. [research](skills/research/SKILL.md) and [architecture-records](skills/architecture-records/SKILL.md) initialization remain local-document workflows. Other skills' Jira metadata and workflows are unchanged.
+[Architect](skills/architect/SKILL.md) owns full code-shape orchestration, implementation and accepted-package handoff. [Design](skills/design/SKILL.md) owns sketch generation internals plus Spec, Task and Wayfinder operations through a shared [GitHub reference](skills/design/references/github.md). [The WF installer](install/install.md) sets up baseline labels, including a labels-only repair mode. Spec and task publishing can explicitly fall back to local Markdown, reporting offline or partial publication rather than GitHub success. [research](skills/research/SKILL.md) and [architecture-records](skills/architecture-records/SKILL.md) initialization remain local-document workflows. Other skills' Jira metadata and workflows are unchanged.
 
 [Subagents](skills/subagents/SKILL.md) owns WF's model, reasoning effort, and context tier settings. Callers resolve settings before spawning workers, including the registered [`how`](agents/how.agent.md) and [`codey`](agents/codey.agent.md) agents. Launches outside these workflows use host defaults unless the caller resolves and passes the role settings.
 
@@ -42,7 +42,7 @@ swimlane-beta TB
 
   subgraph simple [Simple path - SMPL]
     sketchFirst{2a.1 - Sketch code first?}
-    smplArchitect[2a.1a.1 - design architect<br/>code sketch]
+    smplArchitect[2a.1a.1 - /architect<br/>code sketch]
     smplToSpec[2a.2 - /design spec]
     smplSpec[(2a.3 - Spec)]
   end
@@ -51,7 +51,7 @@ swimlane-beta TB
     toZdesign[2b.1 - design hld<br/>synthesize or merge feature design]
     design[(2b.2 - Feature design)]
     toStories[2b.3 - factory-mode stories<br/>assemble design into stories]
-    cmplxArchitect[2b.4 - design architect<br/>for each story]
+    cmplxArchitect[2b.4 - /architect<br/>for each story]
     cmplxToSpec[2b.5 - /design spec]
     cmplxSpec[(2b.6 - Spec)]
   end
@@ -112,7 +112,7 @@ swimlane-beta TB
 
 ### Story to implementation
 
-Starts from one existing User story: `/sharpen sharpen` hardens it, `/design architect` sketches the code, `/design spec` writes the spec, and `/swarm` implements it.
+Starts from one existing User story: `/sharpen sharpen` hardens it, `/architect` sketches the code and hands it to `/design spec`, then `/swarm` implements it.
 
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
@@ -127,7 +127,7 @@ swimlane-beta TB
   end
 
   subgraph design [Design]
-    architect[2 - design architect<br/>code sketch]
+    architect[2 - /architect<br/>code sketch and handoff]
     toSpec[3 - /design spec]
     spec[(4 - Spec)]
   end
@@ -144,7 +144,7 @@ swimlane-beta TB
 
 ### Story to direct implementation
 
-Starts from one existing User story with no spec: `/sharpen sharpen` hardens it, `/design architect` sketches the code, and the **accept** reply makes `/design architect` build against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. Replying **handoff** instead creates the spec and follows Story to implementation.
+Starts from one existing User story with no spec: `/sharpen sharpen` hardens it, `/architect` sketches the code, and its default path builds against the accepted sketch in the current branch. It commits the scaffold first, then fills in code, surfacing every deviation from the sketch. If the same friction keeps coming back, it scraps the sketch and re-runs the design. An explicit **design-only handoff** creates the spec and follows Story to implementation.
 
 ```mermaid
 %%{init: {'themeVariables': {'lineColor': '#8b949e'}}}%%
@@ -159,13 +159,13 @@ swimlane-beta TB
   end
 
   subgraph design [Design]
-    sketch[2 - design architect<br/>ground and sketch]
-    review{3 - architect checkpoint<br/>reply?}
+    sketch[2 - /architect<br/>ground and sketch]
+    review{3 - optional checkpoint<br/>reply?}
     specFlow([Story to implementation flow])
   end
 
   subgraph implementation [Implementation]
-    scaffold[4 - design architect implement<br/>scaffold commit]
+    scaffold[4 - /architect implement<br/>scaffold commit]
     fillIn[5 - Fill in code against sketch<br/>surface deviations]
     friction{6 - Repeated friction?}
     done([Implementation])
@@ -207,7 +207,7 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 | Group | Skills |
 |---|---|
 | Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge`, agent `how`, `research` (route roles `why`, `web`; spawns `how`) |
-| Design and backlog | `design` (`architect`, `sketch`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
+| Design and backlog | `architect`; `design` (`sketch`, `grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
 | Documentation and drafting | `doc-contracts`, `doc-diagram`, `polish`, `sharpen`, `architecture-records`, `suggest` |
 | Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `principles`, `show-me-your-work`, `subagents` |
 

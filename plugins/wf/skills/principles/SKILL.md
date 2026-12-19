@@ -44,6 +44,7 @@ Unknown name, unavailable skill or unreadable file → report the exact gap; blo
 | Prove it works | after completing a task, before declaring done | [principles/prove-it-works.md](principles/prove-it-works.md) |
 | Redesign from first principles | integrating a new requirement into an existing design | [principles/redesign-from-first-principles.md](principles/redesign-from-first-principles.md) |
 | Reuse before reinventing | implementing or refactoring functionality that may already exist in the codebase, framework or dependencies | [principles/reuse-before-reinventing.md](principles/reuse-before-reinventing.md) |
+| Screen design red flags | creating or reviewing code shape, module boundaries or interfaces | [principles/screen-design-red-flags.md](principles/screen-design-red-flags.md) |
 | Separate before serializing shared state | concurrent actors might write the same file, branch, key, or state | [principles/separate-before-serializing-shared-state.md](principles/separate-before-serializing-shared-state.md) |
 | Sequence verifiable units | multi-step work (sweeps, migrations, similar edits); stacking commits and PRs | [principles/sequence-verifiable-units.md](principles/sequence-verifiable-units.md) |
 | Subtract before you add | sequencing an addition, refactor, or rewrite | [principles/subtract-before-you-add.md](principles/subtract-before-you-add.md) |

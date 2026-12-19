@@ -147,9 +147,9 @@ def test_request_is_the_only_input_and_reports_default_to_the_session():
 
 
 @pytest.mark.parametrize('relative_path', [
-    'design/playbooks/architect.md',
+    'architect/SKILL.md',
     'design/playbooks/wayfinder.md',
-    'design/references/evidence-routing.md',
+    'architect/references/evidence-routing.md',
     'review/playbooks/blast-radius.md',
     'review/playbooks/hitl.md',
     'install/assets/factory-mode/SKILL.md',

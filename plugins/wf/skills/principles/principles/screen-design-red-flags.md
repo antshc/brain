@@ -1,12 +1,12 @@
-# Design red flags
+# Screen design red flags
 
-Screen the sketch before finishing. A red flag is a reason to revise or reject the shape.
+Screen designs and code sketches for these red flags.
 
 ## Shallow module
 
 A large interface hiding little complexity. Judge depth by the capability and policy hidden behind the public surface relative to its size; prefer a simple interface backed by substantial behavior.
 
-A long call chain scatters understanding across layers; one small interface over rich behaviour concentrates it.
+A long call chain scatters understanding across layers; one small interface over rich behavior concentrates it.
 
 Signs:
 

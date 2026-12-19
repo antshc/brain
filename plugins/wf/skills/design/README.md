@@ -12,13 +12,13 @@ Best fit for a user story or task with clear requirements and no unresolved prod
 %% diagram-id: design-architecture-to-implementation-flow
 flowchart TD
     start(["Architecture first"])
-    architect[["1 - /design architect"]]
+    architect[["1 - /architect"]]
     spec[["2 - /design spec"]]
     implement[["3 - /swarm"]]
     finish(["Implementation and draft PR"])
 
     start --> architect
-    architect -. "User replies handoff; Architect runs spec" .-> spec
+    architect -. "Design-only handoff" .-> spec
     spec -. "User requests implementation from spec URL" .-> implement
     implement --> finish
 
@@ -197,14 +197,12 @@ Wayfinder runs every helper in its own session; helpers spawn their own workers 
 
 Wayfinder runs Research, Challenge, Prototype, Code Sketch and Grill in its own session, never inside a wrapper subagent; each uses its default worker dispatch, so Research spawns its own route agents. Every tracker issue the design skill creates (Spec, Tasks, Wayfinder map, child, sub-issue or follow-up) is first shown to the user and created only after explicit approval of that exact proposal; prototype topics also show their claim or sketch scope, artifact paths and worktree. Wayfinder research waits for the same approval. Research may reuse a pinned checkout. Experiment and sketch prototypes use Git-skill worktrees; Challenge creates one per adversary from the pinned target. Producers do not commit/push. Wayfinder retains approval-gated prototypes without commit/merge until explicit approval of the exact reviewed payload, then integrates locally; Contract design also requires Choice. Challenge evidence integrates automatically and updates fog/HLD without approval. Changes need renewed approval; silence or passing checks do not approve a prototype. Resume retains the same worktree and pending step; cleanup waits for verified integration, HLD/tracker synchronization and every consumer.
 
-Discovery creates no push/PR or publication. Explicit `/design publish-hld` publishes the HLD page only; reports, proof artifacts and sketch packages remain local, without appendices, subpages or artifact attachments. Existing remote artifacts are not automatically deleted. Architect is outside Wayfinder; Architecture first remains a separate flow. For that flow, request a **design-only handoff** explicitly; Architect otherwise implements by default.
+Discovery creates no push/PR or publication. Explicit `/design publish-hld` publishes the HLD page only; reports, proof artifacts and sketch packages remain local, without appendices, subpages or artifact attachments. Existing remote artifacts are not automatically deleted. Architect is a separate skill; Architecture first links to it without embedding its orchestration here.
 
 ## Routes
 
 | Request | Route | Outcome |
 |---|---|---|
-| `/design architect design retries` | `architect` | Research, one runner sketch, evidence and verification, then implementation by default |
-| `/design architect checkpoint design retries` | `architect` | Review the sketch before implementing or handing off |
 | `/design sketch add pagination to orders` | `sketch` | One usage-first design package, no production edits |
 | `/design hld` | `hld` | Authoritative high-level feature design, synthesized or merged in `docs/ongoing/` |
 | `/design grill` / `/design spec` / `/design tasks` | Corresponding route | Decisions, spec or approved task breakdown |
@@ -212,13 +210,11 @@ Discovery creates no push/PR or publication. Explicit `/design publish-hld` publ
 | `/design publish-hld` | `publish-hld` | Confluence HLD page only; evidence remains local |
 | `/design review` | `review` | Design-gap assessment |
 
-Architect first has a `docs-explorer` (`explore`) subagent find repository Markdown (architecture, glossary, deployment, contributor rules, relevant ADRs, Concepts, services and subsystem docs); Architect loads each once and lists it in `docs-index.md` to avoid reloading, then researches code against them. After user answers, a Delta scan loads newly relevant docs. It spawns one runner subagent that compares two whole-shape alternatives and writes the selected package, whose rationale references each Concept, ADR and service used; Architect screens it against principles, red flags and those docs constraints. Selection favors one state owner, coherent responsibilities, little caller knowledge and deep interfaces. Verified contract findings are reshaped through the `prototype` skill's `code` route. `checkpoint` requires explicit request. Explicit design-only handoff stops before implementation and returns the accepted `synthesis/` package to `design spec`.
+Standalone, Wayfinder and Candidate sketch contexts use [one code-sketch contract](references/sketch-contract.md). Artifacts live under `<repo-root>/tmp/design-<slug>/` unless a caller supplies an exact package root; the accepted package is always `synthesis/{sketch/,module-map.md,rationale.md}`.
 
-Both `sketch` and `architect` use [one code-sketch contract](references/sketch-contract.md). The former makes one package; the latter runs that procedure in its single runner. Artifacts live under `<repo-root>/tmp/design-<slug>/` and the accepted package is always `synthesis/{sketch/,module-map.md,rationale.md}`.
+See [Skill router](SKILL.md). Full orchestration lives in [Architect](../architect/SKILL.md); `design hld` owns authoritative feature-design documents.
 
-See [Skill router](SKILL.md) and [Architect playbook](playbooks/architect.md). `design hld` owns of authoritative feature-design documents.
-
-Use `/prototype` for a runnable artifact the user approves and `/challenge <scope>` for reproduced findings on risks and unknowns. Architect and Wayfinder verify design claims through Challenge only.
+Use `/prototype` for a runnable artifact the user approves and `/challenge <scope>` for reproduced findings on risks and unknowns. Design verifies sketch/Wayfinder claims through Challenge; Architect owns its broader evidence workflow.
 
 Record precise questions/risks on their owning topics or pending proposals; keep only concerns too vague to frame as a topic in root Not yet specified. Select embedded Challenge for risks, unknowns and blind spots; record actual method/result, mitigation evidence and residual risk/next action on the owner. Preserve HLD Open Questions for users during presentation.
 
