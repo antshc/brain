@@ -1,4 +1,4 @@
-# Frontend design with Copilot
+# Lovable frontend design with Copilot
 
 Use one skill to research references, agree on a design system and component library, optionally prototype, then bootstrap a working React frontend. It is not a hosted design generator.
 
@@ -12,7 +12,7 @@ copilot plugin uninstall wf@brain
 copilot plugin install wf@brain
 ```
 
-Skip uninstall when not installed. In VS Code, use the installed plugin if supported or copy this entire skill directory into the target repository's `.github/skills/frontend-design/`. Open the target repository, not Brain, for the design session.
+Skip uninstall when not installed. In VS Code, use the installed plugin if supported or copy this entire skill directory into the target repository's `.github/skills/lovable/`. Open the target repository, not Brain, for the design session.
 
 Optional reference and browser tools: merge these servers into the target workspace's `.vscode/mcp.json`, or configure your Copilot CLI's MCP settings using its MCP management commands.
 
@@ -39,7 +39,7 @@ Inspect source and permissions, pin reviewed versions for teams, and enable only
 In Copilot Chat or CLI:
 
 ```text
-/frontend-design
+/lovable
 
 Target: workspace/service-desk/frontend
 

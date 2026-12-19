@@ -186,7 +186,7 @@ swimlane-beta TB
 
 [Coding](install/assets/coding/SKILL.md) is installed at project scope and loads code style rules and architectural practices on demand.
 
-[Frontend design](skills/frontend-design/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
+[Lovable](skills/lovable/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
 
 | Task | Entry |
 |---|---|
@@ -195,7 +195,7 @@ swimlane-beta TB
 | Define a Concept | `/architecture-records route: define-concept` |
 | Initialize docs | `/architecture-records route: initialize` |
 | Story, bug report, or TOI | `/polish story`, `/polish bug`, `/polish toi` |
-| Frontend design and React bootstrap | `/frontend-design` |
+| Lovable frontend design and React bootstrap | `/lovable` |
 | High-level feature design | `/design hld` |
 | Split one PR into draft layers | [GitHub: Stack a PR](skills/github/SKILL.md) |
 | Jira work items, Confluence pages, and Atlassian setup | [`/atlassian`](skills/atlassian/SKILL.md) and `/atlassian install` |
