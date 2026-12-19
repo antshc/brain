@@ -246,6 +246,11 @@ def test_implementation_stops_at_handoff_and_factory_owns_completion():
     assert 'graph frontier' not in PARALLEL and 'mode=plan' not in PARALLEL
 
 
+def test_replanning_uses_a_fresh_planner():
+    replanning = ANALYSIS_FILE.split('## Replanning\n', 1)[1].split('\n## ', 1)[0]
+    assert 'with a fresh `planner` on the affected tasks' in replanning
+
+
 def test_graph_analysis_runs_in_planner_subagent_without_publication_authority():
     assert '`general-purpose` agent with `planner` as its `name` parameter' in ANALYSIS
     assert 'never analyze inline' in ANALYSIS

@@ -39,7 +39,7 @@ The sharpened task, the librarian's prose and the doc links go straight into Pha
 
 ## Phase B: Sketch
 
-Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root and the assigned `synthesis/` path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
+Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root, the assigned `synthesis/` path and the [rationale template](rationale-template.md) path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
 
 Generate exactly one complete whole-shape design for the package.
 

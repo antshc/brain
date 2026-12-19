@@ -4,7 +4,7 @@ Orchestrator launches one `planner` subagent; the orchestrator alone saves resul
 
 ## Analyze the graph
 
-Spawn exactly one `general-purpose` agent with `planner` as its `name` parameter (not prompt text), read-only. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Planner prompt](../agents/planner-prompt.md) as its prompt, filled with the task inputs (local tasks from `tasks`; issue tasks from `graph` and `snapshots` `tickets/`), the pinned commit and the source checkout path. Spawn unavailable → stop and report the blocker; never analyze inline.
+Spawn exactly one `general-purpose` agent with `planner` as its `name` parameter (not prompt text), read-only. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Planner prompt](../agents/planner-prompt.md) as its prompt, with pointers to the task inputs (local tasks from `tasks`; issue tasks from `graph` and `snapshots` `tickets/`), the pinned commit and the source checkout path. Spawn unavailable → stop and report the blocker; never analyze inline.
 
 The planner returns the `planner` JSON as its only output. The orchestrator validates it against the envelope in the prompt, then alone saves it (spec artifact index: `snapshots` key `artifacts/index.json`). Invalid or incomplete → relaunch a fresh `planner` with the named defects, at most twice, then stop.
 
@@ -31,7 +31,7 @@ Local tasks: computed from `tasks` plus inferred edges in `planner`, never by a 
 Only for evidence-invalidated dependencies, contracts, footprints, verification seams, scope boundaries or worker capability; routine commits never trigger it.
 
 1. **Pause** affected launches; in-flight agents settle; preserve work and reservations; validate their results against updated prerequisites before integration.
-2. **Reanalyze.** Save evidence, affected unfinished refs, approved scope, integration tip, completed/in-flight state under `NOTES_DIR`. Rerun *Analyze the graph* on the affected tasks at that tip.
+2. **Reanalyze.** Save evidence, affected unfinished refs, approved scope, integration tip, completed/in-flight state under `NOTES_DIR`. Rerun *Analyze the graph* with a fresh `planner` on the affected tasks at that tip, passing the current `planner` and the saved evidence as pointers.
 3. **Merge** results into the full `planner`; keep unaffected entries and valid inferred edges. Recompute *Frontier*, conflicts, coverage, deferrals.
 4. **Preserve** task identities, `blockedBy` edges or native blockers, completed work, approved scope; task rewrites, new scope, unknown external blockers need explicit resolution. Cycle or unresolved gap blocks affected work.
 5. **Replace or block.** Capability still insufficient → block. Replace a settled worker only with evidence a fresh attempt can succeed, using Phase C *Dispatch* and the remaining rework budget. Keep original `@prevHead`; never replace a running agent, discard changes, or reset the rework count.

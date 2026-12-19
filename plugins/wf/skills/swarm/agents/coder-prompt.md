@@ -1,10 +1,10 @@
 # Coder prompt
 
-The one brief for every implementer, built in Phase C *Dispatch*.
+The one brief for every implementer.
 
 ## Inputs
 
-Refresh `spec` and `snapshots` before each launch. Pass files via **Hand to a tool**, never inline bodies, comments or logs. Pass pointers to the task snapshot with comments, the spec artifact index with relevant artifacts, qualified task ref and spec ref, absolute workspace path, pinned `BASE_COMMIT..historyTip` range, allowed write paths, mode, and the commit subject and body requirements. Missing inputs reported by a worker → restore before rework.
+The caller passes pointers to the task snapshot with comments, the spec artifact index with relevant artifacts, qualified task ref and spec ref, absolute workspace path, pinned `BASE_COMMIT..historyTip` range, allowed write paths, mode, and the commit subject and body requirements; never inline bodies, comments or logs. Report any missing input.
 
 ## Worker authority
 

@@ -1,6 +1,6 @@
 # Explorer prompt
 
-Fill the placeholders; pass the brief verbatim as the `how` agent's task; it names the angle's targets and asks for the Evidence return. How passes findings to How report Explain. Cover only this angle; others may have independent explorers.
+Fill the placeholders; the caller passes the brief verbatim as the `how` agent's task. Cover only this angle; others may have independent explorers.
 
 ## Original question
 

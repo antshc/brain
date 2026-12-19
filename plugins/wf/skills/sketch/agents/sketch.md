@@ -1,8 +1,12 @@
 # Sketch prompt
 
-Sketch passes this file to the one `brainy` agent in Phase B and fills in the variable inputs around it: the sharpened task, the librarian's prose with doc links, the repository root, and the `synthesis/` path to write outputs. Never spawn subagents.
+Produce the one design package for the caller's task. Never spawn subagents.
 
-You are producing the one design option in the sketch skill's Phase B. Read the **sketch** skill in full first. That's the workflow you're inside. Output a design package under `synthesis/`: `sketch/` with real source files (type sketch, function signatures, `not implemented` bodies), `module-map.md`, and `rationale.md` shaped per [`rationale-template.md`](../rationale-template.md). Modify no production code. If touched code is unreadable, report the blocker rather than inventing its shape.
+## Inputs
+
+The caller passes the sharpened task, the librarian's prose with doc links, the repository root, the `synthesis/` path to write outputs, and the rationale template path.
+
+Output a design package under `synthesis/`: `sketch/` with real source files (type sketch, function signatures, `not implemented` bodies), `module-map.md`, and `rationale.md` shaped per the rationale template. Modify no production code. If touched code is unreadable, report the blocker rather than inventing its shape.
 
 ## Load first
 
