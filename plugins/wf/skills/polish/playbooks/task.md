@@ -6,7 +6,7 @@ Render one self-contained implementation work item. The caller selects scope, bo
 
 ## Inputs
 
-Task title, included outcome, exclusions, parent Spec when present, verbatim addressed requirements/rules/edge cases, merge-safety decisions when supplied, this task's module-map rows when supplied, implementation decisions, producer contracts/assumptions, relevant Concepts/ADRs, affected layers/modules, artifact excerpts and criteria-to-check mapping. Accept functional, structural, behavior-preserving and mixed work. Missing scope or unresolved decisions → return the precise gap.
+Task title, included outcome, exclusions, parent Spec when present, verbatim addressed requirements/rules/edge cases, merge-safety decisions when supplied, implementation decisions, producer contracts/assumptions, relevant Concepts/ADRs, affected layers/modules, artifact excerpts and criteria-to-check mapping. Accept functional, structural, behavior-preserving and mixed work. Missing scope or unresolved decisions → return the precise gap.
 
 ## Workflow
 

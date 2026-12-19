@@ -217,7 +217,7 @@ def test_artifacts_read_as_data_and_mapped_both_directions():
 
 def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     decompose = BREAKDOWN.split('## Decompose the spec\n', 1)[1].split('\n## ', 1)[0]
-    for text in ('Sketch index', '`module-map.md`', 'every sketch file', 'Requirement wins', 'Sketch deviation'):
+    for text in ('**Design sketch** artifact', 'module map section', 'every sketch file section', 'Requirement wins', 'Sketch deviation'):
         assert text in decompose
     implementer = CODEY.read_text()
     for text in ('artifact index', 'Use the sketch as the map', 'read the relevant source artifact', 'never ask'):

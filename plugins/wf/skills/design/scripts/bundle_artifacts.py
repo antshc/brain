@@ -1,13 +1,13 @@
-#!/usr/bin/env python3
-"""Wrap every file of a design sketch as one GitHub issue artifact body, plus a sketch index.
+"""Merge a design sketch and its module map into one Markdown issue artifact body.
 
     bundle_artifacts.py --sketch PATH --out-dir DIR [--module-map FILE] [--max-chars N]
 
 PATH is one sketch file or the sketch root directory; FILE is the module map that maps sketch files
-to target repo paths, bundled ahead of the sketch files. Writes one body file per artifact into DIR
-(absent or empty) and `manifest.json`; prints the manifest on stdout. Content-agnostic: never
-interprets file contents. Exit codes: 0 ok, 2 invalid input (binary file, name collision,
-oversized HTML, non-empty DIR); errors go to stderr and nothing is written.
+to target repo paths, merged ahead of the sketch files. Every file becomes a `##` section holding its
+content in a fenced block. Writes the single artifact body and `manifest.json` into DIR (absent or
+empty); prints the manifest on stdout. Content-agnostic: never interprets file contents. Exit codes:
+0 ok, 2 invalid input (binary file, oversized merge, non-empty DIR); errors go to stderr and nothing
+is written.
 """
 from __future__ import annotations
 
@@ -18,12 +18,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-INDEX_NAME = "Sketch index"
+ARTIFACT_NAME = "Design sketch"
 DEFAULT_MAX_CHARS = 60000
 METADATA_NAMES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 SKIPPED_DIRS = {".git", "__pycache__", "node_modules"}
 MARKDOWN_SUFFIXES = {".md", ".markdown"}
-HTML_SUFFIXES = {".html", ".htm"}
 LANGUAGES = {
     ".cs": "csharp", ".csx": "csharp", ".csproj": "xml", ".props": "xml", ".targets": "xml", ".xml": "xml",
     ".py": "python", ".ts": "typescript", ".tsx": "tsx", ".js": "javascript", ".jsx": "jsx", ".java": "java",
@@ -31,9 +30,8 @@ LANGUAGES = {
     ".c": "c", ".h": "c", ".cpp": "cpp", ".hpp": "cpp", ".sql": "sql", ".sh": "bash", ".ps1": "powershell",
     ".json": "json", ".jsonc": "jsonc", ".yaml": "yaml", ".yml": "yaml", ".toml": "toml", ".ini": "ini",
     ".tf": "hcl", ".hcl": "hcl", ".proto": "protobuf", ".graphql": "graphql", ".css": "css", ".scss": "scss",
-    ".mmd": "mermaid", ".diff": "diff", ".patch": "diff",
+    ".html": "html", ".htm": "html", ".mmd": "mermaid", ".diff": "diff", ".patch": "diff",
 }
-NAME_DISALLOWED = re.compile(r"[^A-Za-z0-9._/ -]")
 
 
 class BundleError(Exception):
@@ -45,16 +43,6 @@ class SketchFile:
     relative: str
     text: str
     suffix: str
-
-
-@dataclass(frozen=True)
-class Artifact:
-    name: str
-    type: str
-    body: str
-    source: str | None
-    part: int
-    parts: int
 
 
 def is_metadata(path: Path) -> bool:
@@ -98,78 +86,23 @@ def collect(sketch: Path) -> tuple[list[SketchFile], list[dict[str, str]]]:
     return files, skipped
 
 
-def artifact_name(relative: str) -> str:
-    return re.sub(r" {2,}", " ", NAME_DISALLOWED.sub("", relative)).strip(" /") or "file"
-
-
 def fence_for(text: str) -> str:
     longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
     return "`" * max(3, longest + 1)
 
 
-def split_lines(text: str, budget: int) -> list[str]:
-    chunks: list[str] = []
-    current = ""
-    for line in text.splitlines(keepends=True):
-        while len(line) > budget:
-            if current:
-                chunks.append(current)
-                current = ""
-            chunks.append(line[:budget])
-            line = line[budget:]
-        if len(current) + len(line) > budget:
-            chunks.append(current)
-            current = ""
-        current += line
-    if current:
-        chunks.append(current)
-    return chunks
-
-
-def render(file: SketchFile, chunk: str, part: int, parts: int) -> str:
-    title = f"# `{file.relative}`" + (f" part {part} of {parts}" if parts > 1 else "")
-    if file.suffix in MARKDOWN_SUFFIXES:
-        return f"{title}\n\n{chunk.rstrip()}\n"
-    fence = fence_for(chunk)
-    language = LANGUAGES.get(file.suffix, "")
-    return f"{title}\n\n{fence}{language}\n{chunk.rstrip()}\n{fence}\n"
-
-
-def wrap(file: SketchFile, max_chars: int) -> list[Artifact]:
-    name = artifact_name(file.relative)
-    if file.suffix in HTML_SUFFIXES:
-        if len(file.text) > max_chars:
-            raise BundleError(f"HTML file exceeds {max_chars} characters and cannot be split: {file.relative}")
-        return [Artifact(name, "embedded_html", file.text, file.relative, 1, 1)]
-    overhead = len(file.relative) + 2 * len(fence_for(file.text)) + 64
-    budget = max_chars - overhead
-    if budget < 1:
-        raise BundleError(f"--max-chars too small for {file.relative}")
-    chunks = [file.text] if len(file.text) + overhead <= max_chars else split_lines(file.text, budget)
-    parts = len(chunks)
-    return [
-        Artifact(f"{name} part {index} of {parts}" if parts > 1 else name, "generic", render(file, chunk, index, parts),
-                 file.relative, index, parts)
-        for index, chunk in enumerate(chunks, start=1)
-    ]
-
-
-def index_artifact(files: list[SketchFile], artifacts: list[Artifact]) -> Artifact:
-    rows = []
+def render(files: list[SketchFile]) -> str:
+    sections = []
     for file in files:
-        names = [a.name for a in artifacts if a.source == file.relative]
-        rows.append(f"| `{file.relative}` | {', '.join(f'`{name}`' for name in names)} |")
-    body = "\n".join([
-        f"# {INDEX_NAME}", "",
-        "Selected design sketch. Each file is one artifact on this issue. A module map, when listed, maps sketch files to intended target locations; otherwise sketch paths mirror them.", "",
-        "| Sketch path | Artifact |", "|---|---|", *rows, "",
-    ])
-    return Artifact(INDEX_NAME, "plan", body, None, 1, 1)
+        fence = fence_for(file.text)
+        language = "markdown" if file.suffix in MARKDOWN_SUFFIXES else LANGUAGES.get(file.suffix, "")
+        sections.append(f"## `{file.relative}`\n\n{fence}{language}\n{file.text.rstrip()}\n{fence}\n")
+    return "\n".join(["# Design sketch", "", *sections])
 
 
 def bundle(
     sketch: Path, max_chars: int = DEFAULT_MAX_CHARS, module_map: Path | None = None,
-) -> tuple[list[Artifact], list[dict[str, str]]]:
+) -> tuple[str, list[dict[str, str]]]:
     files, skipped = collect(sketch)
     if module_map is not None:
         if not module_map.is_file():
@@ -177,44 +110,35 @@ def bundle(
         map_files, map_skipped = collect(module_map)
         files = [*map_files, *files]
         skipped = [*map_skipped, *skipped]
-    artifacts = [artifact for file in files for artifact in wrap(file, max_chars)]
-    index = index_artifact(files, artifacts)
-    owners: dict[str, str | None] = {}
-    for artifact in [index, *artifacts]:
-        key = artifact.name.casefold()
-        if key in owners and owners[key] != artifact.source:
-            raise BundleError(f"artifact name collision {artifact.name!r}: {owners[key] or INDEX_NAME} and {artifact.source}")
-        owners[key] = artifact.source
-    return [index, *artifacts], skipped
+    body = render(files)
+    if len(body) > max_chars:
+        raise BundleError(f"merged design sketch is {len(body)} characters, over the {max_chars} limit; raise --max-chars or trim the sketch")
+    return body, skipped
 
 
-def write(artifacts: list[Artifact], skipped: list[dict[str, str]], out_dir: Path) -> dict[str, object]:
+def write(body: str, skipped: list[dict[str, str]], out_dir: Path) -> dict[str, object]:
     if out_dir.exists() and any(out_dir.iterdir()):
         raise BundleError(f"output directory is not empty: {out_dir}")
     out_dir.mkdir(parents=True, exist_ok=True)
-    entries = []
-    for number, artifact in enumerate(artifacts, start=1):
-        path = out_dir / f"{number:03d}{'.html' if artifact.type == 'embedded_html' else '.md'}"
-        path.write_text(artifact.body, encoding="utf-8")
-        entries.append({
-            "name": artifact.name, "type": artifact.type, "file": str(path.resolve()), "source": artifact.source,
-            "part": artifact.part, "parts": artifact.parts,
-        })
-    manifest: dict[str, object] = {"artifacts": entries, "skipped": skipped}
+    path = out_dir / "001.md"
+    path.write_text(body, encoding="utf-8")
+    manifest: dict[str, object] = {
+        "artifacts": [{"name": ARTIFACT_NAME, "type": "generic", "file": str(path.resolve())}], "skipped": skipped,
+    }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Wrap design sketch files as issue artifact bodies.")
+    parser = argparse.ArgumentParser(description="Merge design sketch files into one Markdown issue artifact body.")
     parser.add_argument("--sketch", required=True, type=Path)
     parser.add_argument("--out-dir", required=True, type=Path)
     parser.add_argument("--module-map", type=Path)
     parser.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS)
     args = parser.parse_args(argv)
     try:
-        artifacts, skipped = bundle(args.sketch, args.max_chars, args.module_map)
-        manifest = write(artifacts, skipped, args.out_dir)
+        body, skipped = bundle(args.sketch, args.max_chars, args.module_map)
+        manifest = write(body, skipped, args.out_dir)
     except BundleError as exception:
         print(f"bundle_artifacts: {exception}", file=sys.stderr)
         return exception.exit_code
