@@ -10,7 +10,6 @@
 - Spec publication gotchas
 - Task operations
 - Read spec
-- Read design sketch
 - Task labels
 - Reconcile reruns
 - Create sub-issue
@@ -56,10 +55,6 @@ Use `{{trackerRepository}}` resolved by the skill for all commands. It holds the
 ### Read spec
 
 *Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issues to read the qualified spec with comments. Require the `spec` label and exactly one `repo:target:` label before publication.
-
-### Read design sketch
-
-Only online and with a **Design sketch** decision, *Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issue artifacts to read the complete collection. Read **Sketch index** and every artifact it lists, including `module-map.md` when listed. Unavailable artifacts, missing index, or unreadable entries → report the exact gap and ask the user.
 
 ### Task labels
 
