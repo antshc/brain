@@ -5,6 +5,9 @@ description: >-
   user stories, task descriptions, bug reports, specs and docs.
   Use for 'write a user story', 'draft a task', 'write a bug report',
   'rephrase this text', 'unslop this' or 'write the spec'.
+  MUST load for any PR description, body, title, bullets, TL;DR, commit body,
+  or review comment, including 'fix', 'validate' or 'check the PR description'.
+  Use route `github` before writing or judging that text.
   Auto-load only for requested prose authoring or editing.
   Not for code implementation, tests or workflow execution; explicit authoring calls allowed.
   Design decisions → `design`; ADRs → `architecture-records`.
@@ -34,7 +37,7 @@ Read [Ambiguity](styles/ambiguity-global-english.md) once per authoring invocati
 |---|---|---|
 | `guide` | README, RFC, guide, explanation, spec or HLD prose | [Diátaxis](styles/modes-diataxis.md) for whole documents, [Sentences](styles/sentences-google.md), [Rhythm](styles/rhythm.md) |
 | `steps` | Procedures, runbooks, reproduction, troubleshooting | [Sentences](styles/sentences-google.md), [STE steps](styles/steps-ste.md) |
-| `github` | PR title/body, commit body, review finding/reply | [Contributing](styles/contributing.md). Caller format wins except PR format owned by Contributing. |
+| `github` | PR title, body, bullets or TL;DR (write, fix or validate), commit body, review finding/reply | [Contributing](styles/contributing.md). Caller format wins except PR format owned by Contributing. |
 | `findings` | Existing review, blast-radius, investigation or status prose | [Rhythm](styles/rhythm.md). Preserve proof status and risk judgments. |
 | `message` | Chat, email, Jira or issue comment | [Communication](styles/communication.md) |
 | `tighten` | Shorten text, remove AI tells | No route-specific reference. Return word counts before/after. |
