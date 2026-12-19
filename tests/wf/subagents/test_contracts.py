@@ -6,11 +6,17 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 SKILLS = REPO / "plugins/wf/skills"
+SUBAGENTS = REPO / "plugins/wf/install/assets/subagents/SKILL.md"
 
 
 def test_subagents_owns_model_selection_and_every_role_row():
-    skill = (SKILLS / "subagents/SKILL.md").read_text()
-    assert {path.name for path in (SKILLS / "subagents").iterdir() if path.suffix == ".md"} == {"SKILL.md"}
+    skill = SUBAGENTS.read_text()
+    assert not (SKILLS / "subagents").exists()
+    frontmatter = skill.split("---", 2)[1]
+    assert "run subagents" in frontmatter
+    assert "| codey |" in skill
+    assert "wf:" not in skill
+    assert "| implementer |" not in skill
     for retired in ("Arena", "## Dispatch", "Swarm", "## Fresh subagents"):
         assert retired not in skill, retired
     assert "| how |" in skill
@@ -19,7 +25,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
         "challenge/SKILL.md": "adversary",
         "sketch/SKILL.md": "brainstorm",
         "prototype/playbooks/code.md": "prototype designers",
-        "swarm/references/execution.md": "implementer",
+        "swarm/references/execution.md": "codey",
         "review/playbooks/code.md": "code reviewer",
     }
     for path, role in consumers.items():
@@ -39,7 +45,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
         for model in re.findall(r"(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+", line)
     }
     assert configured_models == valid_models
-    assert "| implementer | mai-code-2 medium | claude-sonnet-5.5 medium | |" in skill
+    assert "| codey | mai-code-2 medium | claude-sonnet-5.5 medium | |" in skill
     assert "| how | claude-haiku-5.5 high | mai-code-2 medium | long_context |" in skill
     assert re.search(r"^\| code reviewer \| \S+ high \| \S+ high \|", skill, re.MULTILINE)
     for agent in ("how", "codey"):
@@ -49,7 +55,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
     for path in (REPO / "plugins/wf").rglob("*.md"):
         text = path.read_text()
         configured_models = set(re.findall(r"\b(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+\b", text))
-        if path != SKILLS / "subagents/SKILL.md":
+        if path != SUBAGENTS:
             assert not configured_models, (path, configured_models)
         assert not re.search(r"\]\((?:[^)#]*/)?models\.md(?:#.*)?\)", text), path
         assert not re.search(r"\bArena\b|arena-agents|cross-judge", text), path
@@ -156,7 +162,7 @@ def test_pr_review_routes_share_diff_acquisition_and_preserve_posting_contracts(
 
 
 def test_research_roles_share_models_and_require_task_titles():
-    skill = (SKILLS / 'subagents/SKILL.md').read_text()
+    skill = SUBAGENTS.read_text()
     for role in ('why', 'web'):
         assert f'| {role} | claude-haiku-5.5 high | mai-code-2 medium | |' in skill
     assert 'task-specific title for every subagent spawn' in skill

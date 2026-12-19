@@ -82,7 +82,7 @@ def test_router_maps_each_route_to_its_playbook_and_agent_prompts():
 
 
 def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
-    models = (SKILLS / 'subagents/SKILL.md').read_text()
+    models = (REPO / 'plugins/wf/install/assets/subagents/SKILL.md').read_text()
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
     assert not (ROOT / 'agents').exists()
     assert 'Research route worker: never load the research or challenge skill or spawn subagents' in spawning
@@ -96,7 +96,7 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     for retired in ('composy', 'cloudy'):
         assert f'| {retired} |' not in models, retired
     assert 'Only this skill spawns route workers' in ENTRY
-    assert '| how |' in (SKILLS / 'subagents/SKILL.md').read_text()
+    assert '| how |' in (REPO / 'plugins/wf/install/assets/subagents/SKILL.md').read_text()
     codebase_dispatch = spawning.strip().split('\n\n', 1)[0]
     assert '`subagents` skill' in codebase_dispatch and '`how` role' in codebase_dispatch
     assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in codebase_dispatch
@@ -234,7 +234,7 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert '**`how`** (registered wf agent): spawn agent type `how`' in spawning
+    assert '**`how`** (registered `how` agent): spawn the `how` agent' in spawning
     assert 'use `<name>` only as the role and display name, never as agent type or `agentName`' in spawning
     assert 'Spawn a skill-capable general-purpose worker' in spawning
     assert 'Read the role\'s prompt in full' in spawning

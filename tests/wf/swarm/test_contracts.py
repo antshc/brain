@@ -111,7 +111,7 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     agent = CODEY.read_text()
     launch = IMPLEMENTER
     assert '*Launch implementer* in [execution.md]' in GRAPH
-    assert launch.index('`wf:codey`') < launch.index('`general-purpose`')
+    assert launch.index('`codey`') < launch.index('`general-purpose`')
     assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in launch
     assert 'failed, incomplete or invalid Codey result goes through rework, not fallback' in launch
     assert 'same workflow task JSON from either agent' in launch
@@ -142,7 +142,7 @@ def test_swarm_resolves_model_settings_for_both_registered_and_fallback_agents()
     selection = IMPLEMENTER.split('**Select agent.**', 1)[1].split('**Prepare the brief.**', 1)[0]
     assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in selection
     assert 'For either agent, *Load and follow the `subagents` skill' in selection
-    assert 'role `implementer`' in selection
+    assert 'role `codey`' in selection
     assert 'Pass the settings at launch' in selection
     assert not re.search(r'\b(?:claude|gpt|gemini|mai)-[a-z0-9.-]+\b', MAIN + EXECUTION + ANALYSIS)
 

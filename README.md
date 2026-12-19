@@ -135,7 +135,7 @@ Plugins bundle related skills and agents. Follow a link to read a skill's full `
 
 ### wf
 
-Agent: [Codey](plugins/wf/agents/codey.agent.md) implements requested coding tasks. Codey triggers on implement requests; `swarm` delegates its tasks to `wf:codey`, with a `general-purpose` fallback.
+Agent: [Codey](plugins/wf/agents/codey.agent.md) implements requested coding tasks. Codey triggers on implement requests; `swarm` delegates its tasks to `codey`, with a `general-purpose` fallback.
 
 - [diagnosing-bugs](plugins/wf/skills/diagnosing-bugs/SKILL.md): diagnose hard bugs or performance regressions, and fix them when explicitly requested.
 
@@ -155,7 +155,7 @@ Common everyday workflow automation skills. Expected to be useful to all develop
 - [challenge](plugins/wf/skills/challenge/SKILL.md): one adversary per change, design or claim tries to break it in its own worktree; keeps only what a rerun reproduces.
 - [how agent](plugins/wf/agents/how.agent.md): read-only codebase exploration across deployables and local repositories; finds files, symbols, callers, flows, and restored NuGet APIs, returning `path:line` verdicts inline.
 - [research](plugins/wf/skills/research/SKILL.md): investigate a question against primary sources and save cited findings to the session workspace; inspects a system as-built along the behavior, flow, or data axis, cited to `file:line`, with diagrams; answers external questions, including AWS and Azure implementation constraints (APIs, SDK, IAM/RBAC, networking, quotas, retries, failures), from official docs, first-party APIs, and read-only CLI. Wayfinder charts or resumes a research map via `/research wayfinder <prompt-or-map-path>`. Evidence routes are How, Why, and Web; route workers (`why`, `web`) take prompts from playbook sections, and pure lookups go to the `how` agent inline. Reports save to the session workspace with links, or to a location the request names.
-- [subagents](plugins/wf/skills/subagents/SKILL.md): select the model and effort for named subagent roles and ordered panels from its role table.
+- [subagents](plugins/wf/install/assets/subagents/SKILL.md): select the model and effort for named subagent roles and ordered panels from its role table.
 - [architecture-records](plugins/wf/skills/architecture-records/SKILL.md): define Concepts through evidence and questioning; diagnose documentation drift with `doctor`; record settled ADRs, Concepts, Deployables, topology, and glossary terms; render bodies or bullets without saving; initialize missing docs and load, match, or sync architecture indexes. Select a route; index requests also select an action.
 - [review](plugins/wf/skills/review/SKILL.md): use `code` for PR findings (the orchestrator selects review objectives and runs parallel subagents per objective), `explore` for exploratory testing of changed behavior through `testing`, `runtime` and `challenge`, `address` for existing threads, `blast-radius` for downstream risk, `tests-gap` for regression coverage, or `hitl` for human-led PR review.
 - [WF installer](plugins/wf/install/install.md): one-time repo setup for GitHub issue labels and doc layout, and offers repo-level `factory-mode`, `runtime` and `coding` installs; labels-only mode repairs missing labels. Backlog skills bundle their own GitHub guidance; research and docs initialization remain local, and other skills retain their Jira workflows.
