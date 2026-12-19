@@ -55,7 +55,7 @@
               "expectedEvidence": "Existing route regression cases and new detail-route cases pass together."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Bounded API capability with an existing lookup method and established API integration seam."
@@ -147,7 +147,7 @@
               "expectedEvidence": "All existing API regression cases pass without changed behavioral expectations."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Straightforward behavior-preserving relocation with explicit import sites and a known regression seam."
@@ -216,7 +216,7 @@
               "expectedEvidence": "Passing omission, explicit-null, and non-null persistence assertions."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Bounded additive migration with explicit compatibility requirements and an existing populated-database test harness."
@@ -258,7 +258,7 @@
               "expectedEvidence": "Passing compatibility case asserting the exact chosen missing-value representation and existing route behavior."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Cohesive API extension consuming a small stable schema contract, verified through its own integration suite."
@@ -299,7 +299,7 @@
               "expectedEvidence": "Passing compatibility case asserting the exact chosen missing-value representation and existing route behavior."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Independent invoice API extension with a narrow schema producer contract and its own integration suite."
@@ -381,7 +381,7 @@
               "expectedEvidence": "Passing negative counter assertion, registration assertion, and unchanged API regressions."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Bounded instrumentation at an existing observable API branch; shared registration is a write conflict rather than architectural coupling."
@@ -423,7 +423,7 @@
               "expectedEvidence": "Passing registration checks and unchanged export regressions."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Independent instrumentation of a bounded export operation with an existing regression command."
@@ -502,7 +502,7 @@
               "expectedEvidence": "Existing format-v1 regression cases pass before format-v2 implementation."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Small, independently testable reader contract extension with an explicit named consumer."
@@ -536,7 +536,7 @@
               "expectedEvidence": "Passing exact-output export assertions using the real reader, including the agreed amount and currency representation."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-sonnet-5.5",
             "effort": "high",
             "reason": "Bounded exporter consumer once the reader contract and exact output expectations are supplied."
@@ -600,7 +600,7 @@
               "blocked": "B cannot currently build and verify without A's new result."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-opus-5.5",
             "effort": "medium",
             "reason": "Evidence establishes architectural producer-consumer coupling and integration risk; recommendation is conditional on resolving the cycle."
@@ -633,7 +633,7 @@
               "blocked": "A cannot currently complete without B's new persisted result."
             }
           ],
-          "implementer": {
+          "codey": {
             "model": "claude-opus-5.5",
             "effort": "medium",
             "reason": "Circular cross-module integration requirements need architectural resolution before implementation can be assigned safely."

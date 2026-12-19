@@ -4,6 +4,7 @@
 - Rule first; imperative, active, observable, terse. Sacrifice grammar for concision. Use sentence fragments. Omit filler, implied words and repeated context. Preserve meaning, facts and uncertainty.
 - Select the shortest clear wording. Select leading words once; repeat them consistently. One term per concept; one owner per rule.
 - Prefer positive instructions; MUST/MUST NOT for hard constraints only. Name actor when not caller.
+- Name agents in the format `` `agent name` agent `` for spawn, run, spin-up, leg-up and launch instructions. Omit platform namespaces and placement words.
 - Critical constraints: mechanism, failure policy (stop, named fallback or partial result), rationale only when non-obvious. Set freedom by risk.
 - One physical line per paragraph, bullet or table cell. Use exact heading titles. Gotchas only for undiscoverable quirks.
 
