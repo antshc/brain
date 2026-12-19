@@ -89,6 +89,12 @@ Enforced as build errors by `.editorconfig` (`IDE0055` plus the listed StyleCop 
 - MUST NOT add inline comments that restate what code already says.
 - MUST NOT add short comments for non-obvious rationale.
 
+## Build and verify
+
+- MUST build the smallest unit owning the changed files: the affected `.csproj`, never the solution; find test projects by project references and coverage, not folder proximity.
+- MUST prefer a filtered `dotnet test` when it compiles the changed project, else `dotnet build` on the affected `.csproj`.
+- MUST run `dotnet format --verify-no-changes --include <changed files>` for formatting and style.
+
 ## Final checklist
 
 Before finalizing changes:

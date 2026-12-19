@@ -1,7 +1,7 @@
 ---
 name: testing
 description: >-
-  Discover project test levels and seams, design or write tests, and run tests with evidence. Use for 'write tests', 'test design', 'run the tests', 'test my change', 'explore this change', or 'regression run'. Use diagnosing-bugs to root-cause a failure.
+  Discover project test levels and seams, design or write tests, and run tests with evidence. Use for 'write tests', 'add a regression test', 'test design', 'which test seam', 'run the tests', 'test my change', 'verify my change', 'explore this change', or 'regression run', and before writing, selecting or running tests during implementation. Use diagnosing-bugs to root-cause a failure.
 ---
 
 # testing
@@ -14,9 +14,9 @@ Discover the project's test levels, select effective seams for each behavior, an
 
 | Action | Trigger | Does |
 |---|---|---|
-| Design | designing tests or planning test coverage | Discover → Choose the type → Design tests; read-only |
-| Write | adding or changing tests, including during implementation | Discover → Choose the type → Design tests → Write tests → Run → Report |
-| Default | running or verifying tests | Discover → Choose the type → Run → Report |
+| Design | designing tests, choosing the test seam or level, planning test coverage | Discover → Choose the type → Design tests; read-only |
+| Write | adding, changing or fixing tests, regression tests, tests during implementation | Discover → Choose the type → Design tests → Write tests → Run → Report |
+| Default | running, filtering or verifying tests, checking a change passes | Discover → Choose the type → Run → Report |
 | Select | `select <claim>` or caller route `Select` | Discover + Choose the type read-only; return the selection |
 | Explore | `explore <charter>` or caller route `Explore` | Discover → Choose the type (API first) → Exercise the charter → Report |
 | Run selected | caller route `Run selected` + a selection | check it still applies (claim, target, suite, environment), run it, report; stale → Select again and return, never substitute |
