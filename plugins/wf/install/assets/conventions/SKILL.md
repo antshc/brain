@@ -30,3 +30,4 @@ Report missing or unreadable conventions. Fresh workers load for themselves; rel
 | External system encapsulation | designing external system access | [references/external-system-encapsulation.md](references/external-system-encapsulation.md) |
 | Application orchestration | coordinating use cases or workflows | [references/application-orchestration.md](references/application-orchestration.md) |
 | Policy-mechanism separation | separating decisions from execution | [references/policy-mechanism-separation.md](references/policy-mechanism-separation.md) |
+| Anti-corruption layer | integrating external systems | [references/anti-corruption-layer.md](references/anti-corruption-layer.md) |
