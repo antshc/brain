@@ -25,7 +25,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
         "challenge/SKILL.md": "adversary",
         "sketch/SKILL.md": "brainstorm",
         "prototype/playbooks/code.md": "prototype designers",
-        "swarm/references/execution.md": "codey",
+        "swarm/SKILL.md": "codey",
         "review/playbooks/code.md": "code reviewer",
     }
     for path, role in consumers.items():

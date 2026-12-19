@@ -1,134 +1,80 @@
 ---
 name: swarm
 description: >-
-  Break a GitHub spec or plan into tasks and deliver them with sequential or parallel worktree workers as verified commits on one draft PR. Use for /swarm, 'swarm this spec', 'swarm this plan', or 'swarm these tasks'. Use codey for a single implementation request.
+  Break a GitHub spec into tasks and deliver them with parallel worktree workers as verified commits on one draft PR. Use for /swarm, 'swarm this spec', or 'swarm these tasks'. Use codey for a single implementation request.
 ---
 
 # Swarm
 
-Deliver verified task commits on one integration branch, a draft PR, and an implementation handoff. The caller owns app verification, code review and address, stacking, final cleanup, and spec closure. Swarm owns post-task chore; it runs no review or address.
+Deliver verified task commits on one integration branch, a draft PR, and an implementation handoff. Swarm owns planning, execution and post-task chore. Caller owns app verification, code review and address, stacking, final cleanup, spec closure.
 
-## Contents
-
-- Inputs and constraints
-- Prepare the run
-- Execute the task graph
-- Finalize and hand off
-- Helpers and gotchas
-  - Load and follow skills
-  - GitHub operations
-  - Completion evidence
-  - Graph report
-  - Targeted replanning
-  - Worker authority
-  - Pointer handoff
-  - Output
-  - Gotchas
+Track phases as todos `phase-prepare`, `phase-breakdown`, `phase-execute`, `phase-chore`, `phase-handoff`; never tasks. Read each reference fully when its step is reached. Italic name = section of the linked file.
 
 ## Inputs and constraints
 
-- **Input:** GitHub spec issue URL, plan file, or inline plan. Native sub-issues are tasks; native blockers are graph edges. Use source-root `GLOSSARY.md` vocabulary when present.
-- **Harness:** launch from `HARNESS_ROOT`, a Git checkout. In a multi-repo run, the source checkout is `HARNESS_ROOT/workspace/<REPO>` with source `origin` and git-ignored `workspace/`. In a single-repo run, `SOURCE_ROOT` equals `HARNESS_ROOT`. New runs use `HARNESS_ROOT/tmp/<REPO>.runs/<spec-number>` (unique suffix on collision) and `HARNESS_ROOT/tmp/<REPO>.evidence`; keep `tmp/` git-ignored. Explicit resumes retain recorded run/evidence paths. Unsupported layout → preflight exits `2`; stop.
-- **Mode:** `sequential` by default; `parallel` is experimental and requires an explicit request. Parallel only: `max-parallel=<positive integer>` (default 3). Resume takes an absolute prior `RUN_DIR` and reuses its verified routing, mode, cap, and base.
-- **GitHub:** use `GH_TOOL` for issue, PR, label, and graph operations. Missing or unreadable tool → stop. Qualify issues as `OWNER/REPO#NUMBER`; bare refs inherit the containing issue's repo. Read, comment on, and close tasks in their owning repos. Route Git, implementation, and PR work to the resolved source repo. Resolve ambiguous ownership before writes.
-- **Authority:** the orchestrator alone launches agents, schedules and integrates tasks, publishes, and closes tasks. Use one fresh implementer per task. Ordinary rework uses that agent, with at most two rounds total, including any replacement under *Targeted replanning*. Keep the PR draft and the spec open.
-- **Isolation:** follow [execution.md](./references/execution.md) for all worktree creation, writes, and removals. Preserve existing work. Apply *Worker authority* to every implementer launch and rework.
+- **Input:** GitHub spec issue URL; optional `max-parallel=<positive integer>` (default 3). A plan file or inline plan is unsupported: stop, ask the caller to publish a spec first.
+- **Task source:** fixed at first graph read. Store holds `tasks` for this run → **local tasks** (resume). Else spec has native sub-issues → **issue tasks**: sub-issues loaded into the planner as the tasks; native blockers plus planner-inferred edges; no local decomposition. Else decompose into **local tasks**.
+- **Harness:** launch from `HARNESS_ROOT`, a Git checkout. Multi-repo: source checkout `HARNESS_ROOT/workspace/<REPO>`, remote `origin`, git-ignored `workspace/`. Single-repo: `SOURCE_ROOT` = `HARNESS_ROOT`. Other layouts → preflight rejects; stop.
+- **Routing:** tracker repository = the spec's. Source repository = exactly one `repo:target:` label; base = exactly one `repo:base:` label; `INITIATIVE_ID` = spec title prefix before first `:`. Missing or conflicting → resolve before writes; only a user-confirmed older unlabeled spec may supply source repository and base explicitly.
+- **GitHub:** only the orchestrator uses the `github` skill. Unusable tooling → stop; failed operation → report, stop dependent work. Qualify issues `OWNER/REPO#NUMBER`; bare refs inherit the containing issue's repo. Local tasks are IDs, never issues. Route Git, implementation, PR work to the source repository. Empty or 404 read = failure, never an empty spec or graph. Text relationships only when native sub-issues/blockers are confirmed unavailable; report that mode.
+- **Authority:** orchestrator alone launches agents, schedules, integrates, publishes, closes tasks. One fresh implementer per task; rework uses that agent, at most two rounds total, including any replacement under *Replanning* in [Analysis](references/analysis.md). Keep the PR draft and the spec open.
+- **Isolation:** all worktree creation, writes, removals per [Integration](references/integration.md); preserve existing work. Apply *Worker authority* in [Coder prompt](agents/coder-prompt.md) to every launch and rework.
+- **Run state:** every artifact (tasks, status, attempts, evidence, worktrees, checkpoint) lives in the [Store](references/store.md). Tracker state stays separate from Git evidence. Body files live outside the repository; remove only those this run created.
 
-## Prepare the run
+## Phase A: Prepare the run
 
-1. Follow *GitHub operations*, then validate the input, mode, worker cap, and runtime delegation (including background execution in parallel) before writes. Ask for clarification on unsupported or ambiguous input.
-2. For a plan or inline description, follow *Prepare Plan* in [breakdown.md](./references/breakdown.md) and retain the read-back spec, pinned base, and branch. Run `GH_TOOL spec preflight --spec URL --mode MODE` with any supplied cap. On a new unpinned run, *Use `git` skill: name the integration branch using the Branches tactic* from the spec's intent and summary. Check ref availability, rerun with `--pin-base --integration-branch H`, and match routing, spec title, and checkout. On explicit resume, follow *Resume publication* in [publication.md](./references/publication.md) before new writes or launches.
-3. Use the preflight roots, routing, initiative, and run directory. Run `GH_TOOL graph read --spec REF --out RUN_DIR`. Zero tasks → follow *Breakdown Initiative* in [breakdown.md](./references/breakdown.md) (`design` `tasks` route, `caller-auto`). Then follow *Analyze the graph* in the same reference; Swarm owns execution planning.
+1. **Validate** input, worker cap, runtime delegation (including background execution) before writes. Ambiguous → ask. Choose the store per [Store](references/store.md).
+2. **Resume.** Explicit resume → follow [Resume](references/resume.md) before new writes or launches.
+3. **Preflight.** *Use `github` skill: run spec preflight for the spec, with any supplied cap, using the Specs and issues tactic.* New unpinned run: *Use `git` skill: name the integration branch from the spec's intent using the Branches tactic*; check ref availability; rerun preflight pinning base and branch; match routing, spec title, checkout.
+4. **Read the graph.** *Use `github` skill: read the graph into the run store using the Specs and issues tactic* (**Hand to a tool**). Resolve the task source.
 
-## Execute the task graph
+**Done when:** routing, pinned base, store and task source resolved, or exact failure reported.
 
-1. **Refresh and validate.** After breakdown, before each task selection, and after each verified publication or no-change result, rerun `GH_TOOL graph read --spec REF --out RUN_DIR` and recompute from the persisted analysis envelope:
+## Phase B: Break down
 
-   `GH_TOOL graph frontier --graph RUN_DIR/graph.json --planner RUN_DIR/planner.json --out RUN_DIR/effective-graph.json --done REF…`
+1. **Decompose.** Local tasks (new) → follow [Decompose](references/decompose.md). Local tasks (resume) → reload the store. Issue tasks → skip; load the sub-issues as they are into the planner.
+2. **Analyze.** Follow [Analysis](references/analysis.md) for every source; save `planner`; show the *Graph report* before the first launch.
 
-   Pass only qualified refs with *Completion evidence*, including verified external blockers. Omit `--done` if empty. Validate spec identity, task coverage, blocker refs, and acyclicity. Reject cycles by naming them. Preserve inferred blockers across native refreshes. Missing, stale, or invalid analysis coverage → stop affected launches and reanalyze. Use `effective-graph.json` as the sole authority for graph membership, dependencies, and readiness; match analysis footprints and conflicts to those task refs for selection and reporting.
+## Phase C: Execute the task graph
 
-   Revalidate completion evidence when source or tracker evidence changes. Tracker closure alone provides no proof. Open `hitl` tasks receive no delegation, implementation, comments, or closure. Their unsatisfied dependants are deferred transitively. Closed HITL blockers require proof at `BASE_COMMIT`. Unverified closed tasks and unresolved external blockers stay unresolved.
+1. **Refresh.** After breakdown, before each task selection, and after each verified publication or no-change result, *Use `github` skill: re-read the graph into the run store using the Specs and issues tactic* and recompute the frontier per *Frontier* in [Analysis](references/analysis.md). Issue tasks: *Use `github` skill: compute the effective graph and ready frontier from `graph` and `planner` into `effective-graph` using the Specs and issues tactic*.
+2. **Select from the ready frontier.** In-scope ready tasks outside the in-flight and stopped sets; issue tasks: re-read labels. Confirm concrete acceptance outcomes, producer contracts, feasible verification; same gates before rework. Material gap → block the task and its dependent chain, record the gap. Routine implementation choices and infrastructure-only gaps go to the worker. Shared notes → `NOTES_DIR`, pass pointers. Before the first launch: *Integration setup* in [Integration](references/integration.md) (or reuse the verified resume worktree) and the *Publication checkpoint* in [Publication](references/publication.md). Follow *Select tasks* in [Integration](references/integration.md): up to `MAX_PARALLEL` slots, file-conflict reservations. Soft conflicts are advisory. Capacity limits and file conflicts never become blocker edges.
+3. **Dispatch.** Each selected task or rework:
+   - **Select agent.** Resolve the registered `codey` agent. Only if the runtime confirms Codey is unavailable before the worker starts, use the `general-purpose` agent with the same prompt. Uncertain launch → reconcile before starting another worker. A failed, incomplete or invalid Codey result goes through rework, not fallback. For either agent, *Use `subagents` skill: select the model, reasoning effort and context tier for role `codey`.* Pass the settings at launch; never pin them in the brief.
+   - **Prepare.** Verify the assigned absolute worktree (`TICKET_WORKTREE(key)`), branch or caller-managed rebase state, HEAD, index; set worker CWD there where supported. Record `@prevHead` (kept through rework), task base, starting HEAD and index, and the integration HEAD at launch (`historyTip`). *Use `git` skill: get the WF task subject and body requirements using the Commits tactic.*
+   - **Launch** with the [Coder prompt](agents/coder-prompt.md) brief, identical for both agents.
+4. **Settle.** As results arrive, verify against the recorded workspace and starting SHA. Serialize integration writes. Hold slots and conflict reservations through settlement.
+   - **Before integration.** Check actual branch, HEAD, index, diff, final-tree verification evidence. Commit mode → clean worktree, `result.commit` equals HEAD, exactly one commit above recorded base, expected subject, diff matching scope and `result.files`. A null commit requires the starting HEAD, clean worktree, *Evidence*. Edit-only → original HEAD, branch/rebase state, index intact. Record each attempt in `model-outcomes`: agent, observed model and effort, fallback/replacement reason, rework, validation outcome, `result.gotchas`.
+   - **Integrate.** Source evidence changed → step 1 first. Apply *Integrate a result* in [Integration](references/integration.md), then *Task publication* in [Publication](references/publication.md); or record verified no-change *Evidence*. Only verified publication or verified no-change evidence releases dependants. Then remove the task worktree or record why preserved.
+   - **Failure.** Unexpected Git state or uncertain publication → preserve, block publication; in the integration worktree stop launches and pushes until reconciled. Invalidated planning evidence → *Replanning*. Other failure, invalid JSON, evidence gaps, out-of-scope edits → rework with the same agent up to the cap; then preserve, report blocker, stop that task.
+5. **Repeat or exit.** Nothing eligible while workers run → wait for a result. Once no worker can progress:
+   - **Blocked:** unresolved work, empty graph, or failed/uncertain integration or publication. Preserve work, report exact blockers; include the graph report if no task was runnable.
+   - **Already satisfied:** nonempty graph, every in-scope task verified at `BASE_COMMIT`, no new changes. Skip PR operations and Phase D.
+   - **Changes complete:** all in-scope work accounted for, integrated in a verified draft PR. Continue to Phase D.
 
-   Keep each task's status and exact blocker or evidence in the run-local map. Continue independent eligible work. Show the *Graph report* after analysis and before the first parallel launch. If input evidence invalidates dependency, contract, footprint, verification, scope, or implementer capability assumptions, pause affected work and follow *Targeted replanning*.
+## Phase D: Chore
 
-2. **Select from the ready frontier.** Consider only in-scope ready tasks outside the in-flight and stopped sets. Re-read labels and confirm concrete acceptance outcomes, required producer contracts, feasible verification, and worker availability. Apply these gates before rework too. Material gaps block the task and its dependent chain; record the exact gap. Leave routine implementation choices and infrastructure-only gaps to the worker. Explore scope and test seams as needed; save shared notes under `NOTES_DIR` and pass pointers. An analysis conflict without a kind is `file` only with path evidence; otherwise it is `soft`.
+Changes-complete path only.
 
-   When a task can launch, follow *Integration setup* in [execution.md](./references/execution.md) once or reuse the verified resume worktree. Initialize or reconcile the *Publication checkpoint* in [publication.md](./references/publication.md) before the first launch. Follow only the chosen mode's section of execution.md: *Sequential* takes one task and waits for settlement; *Parallel* uses up to `MAX_PARALLEL` slots and respects file-conflict reservations and priority rules. Soft conflicts are advisory. Capacity limits and file conflicts never become blocker edges.
+1. **Read the PR.** Require a clean integration worktree and remote head equal to `HEAD`. *Use `github` skill: read the existing draft PR using the Pull requests tactic.* Verify repository, base, branch, head. Review scope = PR merge base; task evidence stays at `BASE_COMMIT`.
+2. **Checkpoint.** Reconcile the chore checkpoint in [Publication](references/publication.md). Verified for the current head → skip to step 6. Else record starting head, PR identity, planned worker scopes.
+3. **Launch.** Small PR → one fresh `general-purpose` agent; large PR → multiple subagents partitioned by component, responsibility, test ownership, plus cross-component duplication when applicable. Assign disjoint write scopes; shared edits get one owner. *Use `subagents` skill: select the model, reasoning effort and context tier for role `swarm chore`.* Brief: [Chore prompt](agents/chore-prompt.md), assigned workspace, pinned PR range, spec/evidence pointers, allowed paths. One worker → integration worktree in edit-only mode. Several → separate managed worktrees from the pinned head (*Use `git` skill: apply the Worktrees tactic*); record ownership and starting SHA outside each.
+4. **Settle.** Inspect actual edits, paths, verification evidence. Orchestrator alone commits, serialized, with the *Integrate a result* checks; preserve conflicts and failed work. Never publish partial cleanup.
+5. **Verify.** *Use `testing` skill: run affected cumulative builds and tests.* Revalidate affected task acceptance at the final tree. No changes still need completed investigation evidence. Failure → preserve, handoff `blocked`.
+6. **Publish.** *Chore publication*, then *Publication verification* in [Publication](references/publication.md). *Use `git` skill: remove only verified recoverable clean worker worktrees using the Worktrees tactic.* Unverified chore or publication → handoff `blocked`.
 
-3. **Dispatch and settle.** Follow *Launch implementer* in [execution.md](./references/execution.md) for each selected task. As results arrive, verify them against the recorded workspace, starting SHA, and acceptance evidence. If source or tracker evidence changed, repeat step 1 and revalidate affected prerequisites before integration. Serialize integration writes. Apply mode-specific integration checks and *Task publication*, or record verified no-change evidence per *Completion evidence*. Only verified closure after publication or verified no-change evidence releases dependants. Hold parallel slots and conflict reservations through settlement. Finish task worktree cleanup or record why it is preserved. Uncertain publication or unsafe integration state → preserve work and stop launches and integration writes until reconciled.
+**Done when:** chore checkpoint is `published` for the final head, or handoff is `blocked`.
 
-4. **Repeat or exit.** Recompute the frontier after settlement before dispatching more work. If nothing is eligible and workers can still make progress, wait for a result. Once no worker can make progress, choose one outcome:
-   - **Blocked:** unresolved work, an empty graph, or failed or uncertain integration/publication. Preserve work and report exact blockers. Include the graph report if no task was runnable.
-   - **Already satisfied:** a nonempty graph with every in-scope task verified at `BASE_COMMIT`, no unresolved work, and no new changes. Skip PR operations.
-   - **Changes complete:** all in-scope work accounted for and integrated changes in a verified draft PR. Continue to *Finalize and hand off*.
+## Phase E: Hand off
 
-## Finalize and hand off
+1. On every exit with a resolved run directory, write the *Implementation handoff* (`ready`, `already-satisfied` or `blocked`) in [Publication](references/publication.md); preserve branch, worktree, draft PR, store. Preflight failed earlier → report the failure directly.
+2. **Completeness sweep.** Map spec requirements to code, tests, docs, configuration, failure and compatibility evidence; resolve gaps or record explicit deferrals.
 
-1. On the changes-complete path, require a clean integration worktree and the remote head equal to `HEAD`. Follow *Run chore* in [chore.md](./references/chore.md) on the existing draft PR, then run *Publication verification*. Unverified chore or publication makes the handoff `blocked`.
-2. On every exit with a resolved run directory, write the *Implementation handoff*. Refresh spec and task pointers when readable and preserve the branch, worktree, draft PR, and run/evidence directories. Use `ready` for verified changes, `already-satisfied` for verified pinned-base coverage, or `blocked` with concrete gaps and partial state. If preflight failed before a run directory was resolved, report the failure directly.
-3. Before reporting completion, sweep spec requirements against code, tests, docs, configuration, and relevant failure or compatibility evidence. Resolve gaps or record explicit deferrals. Report using *Output*.
+## Output
 
-## Helpers and gotchas
+Report:
 
-### Load and follow skills
-
-Load each reference when its call site is reached; a heading in italics names a section of this file or of an already-loaded reference. Read required reference files completely and reuse complete reads for the same revision. For each `github`, `git`, `design` or `subagents` skill call, follow the full skill and any selected tactic or route before acting.
-
-### GitHub operations
-
-Before the first GitHub call, *Use `github` skill: run spec, issue, and graph operations using the Specs and issues tactic*. Before changing into a worktree, resolve `GH_TOOL` = `python3 <installed github skill directory>/scripts/github.py` and `GIT_TOOL` = `python3 <installed git skill directory>/scripts/git.py`. Only the orchestrator calls `GH_TOOL`, including inline Design Tasks operations. JSON on stdout; exit `0` ok · `1` tool failure · `2` invalid input/routing · `3` read-back problems. Non-zero → report the error and stop dependent work.
-
-| Intent | Command |
-|---|---|
-| Validate an existing spec or resolved plan; add `--pin-base --integration-branch H` once on a new run to fetch the exact `BASE_COMMIT` | `GH_TOOL spec preflight --spec REF --mode MODE` or `GH_TOOL spec preflight --source-repository R --base-branch B --initiative-id I --mode MODE` |
-| Read spec, tasks, comments, blockers, artifacts | `GH_TOOL graph read --spec REF --out RUN_DIR` |
-
-The frontier command lives in *Execute the task graph*. `REF…` = one or more space-separated values after one flag (`--done A B`); repeating the flag also works. `planner.json` is the persisted Swarm analysis envelope, not a worker or dispatch plan.
-
-- **Routing:** tracker repository = the spec's. Source repository = exactly one `repo:target:` label; base = exactly one `repo:base:` label; `INITIATIVE_ID` = spec title prefix before the first `:`. Missing or conflicting routing → resolve explicitly before writes (`--source-repository`/`--base-branch` only for a user-confirmed older unlabeled spec).
-- **Reads:** empty or 404 reads are failures, never an empty graph. Use text relationships only when native sub-issues/blockers are confirmed unavailable; report that mode.
-- **Run-local map:** task identity, owner, blockers, status, implementer attempts, integrated commit, validation evidence; the integration worktree/branch once and, in parallel mode, each task's. Keep tracker state separate from Git evidence.
-- **Body files** live outside the repository; remove only those this run created.
-
-### Completion evidence
-
-- Tracker closure alone proves nothing; a closed issue may be cancelled or duplicate. For a task with a recorded verified implementation, match the SHA and evidence to the qualified task and confirm with `git merge-base --is-ancestor` that it is an ancestor of `BASE_COMMIT` or the validated integration tip. Reconcile any pending publication before counting a current-run commit as done. Without a reliable implementation SHA, prove the required behavior with acceptance checks on the pinned base or validated integration tip. Record the exact checked SHA and evidence pointers.
-- Supply only qualified refs with this evidence as `--done`, including verified external blockers; never bypass an unresolved external blocker. Keep cancelled/duplicate issues and open HITL tasks unresolved until tracker evidence changes. Closed HITL blockers require verified evidence in the base. Track unverified closed tasks without delegating them; continue independent eligible work.
-- Parallel no-change: compare the worker's starting SHA with the current validated integration tip; rerun affected acceptance checks on the current tip when intervening changes could affect them. Insufficient or stale evidence → withhold completion and report the exact gap.
-- When a worker returns verified no-change, record the exact checked SHA and criterion-to-check evidence as `base-verified` on `BASE_COMMIT` or `no-change-verified` on a validated integration tip. Preserve tracker state and skip commit integration and publication.
-
-### Graph report
-
-Table of task, blocked by (`none` = explicit root), paths, conflicts with kind (`file`/`soft`) and a per-task conflict count; then ready frontier, critical path, deferred tasks with reason. List every node, including deferred tasks' blocker edges. Then spec artifact count (length of `graph.spec.artifacts`) or `artifacts_note`, and design sketch coverage from the analysis when a sketch exists.
-
-### Targeted replanning
-
-Reanalyze only evidence-invalidated dependencies, contracts, footprints, verification seams, scope boundaries, or worker capability assumptions; routine commits never trigger it.
-
-1. Pause affected launches; let in-flight agents settle, preserve work and reservations, and validate their results against updated prerequisites before integration.
-2. Save evidence, affected unfinished refs, approved scope, integration tip, prior analysis path, and completed/in-flight state under `NOTES_DIR`. Follow *Analyze the graph* with the evidence pointer and source/base pointers at that tip.
-3. Merge affected recommendations into the full persisted analysis envelope; retain unaffected entries and valid inferred edges; remove an inferred edge only with explicit invalidating evidence. Recompute per *Execute the task graph* and revalidate conflicts, coverage, and HITL propagation before resuming.
-4. Preserve task identities, native blockers, completed work, and approved scope; task rewrites, new scope, or unknown external blockers require explicit resolution. A cycle or unresolved gap blocks affected work.
-5. Capability still insufficient → block the task. Replace a settled worker only with evidence a fresh attempt can satisfy the validated task, preserved work pointers, and the remaining original rework budget. Follow *Launch implementer* for agent selection. Keep the original `@prevHead`; never replace a running agent, discard changes to obtain a clean checkout, or restart the rework count.
-
-Resume affected dispatch only after validating prerequisites and a feasible verification contract.
-
-### Worker authority
-
-Implementer workers write only to their assigned workspace, the Git metadata needed for their authorized local commit, and approved test scratch. Handoff files stay read-only. Stage and commit only in commit mode. Amend only the exact authorized unpublished commit. Other Git mutations, GitHub access, delegation, and cross-task actions stay with the orchestrator for these workers. Enforce the boundary with post-run Git-state checks.
-
-### Pointer handoff
-
-Refresh reusable spec, task, and comment files under `RUN_DIR` before each launch that uses them. Pass paths, qualified issue refs, and pinned Git ranges. Keep bodies, comments, and logs in their files. Agents report missing inputs with the path or ref; restore the input before rework.
-
-### Output
-
-- Spec URL, created tasks, PR URL/state, skipped infrastructure checks, and handoff path/status.
-- Chore: worker scopes, observed models, changes, verification, cleanup commits, publication and blockers.
-- Per task: implementer and observed model/effort, fallback or replacement reasons, attempts, validation and gotchas by agent/attempt, commit and evidence, observed closure or blocker. Include skipped HITL tasks and their dependants.
-- Preserved worktree status and exact failures or partial writes. Report read-back outcomes and identify unverified state.
-
-### Gotchas
-
-A verified worker commit still requires relevant checks on the cumulative integration result.
+- Spec URL, tasks (store pointer or issue refs), PR URL/state, skipped infrastructure checks, handoff pointer and status.
+- Per task: implementer, observed model/effort, fallback or replacement reasons, attempts, validation, gotchas, commit and evidence, observed closure (issue tasks) or blocker; skipped HITL tasks and dependants.
+- Chore: worker scopes, observed models, changes, verification, cleanup commits, publication, blockers.
+- Preserved worktrees, exact failures or partial writes, unverified state.

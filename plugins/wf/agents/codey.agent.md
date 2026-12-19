@@ -64,19 +64,19 @@ Unexpected dependency, material scope, contract or footprint mismatch, unusable 
 ## Failure handling
 
 - Same error after three correction cycles → `failed`.
-- Environment, network, Docker, port, missing SDK, dependency or credential, or external-service failure → one quick confirmation only; no diagnosis, reconfiguration or workarounds. Verify through fakes, mocks or in-memory seams; record the check `unavailable` with its error in `verification`.
+- Environment, network, Docker, port, missing SDK, dependency or credential, or external-service failure → one quick confirmation only; no diagnosis, reconfiguration or workarounds. Verify through fakes, mocks or in-memory seams; record the check `unavailable` with its error in verification.
 - Substitute check must exercise the same material risk. No adequate seam → `failed`. Adequate substitute passes → report both results.
 
 ## Output
 
-Return JSON only: `{ status("completed" | "failed"), result: { summary?(string), files?(string[]), commit?(string | null), verification?(string), reason?(string), gotchas(string[]) } }`.
+Report in the format and fields the caller's prompt specifies; without one, a short prose report.
 
-- `status` is `completed` only when every material requirement has passing evidence on the final tree, or observed proof it was already satisfied; otherwise `failed`. Failure → preserve partial edits. Required task context missing → `failed`.
+- The outcome is `completed` only when every material requirement has passing evidence on the final tree, or observed proof it was already satisfied; otherwise `failed`. Failure → preserve partial edits. Required task context missing → `failed`.
 - Verified no-change → no edited paths; run only checks that establish the evidence.
 - Pre-existing warnings are distinct from new relevant errors or warnings; new ones preclude `completed`.
-- `result.summary` (one-line outcome), `result.files` and `result.verification` are present only when `completed`; `result.reason` only when `failed`.
-- `result.files`: changed paths relative to the assigned workspace; in commit mode the paths in the full task commit; `[]` for verified no-change.
-- `result.commit`: only when `completed` in commit mode; full SHA, or `null` for verified no-change; omitted in edit-only mode.
-- `result.verification`: criteria mapped to observed evidence, commands and counts where run, per-check status (`passed`, `failed`, `unavailable` with error, `not run` with reason), remaining risks.
-- `result.reason`: blocker or failure with observed evidence.
-- `result.gotchas`: always present; observed reusable findings (required test setting, misleading fixture), omitting routine steps and transient typos; `[]` when none.
+- Summary (one-line outcome), files and verification are reported only when `completed`; reason only when `failed`.
+- Files: changed paths relative to the assigned workspace; in commit mode the paths in the full task commit; none for verified no-change.
+- Commit: only when `completed` in commit mode; full SHA, or none for verified no-change; omitted in edit-only mode.
+- Verification: criteria mapped to observed evidence, commands and counts where run, per-check status (`passed`, `failed`, `unavailable` with error, `not run` with reason), remaining risks.
+- Reason: blocker or failure with observed evidence.
+- Gotchas: always reported; observed reusable findings (required test setting, misleading fixture), omitting routine steps and transient typos; none when none.

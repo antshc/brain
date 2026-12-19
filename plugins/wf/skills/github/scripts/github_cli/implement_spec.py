@@ -148,13 +148,12 @@ def resolve_checkout(gh: Gh, harness_root: Path, source_repo: str, spec_number: 
         "harness_root": str(harness_root),
         "source_root": str(source_root),
         "run_dir": str(candidate) if candidate is not None else None,
-        "evidence_root": str(base_dir / f"{name}.evidence"),
     }
 
 
 def cmd_preflight(gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
-    if args.max_parallel is not None and (args.mode != "parallel" or args.max_parallel < 1):
-        raise UsageError("--max-parallel requires parallel mode and a positive integer")
+    if args.max_parallel is not None and args.max_parallel < 1:
+        raise UsageError("--max-parallel requires a positive integer")
     if args.spec:
         if args.initiative_id or bool(args.source_repository) != bool(args.base_branch):
             raise UsageError("--spec accepts only paired --source-repository and --base-branch overrides")
@@ -213,11 +212,9 @@ def cmd_run_checkpoint(_gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
     fields = ("id", "specRef", "sourceRepository", "baseBranch", "baseCommit", "integrationBranch", "worktreePath")
     if not isinstance(identity, dict) or any(not isinstance(identity.get(field), str) or not identity[field] for field in fields):
         raise UsageError("checkpoint is missing run identity")
-    mode, cap = identity.get("mode"), identity.get("maxParallel")
-    if mode not in ("sequential", "parallel") or (
-        cap is not None and (mode != "parallel" or type(cap) is not int or cap < 1)
-    ):
-        raise UsageError("invalid checkpoint execution mode or worker cap")
+    cap = identity.get("maxParallel")
+    if cap is not None and (type(cap) is not int or cap < 1):
+        raise UsageError("invalid checkpoint worker cap")
     if not re.fullmatch(RUN_ID_PATTERN, identity["id"]) or not re.fullmatch(r"[0-9a-f]{40}", identity["baseCommit"]):
         raise UsageError("invalid checkpoint run id or base SHA")
     parse_ref(identity["specRef"])
@@ -225,7 +222,8 @@ def cmd_run_checkpoint(_gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
     if not isinstance(tickets, dict):
         raise UsageError("checkpoint tickets must be keyed by ticket key")
     for key, ticket in tickets.items():
-        if not isinstance(ticket, dict) or not isinstance(ticket.get("ref"), str) or parse_ref(ticket["ref"]).key != key:
+        ref = ticket.get("ref") if isinstance(ticket, dict) else None
+        if not isinstance(ref, str) or (ref != key and parse_ref(ref).key != key):
             raise UsageError(f"checkpoint key does not match ticket identity: {key}")
     branches = [ticket["branch"] for ticket in tickets.values() if "branch" in ticket]
     if any(not isinstance(branch, str) or not branch for branch in branches):

@@ -196,14 +196,12 @@ def test_resolve_checkout_split_layout_puts_artifacts_under_harness_tmp(fake, tm
     result = spec.resolve_checkout(Gh(fake), root, REPO, 7)
     assert result["source_root"] == str(root / "workspace/work")
     assert result["run_dir"] == str(root / "tmp/work.runs/7")
-    assert result["evidence_root"] == str(root / "tmp/work.evidence")
 
 
 def test_resolve_checkout_single_repo_layout_puts_artifacts_under_harness_tmp(fake, tmp_path):
     root = harness(tmp_path, "single")
     result = spec.resolve_checkout(Gh(fake), root, REPO, 7)
     assert result["source_root"] == str(root) and result["run_dir"] == str(root / "tmp/work.runs/7")
-    assert result["evidence_root"] == str(root / "tmp/work.evidence")
 
 
 def test_resolve_checkout_ignores_legacy_workspace_artifact_paths(fake, tmp_path):
@@ -353,7 +351,7 @@ def test_issue_edit_body_flags_a_body_that_differs_afterwards(run, tracker, body
 def checkpoint(**changes) -> dict:
     ticket_ref = f"{REPO}#2"
     data = {"run": {"id": "run-1", "specRef": f"{REPO}#1", "sourceRepository": REPO, "baseBranch": "main",
-                    "baseCommit": SHA, "integrationBranch": "feat/x", "worktreePath": "/w", "mode": "sequential"},
+                    "baseCommit": SHA, "integrationBranch": "feat/x", "worktreePath": "/w"},
             "tickets": {Ref(REPO, 2).key: {"ref": ticket_ref, "branch": "feat/x-2"}}}
     for key, value in changes.items():
         target = data["run"] if key in data["run"] or key == "maxParallel" else data
@@ -369,15 +367,19 @@ def save(run, tmp_path, data):
 
 @pytest.mark.parametrize("change, message", [
     ({"id": ""}, "missing run identity"), ({"baseCommit": "short"}, "invalid checkpoint run id or base SHA"),
-    ({"id": "Bad Id"}, "invalid checkpoint run id"), ({"mode": "wild"}, "invalid checkpoint execution mode"),
-    ({"mode": "sequential", "maxParallel": 2}, "invalid checkpoint execution mode"),
-    ({"mode": "parallel", "maxParallel": 0}, "invalid checkpoint execution mode"),
+    ({"id": "Bad Id"}, "invalid checkpoint run id"), ({"maxParallel": "2"}, "invalid checkpoint worker cap"),
+    ({"maxParallel": 0}, "invalid checkpoint worker cap"),
     ({"tickets": []}, "keyed by ticket key"), ({"tickets": {"wrong": {"ref": f"{REPO}#2"}}}, "does not match ticket identity"),
 ])
 def test_checkpoint_rejects_invalid_identity_or_shape(run, tmp_path, change, message):
     result = save(run, tmp_path, checkpoint(**change))
     assert result.code == 2 and message in result.err
     assert not (tmp_path / "run/publication-checkpoint.json").exists()
+
+
+def test_checkpoint_accepts_local_task_ids_keyed_by_themselves(run, tmp_path):
+    assert save(run, tmp_path, checkpoint(tickets={"refund-api": {"ref": "refund-api"}})).code == 0
+    assert save(run, tmp_path, checkpoint(tickets={"refund-api": {"ref": "refund-api"}, "x": {"ref": "y"}})).code == 2
 
 
 def test_checkpoint_requires_distinct_worker_branches(run, tmp_path):

@@ -33,7 +33,6 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--source-repository")
         p.add_argument("--base-branch")
         p.add_argument("--initiative-id")
-        p.add_argument("--mode", choices=("sequential", "parallel"), default="sequential")
         p.add_argument("--max-parallel", type=int)
         p.add_argument("--pin-base", action="store_true")
         p.add_argument("--integration-branch")

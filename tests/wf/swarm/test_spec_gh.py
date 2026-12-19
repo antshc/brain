@@ -117,7 +117,6 @@ class TestPreflight:
         assert result["initiative_id"] == "PAY-12"
         assert result["integration_branch"] is None
         assert result["run_dir"] == str(tmp_path / "tmp/shop.runs/1")
-        assert result["evidence_root"] == str(tmp_path / "tmp/shop.evidence")
         assert result["source_root"].endswith("workspace/shop")
 
     def single_repo_runner(self, tmp_path):
@@ -136,7 +135,6 @@ class TestPreflight:
         result = spec_gh.cmd_preflight(Gh(self.single_repo_runner(tmp_path)), args)
         assert result["source_root"] == str(tmp_path)
         assert result["run_dir"] == str(tmp_path / "tmp/shop.runs/1")
-        assert result["evidence_root"] == str(tmp_path / "tmp/shop.evidence")
 
     def test_single_repo_layout_keeps_artifacts_under_harness_tmp(self, tmp_path):
         repo = tmp_path / "repo"
@@ -144,7 +142,6 @@ class TestPreflight:
         args, _ = self.args(repo)
         result = spec_gh.cmd_preflight(Gh(self.single_repo_runner(repo)), args)
         assert result["run_dir"] == str(repo / "tmp/shop.runs/1")
-        assert result["evidence_root"] == str(repo / "tmp/shop.evidence")
 
     def test_single_repo_layout_rejects_mismatched_origin(self, tmp_path):
         runner = self.single_repo_runner(tmp_path)
@@ -535,7 +532,7 @@ class TestInstructionsUseRealCommands:
 
     def test_every_documented_command_parses(self):
         commands = self.commands()
-        assert len(commands) >= 10
+        assert len(commands) >= 4
         parser = cli.build_parser()
         groups = {action.dest: action for action in parser._subparsers._group_actions}
         for command in commands:

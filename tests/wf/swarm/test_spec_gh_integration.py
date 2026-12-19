@@ -123,7 +123,6 @@ def test_full_run_lifecycle(sandbox: Sandbox):
     assert pre["integration_branch"] == "feat/refunds"
     assert pre["source_root"] == str(sandbox.harness / "workspace/shop")
     assert pre["run_dir"] == str(sandbox.harness / "tmp/shop.runs/1")
-    assert pre["evidence_root"] == str(sandbox.harness / "tmp/shop.evidence")
 
     code, graph, err = sandbox.tool("graph", "read", "--spec", SPEC, "--out", str(sandbox.run_dir))
     assert code == 0, err
@@ -311,9 +310,7 @@ def test_pr_diff_split_end_to_end(sandbox: Sandbox):
 def test_plan_preflight_is_read_only_and_rejects_invalid_execution_options(sandbox):
     before = sandbox.state()
     args = ("preflight", "--source-repository", "acme/shop", "--base-branch", "main", "--initiative-id", "PAY-12")
-    code, _, err = sandbox.tool(*args, "--mode", "invalid")
-    assert code == 2 and "mode" in err
-    code, _, err = sandbox.tool(*args, "--max-parallel", "0", "--mode", "parallel")
+    code, _, err = sandbox.tool(*args, "--max-parallel", "0")
     assert code == 2 and "max-parallel" in err
     code, pre, err = sandbox.tool(*args)
     assert code == 0, err
@@ -400,7 +397,7 @@ def test_checkpoint_persists_progress_and_refuses_changed_identity(sandbox):
     ticket = graph["tickets"][0]
     run = {"id": "run-1", "specRef": SPEC, "sourceRepository": "acme/shop", "baseBranch": "main",
            "baseCommit": "a" * 40, "integrationBranch": "feat/PAY-12", "worktreePath": str(sandbox.root / "wt"),
-           "mode": "parallel", "maxParallel": None}
+           "maxParallel": None}
     saved_ticket = {"ref": ticket["ref"], "commit": "b" * 40, "branch": "feat/refunds-worker-01",
                     "worktreePath": str(sandbox.root / "worker")}
     data = {"run": run, "tickets": {ticket["key"]: saved_ticket}}

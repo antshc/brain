@@ -1,6 +1,6 @@
 # Planning evaluations
 
-Use `planning-scenarios.json` as raw input for a fresh chat using the [Design Tasks playbook](../../../../plugins/wf/skills/design/playbooks/tasks.md). Exercise decomposition for new tasks and read-only analysis for existing tasks. Supply each case's `files` as its synthetic repository context and preserve `existingTickets` identities. Draft only; use no live tracker, publication, or implementation. Do not give the agent this rubric or previous results.
+Use `planning-scenarios.json` as raw input for a fresh chat using the Swarm [Decompose](../../../../plugins/wf/skills/swarm/references/decompose.md) (*Decompose the spec*) and [Analysis](../../../../plugins/wf/skills/swarm/references/analysis.md) (*Analyze the graph*) files. Exercise decomposition for new tasks and read-only analysis for existing tasks. Supply each case's `files` as its synthetic repository context and preserve `existingTickets` identities. Draft only; use no live tracker, publication, or implementation. Do not give the agent this rubric or previous results.
 
 Return task outcomes/exclusions, producer assumptions, blocker graph, footprints/conflicts, and criterion-to-check mappings with commands, prerequisites and evidence. Mark unsupported environment facts and missing commands as unknown. Do not assign workers or models.
 
