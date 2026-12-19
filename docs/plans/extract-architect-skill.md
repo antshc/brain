@@ -27,10 +27,7 @@ flowchart TD
 plugins/wf/skills/
 ├── architect/
 │   ├── SKILL.md
-│   └── references/
-│       ├── runner-prompt.md
-│       ├── repo-docs-scan.md
-│       └── evidence-routing.md
+│   └── runner.md
 ├── design/
 │   ├── SKILL.md
 │   ├── playbooks/

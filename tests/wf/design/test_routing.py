@@ -27,20 +27,14 @@ def test_design_is_the_only_entry_point_for_its_routes():
 def test_one_shared_code_sketch_contract():
     router = (DESIGN / "SKILL.md").read_text()
     sketch = (DESIGN / "playbooks/sketch.md").read_text()
-    architect = (ARCHITECT / "SKILL.md").read_text()
-    runner = (ARCHITECT / "references/runner-prompt.md").read_text()
     contract = DESIGN / "references/sketch-contract.md"
 
     assert "Sketch](playbooks/sketch.md)" in router
     assert contract.is_file()
     assert "../references/sketch-contract.md" in sketch
-    assert "Run `design` skill: route `sketch`" in architect
-    assert "Run `design` skill: route `sketch`" in runner
-    assert "**Candidate**" in sketch
     assert "**Standalone**" in sketch
     assert "synthesis/" in sketch
     assert "sketch/" in contract.read_text()
-    assert "screen" in architect
 
 
 def test_spec_accepts_both_design_packages():

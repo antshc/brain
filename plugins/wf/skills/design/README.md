@@ -18,7 +18,7 @@ flowchart TD
     finish(["Implementation and draft PR"])
 
     start --> architect
-    architect -. "Design-only handoff" .-> spec
+    architect -. "Checkpoint" .-> spec
     spec -. "User requests implementation from spec URL" .-> implement
     implement --> finish
 
@@ -210,7 +210,7 @@ Discovery creates no push/PR or publication. Explicit `/design publish-hld` publ
 | `/design publish-hld` | `publish-hld` | Confluence HLD page only; evidence remains local |
 | `/design review` | `review` | Design-gap assessment |
 
-Standalone, Wayfinder and Candidate sketch contexts use [one code-sketch contract](references/sketch-contract.md). Artifacts live under `<repo-root>/tmp/design-<slug>/` unless a caller supplies an exact package root; the accepted package is always `synthesis/{sketch/,module-map.md,rationale.md}`.
+Standalone and Wayfinder sketch contexts use [one code-sketch contract](references/sketch-contract.md). Artifacts live under `<repo-root>/tmp/design-<slug>/` unless a caller supplies an exact package root; the accepted package is always `synthesis/{sketch/,module-map.md,rationale.md}`.
 
 See [Skill router](SKILL.md). Full orchestration lives in [Architect](../architect/SKILL.md); `design hld` owns authoritative feature-design documents.
 

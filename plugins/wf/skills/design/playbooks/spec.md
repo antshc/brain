@@ -31,7 +31,7 @@ Explicit offline publishing or a reported GitHub/tool/authentication failure →
 
 Classify the run's outputs by role, never by file name. Accept a completed package rooted at its supplied `synthesis/`, with `rationale.md`, `module-map.md`, and `sketch/`. Ignore producer-specific grounding.
 
-- **Selected design** — `synthesis/`: its `rationale.md`, `module-map.md`, and `sketch/` are the final package. A Candidate producer's synthesis decision names the selected shape.
+- **Selected design** — `synthesis/`: its `rationale.md`, `module-map.md`, and `sketch/` are the final package. A producer's synthesis decision, when present, names the selected shape.
 - **Excluded** — task statement, grounding notes, run scratch. Never attach or quote them.
 
 Wrap only the selected `synthesis/` sketch and its module map into artifacts. Resolve the script path from the installed `design/` skill directory:

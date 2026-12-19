@@ -20,8 +20,6 @@
 
 {{shape|The recommended architecture. Data structures first, then how data flows through the signatures. State which invariants are encoded in types, where validation lives, and what the system deliberately does not do. Judge interface depth: what complexity the public surface hides, what stays exposed to callers, and why the interface is no larger than needed.}}
 
-<!-- @: Candidate context only: insert "## Synthesis decision" here with selected shape, rejected alternative, selection reason and Principles applied (principle → where followed or deviation reason). Omit in standalone Sketch. -->
-
 ## Tradeoffs accepted
 
 - {{tradeoff|"we accept X in exchange for Y." Name anything a future reader might mistake for an oversight, including apparent premature optimization or premature simplification.}}
@@ -29,7 +27,6 @@
 ## Alternatives considered
 <!-- @: Required. At least one concrete alternative shape. Judge each on interface depth, not implementation simplicity alone. -->
 
-<!-- @: Candidate rejection reasons are recommendations, not user decisions; record actual user choice only after selection. -->
 - {{alternative|Whole-shape alternative, the complexity it exposes to callers and hides, one line on why it lost. When constraints forced the answer, write "this was the only viable shape because ...". No flavors of the same shape.}}
 
 ## Contracts touched
