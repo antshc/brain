@@ -23,7 +23,7 @@ Artifacts live in `<repo-root>/tmp/design-<slug>/` (kebab-case slug; never syste
 
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
-1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill, route `sharpen`, on the user request,* in the glossary's ubiquitous language. The sharpened task is the task from here on.
+1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill, routes `in your own words` then `sharpen`, on the user request,* in the glossary's ubiquitous language. The sharpened task is the task from here on.
 2. **Scrap the docs.** Spawn one read-only `explore` subagent with `librarian` as its `name` parameter (spawn unavailable → do it here) with the task, touched paths and repository root. It scraps the repo docs for architecture, deployables, services, ADRs and Concepts that touch the task, and returns prose with links to the docs. Follow docs over drifting code.
 
 The sharpened task, the librarian's prose and the doc links go straight into Phase B.
