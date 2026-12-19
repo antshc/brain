@@ -5,7 +5,7 @@
 - Spec publication
 - Repository and labels
 - Publish spec
-- Attach design artifacts
+- Attach design artifact
 - Offline spec publishing
 - Spec publication gotchas
 - Task operations
@@ -30,11 +30,11 @@ Missing baseline `spec` label → ask the user to follow the [WF installer](http
 
 *Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Specs and issues, Design profile. Supply the tracker, source repository, target branch, initiative, title and approved verbatim body. Stop and report the URL on a duplicate. Return the verified issue number and URL. Tasks later become native sub-issues of this spec.
 
-### Attach design artifacts
+### Attach design artifact
 
-*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issue artifacts with the verified issue created by this run and the bundle manifest. Attach or update each artifact by exact name. Fill the **Design sketch** decision's `{{artifactUrl}}` placeholders with the verified URLs. Use the Issues edit-body operation and read back the exact final body. After verification, remove this run's temporary files and bundle.
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issue artifacts with the verified issue created by this run and the bundle manifest. Attach or update the single `Design sketch` artifact by exact name and read it back. Never edit the spec body to add its name or URL; the body's Design sketch bullet already points to it. After verification, remove this run's temporary files and bundle.
 
-Partial failure → report the published issue URL, attached and missing names, and retained bundle. Resume from the first unconfirmed artifact or body update.
+Partial failure → report the published issue URL, the unconfirmed artifact, and retained bundle. Retry the attachment.
 
 ### Offline spec publishing
 
@@ -42,11 +42,11 @@ On explicit offline selection, skip GitHub operations. On missing tools, authent
 
 If creation may have reached GitHub before failing, reconcile with **Publish spec**'s lookup before retrying. If reconciliation is unavailable, mark the local copy's publication state unknown; never report it as unpublished with certainty or create another remote issue blindly. Return the local path and explicit offline/unknown status, not a GitHub success.
 
-Accepted design package offline → copy each manifest file to `docs/specs/{{initiativeIdSlug}}/artifacts/` under its manifest file name, write the manifest there, and replace each `{{artifactUrl}}` with the relative artifact path. Attach them with **Attach design artifacts** once the spec is published.
+Accepted design package offline → copy the manifest file to `docs/specs/{{initiativeIdSlug}}/artifacts/` under its manifest file name and write the manifest there; the spec body links nothing. Attach it with **Attach design artifact** once the spec is published.
 
 ### Spec publication gotchas
 
-Use argument values, not shell interpolation, for user text. Quote values containing whitespace; multiline bodies use `--body-file`. A duplicate spec is a stop condition, not an outage triggering fallback. Do not substitute Jira or a local tracker backend. Artifact names come from the manifest verbatim; gh strips some characters, so match names after read-back, not before. Attach artifacts only to the issue this run created, never to a duplicate found by the lookup.
+Use argument values, not shell interpolation, for user text. Quote values containing whitespace; multiline bodies use `--body-file`. A duplicate spec is a stop condition, not an outage triggering fallback. Do not substitute Jira or a local tracker backend. The artifact name comes from the manifest verbatim. Attach artifacts only to the issue this run created, never to a duplicate found by the lookup.
 
 ## Task operations
 

@@ -61,31 +61,10 @@ Render applicable sections. Omit Parent Spec for standalone tasks.
 - Omit this section when the spec has no artifacts relevant to this slice.
 - Bounded excerpt or exact binary location/description, canonical source/anchor and available revision, requirement/criterion relationship.
 - Repeat shared pieces in related tasks. Keep readable links and embeds. No invented image excerpts.
-- Design sketch artifacts: fence the exact excerpt and name path, artifact and URL. Use with Module map.
+- Design sketch artifact: fence the exact excerpt and name its file section, the artifact and URL.
 </related-spec-artifacts-rule>
 
 - {{artifactPiece}} ([{{sourceAnchor}}]({{canonicalSource}}), {{revision}}): {{requirementOrCriterionRelationship}}
-
-## Module map
-
-<!-- Omit when the parent spec or design has no module map. Include only this task's rows. -->
-
-<details>
-<summary>Module map</summary>
-
-<module-map-rule>
-- One table per nonempty group: prefactor, production, tests, configuration, deleted, docs. Bold group label with colon.
-- Columns: Change (`new`, `modify`, `delete`, `unchanged`), Target path (repository-relative), Sketch (sketch file, `same`, or `—`), Responsibility (one terse sentence).
-- Keep the blank line after `<summary>` and before `</details>` so the tables render.
-</module-map-rule>
-
-**{{group}}:**
-
-| Change | Target path | Sketch | Responsibility |
-|---|---|---|---|
-| {{change}} | `{{targetPath}}` | {{sketchFile}} | {{responsibility}} |
-
-</details>
 
 ## Implementation Decisions
 
