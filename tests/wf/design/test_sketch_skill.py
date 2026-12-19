@@ -39,6 +39,7 @@ def test_ground_sharpens_then_librarian_scraps_docs_for_brainstorm():
 def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
     skill = (ARCHITECT / "SKILL.md").read_text()
     brainstorm = (ARCHITECT / "brainstorm.md").read_text()
+    rationale = (ARCHITECT / "rationale-template.md").read_text()
     sketch = phase(skill, "## Phase B")
 
     assert "exactly one `general-purpose` agent named `brainstorm`" in sketch
@@ -49,13 +50,24 @@ def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
     assert "architectural practices" in brainstorm and "coding style" in brainstorm
     assert "design principles" in brainstorm
     assert "Never spawn subagents" in brainstorm
+    combined = "\n".join((skill, brainstorm, rationale))
+    assert "Generate exactly one complete whole-shape design" in skill
+    assert "Generate exactly one complete whole-shape design" in brainstorm
+    assert "Exhaust the design space" in brainstorm
+    for removed in (
+        "at least two",
+        "Design it twice",
+        "## Alternatives considered",
+        "Do not draft, compare, or retain alternatives",
+    ):
+        assert removed not in combined, removed
 
 
 def test_challenge_runs_on_opposite_model_with_red_flags_and_caps_runs_at_three():
     skill = (ARCHITECT / "SKILL.md").read_text()
     challenge = phase(skill, "## Phase C")
 
-    for principle in ("Design it twice", "Exhaust the design space", "Screen design red flags"):
+    for principle in ("Exhaust the design space", "Screen design red flags"):
         assert f"`{principle}`" in challenge
     assert "`principles` skill" in challenge
     assert "opposite model family" in challenge
