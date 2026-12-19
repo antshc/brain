@@ -3,7 +3,7 @@
 
 # Decompose
 
-Turn a spec without sub-issues into local tasks. Swarm never rewrites, recreates or creates task issues.
+Turn a spec without sub-issues, or a request-mode request, into local tasks. Request mode: skip label checks; each request statement and stated outcome is a requirement. Swarm never rewrites, recreates or creates task issues.
 
 ## Decompose the spec
 

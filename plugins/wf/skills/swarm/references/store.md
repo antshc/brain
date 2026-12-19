@@ -35,7 +35,7 @@ One store per run holds every swarm artifact. `sql` tool available → **SQL sto
 
 ## JSON store
 
-- `RUN_DIR` = `HARNESS_ROOT/tmp/<REPO>.runs/<spec-number>` (unique suffix on collision; `tmp/` git-ignored). Resume takes the absolute recorded `RUN_DIR`.
+- `RUN_DIR` = `HARNESS_ROOT/tmp/<REPO>.runs/<spec-number | request-slug>` (unique suffix on collision; `tmp/` git-ignored). Resume takes the absolute recorded `RUN_DIR`.
 - Write: complete body to a temp file in `RUN_DIR/store/`, rename over the target, parse back; never edit in place. Keyed kinds: read the whole object, set the key, write it whole.
 - Hand to a tool: pass store files in place, e.g. `graph read --out RUN_DIR/store`, checkpoint run directory `RUN_DIR/store`; record or key slices → `RUN_DIR/scratch/<kind>-<key>.json`.
 - Pointer: absolute path; keyed entry `<path>#<key>`.

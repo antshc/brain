@@ -20,9 +20,9 @@ Orchestrator only. Worktree paths, scheduling, integration of task results. Neve
 
 ## Select tasks
 
-Within free slots, exclude tasks with a `file` conflict against a reserved task; choose the largest remaining set with no pairwise file conflict. Tie-break: critical path, most direct dependants unblocked, longest wait. A ready task skipped in two rounds goes first next eligible round. Report each skipped ready task with its conflict (task, path) or capacity reason.
+Exclude tasks with a `file` conflict against a reserved task; choose the largest remaining set with no pairwise file conflict. Tie-break: critical path, most direct dependants unblocked, longest wait. A ready task skipped in two rounds goes first next eligible round. Report each skipped ready task with its conflict (task, path).
 
-Reserve each selected task's slot and footprint; create its worktree (*Task worktrees*); return to the graph loop for dispatch.
+Reserve each selected task's footprint; create its worktree (*Task worktrees*); return to the graph loop for dispatch.
 
 ## Task worktrees
 
