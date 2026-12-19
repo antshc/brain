@@ -4,7 +4,7 @@ from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[3] / "plugins/wf/skills"
 DESIGN = SKILLS / "design"
-ARCHITECT = SKILLS / "architect"
+ARCHITECT = SKILLS / "sketch"
 
 
 def test_design_is_the_only_entry_point_for_its_routes():
@@ -18,7 +18,6 @@ def test_design_is_the_only_entry_point_for_its_routes():
     for old_name in ("grill-design", "to-spec", "to-tickets", "wayfinder", "review-design"):
         assert not (SKILLS / old_name / "SKILL.md").exists()
     assert ARCHITECT.joinpath("SKILL.md").is_file()
-    assert "`architect`" not in router
     assert "Select `tasks`, `wayfinder`, or `review` only on an explicit user request" in router
     assert "ask which outcome" in router
     assert "continue the active route" in router

@@ -1,9 +1,9 @@
 ---
-name: architect
-description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
+name: sketch
+description: "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /sketch, 'sketch this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
 ---
 
-# Architect
+# Sketch
 
 Sketch types, function signatures, class shapes, and module boundaries with `not implemented` bodies and pseudocode. Synthesize across multiple perspectives, fill the gaps, then fill in code against the chosen sketch.
 

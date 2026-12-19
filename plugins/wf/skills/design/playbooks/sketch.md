@@ -25,4 +25,4 @@ The artifact root is `<repo-root>/tmp/design-<slug>/` per `SKILL.md`. Explicit c
 
 ## Follow-up
 
-An explicit later request may start Architect with the completed standalone `synthesis/` package for review or implementation. Never silently invoke Architect or implement as part of `design sketch`.
+An explicit later request may start the `sketch` skill with the completed standalone `synthesis/` package for review or implementation. Never silently invoke the `sketch` skill or implement as part of `design sketch`.

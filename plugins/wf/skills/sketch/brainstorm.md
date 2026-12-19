@@ -1,8 +1,8 @@
 # Brainstorm prompt
 
-Architect passes this file to the one `brainstorm` agent in Phase B and fills in the variable inputs around it: the sharpened task, the librarian's prose with doc links, the repository root, and the `synthesis/` path to write outputs. Never spawn subagents.
+Sketch passes this file to the one `brainstorm` agent in Phase B and fills in the variable inputs around it: the sharpened task, the librarian's prose with doc links, the repository root, and the `synthesis/` path to write outputs. Never spawn subagents.
 
-You are producing the design in architect's Phase B. Read the **architect** skill in full first. That's the workflow you're inside. Output a design package under `synthesis/`: `sketch/` with real source files (type sketch, function signatures, `not implemented` bodies), `module-map.md`, and `rationale.md` shaped per [`rationale-template.md`](rationale-template.md). Modify no production code. If touched code is unreadable, report the blocker rather than inventing its shape.
+You are producing the design in the sketch skill's Phase B. Read the **sketch** skill in full first. That's the workflow you're inside. Output a design package under `synthesis/`: `sketch/` with real source files (type sketch, function signatures, `not implemented` bodies), `module-map.md`, and `rationale.md` shaped per [`rationale-template.md`](rationale-template.md). Modify no production code. If touched code is unreadable, report the blocker rather than inventing its shape.
 
 ## Load first
 

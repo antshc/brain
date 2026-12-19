@@ -2,14 +2,14 @@
 
 Deliver a design through a spec, Swarm, and one reviewed PR. Never merge, force-push, or mark ready. After intake, pause only for an explicitly requested checkpoint, human review, or required authority. Decide routine and product choices from Principles and evidence.
 
-Include [Design preferences](../references/execution.md#design-preferences) in every architecture request and Architect `brainstorm` brief.
+Include [Design preferences](../references/execution.md#design-preferences) in every architecture request and Sketch `brainstorm` brief.
 
 ## Workflow
 
 At entry, *Load and follow the `show-me-your-work` skill to audit decisions against the transcript.* Load once. Use Log throughout and Report at completion. Retain `tmp/factory-mode-{{featureSlug}}/decisions.tsv` and log forks, defaults, evidence, verdicts, and fixes.
 
 1. **Intake.** Ask once, together, for missing Initiative ID, target branch, and repository (`owner/name`). Require supplied values for all three.
-2. **Architect.** *Use `architect` skill with a checkpoint: types, signatures and module boundaries.* Pass original requirements and routing inputs. Architect owns grounding. Resolve open questions below. Architect's Agree phase runs `challenge` on the design (at most 3 runs) and embeds the result in `rationale.md`; log its Coverage from there; no findings is not approval. Do not request a separate one. Have Architect show absolute artifact paths after review and before the checkpoint. Then *Run `design` skill: route `spec`* with the accepted `synthesis/` package, the original requirements, the Challenge result and `caller-auto`; it returns the verified spec ref with the sketch attached.
+2. **Sketch.** *Use `sketch` skill with a checkpoint: types, signatures and module boundaries.* Pass original requirements and routing inputs. Sketch owns grounding. Resolve open questions below. Sketch's Agree phase runs `challenge` on the design (at most 3 runs) and embeds the result in `rationale.md`; log its Coverage from there; no findings is not approval. Do not request a separate one. Have Sketch show absolute artifact paths after review and before the checkpoint. Then *Run `design` skill: route `spec`* with the accepted `synthesis/` package, the original requirements, the Challenge result and `caller-auto`; it returns the verified spec ref with the sketch attached.
 3. **Swarm.** *Load and follow the `swarm` skill to break a spec into tasks and deliver them with worktree workers as verified commits on one draft PR.* Pass the spec ref and intake inputs. Swarm owns task breakdown (`design` `tasks`, `caller-auto`), the task graph, and the PR. Keep its default `sequential` mode unless parallel was explicitly requested. For `already-satisfied`, require verified base evidence and null PR/pushed head; report evidence and tracker state, skip PR phases and spec closure. For blocked/incomplete, preserve work and report blockers; with a pushed PR continue at Synchronize, else exit to Report.
 4. **Synchronize.** Load [Post-implementation](../references/post-implementation.md) and run *Handoff and synchronization*.
 5. **Integration tests.** Changed DB, cloud, external API/SDK, broker, filesystem, or network boundaries require their existing integration tests, even with passing unit tests. *Load and follow the `testing` skill to select the minimal DB/cloud integration or service-level component seam and reproduce failures.* Use its commands and Cloud Safety gate. Prefer the fastest setup that exercises the boundary.
@@ -21,7 +21,7 @@ At entry, *Load and follow the `show-me-your-work` skill to audit decisions agai
 
 ## Resolve open questions
 
-For each sketch, Architect, or Challenge question, retain the original wording, resolve with evidence before accepting the design, and log evidence, reason, rejected alternative, and sketch/rationale changes.
+For each sketch or Challenge question, retain the original wording, resolve with evidence before accepting the design, and log evidence, reason, rejected alternative, and sketch/rationale changes.
 
 - **Behavior or rationale** → [Evidence](../references/evidence.md#research).
 - **Observable uncertainty** → run [Challenge](../references/evidence.md#challenge) with the claim as target: assumption as intent, confirm/refute observations as criteria, cited findings and sketch path as known evidence, scratch path and safety limits as limits, `@outputBase` = `tmp/factory-mode-{{featureSlug}}/challenge-this/`. Challenge owns execution choice. Testing owns integration-test selection.

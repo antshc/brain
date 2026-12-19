@@ -186,7 +186,7 @@ Silence, destination approval or approval of an earlier batch is not work item a
 
 ## Helper execution
 
-Run each helper in the Wayfinder session with its default dispatch. **MUST NOT** wrap a helper in a subagent. Skip Architect.
+Run each helper in the Wayfinder session with its default dispatch. **MUST NOT** wrap a helper in a subagent. Skip the `sketch` skill.
 
 | Helper | Run | Workers |
 |---|---|---|

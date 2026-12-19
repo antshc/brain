@@ -26,7 +26,7 @@ Format: `| Role | Value | Fallback | Context tier |`. **Value** and **Fallback**
 | swarm chore | claude-haiku-5.5 low | gpt-6-luna low | |
 | code reviewer | claude-sonnet-5.5 high | gpt-6.1-sol high | |
 
-Only the named skill spawns each role: `brainstorm` (`architect`), `prototype designers` (`prototype` code), `adversary` (`challenge`; `architect` passes the Value or Fallback entry whose model family differs from the `brainstorm` model), `why`/`web` (`research`), `swarm chore` (`swarm`), `code reviewer` (`review` code; Value and Fallback are peer families, not primary/backup). Resolve `how` for the registered lookup agent and `implementer` for both `codey` and the `swarm` fallback agent.
+Only the named skill spawns each role: `brainstorm` (`sketch`), `prototype designers` (`prototype` code), `adversary` (`challenge`; `sketch` passes the Value or Fallback entry whose model family differs from the `brainstorm` model), `why`/`web` (`research`), `swarm chore` (`swarm`), `code reviewer` (`review` code; Value and Fallback are peer families, not primary/backup). Resolve `how` for the registered lookup agent and `implementer` for both `codey` and the `swarm` fallback agent.
 
 ## Model selection
 
