@@ -19,6 +19,15 @@ Open a todolist with one entry per phase before starting.
 
 Artifacts live in `<repo-root>/tmp/design-<slug>/` (kebab-case slug; never system `/tmp`): `synthesis/` with `sketch/`, `module-map.md`, `rationale.md`. Pass absolute paths across every agent and skill boundary.
 
+## Simple design (fast path)
+
+Simple = all true: one module, one-file sketch, no new cross-module public surface, dependency, contract, persistence or security boundary, easily reversible. Any doubt → full flow.
+
+1. A: sharpen and read touched docs yourself; no `librarian`.
+2. B: one `sketchy`; skip **Fill design gaps** (no opposite-family agent).
+3. C: you (orchestrator) resolve open questions and risks directly: check evidence with grep/view, pick the best option, record it in `rationale.md`, fold into the sketch. No [Resolve open questions](resolve-open-questions.md) run, no subagents, no human checkpoint.
+4. D/E: unchanged. Risk or complexity surfaces in B or C → upgrade to full flow.
+
 ## Phase A: Ground the problem
 
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
@@ -36,19 +45,19 @@ Generate exactly one complete whole-shape design for the package.
 
 Read the returned package end to end. It must hold the caller's usage first, the type sketch derived from it (one file with new types and signatures for small changes; module map plus type definitions for larger work), and `rationale.md` shaped per [rationale-template.md](rationale-template.md), including usage, Docs basis and Synthesis decision. A missing part, or a module without documented placement → spawn a fresh `sketchy` with the original inputs, the package and the named defects, at most twice; remaining gaps become open questions.
 
-**Fill design gaps.** Spawn a fresh `general-purpose` agent with `sketchy` as its `name` parameter, on the opposite model family to the first `sketchy`. From `subagents`, select the `sketchy` role entry from that family. Pass the package path, its inputs and this paragraph; it edits only `synthesis/` and spawns no subagents. Spawn unavailable → stop and report the blocker; never fill gaps inline. The agent runs: *Use `principles` skill: refine the single candidate; `Exhaust the design space`, `Screen design red flags`.* Before finalizing synthesis, trace the sketched call sites through the public types and module owners. Check that copying the nearest example preserves repo-wide invariants. Hide coordination and policy behind the smallest public surface callers need. Revise the same sketch and record unresolved decisions or missing evidence under `Open questions and risks`. Do not invoke Challenge or run code in Phase B.
+**Fill design gaps.** Skip for simple designs. Otherwise spawn a fresh `general-purpose` agent with `sketchy` as its `name` parameter, on the opposite model family to the first `sketchy`. From `subagents`, select the `sketchy` role entry from that family. Pass the package path, its inputs and this paragraph; it edits only `synthesis/` and spawns no subagents. Spawn unavailable → stop and report the blocker; never fill gaps inline. The agent runs: *Use `principles` skill: refine the single candidate; `Exhaust the design space`, `Screen design red flags`.* Before finalizing synthesis, trace the sketched call sites through the public types and module owners. Check that copying the nearest example preserves repo-wide invariants. Hide coordination and policy behind the smallest public surface callers need. Revise the same sketch and record unresolved decisions or missing evidence under `Open questions and risks`. Do not invoke Challenge or run code in Phase B.
 
-**Done when:** the opposite-family `sketchy` screened the single sketch and every gap is fixed or recorded in `rationale.md`. Complete this before Phase C, even with a checkpoint.
+**Done when:** the opposite-family `sketchy` screened the single sketch (simple designs: skipped) and every gap is fixed or recorded in `rationale.md`. Complete this before Phase C, even with a checkpoint.
 
 ## Phase C: Agree
 
-Run [Resolve open questions](resolve-open-questions.md). Only the human checkpoint is opt-in. Default: proceed directly to implementation. No human checkpoint.
+Simple designs: orchestrator resolves open questions and risks directly (see Simple design); skip the run below. Otherwise run [Resolve open questions](resolve-open-questions.md). Only the human checkpoint is opt-in. Default: proceed directly to implementation. No human checkpoint.
 
 The sketch can ship as its own commit either way, as the "scaffold first" mode of the **Foundational thinking** principle. Planned and scoped breakage during fill-in is fine, per **Outcome-oriented execution**.
 
 If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.
 
-*Done when* [Resolve open questions](resolve-open-questions.md) finished on the screened sketch. Never start Phase D, hand off, freeze a task graph or return without it.
+*Done when* [Resolve open questions](resolve-open-questions.md) finished on the screened sketch (simple designs: orchestrator resolved every question and risk). Never start Phase D, hand off, freeze a task graph or return without it.
 
 ## Phase D: Implement against the sketch
 
