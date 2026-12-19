@@ -63,26 +63,21 @@ def test_sketch_is_one_brainstorm_call_with_model_from_subagents_only():
         assert removed not in combined, removed
 
 
-def test_challenge_runs_on_opposite_model_with_red_flags_and_caps_runs_at_three():
+def test_sketch_screens_one_candidate_before_synthesis_without_execution():
     skill = (ARCHITECT / "SKILL.md").read_text()
-    challenge = phase(skill, "## Phase B")
+    brainstorm = (ARCHITECT / "brainstorm.md").read_text()
+    sketch = phase(skill, "## Phase B")
 
     for principle in ("Exhaust the design space", "Screen design red flags"):
-        assert f"`{principle}`" in challenge
-    assert "`principles` skill" in challenge
-    assert "opposite model family" in challenge
-    assert "at most 3 runs" in challenge
-    assert "No human checkpoint" in phase(skill, "## Phase C")
-    assert "`rationale.md` under `Open questions and risks`" in challenge
-
-
-def test_challenge_is_mandatory_even_with_checkpoint():
-    skill = (ARCHITECT / "SKILL.md").read_text()
-    challenge = phase(skill, "## Phase B")
-
-    assert "Challenge always runs, in every mode, including checkpoint" in challenge
-    assert "never replaces Challenge" in challenge
-    assert "*Done when* the `challenge` skill ran on the current sketch" in challenge
+        assert f"`{principle}`" in sketch and f"`{principle}`" in brainstorm
+    assert "`principles` skill" in sketch
+    assert "before writing the Synthesis decision" in brainstorm
+    assert "Do not invoke Challenge or run code in Phase B" in sketch
+    assert "`challenge` skill" not in sketch
+    assert "every gap is fixed or recorded in `rationale.md`" in sketch
+    assert "opposite model family to the first `brainstorm`" in sketch
+    assert "never fill gaps inline" in sketch
+    assert "Complete this before Phase C, even with a checkpoint" in sketch
     assert "Never start Phase D, hand off, freeze a task graph" in phase(skill, "## Phase C")
 
 
@@ -118,13 +113,14 @@ def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():
     assert "## Auto" not in playbook
     assert "Select mode" not in playbook
     assert "arena" not in playbook.lower()
-    assert "Do not request a separate one" in playbook and "Request one overall `challenge`" not in playbook
+    assert "screens one candidate for design gaps" in playbook
+    assert "Challenge result" not in playbook
     assert "design-only" not in playbook
     assert "Run `design` skill: route `spec`" in playbook
     assert 'research the affected subsystem' not in playbook
     assert 'use `spec` mode' not in playbook
     assert playbook.index('`sketch` skill') < playbook.index('`swarm` skill')
-    assert 'show absolute artifact paths after review and before the checkpoint' in playbook
+    assert 'show absolute artifact paths after screening and before the checkpoint' in playbook
     assert "Auto adds" not in skill
     assert "architect auto" not in help_text
     assert "architect` vs `architect auto" not in help_text
