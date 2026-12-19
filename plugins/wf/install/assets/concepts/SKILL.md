@@ -8,7 +8,7 @@ description: >-
 
 Technology-agnostic architectural preferences. Favor selected concepts when multiple valid designs exist. Respect explicit project constraints; do not introduce unnecessary layers.
 
-When maintaining this skill, follow [README.md](README.md).
+When maintaining this skill, follow [AGENTS.md](AGENTS.md).
 
 ## Load
 
