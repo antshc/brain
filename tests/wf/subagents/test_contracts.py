@@ -23,7 +23,8 @@ def test_subagents_owns_model_selection_and_every_role_row():
     consumers = {
         "research/SKILL.md": "why",
         "challenge/SKILL.md": "adversary",
-        "sketch/SKILL.md": "sketchy",
+        "sketch/SKILL.md": "brainy",
+        "swarm/references/analysis.md": "brainy",
         "prototype/playbooks/code.md": "prototype designers",
         "swarm/SKILL.md": "codey",
         "review/playbooks/code.md": "code reviewer",
@@ -71,16 +72,22 @@ def test_challenge_adversaries_prove_their_own_findings():
     assert "Prove each finding with a run against the real code" in skill
 
 
-def test_architect_spawns_exactly_one_sketchy_without_judge():
+def test_architect_spawns_exactly_one_brainy_without_judge():
     playbook = (SKILLS / "sketch/SKILL.md").read_text()
-    sketchy = (SKILLS / "sketch/sketchy.md").read_text()
-    assert "exactly one `general-purpose` agent with `sketchy` as its `name` parameter" in playbook
+    brainy = (SKILLS / "sketch/agents/sketch.md").read_text()
+    assert "exactly one `general-purpose` agent with `brainy` as its `name` parameter" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
     for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
-        assert f"`{name}`" in sketchy, name
-    assert "Generate exactly one complete whole-shape design" in sketchy
-    assert "Do not draft, compare, or retain alternatives" not in sketchy
+        assert f"`{name}`" in brainy, name
+    assert "Generate exactly one complete whole-shape design" in brainy
+    assert "Do not draft, compare, or retain alternatives" not in brainy
+
+
+def test_swarm_planner_is_a_brainy_subagent():
+    analysis = (SKILLS / "swarm/references/analysis.md").read_text()
+    assert "`general-purpose` agent with `planner` as its `name` parameter" in analysis
+    assert "`brainy` role" in analysis
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():
