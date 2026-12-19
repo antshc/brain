@@ -12,13 +12,13 @@ Best fit for a user story or task with clear requirements and no unresolved prod
 %% diagram-id: design-architecture-to-implementation-flow
 flowchart TD
     start(["Architecture first"])
-    architect[["1 - /architect"]]
+    sketchSkill[["1 - /sketch"]]
     spec[["2 - /design spec"]]
     implement[["3 - /swarm"]]
     finish(["Implementation and draft PR"])
 
-    start --> architect
-    architect -. "Checkpoint" .-> spec
+    start --> sketchSkill
+    sketchSkill -. "Checkpoint" .-> spec
     spec -. "User requests implementation from spec URL" .-> implement
     implement --> finish
 
@@ -197,7 +197,7 @@ Wayfinder runs every helper in its own session; helpers spawn their own workers 
 
 Wayfinder runs Research, Challenge, Prototype, Code Sketch and Grill in its own session, never inside a wrapper subagent; each uses its default worker dispatch, so Research spawns its own route agents. Every tracker issue the design skill creates (Spec, Tasks, Wayfinder map, child, sub-issue or follow-up) is first shown to the user and created only after explicit approval of that exact proposal; prototype topics also show their claim or sketch scope, artifact paths and worktree. Wayfinder research waits for the same approval. Research may reuse a pinned checkout. Experiment and sketch prototypes use Git-skill worktrees; Challenge creates one per adversary from the pinned target. Producers do not commit/push. Wayfinder retains approval-gated prototypes without commit/merge until explicit approval of the exact reviewed payload, then integrates locally; Contract design also requires Choice. Challenge evidence integrates automatically and updates fog/HLD without approval. Changes need renewed approval; silence or passing checks do not approve a prototype. Resume retains the same worktree and pending step; cleanup waits for verified integration, HLD/tracker synchronization and every consumer.
 
-Discovery creates no push/PR or publication. Explicit `/design publish-hld` publishes the HLD page only; reports, proof artifacts and sketch packages remain local, without appendices, subpages or artifact attachments. Existing remote artifacts are not automatically deleted. Architect is a separate skill; Architecture first links to it without embedding its orchestration here.
+Discovery creates no push/PR or publication. Explicit `/design publish-hld` publishes the HLD page only; reports, proof artifacts and sketch packages remain local, without appendices, subpages or artifact attachments. Existing remote artifacts are not automatically deleted. The `sketch` skill is separate; Architecture first links to it without embedding its orchestration here.
 
 ## Routes
 
@@ -212,9 +212,9 @@ Discovery creates no push/PR or publication. Explicit `/design publish-hld` publ
 
 Standalone and Wayfinder sketch contexts use [one code-sketch contract](references/sketch-contract.md). Artifacts live under `<repo-root>/tmp/design-<slug>/` unless a caller supplies an exact package root; the accepted package is always `synthesis/{sketch/,module-map.md,rationale.md}`.
 
-See [Skill router](SKILL.md). Full orchestration lives in [Architect](../architect/SKILL.md); `design hld` owns authoritative feature-design documents.
+See [Skill router](SKILL.md). Full orchestration lives in [Sketch](../sketch/SKILL.md); `design hld` owns authoritative feature-design documents.
 
-Use `/prototype` for a runnable artifact the user approves and `/challenge <scope>` for reproduced findings on risks and unknowns. Design verifies sketch/Wayfinder claims through Challenge; Architect owns its broader evidence workflow.
+Use `/prototype` for a runnable artifact the user approves and `/challenge <scope>` for reproduced findings on risks and unknowns. Design verifies sketch/Wayfinder claims through Challenge; the `sketch` skill owns its broader evidence workflow.
 
 Record precise questions/risks on their owning topics or pending proposals; keep only concerns too vague to frame as a topic in root Not yet specified. Select embedded Challenge for risks, unknowns and blind spots; record actual method/result, mitigation evidence and residual risk/next action on the owner. Preserve HLD Open Questions for users during presentation.
 

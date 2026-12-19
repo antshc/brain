@@ -17,7 +17,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
     consumers = {
         "research/SKILL.md": "why",
         "challenge/SKILL.md": "adversary",
-        "architect/SKILL.md": "brainstorm",
+        "sketch/SKILL.md": "brainstorm",
         "prototype/playbooks/code.md": "prototype designers",
         "swarm/references/execution.md": "implementer",
         "review/playbooks/code.md": "code reviewer",
@@ -66,8 +66,8 @@ def test_challenge_adversaries_prove_their_own_findings():
 
 
 def test_architect_spawns_exactly_one_brainstorm_without_judge():
-    playbook = (SKILLS / "architect/SKILL.md").read_text()
-    brainstorm = (SKILLS / "architect/brainstorm.md").read_text()
+    playbook = (SKILLS / "sketch/SKILL.md").read_text()
+    brainstorm = (SKILLS / "sketch/brainstorm.md").read_text()
     assert "exactly one `general-purpose` agent named `brainstorm`" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook

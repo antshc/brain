@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3] / "plugins/wf/skills"
 DESIGN = ROOT / "design"
-ARCHITECT = ROOT / "architect"
+ARCHITECT = ROOT / "sketch"
 FACTORY = Path(__file__).resolve().parents[3] / "plugins/wf/install/assets/factory-mode"
 
 
@@ -90,7 +90,7 @@ def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():
     assert "Run `design` skill: route `spec`" in playbook
     assert 'research the affected subsystem' not in playbook
     assert 'use `spec` mode' not in playbook
-    assert playbook.index('`architect` skill') < playbook.index('`swarm` skill')
+    assert playbook.index('`sketch` skill') < playbook.index('`swarm` skill')
     assert 'show absolute artifact paths after review and before the checkpoint' in playbook
     assert "Auto adds" not in skill
     assert "architect auto" not in help_text
