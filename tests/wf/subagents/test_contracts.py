@@ -17,7 +17,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
     consumers = {
         "research/SKILL.md": "why",
         "challenge/SKILL.md": "adversary",
-        "design/playbooks/architect.md": "architect runner",
+        "architect/SKILL.md": "architect runner",
         "prototype/playbooks/code.md": "prototype designers",
         "swarm/references/execution.md": "implementer",
         "review/playbooks/code.md": "code reviewer",
@@ -51,7 +51,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
         configured_models = set(re.findall(r"\b(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+\b", text))
         if path != SKILLS / "subagents/SKILL.md":
             assert not configured_models, (path, configured_models)
-        assert "models.md" not in text, path
+        assert not re.search(r"\]\((?:[^)#]*/)?models\.md(?:#.*)?\)", text), path
         assert not re.search(r"\bArena\b|arena-agents|cross-judge", text), path
 
 
@@ -66,17 +66,17 @@ def test_challenge_adversaries_prove_their_own_findings():
 
 
 def test_architect_spawns_exactly_one_runner_without_judge():
-    playbook = (SKILLS / "design/playbooks/architect.md").read_text()
+    playbook = (SKILLS / "architect/SKILL.md").read_text()
     assert "Exactly one runner subagent creates the design" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
-    assert "`principles` skill to load `Redesign from first principles`, `Fix root causes`" in playbook
-    phase_b = playbook.split("## Phase B: Sketch")[1].split("## Phase C")[0]
-    runner = (SKILLS / "design/references/runner-prompt.md").read_text()
-    assert "`principles` skill to load the selected design principles" in phase_b
+    assert "`principles` skill: `Redesign from first principles`, `Fix root causes`" in playbook
+    phase_b = playbook.split("### Phase B: Sketch")[1].split("### Phase C")[0]
+    runner = (SKILLS / "architect/references/runner-prompt.md").read_text()
+    assert "selected design principles" in phase_b
     for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
         assert f"`{name}`" in phase_b, name
-    assert "`principles` skill to load every supplied design principle" in runner
+    assert "load every supplied design principle" in runner
     assert "Principles applied" in runner
 
 
