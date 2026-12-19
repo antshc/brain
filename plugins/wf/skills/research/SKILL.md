@@ -1,7 +1,7 @@
 ---
 name: research
 description: >-
-  Investigate technical questions across source code, docs, packages, and external evidence. Return cited findings in saved reports. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for code lookups (`how` agent); testing one claim → `challenge`.
+  Investigate technical questions across source code, docs, packages, and external evidence. Return cited findings in saved reports. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for simple code lookups (built-in `explore` agent); testing one claim → `challenge`.
 ---
 
 # Research
@@ -64,7 +64,9 @@ Deployables/boundaries: <matching rows, linked records, shared owners, terminal 
 
 ## Routing
 
-Route independent questions separately; sequence dependent evidence. Provider/data facts that determine a system answer stay in How. Deliver each standalone evidence route's result before selecting the next question. Wayfinder may batch independent frontier topics; record their results in the map before the next frontier. Pure codebase lookup (where is X, who calls Y, what does Z return) with no explanation or report → not a Research route; spawn `how` and return its verdict inline.
+Route independent questions separately; sequence dependent evidence. Provider/data facts that determine a system answer stay in How. Deliver each standalone evidence route's result before selecting the next question. Wayfinder may batch independent frontier topics; record their results in the map before the next frontier.
+
+Simple codebase lookup (where is X, who calls Y, what does Z return) without an explicit route, explanation, or report → bypass Research routes. Spawn the built-in `explore` agent with the bounded, read-only question and known checkout/ref. Request `path:line` evidence and return the verdict inline.
 
 Read the selected playbook in full before acting. Load only the listed resources its triggers name, in full, from this skill's base directory, not caller CWD.
 

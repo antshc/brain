@@ -199,10 +199,15 @@ def test_how_eval_cases_cover_evidence_and_delivery_failures():
     assert all(case['request'] and case['checks'] for case in cases)
 
 
-def test_lookups_bypass_research_through_the_registered_codebase_agent():
+def test_standalone_lookups_bypass_research_through_builtin_explore():
     assert not (ROOT / 'explore').exists() and not (ROOT / 'agents/codebase.md').exists()
-    assert not re.search(r'\bExplore\b', ENTRY.split('## Routing')[1].split('\n## ')[0])
-    assert 'not a Research route; spawn `how` and return its verdict inline' in ENTRY
+    routing = ENTRY.split('## Routing')[1].split('\n## ')[0]
+    lookup = next(line for line in routing.splitlines() if line.startswith('Simple codebase lookup'))
+    assert 'built-in `explore` agent' in lookup and '`how`' not in lookup
+    assert all(term in lookup for term in ('explicit route', 'bypass Research routes', '`path:line`', 'inline'))
+
+
+def test_research_and_existing_direct_callers_keep_the_registered_codebase_agent():
     assert CODEBASE_AGENT.is_file()
     for caller in ('design/playbooks/grill.md', 'design/playbooks/sketch.md', 'design/playbooks/wayfinder.md', 'review/playbooks/hitl.md'):
         text = (SKILLS / caller).read_text()
