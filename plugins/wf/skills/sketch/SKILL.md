@@ -32,7 +32,7 @@ Simple = all true: one module, one-file sketch, no new cross-module public surfa
 
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
-1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill, routes `in your own words` then `sharpen`, on the user request,* in the glossary's ubiquitous language. The sharpened task is the task from here on.
+1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill: routes `in your own words` then `sharpen`, on the user request in the glossary's ubiquitous language.* The sharpened task is the task from here on.
 2. **Scrape the docs.** *Use `subagents` skill: select the `how` role's model, effort and context tier.* Spawn one read-only `explore` subagent with `librarian` as its `name` parameter and a task-specific title. Pass [Librarian prompt](agents/librarian.md) as its prompt, with the task, touched paths and repository root (reruns include new evidence). Spawn unavailable → follow the prompt inline.
 
 The sharpened task and all librarian findings go straight into Phase B.
@@ -61,7 +61,7 @@ If the human pushes back on the shape (in a checkpoint or after the fact), treat
 
 ## Phase D: Implement against the sketch
 
-*Load and follow `coding` skill practices: all architectural practices in the touched language's index, plus its matching style rules.* (because the architecture mandates them); **MUST** apply every one in full, never skip one. *Use `principles` skill: `Foundational thinking`, `Outcome-oriented execution`, `Test behavior, not implementation`, `Fix root causes`.* Replace `not implemented` bodies with code, pseudocode with logic. The sketch is the contract. Deviations from it are signal to surface, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching; update the sketch. Done when no placeholder remains and build and tests pass.
+*Use `coding` skill: all architectural practices in the touched language's index, plus its matching style rules.* (because the architecture mandates them); **MUST** apply every one in full, never skip one. *Use `principles` skill: `Foundational thinking`, `Outcome-oriented execution`, `Test behavior, not implementation`, `Fix root causes`.* Replace `not implemented` bodies with code, pseudocode with logic. The sketch is the contract. Deviations from it are signal to surface, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching; update the sketch. Done when no placeholder remains and build and tests pass.
 
 ## Phase E: Scrap when the architecture is wrong
 

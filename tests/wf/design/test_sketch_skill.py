@@ -27,7 +27,7 @@ def test_ground_sharpens_then_librarian_scraps_docs_for_brainy():
     skill = (ARCHITECT / "SKILL.md").read_text()
     ground = phase(skill, "## Phase A")
 
-    assert ground.index("`sharpen` skill, routes `in your own words` then `sharpen`") < ground.index("`librarian`")
+    assert ground.index("`sharpen` skill: routes `in your own words` then `sharpen`") < ground.index("`librarian`")
     assert "glossary" in ground and "ubiquitous language" in ground
     assert "`explore` subagent" in ground
     assert "`subagents` skill" in ground and "`how` role" in ground
