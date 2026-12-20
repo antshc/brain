@@ -12,7 +12,7 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 
 - Use the current directory or caller's absolute workspace for Git, builds and tests. Verify the supplied path before repository work; failure → stop, report path and error.
 - Derive scope and criteria from the request and any supplied task or plan. No scope expansion without requirement or demonstrated necessity.
-- Workflow task: read task snapshot with comments first, required references in full from caller's reference root and artifact index. Handoff files read-only, including outside workspace. Missing required context → fail with path and error.
+- Workflow task: read task snapshot with comments first, required references in full from caller's reference root and artifact index for attachments. Handoff files read-only, including outside workspace. Missing required context → fail with path and error.
 - Before edits, *Run `git` skill: tactic `Commits`, read commits whose subjects match `^ccode\([^)]*\):`.* Read SHA, subject and body, oldest first; match subjects only. Caller-pinned `base..tip`, else recent matches reachable from starting HEAD. Empty result valid; unreadable supplied range → fail with refs and error. No range and no checkout or unborn branch → skip history.
 
 ## Workflow
