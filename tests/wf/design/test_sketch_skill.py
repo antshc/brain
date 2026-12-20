@@ -15,7 +15,7 @@ def test_architect_is_flat_with_brainy_prompt_and_no_design_internals():
     skill = (ARCHITECT / "SKILL.md").read_text()
 
     assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "agents", "rationale-template.md", "resolve-open-questions.md"]
-    assert [p.name for p in (ARCHITECT / "agents").iterdir()] == ["sketch.md"]
+    assert sorted(p.name for p in (ARCHITECT / "agents").iterdir()) == ["librarian.md", "sketch.md"]
     assert not DESIGN.joinpath("references/runner-prompt.md").exists()
     for internal in ("design/playbooks/", "design/references/", "route `sketch`"):
         assert internal not in skill
@@ -30,9 +30,18 @@ def test_ground_sharpens_then_librarian_scraps_docs_for_brainy():
     assert ground.index("`sharpen` skill, routes `in your own words` then `sharpen`") < ground.index("`librarian`")
     assert "glossary" in ground and "ubiquitous language" in ground
     assert "`explore` subagent" in ground
-    for kind in ("ADRs", "Concepts", "architecture", "deployables", "services"):
-        assert kind in ground
-    assert "prose with links to the docs" in ground
+    assert "`subagents` skill" in ground and "`how` role" in ground
+    assert "model, effort and context tier" in ground
+    assert "task-specific title" in ground
+    assert "[Librarian prompt](agents/librarian.md)" in ground
+    assert "Spawn unavailable → follow the prompt inline" in ground
+    librarian = (ARCHITECT / "agents/librarian.md").read_text()
+    for kind in ("ADRs", "Concepts", "architecture", "Deployables", "external systems", "Swagger/OpenAPI", "schemas", "invariants"):
+        assert kind in librarian
+    for output in ("Documents", "Architectural context", "Attention points"):
+        assert f"**{output}**" in librarian
+    assert "Remain read-only" in librarian and "Never spawn subagents" in librarian
+    assert "attention points" in phase(skill, "## Phase B")
     for removed in ("Delta scan", "grounding.md", "doc-goblin", "Code evidence"):
         assert removed not in skill, removed
 
