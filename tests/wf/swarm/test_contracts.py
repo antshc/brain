@@ -137,7 +137,9 @@ def test_swarm_resolves_model_settings_for_both_registered_and_fallback_agents()
     assert 'failed, incomplete or invalid results go through rework, not fallback' in selection
     assert '`codey` role' in selection
     assert '*Use `subagents` skill: spawn `codey` agent' in IMPLEMENTER
-    assert 'Pass the settings at launch' in selection
+    settings = (REPO / 'plugins/wf/install/assets/subagents/SKILL.md').read_text()
+    assert 'Pass `model`, `reasoning_effort`, and `context_tier`' in settings
+    assert 'with the same brief and settings only if the runtime confirms Codey is unavailable' in settings
     assert not re.search(r'\b(?:claude|gpt|gemini|mai)-[a-z0-9.-]+\b', MAIN + EXECUTION + ANALYSIS)
 
 
