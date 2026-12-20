@@ -18,7 +18,7 @@ REPORT = (ROOT / 'how/report.md').read_text()
 PROMPT = (ROOT / 'how/explorer-prompt.md').read_text()
 ROLES = {'why': ('why/why.md', 'Investigator brief'), 'web': ('web/web.md', 'Brief')}
 CODEBASE_AGENT = REPO / 'plugins/wf/agents/how.agent.md'
-ROUTES = {'Wayfinder': ('wayfinder/wayfinder.md', ()), 'How': ('how/how.md', ('how',)), 'Why': ('why/why.md', ('why',)),
+ROUTES = {'How': ('how/how.md', ('how',)), 'Why': ('why/why.md', ('why',)),
           'Web': ('web/web.md', ('web',))}
 
 
@@ -101,7 +101,7 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     assert 'exactly one depth prompt' in spawning
     assert 'Never pass Thorough instructions to Quick' in spawning
     assert 'select the model, effort, and configured context tier for a named subagent role' in spawning
-    assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in spawning
+    assert 'pass the resolved model as `model`, effort as `reasoning_effort`, and configured tier as `context_tier`' in spawning
 
 
 def test_no_skill_spawns_retired_hunter_or_subagents_dispatch():
@@ -126,8 +126,6 @@ def test_every_bundled_markdown_resource_is_reachable_directly_from_entry():
 
 def test_research_routes_have_no_default_artifact_locations():
     for path in ROOT.rglob('*.md'):
-        if path.relative_to(ROOT).parts[0] == 'wayfinder':
-            continue
         content = path.read_text()
         for obsolete in ('docs/research/', '<slug>-chain.md', '<slug>-data.md', '<slug>-<provider>.md'):
             assert obsolete not in content, f'{path.relative_to(ROOT)}: {obsolete}'
@@ -288,3 +286,11 @@ def test_grill_integrates_delegated_evidence_without_claiming_parent_reads():
     assert 'Delegated reads do not establish validated coverage' in closing
     assert 'How investigates relevant docs and code by default' in ENTRY
     assert 'consulted documentation indexes/coverage' in PROMPT.lower()
+
+
+def test_research_wayfinder_removed_but_design_wayfinder_preserved():
+    assert not (ROOT / 'wayfinder').exists()
+    assert '/research wayfinder' not in ENTRY
+    assert 'Route: Wayfinder' not in ENTRY
+    assert (SKILLS / 'design/playbooks/wayfinder.md').is_file()
+    assert (SKILLS / 'github/references/wayfinder.md').is_file()

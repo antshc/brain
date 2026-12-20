@@ -1,6 +1,6 @@
 # Wayfinder operations
 
-Shared mechanics for Design and Research. The calling Wayfinder owns document format, scope, work item approval, payload eligibility and reconciliation. Read HLD below as the caller-selected living document; do not change its format.
+Mechanics for Design Wayfinder. The calling Wayfinder owns document format, scope, work item approval, payload eligibility and reconciliation. Read HLD below as the caller-selected living document; do not change its format.
 
 ## Operations
 
