@@ -19,14 +19,9 @@ Open a todolist with one entry per phase before starting.
 
 Artifacts live in `<repo-root>/tmp/design-<slug>/` (kebab-case slug; never system `/tmp`): `synthesis/` with `sketch/`, `module-map.md`, `rationale.md`. Pass absolute paths across every agent and skill boundary.
 
-## Simple design (fast path)
+## Fast path
 
-Simple = all true: one module, one-file sketch, no new cross-module public surface, dependency, contract, persistence or security boundary, easily reversible. Any doubt → full flow.
-
-1. A: sharpen and read touched docs yourself; no `librarian`.
-2. B: one `brainy`; skip **Fill design gaps** (no opposite-family agent).
-3. C: you (orchestrator) resolve open questions and risks directly: check evidence with grep/view, pick the best option, record it in `rationale.md`, fold into the sketch. No [Resolve open questions](resolve-open-questions.md) run, no subagents, no human checkpoint.
-4. D/E: unchanged. Risk or complexity surfaces in B or C → upgrade to full flow.
+For potentially simple changes, follow [Simple design](simple-design.md). If eligible, complete A–C there and proceed to Phase D; otherwise use the full flow.
 
 ## Phase A: Ground the problem
 
@@ -39,7 +34,7 @@ The sharpened task and all librarian findings go straight into Phase B.
 
 ## Phase B: Sketch
 
-Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links (including attention points), the repository root, the assigned `synthesis/` path and the [rationale template](rationale-template.md) path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
+Full flow only. Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links (including attention points), the repository root, the assigned `synthesis/` path and the [rationale template](rationale-template.md) path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
 
 Generate exactly one complete whole-shape design for the package.
 
@@ -51,7 +46,7 @@ Read the returned package end to end. It must hold the caller's usage first, the
 
 ## Phase C: Agree
 
-Simple designs: orchestrator resolves open questions and risks directly (see Simple design); skip the run below. Otherwise run [Resolve open questions](resolve-open-questions.md). Only the human checkpoint is opt-in. Default: proceed directly to implementation. No human checkpoint.
+Simple designs: follow the fast path. Otherwise run [Resolve open questions](resolve-open-questions.md). Only the human checkpoint is opt-in. Default: proceed directly to implementation. No human checkpoint.
 
 The sketch can ship as its own commit either way, as the "scaffold first" mode of the **Foundational thinking** principle. Planned and scoped breakage during fill-in is fine, per **Outcome-oriented execution**.
 
