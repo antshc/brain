@@ -14,8 +14,8 @@ def phase(text: str, heading: str) -> str:
 def test_architect_is_flat_with_brainy_prompt_and_no_design_internals():
     skill = (ARCHITECT / "SKILL.md").read_text()
 
-    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "agents", "rationale-template.md", "resolve-open-questions.md"]
-    assert [p.name for p in (ARCHITECT / "agents").iterdir()] == ["sketch.md"]
+    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "agents", "rationale-template.md", "resolve-open-questions.md", "simple-design.md"]
+    assert sorted(p.name for p in (ARCHITECT / "agents").iterdir()) == ["librarian.md", "sketch.md"]
     assert not DESIGN.joinpath("references/runner-prompt.md").exists()
     for internal in ("design/playbooks/", "design/references/", "route `sketch`"):
         assert internal not in skill
@@ -23,16 +23,39 @@ def test_architect_is_flat_with_brainy_prompt_and_no_design_internals():
     assert "arena" not in skill.lower() and "**why**" not in skill and "`why`" not in skill
 
 
+def test_simple_design_runs_inline_without_full_flow_workers():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    simple = (ARCHITECT / "simple-design.md").read_text()
+
+    assert "[Simple design](simple-design.md)" in phase(skill, "## Fast path")
+    assert "complete A–C there and proceed to Phase D" in skill
+    assert "Full flow only. Spawn exactly one" in phase(skill, "## Phase B")
+    assert "[Sketch prompt](agents/sketch.md)" in simple
+    assert "Perform A–C inline" in simple
+    assert "Skip Fill design gaps and Resolve open questions" in simple
+    assert "No subagents, `challenge` or checkpoint" in simple
+    assert "Phase E trigger → full flow" in simple
+
+
 def test_ground_sharpens_then_librarian_scraps_docs_for_brainy():
     skill = (ARCHITECT / "SKILL.md").read_text()
     ground = phase(skill, "## Phase A")
 
-    assert ground.index("`sharpen` skill, routes `in your own words` then `sharpen`") < ground.index("`librarian`")
+    assert ground.index("`sharpen` skill: routes `in your own words` then `sharpen`") < ground.index("`librarian`")
     assert "glossary" in ground and "ubiquitous language" in ground
-    assert "`explore` subagent" in ground
-    for kind in ("ADRs", "Concepts", "architecture", "deployables", "services"):
-        assert kind in ground
-    assert "prose with links to the docs" in ground
+    assert "`general-purpose` subagent with `librarian`" in ground
+    assert "`subagents` skill" in ground and "`how` role" in ground
+    assert "model, effort and context tier" in ground
+    assert "task-specific title" in ground
+    assert "[Librarian prompt](agents/librarian.md)" in ground
+    assert "Spawn unavailable → follow the prompt inline" in ground
+    librarian = (ARCHITECT / "agents/librarian.md").read_text()
+    for kind in ("ADRs", "Concepts", "architecture", "Deployables", "external systems", "Swagger/OpenAPI", "schemas", "invariants"):
+        assert kind in librarian
+    for output in ("Documents", "Architectural context", "Attention points"):
+        assert f"**{output}**" in librarian
+    assert "Remain read-only" in librarian and "Never spawn subagents" in librarian
+    assert "attention points" in phase(skill, "## Phase B")
     for removed in ("Delta scan", "grounding.md", "doc-goblin", "Code evidence"):
         assert removed not in skill, removed
 

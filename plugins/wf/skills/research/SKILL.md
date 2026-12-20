@@ -1,7 +1,7 @@
 ---
 name: research
 description: >-
-  Investigate technical questions across source code, docs, packages, and external evidence. Return cited findings in saved reports. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for simple code lookups (built-in `explore` agent); testing one claim → `challenge`.
+  Investigate technical questions across code, docs, packages and external evidence. Save cited findings. Use for 'research X', 'trace this flow', 'why was X built', or 'chart a research map'. Not for simple code lookups (built-in `explore` agent); testing one claim → `challenge`.
 ---
 
 # Research

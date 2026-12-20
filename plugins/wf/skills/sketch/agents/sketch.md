@@ -11,7 +11,7 @@ Output a design package under `synthesis/`: `sketch/` with real source files (ty
 ## Load first
 
 1. Read the librarian's prose and every linked doc. Follow docs over drifting code. Honor the Concepts and ADRs; cite them in Docs basis.
-2. *Load and follow `coding` skill practices: all architectural practices and coding style rules in each sketched language's index.* (because the architecture mandates them); **MUST** apply every one in full, never skip one; repo constraints win.
+2. *Use `coding` skill: all architectural practices and coding style rules in each sketched language's index.* (because the architecture mandates them); **MUST** apply every one in full, never skip one; repo constraints win.
 3. *Use `principles` skill: apply design principles; `Exhaust the design space`, `Screen design red flags`, `Model the domain`, `Type system discipline`, `Foundational thinking`, `Boundary discipline`, `Laziness protocol`, `Minimize reader load`, `Encode lessons in structure`, `Reuse before reinventing`.* Add `Separate before serializing shared state` for concurrent writers and `Make operations idempotent` for retries, restarts or lifecycle loops. Cite each in the Synthesis decision.
 
 ## Discipline

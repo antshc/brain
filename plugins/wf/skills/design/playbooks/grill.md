@@ -20,7 +20,7 @@ Produce **questions** and **records**. Writable surface: `GLOSSARY.md`, `ARCHITE
 
 ## Session start
 
-If installed, *Follow `coding` skill practices: all architectural practices in the target language's index, before interviewing.* (because the architecture mandates them); **MUST** apply every one in full, never skip one. Use architectural practices to shape recommendations, not to bypass the Decision states gates. If absent, continue with repository records.
+If installed, *Follow `coding` skill: all architectural practices in the target language's index, before interviewing.* (because the architecture mandates them); **MUST** apply every one in full, never skip one. Use architectural practices to shape recommendations, not to bypass the Decision states gates. If absent, continue with repository records.
 
 1. **Claim state** — load [track-ledger.md](../references/track-ledger.md) before ledger access. Resolve session storage and ownership using its protocol; restore the frontier, answers, pending writes, and blockers. An unknown owner starts fresh without overwriting the old ledger.
 2. **Check docs** — existence-check `ARCHITECTURE.md` and `GLOSSARY.md`. If either is missing, *Use `architecture-records` skill: initialize missing docs* with route `initialize` at the same docs root. Proceed only when both exist; otherwise apply *Gotchas*.

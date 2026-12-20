@@ -1,7 +1,7 @@
 ---
 name: github
 description: >-
-  Run GitHub mechanics for repositories, specs, issues, pull requests, review threads, and checks. Use for 'publish a spec', 'fetch a PR', 'stack this PR', 'post a reply', or 'inspect checks'. For any PR description, body, bullets, or TL;DR, first *Run `polish` skill: route `github`, write, fix, validate PR description, PR body, PR bullets, TL;DR, PR title.* Branches, commits and worktrees belong to `git`.
+  GitHub mechanics for repositories, specs, issues, PRs, review threads and checks. Use for 'publish a spec', 'fetch a PR', 'stack this PR', 'post a reply', or 'inspect checks'. PR title/body/TL;DR → `polish`, route `github`, first. Branches, commits and worktrees → `git`.
 ---
 
 # GitHub

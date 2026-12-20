@@ -1,7 +1,7 @@
 ---
 name: coding
 description: >-
-  Follow repository code and test style rules for Python, C#/.NET, TypeScript and JavaScript. Use before writing, editing, reviewing, refactoring or simplifying `.py`, `.cs`, `.ts`, `.tsx`, `.js` or `.mjs` files or their tests, when designing or reviewing module boundaries, component responsibilities, domain models or contracts (architectural practices), when a task includes a design sketch or module map, and when a step cites `coding`. Not for design principles → `principles`; running tests → `testing`.
+  Follow code/test styles and architectural practices for Python, C#/.NET, TypeScript and JavaScript. Use before writing, reviewing, refactoring or designing code, tests, boundaries, domain models, contracts and sketches or when cited. Not for principles → `principles`; test execution → `testing`.
 ---
 
 # Coding

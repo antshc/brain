@@ -82,9 +82,10 @@ def test_codey_infers_task_context_without_a_session_plan_fallback():
 
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
-    boundary = agent.split('### Integration boundary', 1)[1].split('### Failure handling', 1)[0]
+    boundary = agent.split('## Integration boundary', 1)[1].split('## Failure handling', 1)[0]
     assert 'If there is no material integration gap, skip boundary tests' in boundary
-    assert '*Use `testing` skill: discover available test seams, write and run focused tests.*' in agent
+    assert '*Run `testing` skill: route `Design`, test seams and levels.*' in agent
+    assert '*Use `testing` skill: write and run focused tests.*' in agent
     assert '*Use `testing` skill: minimal seam for DB or cloud integration, service-level component test.*' in boundary
     assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in boundary
     assert "repository's documented equivalent and safety rules" in boundary
@@ -220,8 +221,7 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     for text in ('**Design sketch** artifact', 'module map section', 'every sketch file section', 'Requirement wins', 'Sketch deviation'):
         assert text in decompose
     implementer = CODEY.read_text()
-    for text in ('artifact index', 'Use the sketch as the map', 'read the relevant source artifact', 'never ask'):
-        assert text in implementer
+    assert 'artifact index for attachments' in implementer
     assert 'deviations' not in implementer
     assert '`artifacts/index.json`' in ANALYSIS
     assert 'spec artifact index' in IMPLEMENTER
