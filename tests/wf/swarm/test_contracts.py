@@ -136,7 +136,7 @@ def test_swarm_resolves_model_settings_for_both_registered_and_fallback_agents()
     selection = IMPLEMENTER.split('**Select agent.**', 1)[1].split('**Prepare.**', 1)[0]
     assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in selection
     assert 'For either agent, *Use `subagents` skill' in selection
-    assert 'role `codey`' in selection
+    assert 'select `coder` profile for `codey`' in selection
     assert 'Pass the settings at launch' in selection
     assert not re.search(r'\b(?:claude|gpt|gemini|mai)-[a-z0-9.-]+\b', MAIN + EXECUTION + ANALYSIS)
 
@@ -252,7 +252,7 @@ def test_replanning_uses_a_fresh_planner():
 
 
 def test_graph_analysis_runs_in_planner_subagent_without_publication_authority():
-    assert '`general-purpose` agent with `planner` as its `name` parameter' in ANALYSIS
+    assert '`planner` agent, general-purpose type' in ANALYSIS
     assert 'never analyze inline' in ANALYSIS
     assert '`planner`' in ANALYSIS
     assert 'no tracker writes, repository edits' in ANALYSIS
@@ -408,7 +408,7 @@ def test_review_code_selects_objectives_and_spawns_per_objective_partition():
     assert 'orchestrator selects objectives' in inputs
     assert '4. Select objectives.' in code
     assert 'one fresh read-only `general-purpose` subagent per selected objective and partition' in code
-    assert 'role `code reviewer`' in code
+    assert 'select `reasoner` profile for `code reviewer`' in code
     assert not re.search(r'(?:claude|gpt)-[a-z0-9.-]+', code)
     assert '| Always |' not in code
     assert 'recorded reason for every omission' in code.split('## Completion criteria\n')[1]
@@ -452,10 +452,10 @@ def test_no_change_handoff_bypasses_pr_and_keeps_no_change_visible_for_mixed_run
 
 def test_chore_scope_and_publication_contract():
     chore = CHORE
-    for value in ('multiple subagents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
+    for value in ('multiple `chore` agents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
                   'Preserve behavioral coverage', 'edit-only mode', 'Never publish partial cleanup'):
         assert value in chore
-    assert 'role `swarm chore`' in chore
+    assert 'select `reasoner` profile for `chore`' in chore
     assert 'never amend task commits' in PUBLICATION
     assert 'never repeat a verified cleanup' in (REFS / 'resume.md').read_text()
     assert 'same PR number' in PUBLICATION

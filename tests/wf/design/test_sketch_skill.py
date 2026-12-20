@@ -29,7 +29,7 @@ def test_simple_design_runs_inline_without_full_flow_workers():
 
     assert "[Simple design](simple-design.md)" in phase(skill, "## Fast path")
     assert "complete A–C there and proceed to Phase D" in skill
-    assert "Full flow only. Spawn exactly one" in phase(skill, "## Phase B")
+    assert "Full flow only. *Use `subagents` skill" in phase(skill, "## Phase B")
     assert "[Sketch prompt](agents/sketch.md)" in simple
     assert "Perform A–C inline" in simple
     assert "Skip Fill design gaps and Resolve open questions" in simple
@@ -63,8 +63,8 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     rationale = (ARCHITECT / "rationale-template.md").read_text()
     sketch = phase(skill, "## Phase B")
 
-    assert "exactly one `general-purpose` agent with `brainy` as its `name` parameter" in sketch
-    assert "`brainy` role's model and effort" in sketch
+    assert "exactly one `brainy` agent, general-purpose type" in sketch
+    assert "select `reasoner` profile for `brainy`" in sketch
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch
     assert brainy.index("`coding` skill") < brainy.index("`principles` skill")

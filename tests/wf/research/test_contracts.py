@@ -75,12 +75,12 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     assert 'no nested workers or Research/Challenge invocation' in spawning
     assert '**Before every subagent spawn**' in spawning
     assert '`subagents` skill' in spawning
-    assert 'selection and fallback' in spawning
+    assert 'select `lookup` profile' in spawning
     assert '`explore`' in spawning
-    assert all(f'`{field}`' in spawning for field in ('model', 'reasoning_effort', 'context_tier'))
-    assert 'task-specific title' in spawning
+    assert all(f'`{field}`' in models for field in ('model', 'reasoning_effort', 'context_tier'))
+    assert 'task-specific title' in models
     for route, (path, role) in ROUTES.items():
-        assert f'| {role} |' in models
+        assert role in models.split('| lookup |', 1)[1].split('|', 1)[0].strip().split(', ')
         assert 'brief' in (ROOT / path).read_text().lower(), route
     for retired in ('composy', 'cloudy'):
         assert f'| {retired} |' not in models
@@ -158,7 +158,7 @@ def test_research_callers_name_destinations_in_the_request(relative_path: str):
 ])
 def test_lookup_callers_spawn_explore_directly(relative_path: str):
     caller = (SKILLS / relative_path).read_text()
-    assert 'built-in `explore` subagent' in caller
+    assert 'built-in `explore` agent' in caller
     assert '`research` skill' not in caller
 
 
