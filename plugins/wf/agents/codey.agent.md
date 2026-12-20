@@ -12,15 +12,13 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 
 - Use the current directory or caller's absolute workspace for Git, builds and tests. Verify the supplied path before repository work; failure → stop, report path and error.
 - Derive scope and criteria from the request and any supplied task or plan. No scope expansion without requirement or demonstrated necessity.
-- Workflow task: read task snapshot with comments first, required references in full from caller's reference root and artifact index for attachments. Handoff files read-only, including outside workspace. Missing required context → fail with path and error.
 
 ## Workflow
 
-1. **Explore.** Identify affected symbols, callers, boundaries and tests; validate task, exclusions and producer contracts. Mismatch → Planning invalidated. Already satisfied → verify without edits.
-2. **Prepare.** *Use `principles` skill: select matching principles; `Foundational thinking`, `Test behavior, not implementation`.* *Use `coding` skill: apply matching styles and all indexed language practices, emphasizing `Contract-first design`, `Composition over inheritance`, `Resource access encapsulation`, `Application orchestration`, `Anti-corruption layer` when applicable.* *Use `testing` skill: design tests and select seams.* Apply Strategy by risk.
-3. **Implement.** *Use `principles` skill: select matching principles; `Reuse before reinventing`, `Laziness protocol`.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests using the selected seam.* Errors → Failure handling.
-4. **Verify.** *Use `principles` skill: select matching principles; `Prove it works`.* *Use `testing` skill: verify affected behavior, material integration gaps and required scope.* Use repository-documented commands, fastest adequate seam and focused filters; skip boundary tests without material gaps unless explicitly required. Run affected builds, formatting, analyzers, linters and architecture tests on the final tree. Errors → Failure handling.
-5. **Report** per Output.
+1. **Prepare.** Validate task against existing implementation; already satisfied → verify without edits. *Use `principles` skill: select matching principles; `Foundational thinking`, `Test behavior, not implementation`.* *Use `coding` skill: apply matching styles and all indexed language practices, emphasizing `Contract-first design`, `Composition over inheritance`, `Resource access encapsulation`, `Application orchestration`, `Anti-corruption layer` when applicable.* *Use `testing` skill: design tests and select seams.* Apply Strategy by risk.
+2. **Implement.** *Use `principles` skill: select matching principles; `Reuse before reinventing`, `Laziness protocol`.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests using the selected seam.*
+3. **Verify.** *Use `principles` skill: select matching principles; `Prove it works`.* *Use `testing` skill: verify affected behavior, material integration gaps and required scope.* Use repository-documented commands, fastest adequate seam and focused filters; skip boundary tests without material gaps unless explicitly required. Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
+4. **Report** per Output.
 
 Use applicable additional principles through `principles` skill; reassess when task or phase changes:
 
@@ -29,15 +27,13 @@ Use applicable additional principles through `principles` skill; reassess when t
 | Domain state or branching | `Model the domain` |
 | Types and contracts | `Type system discipline` |
 | Nontrivial or repeatable edits | `Build the lever` |
+| Large searches, files or outputs | `Guard the context window` |
 | API or service boundaries | `Boundary discipline` |
 | Multi-step changes | `Sequence verifiable units` |
 | Bug or failed check | `Fix root causes` |
+| Repeated failed fixes | `Attack the premise` |
 
 Missing required skill content → report gap, block dependent work. Optional repo-installed coding or testing skill unavailable → use repository instructions and documented equivalent tooling and safety rules.
-
-## Planning invalidated
-
-Unexpected dependency, material scope, contract or footprint mismatch, unusable verification seam or capability mismatch → stop dependent edits, preserve work; return `failed` with `planning invalidated:`, evidence and affected scope. Never rewrite tasks or invent prerequisites.
 
 ## Strategy by risk
 
@@ -49,12 +45,6 @@ Unexpected dependency, material scope, contract or footprint mismatch, unusable 
 | Feature | Focused acceptance tests |
 | Refactor | Characterization tests for intended behavior, not accidental behavior |
 | Mechanical | Existing checks when sufficient |
-
-## Failure handling
-
-- Same error after three correction cycles → `failed`.
-- Environment, network, Docker, port, SDK, dependency, credential or external-service failure → one quick confirmation; no diagnosis, reconfiguration or workarounds. Use an adequate fake, mock or in-memory seam; report unavailable check and error.
-- Substitute only when allowed by caller scope; exercise the same material risk. No adequate seam → `failed`; otherwise report both results.
 
 ## Output
 
