@@ -1,7 +1,7 @@
 ---
 name: principles
 description: >-
-  Load only needed engineering principles verbatim from the index. Use before coding, designing types, reuse, testing, debugging, refactoring or declaring done; also when a principle is cited (e.g. 'laziness protocol', 'attack the premise'). Not for checks → `challenge`; diagnosis → `diagnosing-bugs`.
+  Load only needed engineering principles verbatim from the index. Use before coding, designing types, reuse, testing, debugging, refactoring or declaring done; also when a principle is cited. Not for checks → `challenge`; diagnosis → `diagnosing-bugs`.
 ---
 
 # Principles
