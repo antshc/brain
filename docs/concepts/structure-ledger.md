@@ -14,7 +14,8 @@ before any re-scope decision instead of relying on recall.
 - A Ledger MUST carry one line per record, in the form `{{path}} — opened for {{topic}}`.
 - A caller MUST check the Ledger before discussing any module, boundary, or service.
 - A record already listed MUST NOT be re-opened or re-scanned.
-- A Ledger MUST be owned by the caller holding the session, never by the indexing skill.
+- A Ledger MUST be owned by the caller holding the session, never by the indexing skill or investigation agent.
+- Delegated document reads are consulted evidence, not proof the caller loaded a record body or validated an index. Track them separately; upgrade only on a confirmed parent read and retain deciding source anchors.
 
 ## Design Guidance
 

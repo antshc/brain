@@ -83,3 +83,19 @@ def test_terminal_search_and_nuget_rules():
 def test_no_graphify_or_route_table():
     assert not re.search(r'graphify|graph\.py|@route|route: ', AGENT, re.I)
     assert '`NOT FOUND`' in section('Output')
+
+
+def test_agent_explores_docs_and_code_without_record_skills():
+    docs = section('Documentation exploration')
+    assert 'documentation and source code together by default' in BODY
+    for term in ('ARCHITECTURE.md', 'GLOSSARY.md', 'DEPLOYMENT.md', 'building-block indexes',
+                 'Trigger clauses', 'ADRs and Concepts', 'defaults', 'exceptions', 'cross-references'):
+        assert term in docs
+    assert 'do not invoke index loaders or record skills' in docs
+    assert 'Direct reads do not constitute validated index completeness' in docs
+    assert 'the `architecture-records` skill' in section('Rules')
+    output = section('Output')
+    for term in ('consulted indexes and coverage', 'opened record paths with match reasons',
+                 'new touched terms/paths', 'drift', 'unresolved questions', 'Markdown'):
+        assert term in output
+    assert "never write a caller's ledger" in output

@@ -27,7 +27,7 @@ Read triggered resources in full; pass the ones a worker needs as absolute paths
 
 ## Evidence rules
 
-Pass the router's Frame with every `how` task. The caller owns docs framing and scope. The `how` agent owns source verification, multi-repo search, NuGet, and read-only enforcement. Repository evidence comes only from local checkouts; report missing checkouts/refs as blockers, without remote lookup, clone, or fetch. The router owns splitting; require neither multiple workers nor fixed models. Apply the stop rule for the selected search depth.
+Pass the router's Frame with every `how` task. The caller owns docs framing and scope. The `how` agent owns targeted documentation exploration, source verification, multi-repo search, NuGet, and read-only enforcement; it reuses framed evidence and reports consulted records and drift. Repository evidence comes only from local checkouts; report missing checkouts/refs as blockers, without remote lookup, clone, or fetch. The router owns splitting; require neither multiple workers nor fixed models. Apply the stop rule for the selected search depth.
 
 ## Completion criteria
 

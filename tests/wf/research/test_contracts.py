@@ -265,3 +265,21 @@ def test_why_and_web_load_sources_only_by_trigger(playbook: str, resources: tupl
     for resource in resources:
         assert (ROOT / resource).is_file(), resource
         assert re.search(rf'^\| [^|]+ \| `{re.escape(resource)}`( \([A-Za-z]+\))? \|$', table, re.M), resource
+
+
+def test_grill_integrates_delegated_evidence_without_claiming_parent_reads():
+    grill = (SKILLS / 'design/playbooks/grill.md').read_text()
+    ledger = (SKILLS / 'design/references/track-ledger.md').read_text()
+    closing = (SKILLS / 'design/references/closing-sweep.md').read_text()
+
+    assert 'bounded architecture and code grounding' in grill
+    assert 'relevant ledger context' in grill
+    assert 'read governing record bodies before treating policy as settled' in grill
+    assert 'consulted records and index coverage separately from parent body reads and validated index counts' in grill
+    assert 'MUST use that operation\'s Python loader' in grill
+    assert 'consulted by How' in ledger
+    assert 'exclude them from opened counts' in ledger
+    assert 'not in the validated `Index loaded` header' in ledger
+    assert 'Delegated reads do not establish validated coverage' in closing
+    assert 'How investigates relevant docs and code by default' in ENTRY
+    assert 'consulted documentation indexes/coverage' in PROMPT

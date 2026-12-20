@@ -44,5 +44,5 @@ Include only applicable fields; keep narrow answers compact.
 - **Packages** — resolved ID/version, assembly/TFM, type/member, XML/source/decompiled provenance and deciding evidence.
 - **Gotchas** — consequential edge cases, failures/fallbacks, conflicts, surprising behavior.
 - **Runtime** — checks, environment, observed results, limits.
-- **Files read** — compact evidence index the router can verify.
+- **Files read** — compact evidence index the router can verify, including consulted documentation indexes/coverage, opened ADRs, Concepts and building-block records with match reasons, new terms/paths and drift. Distinguish body reads from index-only matches.
 - **Open questions** — assumptions, unknowns, evidence gaps; consequence and exact next check.
