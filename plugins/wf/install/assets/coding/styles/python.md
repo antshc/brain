@@ -1,6 +1,6 @@
 # Python code style
 
-Follow neighboring conventions for unspecified style; repository overrides win. Existing untyped code does not justify new unsafe typing.
+Follow neighboring conventions for unspecified style.
 
 ## Typing & imports
 
@@ -10,29 +10,24 @@ Follow neighboring conventions for unspecified style; repository overrides win. 
 
 ## Type safety
 
-- Type parameters, returns and domain state.
-- Use `NewType` for distinct semantic primitives; validated value objects when runtime invariants matter.
-- Use `TypedDict` for structured dictionaries and `Protocol` for behavioral contracts.
-- Model variants with tagged unions and exhaustive handling.
-- Parse external data into typed models at boundaries; derive types from authoritative schemas where supported.
-- Avoid `Any`, unchecked casts and diagnostic suppression.
-
-## Object-oriented design
-
-- Encapsulate invariants and state transitions.
-- Prefer composition over inheritance.
-- Keep behavior with the domain data it governs.
-- Prefer functions over stateless service classes.
-- Separate domain, transport and persistence models when responsibilities differ.
+- MUST annotate function and method parameters (except `self`/`cls`), return types and instance/class state. Use local inference when types remain precise.
+- MUST parameterize collections and generics; use `TypeVar` or type parameters to preserve input/output type relationships.
+- MUST use `TypedDict` or typed models for fixed record shapes, `Protocol` or typed abstract classes for behavioral contracts, and `Callable` with explicit parameter and return types for callbacks.
+- MUST narrow unions and `None` before use; use `assert_never` for exhaustive variant handling.
+- MUST treat untyped external values as `object` until validated and narrowed; return typed values from parsers.
+- MUST NOT introduce or propagate `Any`, unchecked casts or dynamic attribute access that bypasses type checking.
+- MUST mark overrides with `@override` from `typing` or available `typing_extensions`.
+- MUST NOT silence type errors with ignore directives, weakened checks or unjustified type widening.
 
 ## Naming & structure
 
 - MUST use `snake_case` for functions/variables, `PascalCase` for classes.
 - MUST use `@dataclass(frozen=True)` for simple immutable value objects.
+- Prefer functions over stateless service classes.
 - MUST use f-strings for interpolation.
 - MUST NOT use mutable default arguments or share state across invocations.
 - SHOULD prefer `pathlib.Path` over `os.path`.
-- SHOULD accept injectable dependencies (`now`, `sleep`, a client) as optional keyword-only params for testability.
+- SHOULD accept typed injectable dependencies (`now`, `sleep`, a client) as keyword-only parameters; use explicit defaults when optional.
 
 ## Exceptions — the #1 recurring bug class
 
@@ -48,7 +43,7 @@ Follow neighboring conventions for unspecified style; repository overrides win. 
 ## Verification
 
 - Run repository-configured quality gates for affected code.
-- Fix new violations without weakening rules or suppressing diagnostics.
+- Fix new violations in affected code.
 
 ## Scope discipline
 
