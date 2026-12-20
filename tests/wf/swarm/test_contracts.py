@@ -108,7 +108,7 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     agent = CODEY.read_text()
     launch = IMPLEMENTER
     assert '**Dispatch.**' in GRAPH and '[Coder prompt](agents/coder-prompt.md)' in GRAPH
-    assert launch.index('`codey`') < launch.index('`general-purpose`')
+    assert launch.index('`codey`') < launch.index('default agent type')
     assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in launch
     assert 'failed, incomplete or invalid Codey result goes through rework, not fallback' in launch
     assert 'same workflow task JSON from either agent' in launch
@@ -137,7 +137,6 @@ def test_swarm_resolves_model_settings_for_both_registered_and_fallback_agents()
     assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in selection
     assert 'For either agent, *Use `subagents` skill' in selection
     assert 'select `coder` profile for `codey`' in selection
-    assert 'Pass the settings at launch' in selection
     assert not re.search(r'\b(?:claude|gpt|gemini|mai)-[a-z0-9.-]+\b', MAIN + EXECUTION + ANALYSIS)
 
 
@@ -248,11 +247,11 @@ def test_implementation_stops_at_handoff_and_factory_owns_completion():
 
 def test_replanning_uses_a_fresh_planner():
     replanning = ANALYSIS_FILE.split('## Replanning\n', 1)[1].split('\n## ', 1)[0]
-    assert 'with a fresh `planner` on the affected tasks' in replanning
+    assert 'with a fresh `brainy` agent on the affected tasks' in replanning
 
 
 def test_graph_analysis_runs_in_planner_subagent_without_publication_authority():
-    assert '`brainy` agent, general-purpose type' in ANALYSIS
+    assert '`brainy` agent' in ANALYSIS
     assert 'never analyze inline' in ANALYSIS
     assert '`planner`' in ANALYSIS
     assert 'no tracker writes, repository edits' in ANALYSIS

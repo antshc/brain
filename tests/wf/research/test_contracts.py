@@ -38,7 +38,7 @@ def test_depths_keep_focused_grounding_separate_from_deep_inspection():
     assert 'For Thorough only, load Thorough and relevant Lenses' in HOW
     assert 'one bounded pass' in HOW
     assert '| `explore` | `how` |' in HOW
-    assert '| `general-purpose` | `how` |' in HOW
+    assert '| Default type | `how` |' in HOW
     assert 'How Quick uses built-in `explore` agent with the `how` role' in ENTRY
     assert 'does not prove exhaustive absence' in HOW
     for term in ('NuGet', 'ilspycmd', 'rg -uu', 'call hierarchy', 'Runtime'):
@@ -252,7 +252,7 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert '`general-purpose`' in spawning
+    assert 'other workers use the default type' in spawning
     assert 'use role as name, not agent type' in spawning.lower()
     assert 'selected playbook' in spawning
     for path in ROOT.rglob('*.md'):

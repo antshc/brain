@@ -14,7 +14,7 @@ Investigate each substantive `issue`, in a single parallel batch of at most 3. I
 
 For an `issue` answerable from this codebase alone, *Use `research` skill: route `how`, `thorough` depth, return inline evidence*, passing checkout path/ref. The caller renders the calls from Discover the investigation skills, reads each full body, selected route and required resources, and passes applicable read-only instructions; report incompatible checks as gaps. Research returns findings and capability gaps. Blocked lookup → report the investigation gap.
 
-External fact (package API, documented framework behaviour, spec) → *Use `subagents` skill: select `lookup` profile for `investigator`.* Spawn an `investigator` agent with general-purpose type so it inherits skill, web, docs, and package tools. Investigation workers never load `research` or spawn subagents.
+External fact (package API, documented framework behaviour, spec) → *Use `subagents` skill: select `lookup` profile for `investigator`.* Spawn an `investigator` agent. Investigation workers never load `research` or spawn subagents.
 
 ## Prompt template
 

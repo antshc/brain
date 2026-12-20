@@ -27,10 +27,12 @@ def test_subagents_owns_model_selection_and_profiles():
                      "claude-sonnet-5.5 high", "gpt-6.1-sol high"),
     }
     assert "explicit profile for any agent name" in skill
-    assert "All agents default to `long_context`; honor explicit context tier" in skill
+    assert "All agents default to `long_context`" in skill
+    assert "Explicit caller settings win" in skill
     assert "task-specific title for every subagent spawn" in skill
     assert "3–7 words, action verb first, no agent name or profile prefix" in skill
-    assert "same profile for a registered agent and its general-purpose replacement" in skill
+    assert "same profile for a registered agent and its default-type replacement" in skill
+    assert "Default agent type: skill-capable `general-purpose`" in skill
     assert "peer diversity" in skill and "equal probability" in skill
     assert "Ordered panels" not in skill and "prototype designer" not in skill
     for route in ("code", "ui"):
@@ -56,6 +58,7 @@ def test_subagents_owns_model_selection_and_profiles():
     for path, profile in consumers.items():
         text = (SKILLS / path).read_text()
         assert f"*Use `subagents` skill: select `{profile}`" in text, path
+        assert "general-purpose" not in text, path
     assert "*Use `subagents` skill: select model settings" in (SKILLS / "review/playbooks/hitl.md").read_text()
     assert "select `reasoner` profile for `chorey`" in (SKILLS / "swarm/SKILL.md").read_text()
     assert not (SKILLS.parent / "agents/how.agent.md").exists()
@@ -84,7 +87,7 @@ def test_challenge_adversaries_prove_their_own_findings():
 def test_architect_spawns_exactly_one_brainy_without_judge():
     playbook = (SKILLS / "sketch/SKILL.md").read_text()
     brainy = (SKILLS / "sketch/agents/sketch.md").read_text()
-    assert "exactly one `brainy` agent, general-purpose type" in playbook
+    assert "exactly one `brainy` agent" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
     for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
@@ -95,7 +98,7 @@ def test_architect_spawns_exactly_one_brainy_without_judge():
 
 def test_swarm_planner_uses_reasoner_profile():
     analysis = (SKILLS / "swarm/references/analysis.md").read_text()
-    assert "`brainy` agent, general-purpose type" in analysis
+    assert "`brainy` agent" in analysis
     assert "select `reasoner` profile for `brainy`" in analysis
 
 

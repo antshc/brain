@@ -7,7 +7,7 @@ Explain current behavior from documentation and executing code. The router owns 
 | Depth | Select when | Agent type | Role |
 |---|---|---|---|
 | Quick | Focused grounding or lookup; one bounded pass | `explore` | `how` |
-| Thorough | Complex, cross-boundary, explicit inspection or package/runtime claim | `general-purpose` | `how` |
+| Thorough | Complex, cross-boundary, explicit inspection or package/runtime claim | Default type | `how` |
 
 Honor explicit depth; otherwise choose Quick for focused questions, Thorough for deep inspection. Quick uses Explore's built-in instructions; return gaps rather than escalating. A focused pass does not prove exhaustive absence.
 

@@ -63,7 +63,7 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     rationale = (ARCHITECT / "rationale-template.md").read_text()
     sketch = phase(skill, "## Phase B")
 
-    assert "exactly one `brainy` agent, general-purpose type" in sketch
+    assert "exactly one `brainy` agent" in sketch
     assert "select `reasoner` profile for `brainy`" in sketch
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch

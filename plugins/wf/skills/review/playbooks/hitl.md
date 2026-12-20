@@ -48,7 +48,7 @@ Set `@diffSize` to `additions + deletions` from `GH_TOOL pr snapshot OWNER/REPO#
 | 200 to 1000 | medium: standard model |
 | over 1000 | large: most capable model available |
 
-*Use `subagents` skill: select model settings for `changes brief` at `@agentSize`* (explicit size constraint). Launch one `changes brief` agent. Pass `OWNER`, `REPO`, `PR_NUMBER`, `PR_URL`, `DIFF_DIR` and `MANIFEST`, and the loaded architecture docs. It is read-only on the codebase and writes only its output file.
+*Use `subagents` skill: select model settings for `changes brief` at `@agentSize`*. Launch one `changes brief` agent. Pass `OWNER`, `REPO`, `PR_NUMBER`, `PR_URL`, `DIFF_DIR` and `MANIFEST`, and the loaded architecture docs. It is read-only on the codebase and writes only its output file.
 
 Follow [Changes brief](../references/changes-brief.md) for the PR change. Write the result to `bin/review/{{OWNER}}-{{REPO}}-{{PR_NUMBER}}/pr-{{PR_NUMBER}}-changes-brief.md`.
 
