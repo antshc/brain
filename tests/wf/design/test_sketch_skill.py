@@ -29,7 +29,7 @@ def test_ground_sharpens_then_librarian_scraps_docs_for_brainy():
 
     assert ground.index("`sharpen` skill: routes `in your own words` then `sharpen`") < ground.index("`librarian`")
     assert "glossary" in ground and "ubiquitous language" in ground
-    assert "`explore` subagent" in ground
+    assert "`general-purpose` subagent with `librarian`" in ground
     assert "`subagents` skill" in ground and "`how` role" in ground
     assert "model, effort and context tier" in ground
     assert "task-specific title" in ground

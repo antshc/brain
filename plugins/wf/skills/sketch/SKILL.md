@@ -33,7 +33,7 @@ Simple = all true: one module, one-file sketch, no new cross-module public surfa
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
 1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill: routes `in your own words` then `sharpen`, on the user request in the glossary's ubiquitous language.* The sharpened task is the task from here on.
-2. **Scrape the docs.** *Use `subagents` skill: select the `how` role's model, effort and context tier.* Spawn one read-only `explore` subagent with `librarian` as its `name` parameter and a task-specific title. Pass [Librarian prompt](agents/librarian.md) as its prompt, with the task, touched paths and repository root (reruns include new evidence). Spawn unavailable → follow the prompt inline.
+2. **Scrape the docs.** *Use `subagents` skill: select the `how` role's model, effort and context tier.* Spawn one read-only `general-purpose` subagent with `librarian` as its `name` parameter and a task-specific title. Pass [Librarian prompt](agents/librarian.md) as its prompt, with the task, touched paths and repository root (reruns include new evidence). Spawn unavailable → follow the prompt inline.
 
 The sharpened task and all librarian findings go straight into Phase B.
 
