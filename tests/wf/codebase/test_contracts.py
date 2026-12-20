@@ -20,7 +20,7 @@ def test_exploration_role_is_not_registered():
 def test_shared_worker_is_read_only_and_never_nests():
     assert 'Read-only' in SHARED and 'no builds, restores or repository changes' in SHARED
     assert 'no nested workers or Research/Challenge invocation' in ENTRY
-    assert 'do not invoke `architecture-records` skill' in SHARED
+    assert all('architecture-records' not in path.read_text() for path in ROOT.rglob('*.md'))
     assert 'Caller owns its ledger' in SHARED
     assert 'without substitution or remote lookup, clone or fetch' in SHARED
 

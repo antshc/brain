@@ -6,7 +6,7 @@ description: >-
 
 # Research
 
-Frame questions, delegate evidence gathering and deliver cited answers. For Concepts, *Use `architecture-records` skill: define concept* (route `define-concept`).
+Frame questions, delegate evidence gathering and deliver cited answers.
 
 ## Routing
 
