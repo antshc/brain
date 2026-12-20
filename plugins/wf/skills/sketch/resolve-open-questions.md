@@ -2,7 +2,7 @@
 
 Sketch runs this in Phase C, after screening the sketch.
 
-Run identically in both modes, before any human answer. Never call the ask-user tool. For each question, risk and unknown in `rationale.md`:
+Run identically in both modes, before any human answer. Never call the ask-user tool. Spawn subagents in parallel for independent questions, risks and unknowns in `rationale.md`; resolve dependent ones in order. For each:
 
 1. Clear it with evidence: docs → rerun `librarian` as in Phase A with the question and new evidence; code → `explore` subagent; design risk → `challenge` skill.
 2. Record each answer in `rationale.md`; update the sketch.
