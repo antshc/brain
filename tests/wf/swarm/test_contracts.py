@@ -118,16 +118,16 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
 def test_codey_explicitly_invokes_principles_and_architectural_practices():
     agent = CODEY.read_text()
     principles = ('Foundational thinking', 'Model the domain', 'Type system discipline',
-                  'Reuse before reinventing', 'Laziness protocol', 'Build the lever',
+                  'Reuse before reinventing', 'Laziness protocol',
                   'Test behavior, not implementation', 'Prove it works', 'Fix root causes')
-    practices = ('Contract-first design', 'Design sketch', 'Composition over inheritance',
-                 'Application orchestration', 'Anti-corruption layer', 'Resource access encapsulation')
+    practices = ('Contract-first design', 'Composition over inheritance', 'Resource access encapsulation')
     for principle in principles:
         assert f'`{principle}`' in agent
     coding_call = re.search(r'\*Use `coding` skill: ([^*]+)\*', agent)[1]
     assert 'all indexed language practices' in coding_call
     for practice in practices:
         assert f'`{practice}`' in coding_call
+    assert 'Design sketch' not in agent
     fix_root_causes = (ROOT.parent / 'principles/principles/fix-root-causes.md').read_text()
     assert 'Do not bypass quality gates to hide defects.' in fix_root_causes
 
