@@ -11,7 +11,7 @@ Resolve settings before every spawn; caller launches. Explicit caller settings w
 | Profile | Default agent names | Value | Fallback |
 |---|---|---|---|
 | lookup | how, why, web, explore | claude-haiku-5.5 high | mai-code-2 medium |
-| coder | codey, prototype designer | mai-code-2 medium | claude-sonnet-5.5 medium |
+| coder | codey | mai-code-2 medium | claude-sonnet-5.5 medium |
 | reasoner | brainy, adversary, reviewer, chorey | claude-sonnet-5.5 high | gpt-6.1-sol high |
 
 - Select an explicit profile for any agent name, else match default name. Unknown profile → report available profiles; unknown agent without profile → harness model and effort defaults.

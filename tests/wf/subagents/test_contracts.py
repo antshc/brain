@@ -22,7 +22,7 @@ def test_subagents_owns_model_selection_and_profiles():
             rows[profile] = (set(names.split(", ")), value, fallback)
     assert rows == {
         "lookup": ({"how", "why", "web", "explore"}, "claude-haiku-5.5 high", "mai-code-2 medium"),
-        "coder": ({"codey", "prototype designer"}, "mai-code-2 medium", "claude-sonnet-5.5 medium"),
+        "coder": ({"codey"}, "mai-code-2 medium", "claude-sonnet-5.5 medium"),
         "reasoner": ({"brainy", "adversary", "reviewer", "chorey"},
                      "claude-sonnet-5.5 high", "gpt-6.1-sol high"),
     }
@@ -32,7 +32,9 @@ def test_subagents_owns_model_selection_and_profiles():
     assert "3–7 words, action verb first, no agent name or profile prefix" in skill
     assert "same profile for a registered agent and its general-purpose replacement" in skill
     assert "peer diversity" in skill and "equal probability" in skill
-    assert "Ordered panels" not in skill and "prototype designers |" not in skill
+    assert "Ordered panels" not in skill and "prototype designer" not in skill
+    for route in ("code", "ui"):
+        assert "`brainy` agent" in (SKILLS / f"prototype/playbooks/{route}.md").read_text()
     assert "swarm chore" not in skill
     consumers = {
         "research/SKILL.md": "lookup",
@@ -42,8 +44,8 @@ def test_subagents_owns_model_selection_and_profiles():
         "swarm/SKILL.md": "coder",
         "review/playbooks/code.md": "reasoner",
         "review/references/investigation.md": "lookup",
-        "prototype/playbooks/code.md": "coder",
-        "prototype/playbooks/ui.md": "coder",
+        "prototype/playbooks/code.md": "reasoner",
+        "prototype/playbooks/ui.md": "reasoner",
         "polish/playbooks/bug.md": "lookup",
         "polish/playbooks/toi.md": "lookup",
         "architecture-records/SKILL.md": "lookup",
