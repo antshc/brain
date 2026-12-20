@@ -66,9 +66,9 @@ def test_flags_overlong_description() -> None:
 
 
 def test_override_raises_the_limit_for_one_skill_only() -> None:
-    assert lint([skill("polish", "x" * 700)], {"polish"}) == []
-    errors = lint([skill("polish", "x" * 701), skill("a", "x" * 301)], {"polish", "a"})
-    assert len(errors) == 2 and "max 700" in errors[0] and "max 300" in errors[1]
+    assert lint([skill("polish", "x" * 500)], {"polish"}) == []
+    errors = lint([skill("polish", "x" * 501), skill("a", "x" * 301)], {"polish", "a"})
+    assert len(errors) == 2 and "max 500" in errors[0] and "max 300" in errors[1]
 
 
 @pytest.mark.parametrize("front", ["", "---\nname: a\n---\n", "---\nname: [a]\ndescription: x\n---\n", "---\n[]\n---\n", "---\nname: a\ndescription: ' '\n---\n", "---\nname: [\n---\n"])
