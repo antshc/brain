@@ -10,7 +10,7 @@ Frame questions, delegate evidence gathering and deliver cited answers.
 
 ## Routing
 
-| Route | Question | Playbook | Worker | Resources |
+| Route | Question | Playbook | Role | Resources |
 |---|---|---|---|---|
 | How | How does the current system work? | [How](playbooks/how.md) | `how` | [Quick](references/quick.md) or [Thorough](references/thorough.md); [Lenses](references/lenses.md) for deep inspection |
 | Why | Why was this built or changed? | [Why](playbooks/why.md) | `why` | Source-specific sections in playbook |
@@ -29,7 +29,7 @@ Simple codebase lookup without explicit route, explanation or report → bypass 
 
 Only Research spawns route workers; callers invoke Research in their own session. Supply the selected playbook's worker brief, Frame, angle, checkout/ref, relevant prior evidence, applicable resource contents or absolute paths and requested framing.
 
-**Before every subagent spawn**, *Use `subagents` skill: select model, effort and context tier* for the role (`how`, `why`, `web`, or `explore`). Follow its selection and fallback; pass resolved `model`, `reasoning_effort`, `context_tier` and task-specific title. Use role as name, not agent type. Route workers use skill-capable `general-purpose` (harness default if unavailable as type); standalone lookup uses built-in `explore`. Batch independent workers; sequence dependencies.
+**Before every subagent spawn**, *Use `subagents` skill: select model, effort and context tier* for the role (`how`, `why`, `web`, or `explore`). Follow its selection and fallback; pass resolved `model`, `reasoning_effort`, `context_tier` and task-specific title. Use role as name, not agent type. How Quick uses built-in `explore` agent with the `how` role. How Thorough, Why and Web use skill-capable `general-purpose` (harness default if unavailable as type); standalone lookup uses built-in `explore` with the `explore` role. Batch independent workers; sequence dependencies.
 
 Include this boundary in each brief: read-only investigation; no nested workers or Research/Challenge invocation. Follow-ups receive original brief, prior evidence and exact gap. Spawn unavailable → blocked with consequence; continue independent work.
 

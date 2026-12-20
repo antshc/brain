@@ -37,6 +37,9 @@ def test_depths_keep_focused_grounding_separate_from_deep_inspection():
     assert 'documentation and code' in HOW
     assert 'exactly one depth reference' in HOW
     assert 'one bounded pass' in HOW
+    assert '| `explore` | `how` |' in HOW
+    assert '| `general-purpose` | `how` |' in HOW
+    assert 'How Quick uses built-in `explore` agent with the `how` role' in ENTRY
     assert 'does not prove exhaustive absence' in QUICK
     for term in ('NuGet', 'ilspycmd', 'rg -uu', 'call hierarchy', 'Runtime'):
         assert term in THOROUGH

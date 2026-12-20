@@ -4,17 +4,17 @@ Explain current behavior from documentation and executing code. The router owns 
 
 ## Depth
 
-| Depth | Select when |
-|---|---|
-| Quick | Focused grounding or lookup; one bounded pass |
-| Thorough | Complex, cross-boundary, explicit inspection or package/runtime claim |
+| Depth | Select when | Agent type | Role |
+|---|---|---|---|
+| Quick | Focused grounding or lookup; one bounded pass | `explore` | `how` |
+| Thorough | Complex, cross-boundary, explicit inspection or package/runtime claim | `general-purpose` | `how` |
 
 Honor explicit depth; otherwise choose Quick for focused questions, Thorough for deep inspection. Quick reports gaps rather than escalating.
 
 ## Workflow
 
 1. Frame target and observable outcome. Unknown topology → scoped discovery of deployables, functional slices, triggers and ownership; known narrow target → combine discovery and tracing.
-2. Spawn the `how` agent through the shared recipe with Worker brief and exactly one depth reference. For Thorough, load Lenses when relevant and include applicable Behavior, Flow and Data probes. Default evidence includes documentation and code. Split independent angles when beneficial; keep dependent traces ordered.
+2. Spawn the selected agent type through the shared recipe, resolving the `how` role via `subagents` skill for either depth. Pass Worker brief and exactly one depth reference. For Thorough, load Lenses when relevant and include applicable Behavior, Flow and Data probes. Default evidence includes documentation and code. Split independent angles when beneficial; keep dependent traces ordered.
 3. Verify deciding evidence. Thorough gaps → fresh bounded worker; provider semantics or live values → Web inline evidence within the How answer. Preserve missing proof, consequence and next check. Quick stops after its bounded pass.
 4. Inline request → return cited worker verdict. Other requests → write Explanation and apply Delivery.
 
