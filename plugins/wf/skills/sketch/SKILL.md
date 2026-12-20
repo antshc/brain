@@ -19,27 +19,22 @@ Open a todolist with one entry per phase before starting.
 
 Artifacts live in `<repo-root>/tmp/design-<slug>/` (kebab-case slug; never system `/tmp`): `synthesis/` with `sketch/`, `module-map.md`, `rationale.md`. Pass absolute paths across every agent and skill boundary.
 
-## Simple design (fast path)
+## Fast path
 
-Simple = all true: one module, one-file sketch, no new cross-module public surface, dependency, contract, persistence or security boundary, easily reversible. Any doubt → full flow.
-
-1. A: sharpen and read touched docs yourself; no `librarian`.
-2. B: one `brainy`; skip **Fill design gaps** (no opposite-family agent).
-3. C: you (orchestrator) resolve open questions and risks directly: check evidence with grep/view, pick the best option, record it in `rationale.md`, fold into the sketch. No [Resolve open questions](resolve-open-questions.md) run, no subagents, no human checkpoint.
-4. D/E: unchanged. Risk or complexity surfaces in B or C → upgrade to full flow.
+For potentially simple changes, follow [Simple design](simple-design.md). If eligible, complete A–C there and proceed to Phase D; otherwise use the full flow.
 
 ## Phase A: Ground the problem
 
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
-1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill, routes `in your own words` then `sharpen`, on the user request,* in the glossary's ubiquitous language. The sharpened task is the task from here on.
-2. **Scrap the docs.** Spawn one read-only `explore` subagent with `librarian` as its `name` parameter (spawn unavailable → do it here) with the task, touched paths and repository root. It scraps the repo docs for architecture, deployables, services, ADRs and Concepts that touch the task, and returns prose with links to the docs. Follow docs over drifting code.
+1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill: routes `in your own words` then `sharpen`, on the user request in the glossary's ubiquitous language.* The sharpened task is the task from here on.
+2. **Scrape the docs.** *Use `subagents` skill: select the `how` role's model, effort and context tier.* Spawn one read-only `general-purpose` subagent with `librarian` as its `name` parameter and a task-specific title. Pass [Librarian prompt](agents/librarian.md) as its prompt, with the task, touched paths and repository root (reruns include new evidence). Spawn unavailable → follow the prompt inline.
 
-The sharpened task, the librarian's prose and the doc links go straight into Phase B.
+The sharpened task and all librarian findings go straight into Phase B.
 
 ## Phase B: Sketch
 
-Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root, the assigned `synthesis/` path and the [rationale template](rationale-template.md) path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
+Full flow only. Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links (including attention points), the repository root, the assigned `synthesis/` path and the [rationale template](rationale-template.md) path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
 
 Generate exactly one complete whole-shape design for the package.
 
@@ -51,7 +46,7 @@ Read the returned package end to end. It must hold the caller's usage first, the
 
 ## Phase C: Agree
 
-Simple designs: orchestrator resolves open questions and risks directly (see Simple design); skip the run below. Otherwise run [Resolve open questions](resolve-open-questions.md). Only the human checkpoint is opt-in. Default: proceed directly to implementation. No human checkpoint.
+Simple designs: follow the fast path. Otherwise run [Resolve open questions](resolve-open-questions.md). Only the human checkpoint is opt-in. Default: proceed directly to implementation. No human checkpoint.
 
 The sketch can ship as its own commit either way, as the "scaffold first" mode of the **Foundational thinking** principle. Planned and scoped breakage during fill-in is fine, per **Outcome-oriented execution**.
 
@@ -61,7 +56,7 @@ If the human pushes back on the shape (in a checkpoint or after the fact), treat
 
 ## Phase D: Implement against the sketch
 
-*Load and follow `coding` skill practices: all architectural practices in the touched language's index, plus its matching style rules.* (because the architecture mandates them); **MUST** apply every one in full, never skip one. *Use `principles` skill: `Foundational thinking`, `Outcome-oriented execution`, `Test behavior, not implementation`, `Fix root causes`.* Replace `not implemented` bodies with code, pseudocode with logic. The sketch is the contract. Deviations from it are signal to surface, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching; update the sketch. Done when no placeholder remains and build and tests pass.
+*Use `coding` skill: all architectural practices in the touched language's index, plus its matching style rules.* (because the architecture mandates them); **MUST** apply every one in full, never skip one. *Use `principles` skill: `Foundational thinking`, `Outcome-oriented execution`, `Test behavior, not implementation`, `Fix root causes`.* Replace `not implemented` bodies with code, pseudocode with logic. The sketch is the contract. Deviations from it are signal to surface, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching; update the sketch. Done when no placeholder remains and build and tests pass.
 
 ## Phase E: Scrap when the architecture is wrong
 
@@ -80,7 +75,7 @@ Use judgment. A few edge cases don't condemn an architecture. Some problems are 
 
 When you scrap:
 
-1. Trace what's been built; rerun the `librarian` with the friction evidence.
+1. Trace what's been built; rerun the `librarian` as in Phase A with the friction evidence.
 2. Redesign as if the new constraints had been day-one assumptions, per **Redesign from first principles**.
 3. Subtract before adding, per **Subtract before you add**. The new sketch should be smaller than the old one before it grows.
 4. Return to Phase B with a fresh `brainy`.

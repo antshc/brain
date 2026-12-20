@@ -77,7 +77,7 @@ def test_evidence_pipeline_and_standalone_delivery_are_preserved():
     assert 'Save `how` lookup verdicts unabridged' in WAYFINDER
     assert 'Batch independent research' in WAYFINDER
     assert 'only the Research router writes reports' in WAYFINDER
-    assert re.search(r'Load and follow the `prototype` skill', WAYFINDER)
+    assert '*Use `prototype` skill: build and run a throwaway prototype' in WAYFINDER
     assert '`prove` skill' not in WAYFINDER
     assert 'retention through human review' in WAYFINDER
     delivery = ENTRY.split('## Delivery')[1].split('\n## ')[0]

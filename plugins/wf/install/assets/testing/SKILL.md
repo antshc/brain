@@ -1,7 +1,7 @@
 ---
 name: testing
 description: >-
-  Discover project test levels and seams, design or write tests, and run tests with evidence. Use for 'write tests', 'add a regression test', 'test design', 'which test seam', 'run the tests', 'test my change', 'verify my change', 'explore this change', or 'regression run', and before writing, selecting or running tests during implementation. Use diagnosing-bugs to root-cause a failure.
+  Discover test levels and seams, design/write tests and run them with evidence. Use for 'write tests', 'add a regression test', 'test design', 'which test seam', 'run the tests', 'test my change', 'verify my change', 'explore this change', or 'regression run'. Failure diagnosis → `diagnosing-bugs`.
 ---
 
 # testing
