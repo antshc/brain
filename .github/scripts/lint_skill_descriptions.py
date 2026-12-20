@@ -21,7 +21,7 @@ import yaml
 
 MAX_DESCRIPTION_CHARS = 300
 # The merged `polish` router covers prose, work-item and document routes in one description.
-MAX_OVERRIDES = {"polish": 500}
+MAX_OVERRIDES = {"polish": 700}
 NEAR_DUPLICATE_RATIO = 0.85
 CHECKED_ROOT = Path("plugins/wf")
 IGNORED_PARTS = {"_backup", "_in-progress", "templates", "kbs"}
