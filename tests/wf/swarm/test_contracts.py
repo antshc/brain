@@ -105,7 +105,7 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     launch = IMPLEMENTER
     analysis = ANALYSIS
     chore = CHORE
-    assert re.search(r'\*Use `principles` skill: [^*]*`Reuse before reinventing`[^*]*\*', agent)
+    assert re.search(r'\*Use `principles` skill: [^*]*\breuse\b[^*]*\*', agent)
     reuse = (ROOT.parent / 'principles/principles/reuse-before-reinventing.md').read_text()
     assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
@@ -115,16 +115,14 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     assert '`Reuse before reinventing`' in chore
 
 
-def test_codey_explicitly_invokes_principles_and_architectural_practices():
+def test_codey_selects_principles_by_context_and_names_architectural_practices():
     agent = CODEY.read_text()
-    principles = ('Foundational thinking', 'Model the domain', 'Type system discipline',
-                  'Reuse before reinventing', 'Laziness protocol', 'Build the lever',
-                  'Boundary discipline', 'Sequence verifiable units', 'Guard the context window',
-                  'Test behavior, not implementation', 'Prove it works', 'Fix root causes', 'Attack the premise')
     practices = ('Contract-first design', 'Composition over inheritance', 'Resource access encapsulation',
                  'Application orchestration', 'Anti-corruption layer')
-    for principle in principles:
-        assert f'`{principle}`' in agent
+    for phase in ('Prepare', 'Implement', 'Verify'):
+        step = agent.split(f'**{phase}.**', 1)[1].split('\n', 1)[0]
+        call = re.search(r'\*Use `principles` skill: ([^*]+)\*', step)[1]
+        assert 'applicable index entries' in call
     coding_call = re.search(r'\*Use `coding` skill: ([^*]+)\*', agent)[1]
     assert 'all indexed language practices' in coding_call
     for practice in practices:
