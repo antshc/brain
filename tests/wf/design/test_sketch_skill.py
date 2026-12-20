@@ -29,7 +29,7 @@ def test_simple_design_runs_inline_without_full_flow_workers():
 
     assert "[Simple design](simple-design.md)" in phase(skill, "## Fast path")
     assert "complete A–C there and proceed to Phase D" in skill
-    assert "Full flow only. Spawn exactly one" in phase(skill, "## Phase B")
+    assert "Full flow only. *Use `subagents` skill: spawn exactly one" in phase(skill, "## Phase B")
     assert "[Sketch prompt](agents/sketch.md)" in simple
     assert "Perform A–C inline" in simple
     assert "Skip Fill design gaps and Resolve open questions" in simple
@@ -43,10 +43,7 @@ def test_ground_sharpens_then_librarian_scraps_docs_for_brainy():
 
     assert ground.index("`sharpen` skill: routes `in your own words` then `sharpen`") < ground.index("`librarian`")
     assert "glossary" in ground and "ubiquitous language" in ground
-    assert "`general-purpose` subagent with `librarian`" in ground
-    assert "`subagents` skill" in ground and "`how` role" in ground
-    assert "model, effort and context tier" in ground
-    assert "task-specific title" in ground
+    assert "*Use `subagents` skill: spawn one read-only `librarian` agent to scrape the docs.*" in ground
     assert "[Librarian prompt](agents/librarian.md)" in ground
     assert "Spawn unavailable → follow the prompt inline" in ground
     librarian = (ARCHITECT / "agents/librarian.md").read_text()
@@ -66,8 +63,7 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     rationale = (ARCHITECT / "rationale-template.md").read_text()
     sketch = phase(skill, "## Phase B")
 
-    assert "exactly one `general-purpose` agent with `brainy` as its `name` parameter" in sketch
-    assert "`brainy` role's model and effort" in sketch
+    assert "*Use `subagents` skill: spawn exactly one `brainy` agent to produce the design sketch.*" in sketch
     assert "librarian's prose and doc links" in sketch
     assert "at most twice" in sketch
     assert brainy.index("`coding` skill") < brainy.index("`principles` skill")

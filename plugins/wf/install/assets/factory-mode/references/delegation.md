@@ -13,6 +13,6 @@ Before nontrivial work, record four todos and update at phase changes. Use `n/a:
 
 Factory mode owns orchestration. This chat owns calls to `research`, `challenge`, `design`, `swarm`, and `review` (`code`, `blast-radius`, `tests-gap`, `hitl`). Pass constraints and let those skills dispatch their own workers. Combine claims from multiple steps into one Challenge batch.
 
-Delegate independent execution that calls none of those skills to skill-capable `general-purpose` workers with separate output paths and harness defaults unless overridden by the user.
+For independent execution calling none of those skills, *Use `subagents` skill: spawn `worker` agent to execute each independent task* with separate output paths.
 
 Before a direct launch, read the [Worker contract](../worker.md) and resolve its absolute path before changing directories. Start with `Read <absolute worker contract path> in full before task actions.` Pass `workerContractPath`, goal, scope, paths, data shape, limits, and success criteria. Missing contract → report path and error and block launch. Review returned diffs and evidence.

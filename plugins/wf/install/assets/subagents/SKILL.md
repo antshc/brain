@@ -1,14 +1,20 @@
 ---
 name: subagents
 description: >-
-  Resolve subagent model, reasoning effort and context tier. Use when asked to run subagents, select a subagent role or panel, or choose model settings.
+  Spawn named subagents and panels; resolve agent type, model, reasoning effort and context tier. Use when asked to run subagents, delegate tasks, or choose model settings.
 ---
 
 # Subagents
 
-Resolve spawn settings for a named role. The caller spawns the worker. Explicit caller values take precedence. Unknown role → omit model and effort for harness defaults.
+## Spawn
 
-Supply a concise, task-specific title for every subagent spawn in the harness title or description field. Keep title, role and agent type separate.
+Invoke in the caller's session: resolve each named role and launch its brief with the caller's scope, permissions, count and sequencing. Explicit caller values take precedence.
+
+Default agent type: skill-capable `general-purpose` (harness default when agent types are unsupported). Registered `how` and `codey` roles use their matching agents. `librarian` uses `how` model settings but the default agent type. Unknown roles use the default agent type and harness model settings.
+
+For `codey`, use the default agent type with the same brief and settings only if the runtime confirms Codey is unavailable before the worker starts. Uncertain launch → reconcile before retrying. Failed, incomplete or invalid results → caller rework, not agent-type fallback.
+
+Supply a concise, task-specific title for every subagent spawn in the harness title or description field. Pass the role as the display name unless the caller specifies an instance name; never use either as the agent type or substitute prompt text for the name. Report launch outcomes to the caller.
 
 ## Role rows
 
@@ -28,10 +34,8 @@ Pass `model`, `reasoning_effort`, and `context_tier` (`default` | `long_context`
 | swarm chore | claude-haiku-5.5 low | gpt-6-luna low | |
 | code reviewer | claude-sonnet-5.5 high | gpt-6.1-sol high | |
 
-Use `codey` for the `codey` agent. Use the same role for the `general-purpose` swarm fallback.
-
 ## Selection
 
-Use configured value, effort and tier. On rejection, try fallback with the same tier.
+Use configured value, effort and tier unless the caller selects another entry or distribution. On rejection, try fallback with the same tier.
 For panels, select the first N value entries. Fill missing seats from the last entry or parent defaults. Rejected seats use fallback or the nearest supported version in the same series.
 Report fallback use, dropped seats or blockers. No pair available → report blocker; use parent defaults only when the caller permits it.

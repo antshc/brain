@@ -219,7 +219,7 @@ On resume, recover the same pending worktree and approval identity; do not regen
 
 ## Research routing
 
-Automatically select the relevant scope for factual gaps. Codebase lookups pass relevant grounding already loaded to the `how` agent (spawn it per the `research` skill's `how` spawn rule, including the model and effort from the `subagents` skill's `how` role); mechanism and inspection questions use How; external primary-source facts, including cloud provider facts, use Web. Historical intent uses Research Why. Missing external checkouts block system evidence; use Web when public documentation suffices.
+Automatically select the relevant scope for factual gaps. Codebase lookups → *Use `subagents` skill: spawn `how` agent to resolve the lookup*, passing relevant grounding already loaded; mechanism and inspection questions use How; external primary-source facts, including cloud provider facts, use Web. Historical intent uses Research Why. Missing external checkouts block system evidence; use Web when public documentation suffices.
 
 | Option | Route | Scope |
 |---|---|---|

@@ -98,10 +98,9 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     assert 'Only this skill spawns route workers' in ENTRY
     assert '| how |' in (REPO / 'plugins/wf/install/assets/subagents/SKILL.md').read_text()
     codebase_dispatch = spawning.strip().split('\n\n', 1)[0]
-    assert '`subagents` skill' in codebase_dispatch and '`how` role' in codebase_dispatch
-    assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in codebase_dispatch
-    assert 'select the model, effort, and configured context tier for a named subagent role' in spawning
-    assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in spawning
+    assert '*Use `subagents` skill: spawn `how` agent to investigate codebase evidence*' in codebase_dispatch
+    assert '*Use `subagents` skill: spawn `<name>` agent to investigate the question*' in spawning
+    assert '`general-purpose`' not in spawning and '`agentName`' not in spawning
 
 
 def test_no_skill_spawns_retired_hunter_or_subagents_dispatch():
@@ -239,9 +238,8 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert '**`how`** (registered `how` agent): spawn the `how` agent' in spawning
-    assert 'use `<name>` only as the role and display name, never as agent type or `agentName`' in spawning
-    assert 'Spawn a skill-capable general-purpose worker' in spawning
+    assert '*Use `subagents` skill: spawn `how` agent' in spawning
+    assert '*Use `subagents` skill: spawn `<name>` agent' in spawning
     assert 'Read the role\'s prompt in full' in spawning
     for path in ROOT.rglob('*.md'):
         for name in re.findall(r'[Ss]pawn(?:s| one)? `([a-z]+)`', path.read_text()):

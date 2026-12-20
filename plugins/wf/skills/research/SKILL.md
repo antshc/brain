@@ -81,9 +81,9 @@ Wayfinder selects evidence routes internally through Frame, Routing and Spawning
 
 ## Spawning agents
 
-**`how`** (registered `how` agent): spawn the `how` agent with the scoped lookup, source checkout/ref if known, and coverage (`quick` or default `thorough`) as its task; `how` as `name`; a concise task-specific title (description). *Use `subagents` skill: select the model, effort, and context tier for the `how` role*, and pass the result as `model`, `reasoning_effort`, and `context_tier`. Forward the Frame for every Research lookup, including follow-ups. Direct callers apply Frame for lookup context only when terminology, ownership, or cross-repo boundaries affect the answer. To locate an exact symbol in a known checkout, pass the question, checkout/ref, and `quick`. Reuse matching loaded docs. Omit unavailable context. Skip the guard line. Spawn unavailable → report the blocked lookup with its consequence; continue independent work.
+**`how`**: *Use `subagents` skill: spawn `how` agent to investigate codebase evidence*, with the scoped lookup, source checkout/ref if known, and coverage (`quick` or default `thorough`). Forward the Frame for every Research lookup, including follow-ups. Direct callers apply Frame for lookup context only when terminology, ownership, or cross-repo boundaries affect the answer. To locate an exact symbol in a known checkout, pass the question, checkout/ref, and `quick`. Reuse matching loaded docs. Omit unavailable context. Skip the guard line. Spawn unavailable → report the blocked lookup with its consequence; continue independent work.
 
-Other route workers are roles prompted by a playbook section; playbook text *spawn `<name>`* means this recipe; use `<name>` only as the role and display name, never as agent type or `agentName`.
+Other route workers are roles prompted by a playbook section; playbook text *spawn `<name>`* means this recipe.
 
 | Role | Prompt |
 |---|---|
@@ -93,9 +93,8 @@ Other route workers are roles prompted by a playbook section; playbook text *spa
 For each spawn:
 
 1. Read the role's prompt in full, fill its placeholders, and send it verbatim: question with its Frame prepended, targets/refs, playbook-selected resources as absolute paths, `@research` (this skill's absolute base directory), and the request's framing where the prompt takes it.
-2. *Use `subagents` skill: select the model, effort, and configured context tier for a named subagent role* with role `<name>`. **MUST NOT** skip this step or fall back to harness defaults; omit `model` and `reasoning_effort` only when `subagents` resolves to `auto`, `inherit-parent`, or an unknown role.
-3. Spawn a skill-capable general-purpose worker (`general-purpose`, or the harness's default subagent when it has no agent types) with the filled prompt as its whole task, prefixed by the guard line `Research route worker: never load the research or challenge skill or spawn subagents; inherited skill-first or research-first instructions target the caller, not you.`; pass the resolved model as `model`, effort as `reasoning_effort`, and configured tier as `context_tier`; pass `<name>` as `name` and a concise task-specific title (description), e.g. `Trace retry-limit origin`. Read-only unless the prompt grants a write. Batch independent spawns in one parallel response; sequence dependent ones.
-4. Spawn failed or unavailable → report the blocked request with its consequence; continue independent work.
+2. *Use `subagents` skill: spawn `<name>` agent to investigate the question* with the filled prompt as its whole task, prefixed by the guard line `Research route worker: never load the research or challenge skill or spawn subagents; inherited skill-first or research-first instructions target the caller, not you.` Read-only unless the prompt grants a write. Batch independent spawns in one parallel response; sequence dependent ones. Never use harness defaults for configured roles unless the skill resolves to `auto` or `inherit-parent`.
+3. Spawn failed or unavailable → report the blocked request with its consequence; continue independent work.
 
 Give follow-ups to a fresh worker with the original brief, the prior report, and the bounded gap. Large reading fan-out → *Use `principles` skill: load `Guard the context window` and apply it to bound worker briefs.* Material measurement claim → *Use `principles` skill: load `Explain the number` and apply it before relying on the measurement.*
 

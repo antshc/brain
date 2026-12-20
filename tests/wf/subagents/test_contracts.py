@@ -75,7 +75,7 @@ def test_challenge_adversaries_prove_their_own_findings():
 def test_architect_spawns_exactly_one_brainy_without_judge():
     playbook = (SKILLS / "sketch/SKILL.md").read_text()
     brainy = (SKILLS / "sketch/agents/sketch.md").read_text()
-    assert "exactly one `general-purpose` agent with `brainy` as its `name` parameter" in playbook
+    assert "*Use `subagents` skill: spawn exactly one `brainy` agent to produce the design sketch.*" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
     for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
@@ -86,8 +86,7 @@ def test_architect_spawns_exactly_one_brainy_without_judge():
 
 def test_swarm_planner_is_a_brainy_subagent():
     analysis = (SKILLS / "swarm/references/analysis.md").read_text()
-    assert "`general-purpose` agent with `planner` as its `name` parameter" in analysis
-    assert "`brainy` role" in analysis
+    assert "*Use `subagents` skill: spawn exactly one `brainy` agent as `planner` to analyze the task graph.*" in analysis
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():
@@ -177,3 +176,25 @@ def test_research_roles_share_models_and_require_task_titles():
     assert 'task-specific title for every subagent spawn' in skill
     for retired in ('codebase', 'whyy', 'weby'):
         assert f'| {retired} |' not in skill
+
+
+def test_subagents_owns_agent_type_and_invocation_style():
+    skill = SUBAGENTS.read_text()
+    assert "Default agent type: skill-capable `general-purpose`" in skill
+    assert "Registered `how` and `codey` roles use their matching agents" in skill
+    assert "`librarian` uses `how` model settings but the default agent type" in skill
+    assert "only if the runtime confirms Codey is unavailable before the worker starts" in skill
+    assert "Failed, incomplete or invalid results → caller rework, not agent-type fallback" in skill
+    assert "Unknown roles use the default agent type and harness model settings" in skill
+    syntax = (REPO / "skills/productivity/craft/references/syntax.md").read_text()
+    assert "*Use `subagents` skill: spawn `agent-name` agent to describe the task.*" in syntax
+    for path in (*SKILLS.rglob("*.md"), *(SUBAGENTS.parent.parent / "factory-mode").rglob("*.md")):
+        if {"_backup", "_in-progress"} & set(path.parts):
+            continue
+        text = path.read_text()
+        assert "`general-purpose`" not in text, path
+        assert "route `Model selection`" not in text, path
+        assert "route `Ordered panels`" not in text, path
+        for line in text.splitlines():
+            if "*Use `subagents` skill:" in line:
+                assert re.search(r"\*Use `subagents` skill: spawn (?:[^*]* )?`[^\n`]+` agent\b", line), path
