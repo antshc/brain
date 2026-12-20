@@ -12,25 +12,16 @@ REPO = Path(__file__).resolve().parents[3]
 SKILLS = REPO / 'plugins/wf/skills'
 ROOT = SKILLS / 'research'
 ENTRY = (ROOT / 'SKILL.md').read_text()
-HOW = (ROOT / 'how/how.md').read_text()
-INSPECTION = (ROOT / 'how/inspection.md').read_text()
-REPORT = (ROOT / 'how/report.md').read_text()
-PROMPT = (ROOT / 'how/explorer-prompt.md').read_text()
-ROLES = {'why': ('why/why.md', 'Investigator brief'), 'web': ('web/web.md', 'Brief')}
+HOW = (ROOT / 'playbooks/how.md').read_text()
+WHY = (ROOT / 'playbooks/why.md').read_text()
+WEB = (ROOT / 'playbooks/web.md').read_text()
+FRAME = (ROOT / 'references/frame.md').read_text()
+QUICK = (ROOT / 'references/quick.md').read_text()
+THOROUGH = (ROOT / 'references/thorough.md').read_text()
+LENSES = (ROOT / 'references/lenses.md').read_text()
 CODEBASE_AGENT = REPO / 'plugins/wf/agents/how.agent.md'
-ROUTES = {'How': ('how/how.md', ('how',)), 'Why': ('why/why.md', ('why',)),
-          'Web': ('web/web.md', ('web',))}
-
-
-def role_prompt(role: str) -> str:
-    path, heading = ROLES[role]
-    text = (ROOT / path).read_text()
-    if heading is None:
-        return text
-    start = re.search(rf'^## {re.escape(heading)}\n', text, re.M).end()
-    end = re.compile(r'^## ', re.M).search(text, start)
-    return text[start:end.start() if end else None]
-
+ROUTES = {'How': ('playbooks/how.md', 'how'), 'Why': ('playbooks/why.md', 'why'),
+          'Web': ('playbooks/web.md', 'web')}
 
 
 def local_markdown_links(path: Path) -> set[Path]:
@@ -42,29 +33,25 @@ def local_markdown_links(path: Path) -> set[Path]:
     return links
 
 
-def test_inspection_uses_natural_language_and_slim_codebase_brief():
-    agent = PROMPT + (ROOT / 'how/quick.md').read_text() + (ROOT / 'how/thorough.md').read_text()
-    for obsolete in ('Task prefixes', 'Task prefix |', 'Exact literal X', 'Symbol Type.Member', 'Names unknown:', 'Flow from {FROM}'):
-        assert obsolete not in INSPECTION + PROMPT + agent, obsolete
-    assert 'bounded natural-language question' in INSPECTION
-    assert 'known symbols or exact literals, flow boundaries, and expected evidence' in INSPECTION
-    assert 'Preserve original spelling' in INSPECTION
-    assert '{FROM} and {TO}' in PROMPT
-    assert 'bounded follow-ups may select Quick' in INSPECTION
-    assert '`thorough` when every relevant variant' in INSPECTION
-    assert '`medium`' not in INSPECTION + HOW + PROMPT
-    assert '`quick` for a focused pass' in HOW
-    assert 'Search depth — {DEPTH}' in PROMPT
-    assert 'read contracts first' not in PROMPT
-    assert '@research' not in INSPECTION
+def test_depths_keep_focused_grounding_separate_from_deep_inspection():
+    assert 'documentation and code' in HOW
+    assert 'exactly one depth reference' in HOW
+    assert 'one bounded pass' in HOW
+    assert 'does not prove exhaustive absence' in QUICK
+    for term in ('NuGet', 'ilspycmd', 'rg -uu', 'call hierarchy', 'Runtime'):
+        assert term in THOROUGH
+        assert term not in QUICK
+    assert all(f'## {lens}' in LENSES for lens in ('Behavior', 'Flow', 'Data'))
     for path in ROOT.rglob('*.md'):
-        assert '@shape' not in path.read_text(), path.relative_to(ROOT)
+        assert not re.search(r'\{[A-Z_]+\}', path.read_text())
 
 
-def test_report_is_separate_from_the_how_procedure():
-    assert REPORT.index('## Answer') < REPORT.index('## How it works')
-    assert '## Workflow' in HOW
-    assert 'how/how.md' in ENTRY and 'how/report.md' in ENTRY
+def test_how_owns_explanation_and_inline_delivery():
+    assert '## Worker brief' in HOW and '## Explanation' in HOW
+    assert 'router owns synthesis' in HOW
+    assert 'trigger to outcome' in HOW
+    assert 'Inline request' in HOW and 'cited worker verdict' in HOW
+    assert 'doc-diagram' in HOW
     assert not (ROOT / 'system').exists()
 
 
@@ -72,36 +59,25 @@ def test_router_maps_each_route_to_its_playbook_and_agent_prompts():
     table = ENTRY.split('## Routing')[1].split('\n## ')[0]
     rows = {row.split('|')[1].strip(): row for row in table.splitlines() if row.startswith('| ') and '---' not in row}
     assert set(rows) - {'Route'} == set(ROUTES)
-    for route, (playbook, agents) in ROUTES.items():
-        assert f']({playbook})' in rows[route], route
-        for agent in agents:
-            assert f'`{agent}`' in rows[route], (route, agent)
-    for removed in ('## Explore request', '## Constraints', '## Conditional resources', '## Gotchas',
-                    '## Dispatch and delivery', '## Generic brief', '| Graphify |'):
-        assert removed not in ENTRY, removed
+    for route, (playbook, agent) in ROUTES.items():
+        assert f']({playbook})' in rows[route]
+        assert f'`{agent}`' in rows[route]
 
 
 def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     models = (REPO / 'plugins/wf/install/assets/subagents/SKILL.md').read_text()
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
     assert not (ROOT / 'agents').exists()
-    assert 'Research route worker: never load the research or challenge skill or spawn subagents' in spawning
-    for role, (path, heading) in ROLES.items():
-        prompt = role_prompt(role)
-        assert '{QUESTION}' in prompt, role
-        assert f'`{role}`' in spawning and f']({path})' in spawning, role
-        if heading:
-            assert f'section {heading}' in spawning, role
-        assert f'| {role} |' in models, role
+    assert 'Only Research spawns route workers' in spawning
+    assert 'no nested workers or Research/Challenge invocation' in spawning
+    assert '`subagents` skill' in spawning
+    assert all(f'`{field}`' in spawning for field in ('model', 'reasoning_effort', 'context_tier'))
+    assert 'task-specific title' in spawning
+    for route, (path, role) in ROUTES.items():
+        assert f'| {role} |' in models
+        assert 'brief' in (ROOT / path).read_text().lower(), route
     for retired in ('composy', 'cloudy'):
-        assert f'| {retired} |' not in models, retired
-    assert 'Only this skill spawns route workers' in ENTRY
-    assert '| how |' in (REPO / 'plugins/wf/install/assets/subagents/SKILL.md').read_text()
-    assert '| `how` | [Explorer prompt](how/explorer-prompt.md)' in spawning
-    assert 'exactly one depth prompt' in spawning
-    assert 'Never pass Thorough instructions to Quick' in spawning
-    assert 'select the model, effort, and configured context tier for a named subagent role' in spawning
-    assert 'pass the resolved model as `model`, effort as `reasoning_effort`, and configured tier as `context_tier`' in spawning
+        assert f'| {retired} |' not in models
 
 
 def test_no_skill_spawns_retired_hunter_or_subagents_dispatch():
@@ -112,6 +88,14 @@ def test_no_skill_spawns_retired_hunter_or_subagents_dispatch():
         assert 'Explore request' not in text, path.relative_to(REPO)
         assert not re.search(r"`subagents` skill to dispatch", text), path.relative_to(REPO)
     assert not (plugin / 'skills/subagents/swarm.md').exists()
+
+
+def test_skill_layout_has_only_routed_playbooks_and_references():
+    assert {path.name for path in ROOT.iterdir()} == {'SKILL.md', 'playbooks', 'references'}
+    assert {path.name for path in (ROOT / 'playbooks').iterdir()} == {'how.md', 'why.md', 'web.md'}
+    assert {path.name for path in (ROOT / 'references').iterdir()} == {
+        'frame.md', 'quick.md', 'thorough.md', 'lenses.md', 'aws.md', 'azure.md',
+    }
 
 
 def test_every_bundled_markdown_resource_is_reachable_directly_from_entry():
@@ -132,16 +116,15 @@ def test_research_routes_have_no_default_artifact_locations():
 
 
 def test_request_is_the_only_input_and_reports_default_to_the_session():
-    request = ENTRY.split('## Request')[1].split('\n## ')[0]
-    assert set(re.findall(r'`(@\w+)`', request)) == set()
-    for removed in ('@mode', '@whyDepth', '@researchScope', '@outputPath', '@outputBase', '@outputShape', '## Inputs'):
-        assert removed not in ENTRY, removed
-    delivery = ENTRY.split('## Delivery')[1].split('\n## ')[0]
+    assert 'from request text' in ENTRY
+    delivery = ENTRY.split('## Delivery')[1]
     assert '`<session>/files/research/<question-slug>.md`' in delivery
-    assert 'Return only report pointers, as clickable links, never findings inline' in delivery
-    assert 'read each in full before using its findings' in delivery
-    assert 'Explore' not in delivery
-    assert 'A location named in the request wins' in delivery
+    assert '`<repository root>/tmp/research/<question-slug>.md`' in delivery
+    assert 'Explicit destination wins' in delivery
+    assert 'Return report links only' in delivery
+    assert 'read reports in full' in delivery
+    assert 'Internal How lookup' in delivery and 'inline evidence' in delivery
+    assert 'complete/partial/blocked' in delivery
 
 
 @pytest.mark.parametrize('relative_path', [
@@ -173,15 +156,20 @@ def test_lookup_callers_spawn_explore_directly(relative_path: str):
     assert '`research` skill' not in caller
 
 
-def test_explorer_accepts_evidence_without_path_policy():
-    for field in ('QUESTION', 'EXPLORATION_ANGLE', 'TARGETS_OR_REFS', 'DEPTH', 'LENS_AND_CHECKS'):
-        assert f'{{{field}}}' in PROMPT
-    assert not re.search(r'\{(?:OUTPUT_PATH|OUTPUT_ARTIFACT)\}', PROMPT)
+def test_how_worker_receives_scoped_context_and_returns_evidence():
+    brief = HOW.split('## Worker brief')[1].split('\n## ')[0]
+    for field in ('Frame', 'angle', 'depth', 'probes', 'prior evidence', 'runtime authorization'):
+        assert field in brief
+    assert 'requested worktree/ref' in brief
+    assert 'Return concise cited Markdown' in brief
+    assert 'next checks' in brief
+    assert 'Caller owns its ledger' in brief
 
 
 def test_router_writes_how_explanation_without_worker():
-    assert 'explainy' not in HOW + REPORT + ENTRY
-    assert not re.search(r'\{[A-Z_]+\}', REPORT)
+    assert 'explainy' not in HOW + ENTRY
+    assert 'Only router writes reports' in ENTRY
+    assert 'router owns synthesis' in HOW
 
 
 def test_how_eval_cases_cover_evidence_and_delivery_failures():
@@ -214,26 +202,19 @@ def test_research_owns_workers_and_existing_callers_route_through_it():
         assert '`research` skill' in text, caller
         assert 'spawn the `how` agent' not in text, caller
     assert 'Internal How lookup' in ENTRY and 'inline evidence' in ENTRY
-    assert 'exactly one depth prompt' in HOW
+    assert 'exactly one depth reference' in HOW
 
 
 def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
-    frame = ENTRY.split('## Frame')[1].split('\n## ')[0]
-    spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert 'Contracts read:' not in frame
-    assert 'Targets: <name> → <absolute path> [@ <ref>]' in frame
-    assert 'Docs: <checkout root> @ <revision>' in frame
-    assert 'Contracts: <fact or excerpt> (<path:line>' in frame
-    assert 'content identity if known' in frame
-    assert 'Check worktree changes before reuse' in frame
-    assert all(doc in frame for doc in ('GLOSSARY.md', 'ARCHITECTURE.md', 'DEPLOYMENT.md'))
-    assert 'Keep literals, symbols, and quoted text verbatim' in frame
-    assert 'local startup/deployment discovery' in frame
-    assert 'Missing or ambiguous named checkout or ref' in frame
-    assert 'frame, checkout/ref, docs root/revision' in spawning
-    assert 'reusable evidence or ledger context' in ENTRY or 'reusable evidence' in spawning
-    assert 'default `thorough`' in spawning
-    assert "Pass the router's Frame with every `how` task" in HOW
+    assert all(doc in FRAME for doc in ('GLOSSARY.md', 'ARCHITECTURE.md', 'DEPLOYMENT.md'))
+    assert 'doc revision separately from source revision' in FRAME
+    assert 'dirty content identity' in FRAME
+    assert 'check worktree changes first' in FRAME
+    assert 'preserving original words, symbols, literals and quotations' in FRAME
+    assert 'startup/deployment discovery' in FRAME
+    assert 'Missing or ambiguous checkout/ref' in FRAME
+    assert 'Prior evidence' in FRAME
+    assert 'Frame' in HOW and 'requested worktree/ref' in HOW
     grill = (SKILLS / 'design/playbooks/grill.md').read_text()
     hitl = (SKILLS / 'review/playbooks/hitl.md').read_text()
     assert 'matching loaded index rows' in grill
@@ -242,13 +223,12 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert '| `how` | [Explorer prompt]' in spawning
-    assert 'use `<name>` only as the role and display name, never as agent type or `agentName`' in spawning
-    assert 'Spawn a skill-capable general-purpose worker' in spawning
-    assert 'Read the role\'s prompt in full' in spawning
+    assert '`general-purpose`' in spawning
+    assert 'use role as name, not agent type' in spawning
+    assert 'selected playbook' in spawning
     for path in ROOT.rglob('*.md'):
-        for name in re.findall(r'[Ss]pawn(?:s| one)? `([a-z]+)`', path.read_text()):
-            assert name == 'how' or name in ROLES, (path.relative_to(ROOT), name)
+        for name in re.findall(r'[Ss]pawn(?:s| one)? `([a-z]+)` agent', path.read_text()):
+            assert name in {'how', 'why', 'web', 'explore'}, (path.relative_to(ROOT), name)
     assert not list((REPO / 'plugins/wf/agents').glob('hunt*')) and not (SKILLS / 'explore-codebase').exists()
 
 
@@ -259,15 +239,17 @@ def test_long_research_resources_open_with_contents():
             assert '\n## Contents\n' in text, path.relative_to(ROOT)
 
 
-@pytest.mark.parametrize('playbook, resources', [
-    ('why/why.md', ('why/source-control.md', 'why/atlassian.md')),
-    ('web/web.md', ('web/aws.md', 'web/azure.md')),
-])
-def test_why_and_web_load_sources_only_by_trigger(playbook: str, resources: tuple[str, ...]):
-    table = (ROOT / playbook).read_text().split('## Conditional resources')[1].split('\n## ')[0]
-    for resource in resources:
-        assert (ROOT / resource).is_file(), resource
-        assert re.search(rf'^\| [^|]+ \| `{re.escape(resource)}`( \([A-Za-z]+\))? \|$', table, re.M), resource
+def test_why_and_web_select_sources_only_by_trigger():
+    assert '| Source control | Always |' in WHY
+    assert '| Jira | Linked key/URL or work-item question |' in WHY
+    assert '| Confluence | Linked page or design/ADR/HLD question |' in WHY
+    assert 'Additional leads' in WHY and 'Anchor depth' in WHY
+    assert 'preflight-atlassian' in WHY
+    assert 'neither otherwise' in WEB
+    assert 'one per provider when both' in WEB
+    for provider in ('aws', 'azure'):
+        assert (ROOT / f'references/{provider}.md').is_file()
+        assert f'](references/{provider}.md)' in ENTRY
 
 
 def test_grill_integrates_delegated_evidence_without_claiming_parent_reads():
@@ -284,8 +266,8 @@ def test_grill_integrates_delegated_evidence_without_claiming_parent_reads():
     assert 'exclude them from opened counts' in ledger
     assert 'not in the validated `Index loaded` header' in ledger
     assert 'Delegated reads do not establish validated coverage' in closing
-    assert 'How investigates relevant docs and code by default' in ENTRY
-    assert 'consulted documentation indexes/coverage' in PROMPT.lower()
+    assert 'Default evidence includes documentation and code' in HOW
+    assert 'consulted documentation indexes and coverage' in HOW.lower()
 
 
 def test_research_router_has_no_wayfinder_route():

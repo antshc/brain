@@ -92,16 +92,15 @@ def test_swarm_planner_is_a_brainy_subagent():
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():
-    skill = (SKILLS / "research/SKILL.md").read_text()
-    for reference in ("how/how.md", "how/explorer-prompt.md", "how/report.md",
-                      "why/why.md", "why/atlassian.md", "web/web.md", "web/aws.md"):
+    root = SKILLS / "research"
+    skill = (root / "SKILL.md").read_text()
+    for reference in ("playbooks/how.md", "playbooks/why.md", "playbooks/web.md",
+                      "references/quick.md", "references/thorough.md", "references/aws.md"):
         assert f"]({reference})" in skill
-        assert (SKILLS / "research" / reference).is_file()
-    assert "Why depth" in skill
-    assert "At anchor depth, deliver the anchor and stop" in (SKILLS / "research/why/why.md").read_text()
+        assert (root / reference).is_file()
+    assert "Anchor depth" in (root / "playbooks/why.md").read_text()
     assert "## Routing" in skill
-    how = (SKILLS / "research/how/how.md").read_text()
-    assert "system/system-inspection.md" not in skill
+    how = (root / "playbooks/how.md").read_text()
     assert "`how`" in how and "`explainy`" not in how
     assert "## Delivery" in skill
 
