@@ -74,7 +74,7 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to add a ru
 
 ## 7. Install coding
 
-Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules and architectural practices, loaded on demand by `codey` and the swarm chore. Yes → run from the reporoot:
+Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules and architectural practices, loaded on demand by `codey` and the `chorey` agent. Yes → run from the reporoot:
 
 ```bash
 gh skill install antshc/brain plugins/wf/install/assets/coding/SKILL.md --agent github-copilot --scope project

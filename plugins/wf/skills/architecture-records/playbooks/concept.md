@@ -84,7 +84,7 @@ Runs before Body. Give every rule a source and check it by that source:
 
 | Rule source | Check | Record shows it as |
 |---|---|---|
-| **Implemented** — target code exists | Spawn a built-in `explore` subagent with the rule's bounded, read-only lookup and its output shape, `path:line` evidence. Blocked lookup → record it and continue independent rules. Code contradicts the rule → stop; ask the user which wins. | `Implementation Map` row |
+| **Implemented** — target code exists | *Use `subagents` skill: select `lookup` profile.* Spawn a built-in `explore` agent with the rule's bounded, read-only lookup and its output shape, `path:line` evidence. Blocked lookup → record it and continue independent rules. Code contradicts the rule → stop; ask the user which wins. | `Implementation Map` row |
 | **Decided** — target code does not exist yet | Decision comes from the user, the caller, or an ADR. Do not search for an implementation; do not mark it `not verified`. | Rule only, no map row; add the row once code exists |
 | **Ported** — rule comes from another project | Restate it in the target's stack and conventions; it then counts as Implemented or Decided. | Per the resulting source |
 

@@ -1,37 +1,23 @@
 ---
 name: subagents
 description: >-
-  Resolve subagent model, reasoning effort and context tier. Use when asked to run subagents, select a subagent role or panel, or choose model settings.
+  Select model, reasoning effort and context tier before spawning, launching, running or delegating to subagents, including parallel workers.
 ---
 
 # Subagents
 
-Resolve spawn settings for a named role. The caller spawns the worker. Explicit caller values take precedence. Unknown role → omit model and effort for harness defaults.
+Select spawn settings; caller launches. Explicit caller settings win.
 
-Supply a concise, task-specific title for every subagent spawn in the harness title or description field. Keep title, role and agent type separate.
-
-## Role rows
-
-Format: `| Role | Value | Fallback | Context tier |`.
-**Value** and **Fallback** hold `<model> <effort>` entries. Panels list comma-separated entries in seat order.
-Pass `model`, `reasoning_effort`, and `context_tier` (`default` | `long_context`) only when set. Blank tier → omit. `inherit-parent` or `auto` → omit model and effort.
-
-| Role | Value | Fallback | Context tier |
+| Profile | Agent names | Model | Fallback |
 |---|---|---|---|
-| brainy | claude-sonnet-5.5 high | gpt-6.1-sol high | |
-| prototype designers | claude-sonnet-5.5 medium, gpt-6.1-sol medium, mai-code-2 medium | claude-haiku-5.5 medium, gpt-6-luna medium, mai-code-2-flash medium | |
-| adversary | claude-sonnet-5.5 high | gpt-6.1-sol high | |
-| why | claude-haiku-5.5 high | mai-code-2 medium | |
-| web | claude-haiku-5.5 high | mai-code-2 medium | |
-| how | claude-haiku-5.5 high | mai-code-2 medium | long_context |
-| codey | mai-code-2 medium | claude-sonnet-5.5 medium | |
-| swarm chore | claude-haiku-5.5 low | gpt-6-luna low | |
-| code reviewer | claude-sonnet-5.5 high | gpt-6.1-sol high | |
+| lookup | how, why, web, explore | claude-haiku-5.5 high | mai-code-2 medium |
+| coder | codey | mai-code-2 medium | claude-sonnet-5.5 medium |
+| reasoner | brainy, adversary, reviewer, chorey | claude-sonnet-5.5 high | gpt-6.1-sol high |
 
-Use `codey` for the `codey` agent. Use the same role for the `general-purpose` swarm fallback.
-
-## Selection
-
-Use configured value, effort and tier. On rejection, try fallback with the same tier.
-For panels, select the first N value entries. Fill missing seats from the last entry or parent defaults. Rejected seats use fallback or the nearest supported version in the same series.
-Report fallback use, dropped seats or blockers. No pair available → report blocker; use parent defaults only when the caller permits it.
+- **Profile:** Select explicit profile, else match agent name. Unknown profile → report available profiles; unknown name without profile → harness model and effort defaults. Registered agent replacement uses the same profile.
+- **Model:** Select Model; on rejection try Fallback. Peer diversity → equal probability per worker or objective. Different family/vendor → eligible model only. No eligible model → blocked unless caller permits parent defaults. `inherit-parent` or `auto` → omit model and effort. Report fallbacks and limitations.
+- **Agent type:** Skill-capable `general-purpose` by default; harness default if unavailable.
+- **Context tier:** `long_context` by default; preserve on fallback.
+- **Agent name:** Concise, responsibility-based.
+- **Title:** Task-specific, 3–7 words, action verb first, no agent name or profile prefix.
+- **Spawn:** Pass agent name, agent type, title, `model`, `reasoning_effort`, `context_tier` when set; use harness-specific parameter names.

@@ -11,7 +11,7 @@ Every fact in a suggestion, a question, or the recorded Concept is either a cite
 ## Inspection
 
 1. Form tracks: one focused path → one track; distinct non-overlapping tracks (separate deployables, workflow boundaries, configuration versus tests, categories) → one bounded subquestion each; a track needing another's answer → sequential. No duplicate lookups for areas already in flight.
-2. Spawn one built-in `explore` subagent per independent track, together in one batch; sequence dependent tracks. Brief: target, bounded question, read-only, return shape with `path:line` evidence. Blocked tracks → record the blocked evidence request and continue independent tracks.
+2. *Use `subagents` skill: select `lookup` profile.* Spawn one built-in `explore` agent per independent track, together in one batch; sequence dependent tracks. Brief: target, bounded question, read-only, return shape with `path:line` evidence. Blocked tracks → record the blocked evidence request and continue independent tracks.
 3. Consolidate results: resolve conflicts with targeted evidence; state remaining uncertainty.
 
 Done when every track returned its requested shape or an explicit blocker.

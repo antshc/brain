@@ -38,7 +38,7 @@ def test_depths_keep_focused_grounding_separate_from_deep_inspection():
     assert 'For Thorough only, load Thorough and relevant Lenses' in HOW
     assert 'one bounded pass' in HOW
     assert '| `explore` | `how` |' in HOW
-    assert '| `general-purpose` | `how` |' in HOW
+    assert '| Default type | `how` |' in HOW
     assert 'How Quick uses built-in `explore` agent with the `how` role' in ENTRY
     assert 'does not prove exhaustive absence' in HOW
     for term in ('NuGet', 'ilspycmd', 'rg -uu', 'call hierarchy', 'Runtime'):
@@ -75,12 +75,12 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     assert 'no nested workers or Research/Challenge invocation' in spawning
     assert '**Before every subagent spawn**' in spawning
     assert '`subagents` skill' in spawning
-    assert 'selection and fallback' in spawning
+    assert 'select `lookup` profile' in spawning
     assert '`explore`' in spawning
-    assert all(f'`{field}`' in spawning for field in ('model', 'reasoning_effort', 'context_tier'))
-    assert 'task-specific title' in spawning
+    assert all(f'`{field}`' in models for field in ('model', 'reasoning_effort', 'context_tier'))
+    assert '**Title:** Task-specific' in models
     for route, (path, role) in ROUTES.items():
-        assert f'| {role} |' in models
+        assert role in models.split('| lookup |', 1)[1].split('|', 1)[0].strip().split(', ')
         assert 'brief' in (ROOT / path).read_text().lower(), route
     for retired in ('composy', 'cloudy'):
         assert f'| {retired} |' not in models
@@ -158,7 +158,7 @@ def test_research_callers_name_destinations_in_the_request(relative_path: str):
 ])
 def test_lookup_callers_spawn_explore_directly(relative_path: str):
     caller = (SKILLS / relative_path).read_text()
-    assert 'built-in `explore` subagent' in caller
+    assert 'built-in `explore` agent' in caller
     assert '`research` skill' not in caller
 
 
@@ -252,7 +252,7 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert '`general-purpose`' in spawning
+    assert 'other workers use the default type' in spawning
     assert 'use role as name, not agent type' in spawning.lower()
     assert 'selected playbook' in spawning
     for path in ROOT.rglob('*.md'):
