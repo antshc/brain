@@ -1,7 +1,7 @@
 ---
 name: polish
 description: >-
-  Write, draft, rephrase or tighten prose: messages, guides, PR text, stories, tasks, bugs, specs and docs. Use for 'write a user story', 'draft a task', 'write a bug report', 'rephrase this text', 'unslop this' or 'write the spec'. MUST load route `github` for writing or judging any PR title/body/description/bullets/TL;DR, commit body or review comment. Auto-load only for prose authoring/editing, not implementation, tests or workflow execution. Design → `design`; ADRs → `architecture-records`.
+  Write, draft, rephrase or tighten prose: messages, guides, PR text, stories, tasks, bugs, specs and docs. Use for 'write a user story', 'draft a task', 'write a bug report', 'rephrase this text', 'unslop this' or 'write the spec'. MUST load for any pull request (PR) text: write, edit, fix, review, validate or check titles, descriptions, bodies, bullets, TL;DR and review comments. Also load for commit bodies. Use route `github` before writing or judging these texts. Otherwise auto-load only for requested prose authoring/editing, not implementation, tests or workflow execution. Design → `design`; ADRs → `architecture-records`.
 argument-hint: "tighten · guide|steps|findings|github|message · story|task|bug · spec|hld|toi|research|bottom-line|root-cause|doc [draft|update|normalize]"
 ---
 
