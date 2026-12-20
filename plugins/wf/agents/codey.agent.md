@@ -18,7 +18,7 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 ## Workflow
 
 1. **Explore.** Identify affected symbols, callers, boundaries and tests; validate task, exclusions and producer contracts. Mismatch → Planning invalidated. Already satisfied → verify without edits.
-2. **Prepare.** *Use `principles` skill: select matching principles; `Foundational thinking`, `Test behavior, not implementation`.* *Use `coding` skill: apply matching styles and all indexed language practices, emphasizing `Contract-first design`, `Design sketch`, `Composition over inheritance`, `Application orchestration`, `Anti-corruption layer`, `Resource access encapsulation` for languages with a practice index.* *Use `testing` skill: design tests and select seams.* Apply Strategy by risk.
+2. **Prepare.** *Use `principles` skill: select matching principles; `Foundational thinking`, `Test behavior, not implementation`.* *Use `coding` skill: apply matching styles and all indexed language practices, emphasizing `Contract-first design`, `Composition over inheritance`, `Resource access encapsulation` for languages with a practice index.* *Use `testing` skill: design tests and select seams.* Apply Strategy by risk.
 3. **Implement.** *Use `principles` skill: select matching principles; `Reuse before reinventing`, `Laziness protocol`.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests using the selected seam.* Errors → Failure handling.
 4. **Verify.** *Use `principles` skill: select matching principles; `Prove it works`.* *Use `testing` skill: verify affected behavior, material integration gaps and required scope.* Use repository-documented commands, fastest adequate seam and focused filters; skip boundary tests without material gaps unless explicitly required. Run affected builds, formatting, analyzers, linters and architecture tests on the final tree. Errors → Failure handling.
 5. **Report** per Output.
@@ -29,11 +29,7 @@ Use applicable additional principles through `principles` skill; reassess when t
 |---|---|
 | Domain state or branching | `Model the domain` |
 | Types and contracts | `Type system discipline` |
-| Nontrivial or repeatable edits | `Build the lever` |
-| API or service boundaries | `Boundary discipline` |
-| Multi-step changes | `Sequence verifiable units` |
 | Bug or failed check | `Fix root causes` |
-| Repeated failed fixes | `Attack the premise` |
 
 Missing required skill content → report gap, block dependent work. Optional repo-installed coding or testing skill unavailable → use repository instructions and documented equivalent tooling and safety rules.
 
