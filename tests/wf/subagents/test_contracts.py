@@ -13,8 +13,8 @@ def test_subagents_owns_model_selection_and_profiles():
     skill = SUBAGENTS.read_text()
     assert not (SKILLS / "subagents").exists()
     frontmatter = skill.split("---", 2)[1]
-    assert all(term in frontmatter for term in ("spawning", "launching", "delegating", "model panels"))
-    profiles = skill.split("## Profiles", 1)[1].split("## Ordered panels", 1)[0]
+    assert all(term in frontmatter for term in ("spawning", "launching", "delegating", "parallel workers"))
+    profiles = skill
     rows = {}
     for line in profiles.splitlines():
         if line.startswith("| ") and not line.startswith("| Profile"):
@@ -22,7 +22,7 @@ def test_subagents_owns_model_selection_and_profiles():
             rows[profile] = (set(names.split(", ")), value, fallback)
     assert rows == {
         "lookup": ({"how", "why", "web", "explore"}, "claude-haiku-5.5 high", "mai-code-2 medium"),
-        "coder": ({"codey"}, "mai-code-2 medium", "claude-sonnet-5.5 medium"),
+        "coder": ({"codey", "prototype designer"}, "mai-code-2 medium", "claude-sonnet-5.5 medium"),
         "reasoner": ({"brainy", "planner", "adversary", "code reviewer", "chore"},
                      "claude-sonnet-5.5 high", "gpt-6.1-sol high"),
     }
@@ -31,7 +31,7 @@ def test_subagents_owns_model_selection_and_profiles():
     assert "task-specific title for every subagent spawn" in skill
     assert "same profile for a registered agent and its general-purpose replacement" in skill
     assert "peer diversity" in skill and "equal probability" in skill
-    assert "| prototype designers | claude-sonnet-5.5 medium, gpt-6.1-sol medium, mai-code-2 medium | claude-haiku-5.5 medium, gpt-6-luna medium, mai-code-2-flash medium |" in skill
+    assert "Ordered panels" not in skill and "prototype designers |" not in skill
     assert "swarm chore" not in skill
     consumers = {
         "research/SKILL.md": "lookup",
@@ -41,8 +41,8 @@ def test_subagents_owns_model_selection_and_profiles():
         "swarm/SKILL.md": "coder",
         "review/playbooks/code.md": "reasoner",
         "review/references/investigation.md": "lookup",
-        "prototype/playbooks/code.md": "prototype designers",
-        "prototype/playbooks/ui.md": "prototype designers",
+        "prototype/playbooks/code.md": "coder",
+        "prototype/playbooks/ui.md": "coder",
         "polish/playbooks/bug.md": "lookup",
         "polish/playbooks/toi.md": "lookup",
         "architecture-records/SKILL.md": "lookup",

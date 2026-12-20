@@ -35,7 +35,7 @@ Default to **3 variants**. More than 5 stops being radically different and start
 
 ### 2. Generate radically different variants in parallel
 
-*Use `subagents` skill: select `prototype designers` model panel* with one seat per variant. Spawn one skill-capable `prototype designer` agent per variant, general-purpose type, in parallel in one response, each with a fresh context window and writes limited to its own variant file. Parallel spawn unavailable → draft them sequentially and say so. Give each subagent:
+*Use `subagents` skill: select `coder` profile.* Spawn one skill-capable `prototype designer` agent per variant, general-purpose type, in parallel in one response, each with a fresh context window and writes limited to its own variant file. Parallel spawn unavailable → draft them sequentially and say so. Give each subagent:
 
 - The page's purpose, the host route and the data it has access to.
 - The project's existing components and styling system (TailwindCSS, shadcn, MUI, plain CSS, whatever); use what exists, add nothing new.
