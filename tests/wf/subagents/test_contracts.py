@@ -26,14 +26,14 @@ def test_subagents_owns_model_selection_and_profiles():
         "reasoner": ({"brainy", "adversary", "reviewer", "chorey"},
                      "claude-sonnet-5.5 high", "gpt-6.1-sol high"),
     }
-    assert "explicit profile for any agent name" in skill
-    assert "All agents default to `long_context`" in skill
+    assert "Select explicit profile, else match agent name" in skill
+    assert "**Context tier:** `long_context` by default" in skill
     assert "Explicit caller settings win" in skill
-    assert "task-specific title for every subagent spawn" in skill
+    assert "**Title:** Task-specific" in skill
     assert "3–7 words, action verb first, no agent name or profile prefix" in skill
-    assert "same profile for a registered agent and its default-type replacement" in skill
-    assert "Default agent type: skill-capable `general-purpose`" in skill
-    assert "peer diversity" in skill and "equal probability" in skill
+    assert "Registered agent replacement uses the same profile" in skill
+    assert "**Agent type:** Skill-capable `general-purpose` by default" in skill
+    assert "Peer diversity" in skill and "equal probability" in skill
     assert "Ordered panels" not in skill and "prototype designer" not in skill
     for route in ("code", "ui"):
         assert "`brainy` agent" in (SKILLS / f"prototype/playbooks/{route}.md").read_text()
@@ -184,6 +184,6 @@ def test_pr_review_routes_share_diff_acquisition_and_preserve_posting_contracts(
 def test_research_roles_share_profile_and_require_task_titles():
     skill = SUBAGENTS.read_text()
     assert "| lookup | how, why, web, explore | claude-haiku-5.5 high | mai-code-2 medium |" in skill
-    assert "task-specific title for every subagent spawn" in skill
+    assert "**Title:** Task-specific" in skill
     for retired in ("codebase", "whyy", "weby"):
         assert f"| {retired} |" not in skill

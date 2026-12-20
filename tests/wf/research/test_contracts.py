@@ -78,7 +78,7 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     assert 'select `lookup` profile' in spawning
     assert '`explore`' in spawning
     assert all(f'`{field}`' in models for field in ('model', 'reasoning_effort', 'context_tier'))
-    assert 'task-specific title' in models
+    assert '**Title:** Task-specific' in models
     for route, (path, role) in ROUTES.items():
         assert role in models.split('| lookup |', 1)[1].split('|', 1)[0].strip().split(', ')
         assert 'brief' in (ROOT / path).read_text().lower(), route
