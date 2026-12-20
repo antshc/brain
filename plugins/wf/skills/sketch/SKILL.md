@@ -33,13 +33,13 @@ Simple = all true: one module, one-file sketch, no new cross-module public surfa
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
 1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill, routes `in your own words` then `sharpen`, on the user request,* in the glossary's ubiquitous language. The sharpened task is the task from here on.
-2. **Scrap the docs.** Spawn one read-only `explore` subagent with `librarian` as its `name` parameter (spawn unavailable → do it here) with the task, touched paths and repository root. It scraps the repo docs for architecture, deployables, services, ADRs and Concepts that touch the task, and returns prose with links to the docs. Follow docs over drifting code.
+2. **Scrape the docs.** *Use `subagents` skill: select the `how` role's model, effort and context tier.* Spawn one read-only `explore` subagent with `librarian` as its `name` parameter and a task-specific title. Pass [Librarian prompt](agents/librarian.md) as its prompt, with the task, touched paths and repository root (reruns include new evidence). Spawn unavailable → follow the prompt inline.
 
-The sharpened task, the librarian's prose and the doc links go straight into Phase B.
+The sharpened task and all librarian findings go straight into Phase B.
 
 ## Phase B: Sketch
 
-Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links, the repository root, the assigned `synthesis/` path and the [rationale template](rationale-template.md) path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
+Spawn exactly one `general-purpose` agent with `brainy` as its `name` parameter (not prompt text), read-only except for `synthesis/`. *Use `subagents` skill: select the `brainy` role's model and effort.* Pass [Sketch prompt](agents/sketch.md) as its prompt, filled with the sharpened task, the librarian's prose and doc links (including attention points), the repository root, the assigned `synthesis/` path and the [rationale template](rationale-template.md) path. Brainy loads `coding` and `principles` itself. Spawn unavailable → stop and report the blocker; never sketch inline.
 
 Generate exactly one complete whole-shape design for the package.
 
@@ -80,7 +80,7 @@ Use judgment. A few edge cases don't condemn an architecture. Some problems are 
 
 When you scrap:
 
-1. Trace what's been built; rerun the `librarian` with the friction evidence.
+1. Trace what's been built; rerun the `librarian` as in Phase A with the friction evidence.
 2. Redesign as if the new constraints had been day-one assumptions, per **Redesign from first principles**.
 3. Subtract before adding, per **Subtract before you add**. The new sketch should be smaller than the old one before it grows.
 4. Return to Phase B with a fresh `brainy`.
