@@ -34,7 +34,7 @@ Subflow B: <Complex Flow>
 Flow: Idea → Implementation
 
 1. Discovery
-   → /design grill OR /design wayfinder
+   → /design grill OR /wayfinder hld
 
 2. Choose path
    → A: Run Simple Flow

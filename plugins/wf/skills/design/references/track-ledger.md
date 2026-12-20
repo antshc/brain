@@ -21,6 +21,8 @@ One entry per repo-relative record path; update in place. Paths, not row numbers
 - `{{path}} — opened, direct: {{topic}}`
 - `{{path}} — skipped, checked "{{clause1}}", "{{clause2}}": no match`
 
+For delegated reads, append or update `{{path}} — consulted by How, {{match reason}}; evidence: {{anchor}}; revision: {{revision}}` under Opened records; retain those pointers even when a parent read upgrades the entry to `opened`. Track How's index coverage as cited evidence, not in the validated `Index loaded` header. Consulted-only entries remain candidates for formal matching/body reads; exclude them from opened counts. Deduplicate by record identity (docs root and path when multiple roots), and refresh stale evidence when revisions change.
+
 Return the written line. `opened` preserves match history, not a guarantee that the body remains in context. Derive separate opened Deployable, Concept, and ADR counts from unique record paths with a confirmed successful body read in this session, including restored same-session history. Deduplicate global/block references and repeat reads; exclude index-only, skipped, failed, and unread records. Counts are cumulative body-read history, not records currently in context or records authored without a body read; do not reopen files just to count them.
 
 ## Append surface term

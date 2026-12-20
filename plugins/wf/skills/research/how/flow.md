@@ -12,7 +12,7 @@ How report Visualize chooses the view. A flow crossing two or more deployables �
 
 ## Deployable eligibility
 
-A lane is a **deployable**, classified per the `how` agent's deployable rule (Targets and repos). An artifact earns no lane: name the executing deployable as the lane and record the artifact as what that lane *does*. A bundle executed by a privileged host agent is one lane — the agent — not two.
+A lane is a **deployable**, classified per Thorough's deployable rule (Targets and repos). An artifact earns no lane: name the executing deployable as the lane and record the artifact as what that lane *does*. A bundle executed by a privileged host agent is one lane — the agent — not two.
 
 ## Workflow
 
@@ -55,7 +55,7 @@ For internal boundaries, cite both sides. For external boundaries, cite the call
 
 ## Handoff evidence
 
-Apply the `how` agent’s cross-deployable handoff rule to each internal crossing. Record an unconfirmed crossing as an Assumption and name the missing evidence under `What would verify it`.
+Apply Thorough's cross-deployable handoff rule to each internal crossing. Record an unconfirmed crossing as an Assumption and name the missing evidence under `What would verify it`.
 
 Guessed topology is the default failure of cross-service tracing, and this rule is what makes it falsifiable.
 

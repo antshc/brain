@@ -1,6 +1,6 @@
 # Web
 
-Route procedure for an external question answered from primary sources: official docs, specifications, source code, first-party APIs, and live AWS/Azure accounts. Spawns `web`; restored SDK gaps go to the `how` agent.
+Route procedure for an external question answered from primary sources: official docs, specifications, source code, first-party APIs, and live AWS/Azure accounts. Spawns `web`; restored SDK gaps go to the `how` worker.
 
 ## Conditional resources
 
@@ -15,7 +15,7 @@ Load a provider only when the Frame resolves it as a target: named in the questi
 
 1. **Frame.** Preserve the question and requested framing. Resolve target (product, library, standard, provider), versions, and for a provider: mode (`question` or `implementation`), services, operations, region, account/subscription, and whether live values matter. Codebase facts the answer depends on → `how` lookups (step 3), not `web` source reading. State a bounded interpretation when the target is vague. *Done when* each brief names target and, for a provider, mode.
 2. **Spawn.** Fill Brief with the selected provider resource path. Spawn one `web` per independent question or provider in one parallel batch. *Done when* every worker returned a draft or a blocker.
-3. **Resolve SDK gaps.** For each returned `how` lookup, spawn the `how` agent per Spawning agents with it as the task; batch independent lookups. Merge each verdict into its UNKNOWN as FACT or a confirmed gap. *Done when* no returned lookup is unanswered.
+3. **Resolve SDK gaps.** For each returned `how` lookup, spawn the `how` worker per Spawning agents with the lookup, shared prompt and Thorough; batch independent lookups. Merge each verdict into its UNKNOWN as FACT or a confirmed gap. *Done when* no returned lookup is unanswered.
 4. **Verify.** Spot-check deciding citations and CLI observations; reconcile conflicts with one bounded `web` follow-up naming both sources. *Done when* remaining UNKNOWNs cannot change the answer or implementation path.
 5. **Present.** Apply Delivery to the worker's draft with light edits only. *Done when* the report pointer is returned.
 

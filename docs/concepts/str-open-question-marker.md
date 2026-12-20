@@ -17,4 +17,4 @@ While drafting, the agent still picks a value for every choice — its own safes
 
 ## Example
 
-`/design grill` marks open design-tree questions the same way (`❓ **Q1**`, `❓ **Q2**`) when handing a round to the user. The [questioning reference](../../plugins/wf/skills/research/wayfinder/questioning.md) defines this round format: ask the frontier of settled-enough questions together and recompute it after each answer.
+A draft may mark `❓ Cache lifetime: 5 minutes`. Before finalizing, ask the numbered question with its options and recommended answer; recompute dependent choices after the answer. Design Grill uses the same marker but asks one ready question at a time.

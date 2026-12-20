@@ -4,6 +4,8 @@ Run after the user ends the grill or requests implementation. Repair existing re
 
 ## 1. Per-row disposition
 
+Before assessing coverage, reconcile How's consulted records with validated indexes and load missing governing bodies when needed. Delegated reads do not establish validated coverage or an applied verdict.
+
 If any full Concept or ADR was opened, emit a path-anchored verdict for every row in the session's global and discovered block ADR/Concept indexes: `Applied`, `Not applicable`, `Violated`, or `Superseded`. Deduplicate by record path; justify non-applicability from triggers and touched surface, not absence from context. Unresolved applicability is an explicit open item, not a guessed verdict. Skip this part for glossary-only sessions.
 
 ## 2. Assumption-gap harvest

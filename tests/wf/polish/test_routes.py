@@ -28,7 +28,7 @@ def test_one_writing_skill_owns_every_route():
     for retired in ('write-work', 'write-document', 'draft-artifact'):
         assert not (SKILLS / retired).exists()
     front = (ROOT / 'SKILL.md').read_text().split('---', 2)[1]
-    assert 'Not for code implementation, tests' in ' '.join(front.split())
+    assert 'Not for implementation, tests' in ' '.join(front.split())
 
 
 def test_resources_are_local_and_directly_disclosed():
@@ -95,10 +95,10 @@ def test_polish_description_scopes_automatic_invocation():
     frontmatter = entry.split('---', 2)[1]
     description = ' '.join(frontmatter.split('description: >-', 1)[1].split('argument-hint:', 1)[0].split())
     assert 'name: polish' in frontmatter
-    assert 'write a user story' in description
-    assert 'draft a task' in description
+    assert 'Author user stories' in description
+    assert 'task descriptions' in description
     assert 'implementation tasks' not in description
-    assert 'Auto-load only for requested prose authoring or editing' in description
-    assert 'Not for code implementation, tests or workflow execution' in description
-    assert 'explicit authoring calls allowed' in description
+    assert 'Use for drafting, editing' in description
+    assert 'Not for implementation, tests or workflow execution' in description
+    assert 'pull request (PR) descriptions and comments' in description
     assert not (SKILLS / 'write').exists()
