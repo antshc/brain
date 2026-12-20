@@ -41,18 +41,19 @@ def test_ground_sharpens_then_how_investigates_docs_and_code():
     skill = (ARCHITECT / "SKILL.md").read_text()
     ground = phase(skill, "## Phase A")
 
-    assert ground.index("`sharpen` skill: routes `in your own words` then `sharpen`") < ground.index("`how`")
+    assert ground.index("`sharpen` skill: routes `in your own words` then `sharpen`") < ground.index("`research`")
     assert "glossary" in ground and "ubiquitous language" in ground
-    assert "registered `how` agent" in ground and "`quick` depth" in ground
-    assert "`subagents` skill" in ground and "`how` role" in ground
-    assert "model, effort and context tier" in ground
-    assert "task-specific title" in ground
+    assert "`research` skill: route `how`" in ground and "`quick` depth" in ground
+    assert "return cited findings inline" in ground
+    assert "Spawn the registered" not in ground
     assert "repository/docs root" in ground and "touched paths" in ground
     assert "documentation, code patterns, constraints, dependencies and unknowns" in ground
-    assert "Spawn unavailable → investigate inline" in ground
+    assert "Blocked lookup → record the gap" in ground
     assert "`how` as in Phase A" in phase(skill, "## Phase E")
     assert "attention points" in phase(skill, "## Phase B")
-    assert "documentation or code → rerun `how`" in (ARCHITECT / "resolve-open-questions.md").read_text()
+    resolve = (ARCHITECT / "resolve-open-questions.md").read_text()
+    assert "route `how`, `quick` depth, inline evidence" in resolve
+    assert "`thorough`" not in resolve
     assert not (ARCHITECT / "agents/librarian.md").exists()
 
 

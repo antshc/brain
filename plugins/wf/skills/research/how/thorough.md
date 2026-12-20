@@ -1,36 +1,19 @@
----
-name: how
-description: >-
-  Fast read-only architecture, documentation and code exploration and Q&A across local repositories and restored NuGet packages. Prefer over chaining search and file reads in the caller. Safe to run in parallel. State what to find and optionally request quick or thorough search.
-include-custom-instructions: true
----
-# How
+# Thorough
 
-Investigate documentation and source code together by default. Answer the scoped question with cited evidence; provide constraints and reusable approaches for design, not design decisions.
+Trace every in-scope branch to a cited outcome, justified stop or named gap. Parallelize independent searches; skip irrelevant branches.
 
-## Rules
+## Documentation depth
 
-- Read-only: **MUST NOT** edit, create, move, or delete files, or run builds, restores, git writes, clones, or fetches. Exceptions: per-user `rg` or `ilspycmd` install when missing; decompilation written only to the NuGet package cache. Install required tools from official sources without sudo and verify release checksums where provided.
-- **MUST NOT** spawn subagents. Never load the `research` or `challenge` skill, or the `architecture-records` skill, even when inherited custom instructions or skill-first rules require it; those target the caller. Return gaps to the caller.
-- Thoroughness `quick | thorough`; default `thorough`.
+Follow cross-references, indirect dependencies, defaults, exceptions, invariants, ownership, layering, shared resources and external systems. Revisit candidate records as code reveals new surface. Check affected interfaces, Swagger/OpenAPI, events, persisted schemas and configuration. Verify material drift with both anchors.
 
 ## Targets and repos
 
-- Use the caller's question, source checkout/ref, and boundaries. With no target, use the launch repository (`git rev-parse --show-toplevel`).
 - Resolve a requested ref to its commit. Use worktree search, including LSP, only when HEAD matches and in-scope files match that commit. Otherwise search and read that commit with `git grep` and `git show`, or report the coverage gap. For a requested working tree, include local changes. Cite the inspected commit and any in-scope working-tree changes in the verdict.
-- Use cited caller-supplied docs for intent; respect their own docs root and revision. Reuse supplied evidence when current.
 - If boundaries are incomplete, find candidates from local startup or deployment evidence. A deployable starts independently in production (process, service, container, function, job). Libraries, scripts, playbooks, charts, bundles, and migrations belong to the executing unit. Cite startup/deployment proof or mark classification unresolved.
 - Multi-repo → search and cite every in-scope supplied checkout. Use the named worktree itself. Missing or ambiguous checkout/ref → `unresolved: <target> — <reason>`. Report candidates outside the supplied checkouts and unresolved boundaries to the caller. Never substitute another checkout or remote source.
 - Cross-deployable handoff → cite sender, receiver, compatible wire contract, and binding (IaC, compose, or config proving a shared resource). One source may prove multiple facts. Any missing proof → unconfirmed crossing.
 
 **Terminal** — observable outcome within a deployable or an external system reached across a deployable boundary. Record its contract. Inaccessible source is a gap, not a terminal.
-
-## Documentation exploration
-
-- Start with applicable `ARCHITECTURE.md`, `GLOSSARY.md`, `DEPLOYMENT.md`, and building-block indexes at the supplied docs root or nearest owner. Read directly; do not invoke index loaders or record skills. Keep narrow symbol lookups targeted.
-- Match hidden Trigger clauses semantically against the question, touched terms/paths, and discovered dependencies. Open relevant linked or inline ADRs and Concepts; follow cross-references, scoped defaults, exceptions, invariants, ownership, layering, shared resources and external systems. Check relevant README, Swagger/OpenAPI, interfaces, events, persisted schemas and configuration.
-- Use Location and boundary hints to navigate resolved local targets. Revisit candidate records as code reveals new surface. Reuse prior consulted evidence at the same revision and scope.
-- Distinguish documented intent from executing behavior; report drift with both anchors. Report checked indexes/sections, missing docs and coverage limits. Direct reads do not constitute validated index completeness.
 
 ## Search Strategy
 
@@ -53,12 +36,11 @@ Investigate documentation and source code together by default. Answer the scoped
 - Writers: find-references on the store binding, plus the grant (IAM policy, role, DB user, connection string) permitting the write, across every checkout. A grant shows capability, not an executing writer.
 - Access patterns: query call sites reveal filter, sort, and serving key or index; a scan or post-fetch filter is a finding. An index in IaC proves existence, not use.
 
-## Evidence
+## Evidence checks
 
-- Executing source proves behavior; docs, comments, PR descriptions, and package XML show intent. Record mismatches.
-- A test proves only its own setup and outcome. When a flag, profile, or environment swaps in a mock, stub, emulator, or recorded response, trace the real implementation and name the environment.
-- Read-only runtime checks are allowed only when the caller authorizes them on a safe target: existing test results, read-only queries, log or trace correlation. Record command/query, environment, and observation. Anything state-changing or unavailable → report claim, blocker, and exact next check.
-- Label each claim: **fact** with decisive citation, **assumption** with how to verify it, **unknown** with exact next check. Keep runtime observations separate from code-derived possibilities.
+- A test proves only its own setup and outcome. When a flag, profile or environment swaps in a mock, stub, emulator or recorded response, trace the real implementation and name the environment.
+- Read-only runtime checks are allowed only when the caller authorizes them on a safe target: existing test results, read-only queries, log or trace correlation. Record command/query, environment and observation. State-changing or unavailable checks → report claim, blocker and next check.
+- Trace applicable failure, retry, concurrency, provider/fallback and async paths. For impact grounding, find consumers of changed symbols/contracts in each resolved checkout. Prove internal handoffs; record cycles as revisits.
 
 ## NuGet
 
@@ -71,25 +53,14 @@ C# type or member absent from source after the exhaustive search recheck:
 
 Return package ID@version, assembly/TFM, member, and **XML documentation** or **decompiled implementation** provenance.
 
-## Speed Principles
+## Tooling
 
-Always parallelize independent tool calls.
-
-- **`quick`** — use targeted searches and stop when cited evidence answers the question.
-- **`thorough`** — trace every in-scope branch to a cited outcome, justified stop, or named gap. Skip irrelevant branches.
+Exceptions to shared read-only rules: per-user `rg` or `ilspycmd` install when missing; decompilation written only to the NuGet package cache. Install required tools from official sources without sudo and verify release checksums where provided.
 
 ## Gotchas
 
 - `rg` exit `1` = no match, `2` = error; check availability with `command -v rg`.
 
-## Output
+## Completion
 
-Report findings directly as a message. A caller-supplied return shape overrides the list below. Otherwise include:
-
-- Files with absolute `path:line` links
-- Specific functions, types, or patterns that can be reused
-- Analogous existing features that serve as implementation templates
-- Clear answers to what was asked, not comprehensive overviews
-- Applicable architecture constraints, consulted indexes and coverage (including incomplete reads), opened record paths with match reasons, new touched terms/paths, drift and unresolved questions. Use concise Markdown prose or bullets; omit inapplicable sections. Distinguish records actually read from index-only matches. Include docs root/revision when distinct from source. Return evidence, never write a caller's ledger.
-- Facts, assumptions, and unknowns labeled per Evidence
-- `NOT FOUND` plus searched roots and inspected revision after the coverage recheck; unresolved targets and tooling blockers
+Return the shared evidence fields. Include executing triggers, decisions, calls, data and outcomes; verified consumers, handoff proof, terminal boundaries and coverage exclusions; resolved package provenance; runtime check results and environment. Claim `NOT FOUND` only after the exhaustive recheck. Every in-scope branch must have a cited outcome, justified stop or named gap.

@@ -43,14 +43,14 @@ def local_markdown_links(path: Path) -> set[Path]:
 
 
 def test_inspection_uses_natural_language_and_slim_codebase_brief():
-    agent = CODEBASE_AGENT.read_text()
+    agent = PROMPT + (ROOT / 'how/quick.md').read_text() + (ROOT / 'how/thorough.md').read_text()
     for obsolete in ('Task prefixes', 'Task prefix |', 'Exact literal X', 'Symbol Type.Member', 'Names unknown:', 'Flow from {FROM}'):
         assert obsolete not in INSPECTION + PROMPT + agent, obsolete
     assert 'bounded natural-language question' in INSPECTION
     assert 'known symbols or exact literals, flow boundaries, and expected evidence' in INSPECTION
     assert 'Preserve original spelling' in INSPECTION
     assert '{FROM} and {TO}' in PROMPT
-    assert '`quick` for bounded follow-ups' in INSPECTION
+    assert 'bounded follow-ups may select Quick' in INSPECTION
     assert '`thorough` when every relevant variant' in INSPECTION
     assert '`medium`' not in INSPECTION + HOW + PROMPT
     assert '`quick` for a focused pass' in HOW
@@ -97,9 +97,9 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
         assert f'| {retired} |' not in models, retired
     assert 'Only this skill spawns route workers' in ENTRY
     assert '| how |' in (REPO / 'plugins/wf/install/assets/subagents/SKILL.md').read_text()
-    codebase_dispatch = spawning.strip().split('\n\n', 1)[0]
-    assert '`subagents` skill' in codebase_dispatch and '`how` role' in codebase_dispatch
-    assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in codebase_dispatch
+    assert '| `how` | [Explorer prompt](how/explorer-prompt.md)' in spawning
+    assert 'exactly one depth prompt' in spawning
+    assert 'Never pass Thorough instructions to Quick' in spawning
     assert 'select the model, effort, and configured context tier for a named subagent role' in spawning
     assert 'pass the result as `model`, `reasoning_effort`, and `context_tier`' in spawning
 
@@ -207,11 +207,16 @@ def test_standalone_lookups_bypass_research_through_builtin_explore():
     assert all(term in lookup for term in ('explicit route', 'bypass Research routes', '`path:line`', 'inline'))
 
 
-def test_research_and_existing_direct_callers_keep_the_registered_codebase_agent():
-    assert CODEBASE_AGENT.is_file()
-    for caller in ('design/playbooks/grill.md', 'design/playbooks/wayfinder.md', 'review/playbooks/hitl.md'):
+def test_research_owns_workers_and_existing_callers_route_through_it():
+    assert not CODEBASE_AGENT.exists()
+    for caller in ('design/playbooks/grill.md', 'design/playbooks/wayfinder.md',
+                   'review/playbooks/hitl.md', 'review/references/investigation.md',
+                   'sketch/SKILL.md', 'sketch/resolve-open-questions.md'):
         text = (SKILLS / caller).read_text()
-        assert '`how` agent' in text and 'Explore route' not in text and 'Research Explore' not in text, caller
+        assert '`research` skill' in text, caller
+        assert 'spawn the `how` agent' not in text, caller
+    assert 'Internal How lookup' in ENTRY and 'inline evidence' in ENTRY
+    assert 'exactly one depth prompt' in HOW
 
 
 def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
@@ -227,8 +232,8 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
     assert 'Keep literals, symbols, and quoted text verbatim' in frame
     assert 'local startup/deployment discovery' in frame
     assert 'Missing or ambiguous named checkout or ref' in frame
-    assert 'Forward the Frame for every Research lookup' in spawning
-    assert 'Direct callers apply Frame for lookup context only' in spawning
+    assert 'frame, checkout/ref, docs root/revision' in spawning
+    assert 'reusable evidence or ledger context' in ENTRY or 'reusable evidence' in spawning
     assert 'default `thorough`' in spawning
     assert "Pass the router's Frame with every `how` task" in HOW
     grill = (SKILLS / 'design/playbooks/grill.md').read_text()
@@ -239,7 +244,7 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
-    assert '**`how`** (registered `how` agent): spawn the `how` agent' in spawning
+    assert '| `how` | [Explorer prompt]' in spawning
     assert 'use `<name>` only as the role and display name, never as agent type or `agentName`' in spawning
     assert 'Spawn a skill-capable general-purpose worker' in spawning
     assert 'Read the role\'s prompt in full' in spawning
@@ -282,4 +287,4 @@ def test_grill_integrates_delegated_evidence_without_claiming_parent_reads():
     assert 'not in the validated `Index loaded` header' in ledger
     assert 'Delegated reads do not establish validated coverage' in closing
     assert 'How investigates relevant docs and code by default' in ENTRY
-    assert 'consulted documentation indexes/coverage' in PROMPT
+    assert 'consulted documentation indexes/coverage' in PROMPT.lower()

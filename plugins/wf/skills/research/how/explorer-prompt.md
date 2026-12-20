@@ -1,6 +1,6 @@
 # Explorer prompt
 
-Fill the placeholders; the caller passes the brief verbatim as the `how` agent's task. Cover only this angle; others may have independent explorers.
+Fill the brief and pass it with exactly one depth prompt: `quick.md` or `thorough.md`. Cover only the assigned angle.
 
 ## Original question
 
@@ -12,37 +12,26 @@ Fill the placeholders; the caller passes the brief verbatim as the `how` agent's
 
 - Flow boundaries — {FROM} and {TO} in user or code words; Flow angle only, else omit
 - Targets or refs — {TARGETS_OR_REFS}
-- Search depth — {DEPTH} (`quick` or `thorough`, selected by the caller)
+- Search depth — {DEPTH}
 - Applicable lens and proof checks — {LENS_AND_CHECKS}
 
-## Collect evidence
+## Rules
 
-Use the caller’s framed question, source checkouts/refs, and boundaries. Discover relevant deployables, functional slices, triggers, candidate paths, and boundaries before deep tracing when ownership is unknown. Classify deployables per the `how` agent's rule.
+- Investigate documentation and source together. **MUST NOT** edit, create, move or delete files, run builds, restores, git writes, clones or fetches, except tool/cache operations explicitly allowed by Thorough.
+- **MUST NOT** spawn subagents or load the `research`, `challenge` or `architecture-records` skills. Return gaps to the router.
+- Use the supplied docs root, source checkout/ref, boundaries and prior evidence. Default to the launch repository when no target is supplied. Inspect the requested revision, never substitute another checkout or remote source; report unavailable targets as unresolved. Cite docs and source revisions separately. Reuse matching evidence.
 
-Trace the actual executing path from trigger to observable outcome. Confirm registration, selected implementation, provider/fallback, configuration/flags, data transformations, and relevant failures/retries/async paths. Apply supplied proof checks only to steps needed to settle this question; deepen where the outcome depends on it, not through unrelated methods.
+## Documentation exploration
 
-For impact grounding, take the changed symbols or contracts, reviewed checkout/revision or dirty state, and any endpoint pairs from the assigned angle. Find consumers per the `how` agent's Search Strategy. Carry the dependency evidence below into the report draft.
-
-Prove each internal handoff per the `how` agent's handoff rule, including the wire contract. Continue into accessible source across repositories while its behavior affects the scoped outcome. Stop at a proven external terminal or explicit scope boundary with the integration contract and reason. Inaccessible source ends source coverage, not downstream behavior proof. Record cycles as revisits, not new deployables.
-
-Resolve decisive C# dependency behavior through the `how` agent's NuGet rules.
-
-If static evidence leaves a deciding runtime claim open, apply the `how` agent's runtime rule; report each blocked claim with its consequence.
-
-Cite decisive source lines in place and label claims per the `how` agent's Evidence rules. Support non-obvious behavior with evidence; historical motivation without evidence is a Why question. Return evidence inline, not a user-facing report or diagram.
+Read applicable `ARCHITECTURE.md`, `GLOSSARY.md`, `DEPLOYMENT.md` and building-block indexes directly. Match Trigger clauses against the question and touched terms/paths; open governing ADRs and Concepts, preserve conditions and exceptions, and follow relevant references. Use Location and boundary hints to guide local discovery. Consult relevant README and contracts. Report checked indexes/sections and coverage limits, distinguishing body reads from index-only matches. Direct reads do not constitute validated index completeness.
 
 ## Evidence return
 
-Include only applicable fields; keep narrow answers compact.
+Return concise Markdown, not a report file or design decision. Include applicable fields:
 
-- **Scope and revision** — assigned question/angle, targets/revisions, observed environment.
-- **Deployables and slices** — independently running units, functional responsibilities, startup/deployment evidence; key types/services and ownership.
-- **Flow** — ordered triggers, decisions, calls, data, and outcomes; citations for each material claim.
-- **Dependency evidence** — for each material changed boundary, record reviewed revision or dirty state, consumers or hops verified with source file/line citations, and the consequence and next check for each unresolved gap.
-- **Boundaries** — inputs/outputs, sender, contract, receiver, and binding evidence at handoffs/stores.
-- **Terminals and coverage** — relevant branches traced/excluded; external terminals, scope stops, inaccessible-source stops, cycles, unconfirmed crossings; stopping reason and completeness consequence.
-- **Packages** — resolved ID/version, assembly/TFM, type/member, XML/source/decompiled provenance and deciding evidence.
-- **Gotchas** — consequential edge cases, failures/fallbacks, conflicts, surprising behavior.
-- **Runtime** — checks, environment, observed results, limits.
-- **Files read** — compact evidence index the router can verify, including consulted documentation indexes/coverage, opened ADRs, Concepts and building-block records with match reasons, new terms/paths and drift. Distinguish body reads from index-only matches.
-- **Open questions** — assumptions, unknowns, evidence gaps; consequence and exact next check.
+- Answers and decisive `path:line` citations, inspected revision and in-scope working-tree changes; label facts, assumptions and unknowns with verification steps.
+- Reusable types, functions, patterns and architectural constraints.
+- Consulted documentation indexes/coverage, opened ADRs, Concepts and building-block records with match reasons, new touched terms/paths and drift. Distinguish documented intent from executing behavior; cite both on conflict.
+- Scope, branches checked, boundaries, package/runtime evidence where applicable, unresolved gaps, consequences and exact next checks.
+
+Keep runtime observations separate from code-derived possibilities. A caller-supplied return shape may tailor the presentation, but preserve deciding evidence and consulted records. Never write a caller's ledger.
