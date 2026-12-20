@@ -27,7 +27,7 @@ def test_subagents_owns_model_selection_and_profiles():
                      "claude-sonnet-5.5 high", "gpt-6.1-sol high"),
     }
     assert "explicit profile for any agent name" in skill
-    assert "Agent name `how` → `long_context`" in skill
+    assert "All agents default to `long_context`; honor explicit context tier" in skill
     assert "task-specific title for every subagent spawn" in skill
     assert "same profile for a registered agent and its general-purpose replacement" in skill
     assert "peer diversity" in skill and "equal probability" in skill
