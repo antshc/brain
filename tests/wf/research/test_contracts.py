@@ -16,7 +16,6 @@ HOW = (ROOT / 'playbooks/how.md').read_text()
 WHY = (ROOT / 'playbooks/why.md').read_text()
 WEB = (ROOT / 'playbooks/web.md').read_text()
 FRAME = (ROOT / 'references/frame.md').read_text()
-QUICK = (ROOT / 'references/quick.md').read_text()
 THOROUGH = (ROOT / 'references/thorough.md').read_text()
 LENSES = (ROOT / 'references/lenses.md').read_text()
 CODEBASE_AGENT = REPO / 'plugins/wf/agents/how.agent.md'
@@ -35,15 +34,15 @@ def local_markdown_links(path: Path) -> set[Path]:
 
 def test_depths_keep_focused_grounding_separate_from_deep_inspection():
     assert 'documentation and code' in HOW
-    assert 'exactly one depth reference' in HOW
+    assert 'For Thorough only, load Thorough and relevant Lenses' in HOW
     assert 'one bounded pass' in HOW
     assert '| `explore` | `how` |' in HOW
     assert '| `general-purpose` | `how` |' in HOW
     assert 'How Quick uses built-in `explore` agent with the `how` role' in ENTRY
-    assert 'does not prove exhaustive absence' in QUICK
+    assert 'does not prove exhaustive absence' in HOW
     for term in ('NuGet', 'ilspycmd', 'rg -uu', 'call hierarchy', 'Runtime'):
         assert term in THOROUGH
-        assert term not in QUICK
+        assert term not in HOW
     assert all(f'## {lens}' in LENSES for lens in ('Behavior', 'Flow', 'Data'))
     for path in ROOT.rglob('*.md'):
         assert not re.search(r'\{[A-Z_]+\}', path.read_text())
@@ -100,7 +99,7 @@ def test_skill_layout_has_only_routed_playbooks_and_references():
     assert {path.name for path in ROOT.iterdir()} == {'SKILL.md', 'playbooks', 'references'}
     assert {path.name for path in (ROOT / 'playbooks').iterdir()} == {'how.md', 'why.md', 'web.md'}
     assert {path.name for path in (ROOT / 'references').iterdir()} == {
-        'frame.md', 'quick.md', 'thorough.md', 'lenses.md', 'cloud.md',
+        'frame.md', 'thorough.md', 'lenses.md', 'cloud.md',
     }
 
 
@@ -209,7 +208,7 @@ def test_research_owns_workers_and_existing_callers_route_through_it():
         assert '`research` skill' in text, caller
         assert 'spawn the `how` agent' not in text, caller
     assert 'Internal How lookup' in ENTRY and 'inline evidence' in ENTRY
-    assert 'exactly one depth reference' in HOW
+    assert 'For Thorough only, load Thorough and relevant Lenses' in HOW
 
 
 def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():

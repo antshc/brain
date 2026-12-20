@@ -12,7 +12,7 @@ Frame questions, delegate evidence gathering and deliver cited answers.
 
 | Route | Question | Playbook | Role | Resources |
 |---|---|---|---|---|
-| How | How does the current system work? | [How](playbooks/how.md) | `how` | [Quick](references/quick.md) or [Thorough](references/thorough.md); [Lenses](references/lenses.md) for deep inspection |
+| How | How does the current system work? | [How](playbooks/how.md) | `how` | [Thorough](references/thorough.md) and [Lenses](references/lenses.md) for deep inspection only |
 | Why | Why was this built or changed? | [Why](playbooks/why.md) | `why` | Source-specific sections in playbook |
 | Web | What do external sources establish? | [Web](playbooks/web.md) | `web` | [Cloud](references/cloud.md) for AWS or Azure |
 
