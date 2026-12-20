@@ -118,9 +118,11 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
 def test_codey_explicitly_invokes_principles_and_architectural_practices():
     agent = CODEY.read_text()
     principles = ('Foundational thinking', 'Model the domain', 'Type system discipline',
-                  'Reuse before reinventing', 'Laziness protocol',
+                  'Reuse before reinventing', 'Laziness protocol', 'Build the lever',
+                  'Boundary discipline', 'Sequence verifiable units',
                   'Test behavior, not implementation', 'Prove it works', 'Fix root causes')
-    practices = ('Contract-first design', 'Composition over inheritance', 'Resource access encapsulation')
+    practices = ('Contract-first design', 'Composition over inheritance', 'Resource access encapsulation',
+                 'Application orchestration', 'Anti-corruption layer')
     for principle in principles:
         assert f'`{principle}`' in agent
     coding_call = re.search(r'\*Use `coding` skill: ([^*]+)\*', agent)[1]
