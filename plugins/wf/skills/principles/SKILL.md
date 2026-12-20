@@ -1,7 +1,7 @@
 ---
 name: principles
 description: >-
-  Load only the engineering principles a task needs, verbatim, from an indexed list. Use before writing logic, designing types, reusing or adding code, writing tests, debugging, refactoring or declaring work done, or when a step cites a principle by name, e.g. 'laziness protocol', 'attack the premise'. Not for running checks → `challenge`; debugging → `diagnosing-bugs`.
+  Load only needed engineering principles verbatim from the index. Use before coding, designing types, reuse, testing, debugging, refactoring or declaring done; also when a principle is cited (e.g. 'laziness protocol', 'attack the premise'). Not for checks → `challenge`; diagnosis → `diagnosing-bugs`.
 ---
 
 # Principles

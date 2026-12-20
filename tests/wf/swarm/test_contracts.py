@@ -82,9 +82,10 @@ def test_codey_infers_task_context_without_a_session_plan_fallback():
 
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
-    boundary = agent.split('### Integration boundary', 1)[1].split('### Failure handling', 1)[0]
+    boundary = agent.split('## Integration boundary', 1)[1].split('## Failure handling', 1)[0]
     assert 'If there is no material integration gap, skip boundary tests' in boundary
-    assert '*Use `testing` skill: discover available test seams, write and run focused tests.*' in agent
+    assert '*Run `testing` skill: route `Design`, test seams and levels.*' in agent
+    assert '*Use `testing` skill: write and run focused tests.*' in agent
     assert '*Use `testing` skill: minimal seam for DB or cloud integration, service-level component test.*' in boundary
     assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in boundary
     assert "repository's documented equivalent and safety rules" in boundary
