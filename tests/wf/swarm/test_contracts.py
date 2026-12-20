@@ -82,13 +82,22 @@ def test_codey_infers_task_context_without_a_session_plan_fallback():
 
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
-    boundary = agent.split('## Integration boundary', 1)[1].split('## Failure handling', 1)[0]
-    assert 'If there is no material integration gap, skip boundary tests' in boundary
-    assert '*Run `testing` skill: route `Design`, test seams and levels.*' in agent
-    assert '*Use `testing` skill: write and run focused tests.*' in agent
-    assert '*Use `testing` skill: minimal seam for DB or cloud integration, service-level component test.*' in boundary
-    assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in boundary
-    assert "repository's documented equivalent and safety rules" in boundary
+    workflow = agent.split('## Workflow', 1)[1].split('## Planning invalidated', 1)[0]
+    prepare, implement, verify = (
+        workflow.split(f'**{step}.**', 1)[1].split('\n', 1)[0]
+        for step in ('Prepare', 'Implement', 'Verify')
+    )
+    for step in (prepare, implement, verify):
+        assert re.search(r'\*Use `testing` skill: [^*]+\*', step)
+    assert 'select seams' in prepare
+    assert 'focused tests' in implement
+    assert 'material integration gaps' in verify
+    assert 'skip boundary tests without material gaps unless explicitly required' in verify
+    assert 'documented equivalent tooling and safety rules' in workflow
+    testing = (REPO / 'plugins/wf/install/assets/testing/SKILL.md').read_text()
+    assert 'Stop at the first sufficient supported level' in testing
+    assert 'Honor an explicitly requested type' in testing
+    assert 'Zero collected ≠ proof' in testing
 
 
 def test_implementation_paths_require_reuse_search_before_custom_code():
@@ -96,12 +105,31 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     launch = IMPLEMENTER
     analysis = ANALYSIS
     chore = CHORE
-    assert 'semantically compatible candidate' in agent
+    assert re.search(r'\*Use `principles` skill: [^*]*`Reuse before reinventing`[^*]*\*', agent)
+    reuse = (ROOT.parent / 'principles/principles/reuse-before-reinventing.md').read_text()
+    assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
     assert 'semantically compatible candidate' not in launch
     assert 'existing reusable capabilities' in analysis
     assert 'duplicate intent alone' in analysis
     assert '`Reuse before reinventing`' in chore
+
+
+def test_codey_explicitly_invokes_principles_and_architectural_practices():
+    agent = CODEY.read_text()
+    principles = ('Foundational thinking', 'Model the domain', 'Type system discipline',
+                  'Reuse before reinventing', 'Laziness protocol', 'Build the lever',
+                  'Test behavior, not implementation', 'Prove it works', 'Fix root causes')
+    practices = ('Contract-first design', 'Design sketch', 'Composition over inheritance',
+                 'Application orchestration', 'Anti-corruption layer', 'Resource access encapsulation')
+    for principle in principles:
+        assert f'`{principle}`' in agent
+    coding_call = re.search(r'\*Use `coding` skill: ([^*]+)\*', agent)[1]
+    assert 'all indexed language practices' in coding_call
+    for practice in practices:
+        assert f'`{practice}`' in coding_call
+    fix_root_causes = (ROOT.parent / 'principles/principles/fix-root-causes.md').read_text()
+    assert 'Do not bypass quality gates to hide defects.' in fix_root_causes
 
 
 def test_named_worker_and_fallback_share_the_ticket_contract():
