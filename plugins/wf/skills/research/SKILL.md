@@ -16,7 +16,7 @@ Frame questions, delegate evidence gathering and deliver cited answers. For Conc
 | Why | Why was this built or changed? | [Why](playbooks/why.md) | `why` | Source-specific sections in playbook |
 | Web | What do external sources establish? | [Web](playbooks/web.md) | `web` | [AWS](references/aws.md), [Azure](references/azure.md) for matching providers |
 
-Simple codebase lookup without explicit route, explanation or report → bypass Research routes; spawn built-in `explore` agent with bounded question, local checkout/ref and `path:line` evidence; return inline.
+Simple codebase lookup without explicit route, explanation or report → bypass Research routes; use Spawning agents with built-in `explore` agent, bounded question, local checkout/ref and `path:line` evidence; return inline.
 
 ## Workflow
 
@@ -29,7 +29,7 @@ Simple codebase lookup without explicit route, explanation or report → bypass 
 
 Only Research spawns route workers; callers invoke Research in their own session. Supply the selected playbook's worker brief, Frame, angle, checkout/ref, relevant prior evidence, applicable resource contents or absolute paths and requested framing.
 
-*Use `subagents` skill: select model, effort and context tier for the named role.* Spawn a skill-capable `general-purpose` worker (harness default when unavailable as a type); use role as name, not agent type. Pass resolved `model`, `reasoning_effort`, `context_tier` and a task-specific title; omit model/effort only for auto, inherit-parent or unknown role. Batch independent workers; sequence dependencies.
+**Before every subagent spawn**, *Use `subagents` skill: select model, effort and context tier* for the role (`how`, `why`, `web`, or `explore`). Follow its selection and fallback; pass resolved `model`, `reasoning_effort`, `context_tier` and task-specific title. Use role as name, not agent type. Route workers use skill-capable `general-purpose` (harness default if unavailable as type); standalone lookup uses built-in `explore`. Batch independent workers; sequence dependencies.
 
 Include this boundary in each brief: read-only investigation; no nested workers or Research/Challenge invocation. Follow-ups receive original brief, prior evidence and exact gap. Spawn unavailable → blocked with consequence; continue independent work.
 

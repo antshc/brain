@@ -70,7 +70,10 @@ def test_role_prompts_are_playbook_sections_with_model_roles_and_one_guard():
     assert not (ROOT / 'agents').exists()
     assert 'Only Research spawns route workers' in spawning
     assert 'no nested workers or Research/Challenge invocation' in spawning
+    assert '**Before every subagent spawn**' in spawning
     assert '`subagents` skill' in spawning
+    assert 'selection and fallback' in spawning
+    assert '`explore`' in spawning
     assert all(f'`{field}`' in spawning for field in ('model', 'reasoning_effort', 'context_tier'))
     assert 'task-specific title' in spawning
     for route, (path, role) in ROUTES.items():
@@ -190,6 +193,7 @@ def test_standalone_lookups_bypass_research_through_builtin_explore():
     routing = ENTRY.split('## Routing')[1].split('\n## ')[0]
     lookup = next(line for line in routing.splitlines() if line.startswith('Simple codebase lookup'))
     assert 'built-in `explore` agent' in lookup and '`how`' not in lookup
+    assert 'use Spawning agents' in lookup
     assert all(term in lookup for term in ('explicit route', 'bypass Research routes', '`path:line`', 'inline'))
 
 
