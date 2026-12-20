@@ -6,6 +6,7 @@
     "**/_backup/**",
     "**/_in-progress/**",
     "docs/kbs/**",
+    "plugins/wf/skills/doc-diagram-svg/references/xml-*.md",
     "**/node_modules/**",
     "**/.venv/**",
     "**/fixtures/**",

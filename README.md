@@ -149,6 +149,7 @@ Common everyday workflow automation skills. Expected to be useful to all develop
 - [github](plugins/wf/skills/github/SKILL.md): route Git conventions, branches, commits, owned worktrees, specs, issues, PRs, review discussions, and checks. Ask it to split a PR into mergeable draft layers; the source PR becomes the aggregate. Install WF for Factory Mode's GitHub routes.
 - [swarm](plugins/wf/skills/swarm/SKILL.md): break a spec or plan into tasks through `design tasks` and integrate them sequentially or through parallel worktrees into one draft PR; hand off app verification, review, and stacking to the caller.
 - [doc-diagram](plugins/wf/skills/doc-diagram/SKILL.md): document architecture, behavior, or code structure as Mermaid diagrams and deltas.
+- [doc-diagram-svg](plugins/wf/skills/doc-diagram-svg/SKILL.md): document architecture, behavior, or code structure as editable Draw.io SVGs.
 - [doc-contracts](plugins/wf/skills/doc-contracts/SKILL.md): document contract deltas.
 - [suggest](plugins/wf/skills/suggest/SKILL.md): propose improvements, options, or ideas with reasoning; never apply without approval.
 - [prototype](plugins/wf/skills/prototype/SKILL.md): build throwaway runnable prototypes that answer a design question: `logic` state-model driver, `code` 3+ runnable interface options with recommendation (Design it twice principle, bundled Deep modules reference), `ui` variants behind `?variant=`, `cloud` console app or extended integration test on tagged AWS/Azure test resources.
