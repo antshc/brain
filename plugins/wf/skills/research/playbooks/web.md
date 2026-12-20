@@ -13,4 +13,4 @@ Spawn a `web` agent through the shared recipe with question, Frame, target/versi
 - Provider: check relevant operations, SDK, identity/permissions (plane, scope, conditions), network, quotas/availability, retries/throttling and errors. Implementation mode verifies every sent parameter, version, defaults, response and failure.
 - Resolve package/version from workspace manifests and restored assets; ask router for Thorough How lookup when actual package implementation or local code is decisive. Include checkout, package, version, member and claim.
 
-Return inline: answer, cited findings and limits, assumptions/unknowns with next checks, checked sources and pending How lookups. Router resolves pending lookups, reconciles conflicts and delivers report.
+Return inline: answer, cited findings and limits, assumptions/unknowns with next checks, checked sources and pending How lookups. Router resolves pending lookups, reconciles conflicts and applies Delivery.

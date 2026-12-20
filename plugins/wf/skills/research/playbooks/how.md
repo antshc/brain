@@ -16,7 +16,7 @@ Honor explicit depth; otherwise choose Quick for focused questions, Thorough for
 1. Frame target and observable outcome. Unknown topology → scoped discovery of deployables, functional slices, triggers and ownership; known narrow target → combine discovery and tracing.
 2. Spawn the selected agent type through the shared recipe, resolving the `how` role via `subagents` skill for either depth. Pass Worker brief. For Thorough only, load Thorough and relevant Lenses, including applicable Behavior, Flow and Data probes. Default evidence includes documentation and code. Split independent angles when beneficial; keep dependent traces ordered.
 3. Verify deciding evidence. Thorough gaps → fresh bounded worker; provider semantics or live values → Web inline evidence within the How answer. Preserve missing proof, consequence and next check. Quick stops after its bounded pass.
-4. Inline request → return cited worker verdict. Other requests → write Explanation and apply Delivery.
+4. Model-optimized → merge cited worker evidence and apply Delivery. Human → write Explanation and apply Delivery.
 
 ## Worker brief
 

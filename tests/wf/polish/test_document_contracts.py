@@ -107,4 +107,6 @@ def test_investigation_supplies_evidence_and_retains_delivery():
     assert "Only the router writes reports" in router
     assert 'built-in `explore` agent' in router
     assert 'inline evidence' in router
-    assert "**Internal How lookup**" in router
+    assert "**Model-optimized:**" in router
+    assert "**Human:**" in router
+    assert "diagrams and Polish" in router.split("- **Model-optimized:**")[1].split("- **Human:**")[0]

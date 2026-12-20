@@ -21,4 +21,4 @@ Investigate the question with supplied Frame, anchor and assigned source. Follow
 
 Classify findings: Direct (author states rationale), Supported (convergent indirect evidence), Inferred (reasoned and hedged), Speculative (weak evidence), Unknown (no answer in checked sources).
 
-Return inline: cited rationale, confidence, searches, competing explanations and gaps. Router synthesizes without strengthening confidence; report source coverage and unsearched sources, plus Preserve / Change / Avoid / Risk constraints when preceding a change.
+Return inline: cited rationale, confidence, searches, competing explanations and gaps. Router synthesizes without strengthening confidence; report source coverage and unsearched sources, plus Preserve / Change / Avoid / Risk constraints when preceding a change. Apply Delivery.

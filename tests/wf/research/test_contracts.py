@@ -52,7 +52,8 @@ def test_how_owns_explanation_and_inline_delivery():
     assert '## Worker brief' in HOW and '## Explanation' in HOW
     assert 'router owns synthesis' in HOW
     assert 'trigger to outcome' in HOW
-    assert 'Inline request' in HOW and 'cited worker verdict' in HOW
+    assert 'Model-optimized → merge cited worker evidence' in HOW
+    assert 'Human → write Explanation' in HOW
     assert 'doc-diagram' in HOW
     assert not (ROOT / 'system').exists()
 
@@ -128,7 +129,7 @@ def test_request_is_the_only_input_and_reports_default_to_the_session():
     assert 'Explicit destination wins' in delivery
     assert 'Return report links only' in delivery
     assert 'read reports in full' in delivery
-    assert 'Internal How lookup' in delivery and 'inline evidence' in delivery
+    assert 'Model-optimized' in delivery and 'inline evidence' in delivery
     assert 'complete/partial/blocked' in delivery
 
 
@@ -161,6 +162,25 @@ def test_lookup_callers_spawn_explore_directly(relative_path: str):
     assert '`research` skill' not in caller
 
 
+def test_delivery_selects_audience_independently_of_route_and_destination():
+    delivery = ENTRY.split('## Delivery')[1]
+    assert '| Human | User explicitly invokes Research; caller or user asks for human view |' in delivery
+    assert '| Model-optimized | Other agent/skill callers, including Design Grill and Sketch |' in delivery
+    assert 'Honor an explicit audience request' in delivery
+    assert 'Audience is independent of route, depth and destination' in delivery
+    assert 'concise Markdown evidence for all routes' in delivery
+    assert 'omit investigation narrative, duplicate findings, diagrams and Polish' in delivery
+    assert 'Return inline evidence by default' in delivery
+    assert 'named destination or explicit save request → save compact evidence' in delivery
+    assert '`polish` skill' in delivery.split('- **Human:**')[1]
+    assert 'Save by default' in delivery.split('- **Human:**')[1]
+    assert 'model-optimized view' in (SKILLS / 'design/playbooks/grill.md').read_text()
+    assert 'model-optimized view' in (SKILLS / 'sketch/SKILL.md').read_text()
+    assert 'model-optimized view' in (SKILLS / 'sketch/resolve-open-questions.md').read_text()
+    assert 'explicitly request Human view and a saved report' in (SKILLS / 'wayfinder/SKILL.md').read_text()
+    assert 'Human view' in (SKILLS / 'wayfinder/references/research.md').read_text()
+
+
 def test_how_worker_receives_scoped_context_and_returns_evidence():
     brief = HOW.split('## Worker brief')[1].split('\n## ')[0]
     for field in ('Frame', 'angle', 'depth', 'probes', 'prior evidence', 'runtime authorization'):
@@ -186,7 +206,9 @@ def test_how_eval_cases_cover_evidence_and_delivery_failures():
             'terminal_and_access_gap', 'provider_runtime_unknown', 'data_engine_specific',
             'requested_revision', 'explicit_docs_outside_git', 'unverified_wire_contract',
             'requested_destinations', 'default_session_destination',
-            'conflicting_destinations', 'multiple_reports', 'why_web_session'} <= set(ids)
+            'conflicting_destinations', 'multiple_reports', 'why_web_session',
+            'model_all_routes', 'model_named_destination', 'explicit_user_human',
+            'explicit_human_override', 'wayfinder_human', 'grill_sketch_model'} <= set(ids)
     assert all(case['request'] and case['checks'] for case in cases)
 
 
@@ -207,7 +229,7 @@ def test_research_owns_workers_and_existing_callers_route_through_it():
         text = (SKILLS / caller).read_text()
         assert '`research` skill' in text, caller
         assert 'spawn the `how` agent' not in text, caller
-    assert 'Internal How lookup' in ENTRY and 'inline evidence' in ENTRY
+    assert 'Model-optimized' in ENTRY and 'inline evidence' in ENTRY
     assert 'For Thorough only, load Thorough and relevant Lenses' in HOW
 
 
