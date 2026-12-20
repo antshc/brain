@@ -17,7 +17,7 @@ Select only on explicit request. `/wayfinder hld <idea>` or `/wayfinder research
 | `hld` | [HLD](references/hld.md) |
 | `research` | [Research](references/research.md) |
 
-Read [Topic types](references/topic-types.md) and [Living document](references/living-document.md) in full before use. For material risks, read the Design skill's Risk verification reference in full (shared risk procedure only, not Design execution). The selected mode controls interviews, eligible topics, authoring, small-effort handoff and completion.
+Read [Topic types](references/topic-types.md) and [Living document](references/living-document.md) in full before use. For material risks, read the Design skill's Risk verification reference (`design/references/risk-verification.md`, relative to the WF skills directory) in full (shared risk procedure only, not Design execution). The selected mode controls interviews, eligible topics, authoring, small-effort handoff and completion.
 
 *Use `sharpen` skill: restate intent, using route `in your own words`.* *Use `principles` skill: apply matching principles before each phase.*
 
@@ -274,7 +274,7 @@ Ruling something out of scope is a scoping act, not a step on the route. When a 
 
 ## Invocation
 
-Supply a loose idea to chart a map, or a map issue number or URL and an optional topic number to resume. Handle one human decision at a time. Use **Automatic runs** for parallel artifact work. After any mode-specific interview or helper, resume Wayfinder.
+Supply a scoped idea and mode to chart a map, or a map issue number or URL and an optional topic number to resume. Verify that every existing topic type is valid for the recovered mode; incompatible topics block affected work until reconciled with the user. Handle one human decision at a time. Use **Automatic runs** for parallel artifact work. After any mode-specific interview or helper, resume Wayfinder.
 
 ### Chart the map
 
