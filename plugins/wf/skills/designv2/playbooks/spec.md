@@ -1,0 +1,43 @@
+<!-- Prompt XML and literal placeholders are intentional. -->
+<!-- markdownlint-disable MD033 -->
+
+# Spec
+
+Synthesize the conversation and codebase context into a spec (PRD). Ask only for missing publication inputs.
+
+An **Initiative** is a coordinated product change tracked as one planning effort and may encompass multiple Capabilities and Features. A **Requirements** is a set of one Stakeholder requirement together with its Functional requirements, Business rules, Edge cases. A **Spec** packages one or more Requirements sets for planning and handoff.
+
+Load [Spec publication](../references/github.md#spec-publication) for GitHub repository resolution, labels, duplicate prevention, and publication.
+
+Explicit offline publishing or a reported GitHub/tool/authentication failure → save the spec to `docs/specs/{{initiativeIdSlug}}.md` as Markdown, following [Offline spec publishing](../references/github.md#offline-spec-publishing). Local output is not a published GitHub issue.
+
+## Process
+
+1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any Concepts and ADRs in the area you're touching.
+
+2. Prepare the authoring context: requirements, resolved decisions, source context and accepted design package when present.
+
+   Ask the user: *"What is the target branch and Initiative ID? (e.g. `release/1.1.10`, `PROJ-1234`)"* if not provided as arguments to this skill. Under `caller-auto` the caller supplies them; missing values → return the gap to the caller.
+
+   Resolve `{{repository}}` (`owner/name`): a `workspace/` folder holding exactly one checkout → that checkout's own `origin` remote. More than one checkout → ask which. No `workspace/` folder → the current repository's `origin` remote. Never ask for it when exactly one candidate exists.
+
+3. Design sketch — apply only when a completed, accepted `synthesis/` package is supplied in this conversation, independently of its producer; otherwise skip and omit the artifact mention. Follow **Design sketch handoff** below.
+
+4. *Run `polish` skill: route `spec`, draft and update specs* with operation draft or update. Pass current source context, requirements, decisions, accepted rationale and prepared sketch manifest; receive the title, checked body and gaps. Return missing decisions/evidence to their owner before publication. Before publishing, check the entire rendered topic body: **no skill references** — no skill names, skill paths, invocation instructions, or template directives, including in inlined contract output. **Contracts Delta present ⇔ authoring identified touched contract kinds**; each kind's block has a `Legend:` line, `#### header` + `<details>` per resource or surface, and delta lines prefixed `+`, `-`, `%`, or `~`. Missing or hand-written → return to Polish's `spec` route for correction; do not publish. Skills guide authoring internally; publish only their substantive decisions and content. Derive `{{specTitle}}` as a short title naming the Spec's outcome. Present the title, labels and checked body per Work item approval; end the turn awaiting explicit approval, and re-present after any change. With `caller-auto`, show them and continue without waiting. After approval (or under `caller-auto`), follow [Publish spec](../references/github.md#publish-spec) with the checked body (no Initiative, branch, or repository metadata — publication adds them as title prefix and labels), `{{initiativeId}}`, `{{specTitle}}`, `{{targetBranch}}`, and `{{repository}}` — no additional triage.
+
+5. Completed design package → after the issue is verified, follow [Attach design artifact](../references/github.md#attach-design-artifact) with the issue number and bundle manifest. The body is never edited to link it. Offline → follow its offline branch instead.
+
+## Design sketch handoff
+
+Classify the run's outputs by role, never by file name. Accept a completed package rooted at its supplied `synthesis/`, with `rationale.md`, `module-map.md`, and `sketch/`. Ignore producer-specific grounding.
+
+- **Selected design** — `synthesis/`: its `rationale.md`, `module-map.md`, and `sketch/` are the final package. A producer's synthesis decision, when present, names the selected shape.
+- **Excluded** — task statement, grounding notes, run scratch. Never attach or quote them.
+
+Merge only the selected `synthesis/` sketch and its module map into one Markdown artifact. Resolve the script path from the installed `design/` skill directory:
+
+```text
+python3 "<installed design directory>/scripts/bundle_artifacts.py" --sketch <synthesis/sketch path> --module-map <synthesis/module-map.md path> --out-dir <new empty temp dir outside the repository>
+```
+
+Exit 2 → report stderr and stop before publishing; never drop a sketch file to make it pass. The artifact is named `Design sketch`: one `##` section per file, module map first, each file's content fenced. The printed manifest lists its `name`, `type`, and `file`. The spec body has no **Module map** section; the Implementation Decisions modules bullet only mentions the artifact; it names no artifact link and embeds no sketch code.
