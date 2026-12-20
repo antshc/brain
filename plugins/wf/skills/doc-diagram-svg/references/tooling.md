@@ -34,5 +34,5 @@ icon cell. Apply the diagram palette to the surrounding boxes and labels.
 The two XML references are copied verbatim from
 [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp/tree/343eb86d3b5639ee9c37a9ce9dc63feec1797b28/shared).
 The Python shape lookup modifies the
-[Claude Code lookup](https://github.com/jgraph/drawio-mcp/blob/343eb86d3b5639ee9c37a9ce9dc63feec1797b28/plugins/claude-code/skills/drawio/scripts/find-shapes.js).
+[upstream lookup shared by Claude Code and Codex](https://github.com/jgraph/drawio-mcp/blob/343eb86d3b5639ee9c37a9ce9dc63feec1797b28/plugins/codex/drawio/skills/drawio/scripts/find-shapes.js).
 See [Apache 2.0 license](../LICENSE).
