@@ -4,7 +4,7 @@ Own the interview and session design state: when to look up, log, ask, or write.
 
 ## Caller dispatch
 
-Wayfinder runs Grill in its own session: lookups follow the Fact lookup contract with Research default dispatch; no wrapper subagent. Preserve lookup evidence and full resource-loading requirements. Wayfinder retains control, records each actual user answer and synchronizes root fog and its HLD. Standalone dispatch below remains unchanged.
+When invoked by a caller, run in its session; lookups follow the Fact lookup contract with Research default dispatch, without a wrapper subagent. Preserve lookup evidence, resource-loading requirements and actual user answers. Honor the supplied interview scope and phase boundaries.
 
 ## Scope
 
@@ -179,4 +179,4 @@ After the sweep, pass the saved context to the [Spec playbook](./spec.md) for a 
 - Required records and indexes are confirmed written, or individually reported pending; source code, tests, configuration, and scaffolding remain unchanged.
 - The persisted ledger and handoff identify decisions, assumptions, evidence, unanswered questions, verification scope, blockers, and next action. Report closure as incomplete when storage, writes, or checks remain blocked.
 
-When called by Wayfinder HLD mode, return confirmed answers and remaining questions after each session or pause for automatic document synchronization. Keep control with Wayfinder; do not independently publish the HLD or bypass the closing sweep when resolving the session. Ordinary requested handoffs remain unchanged.
+When invoked by a caller, return confirmed answers, remaining questions and ledger state after each session or pause. Return control; do not independently publish or bypass the closing sweep when resolving the session. Ordinary requested handoffs remain unchanged.

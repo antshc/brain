@@ -46,3 +46,24 @@ def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
     for helper in ("Research", "Challenge", "Prototype"):
         assert f"| {helper} |" in execution
     assert "`prove` skill" not in execution
+
+
+def test_dependency_direction_is_one_way():
+    assert "`research` skill" in ENTRY
+    assert "`design` skill" in HLD
+    for skill in ("design", "research"):
+        for path in (SKILLS / skill).rglob("*"):
+            if not path.is_file() or "__pycache__" in path.parts:
+                continue
+            assert "wayfinder" not in path.relative_to(SKILLS / skill).as_posix().lower(), path
+            assert b"wayfinder" not in path.read_bytes().lower(), path
+
+
+def test_design_handoff_uses_generic_caller_contracts():
+    grill = (SKILLS / "design/playbooks/grill.md").read_text()
+    hld = (SKILLS / "design/playbooks/hld.md").read_text()
+    assert "Honor the supplied interview scope and phase boundaries." in grill
+    assert "return confirmed answers, remaining questions and ledger state" in grill
+    assert "If the caller explicitly owns risk verification" in hld
+    assert "The caller owns integration, commits and synchronization" in hld
+    assert "retain risk verification, dispatch and integration ownership" in HLD

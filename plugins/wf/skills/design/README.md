@@ -56,8 +56,6 @@ flowchart TD
 
 Sketch and Tasks are optional. Task publication follows approval of the breakdown. Implement (`/swarm`) receives the spec URL and breaks it down locally; published tasks are for human or tracker-driven work.
 
-For tracked, multi-session discovery use the standalone Wayfinder skill (`/wayfinder hld`).
-
 ## Routes
 
 | Request | Route | Outcome |
@@ -71,8 +69,8 @@ Spec accepts a `synthesis/{sketch/,module-map.md,rationale.md}` package from the
 
 See [Skill router](SKILL.md). Code-shape orchestration lives in [Sketch](../sketch/SKILL.md); `design hld` owns authoritative feature-design documents.
 
-Use `/prototype` for a runnable artifact the user approves and `/challenge <scope>` for reproduced findings on risks and unknowns. Use Challenge for standalone design risk verification; Wayfinder owns its own discovery queue.
+Use `/prototype` for a runnable artifact the user approves and `/challenge <scope>` for reproduced findings on risks and unknowns. Use Challenge for standalone design risk verification.
 
 ## Artifact authoring ownership
 
-Design prepares decisions and evidence; `polish` owns Spec/HLD templates and rendering. The `spec` and `hld` routes invoke the corresponding authoring routes. Tasks writes its own issue bodies. Wayfinder invokes the HLD route for its living design and owns map approvals, worktrees and integration. Design retains standalone risk verification and publication.
+Design prepares decisions and evidence; `polish` owns Spec/HLD templates and rendering. The `spec` and `hld` routes invoke the corresponding authoring routes. Tasks writes its own issue bodies. Callers own their orchestration, integration and commits. Design retains standalone risk verification and explicitly requested publication.

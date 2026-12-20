@@ -1,6 +1,6 @@
 # Publish HLD
 
-Publish only the requested HLD Confluence page, on explicit request. Consume the supported design; do not launch Wayfinder, regenerate diagrams, push branches or create PRs. Research reports, proof reports and retained sketch packages remain local: no artifact appendices, research subpages, package generation or artifact attachments. Atlassian owns body transport, rendering and verification.
+Publish only the requested HLD Confluence page, on explicit request. Consume the supported design; do not start discovery, regenerate diagrams, push branches or create PRs. Research reports, proof reports and retained sketch packages remain local: no artifact appendices, research subpages, package generation or artifact attachments. Atlassian owns body transport, rendering and verification.
 
 ## Inputs and state
 

@@ -10,7 +10,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 
 | Route | Select for | Playbook |
 |---|---|---|
-| `grill` | Challenge a plan, interview domain decisions, or resolve a Wayfinder Decision topic. | [Grill](playbooks/grill.md) |
+| `grill` | Challenge a plan or interview domain decisions. | [Grill](playbooks/grill.md) |
 | `hld` | Create or update an authoritative high-level feature design from specs and resolved decisions. | [HLD](playbooks/hld.md) |
 | `publish-hld` | Publish only the HLD Confluence page on explicit request; evidence remains local. | [Publish HLD](playbooks/publish-hld.md) |
 | `spec` | Synthesize a spec or PRD from decisions or an accepted sketch. | [Spec](playbooks/spec.md) |
@@ -36,7 +36,7 @@ Read triggered resources fully before use; resolve from this skill directory.
 | Grill external-source trigger | [External source](references/tactics-external-source.md) |
 | Grill closing/handoff | [Closing sweep](references/closing-sweep.md) |
 
-Discovery maps belong to the standalone `wayfinder` skill. In caller-owned HLD or Grill sessions, return results to the caller without independent publication.
+In caller-owned HLD or Grill sessions, return results to the caller without independent publication.
 
 ## Work item approval
 

@@ -4,13 +4,13 @@ Document: `docs/ongoing/<initiative-slug>.md`. Eligible topics: Research, Experi
 
 ## Interview
 
-*Use `design` skill: resolve decisions and record glossary terms, assumptions and ADRs, using route `grill`.* Read the Grill playbook and required resources fully. Apply Wayfinder's destination and frontier phase boundaries, one question at a time, then Grill's closing sweep at each confirmed phase boundary. Preserve Grill's ledger, coverage, inline records and real user answers. Return control here after each session/pause; never independently hand off or publish.
+*Use `design` skill: resolve decisions and record glossary terms, assumptions and ADRs, using route `grill`.* Read the Grill playbook and required resources fully. Pass scoped question, phase boundaries, session state and caller-owned handoff. Apply Wayfinder's destination and frontier phase boundaries, one question at a time, then Grill's closing sweep at each confirmed phase boundary. Preserve Grill's ledger, coverage, inline records and real user answers. Return control here after each session/pause; never independently hand off or publish.
 
 Small effort: ask whether to continue standalone Grill, requested HLD/Spec, or the tracked map. No automatic handoff.
 
 ## Authoring
 
-*Use `design` skill: produce a high-level feature design, route `hld`.* Pass exact document worktree/path, `@evolvingDraft=true`, source identities, stable unknown/risk IDs, canonical owners, integrated evidence, explicit human decisions and presentation/diagram protections. Design invokes Polish HLD for draft or update. Wayfinder owns persistence, integration and synchronization. Preserve user Open Questions including blank answers, and existing diagram approval gates. Return authoring gaps to Wayfinder. In legacy HLDs migrate only unambiguously agent-owned discovery rows to their owner/fog before removing them; ask when ownership is ambiguous.
+*Use `design` skill: produce a high-level feature design, route `hld`.* Explicitly retain risk verification, dispatch and integration ownership; pass exact document worktree/path, `@evolvingDraft=true`, source identities, stable unknown/risk IDs, canonical owners, integrated evidence, explicit human decisions and presentation/diagram protections. Design invokes Polish HLD for draft or update. Wayfinder owns persistence, integration and synchronization. Preserve user Open Questions including blank answers, and existing diagram approval gates. Return authoring gaps to Wayfinder. In legacy HLDs migrate only unambiguously agent-owned discovery rows to their owner/fog before removing them; ask when ownership is ambiguous.
 
 Completion: supported design covers destination obligations, with precise gaps and risks disclosed; no HLD evidence appendix. Explicit `design publish-hld` is a separate handoff.
 
