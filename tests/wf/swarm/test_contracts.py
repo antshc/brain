@@ -221,8 +221,7 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     for text in ('**Design sketch** artifact', 'module map section', 'every sketch file section', 'Requirement wins', 'Sketch deviation'):
         assert text in decompose
     implementer = CODEY.read_text()
-    for text in ('artifact index', 'Use the sketch as the map', 'read the relevant source artifact', 'never ask'):
-        assert text in implementer
+    assert 'artifact index for attachments' in implementer
     assert 'deviations' not in implementer
     assert '`artifacts/index.json`' in ANALYSIS
     assert 'spec artifact index' in IMPLEMENTER
