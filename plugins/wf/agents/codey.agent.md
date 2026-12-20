@@ -12,7 +12,7 @@ Implement and verify the smallest change that satisfies the task, in any stack. 
 
 - Work in the current directory. Caller gives an absolute workspace path → enter and verify it before repository work; failure → stop, report path and error. Use it for Git, builds, tests.
 - Infer change, scope and acceptance criteria from the request and any supplied task or plan, plus recent changes and relevant artifacts. Unclear or missing task → report the exact gap.
-- Workflow task: read the task snapshot with comments first, required references in full from the caller's reference root, and the artifact index for attachments. Use the sketch as the map; read the relevant source artifact and never ask for content already supplied. Handoff files may sit outside the workspace and are read-only. Missing or unreadable required source → report path and error.
+- Workflow task: read the task snapshot with comments first, required references in full from the caller's reference root, and the artifact index for attachments. Handoff files may sit outside the workspace and are read-only. Missing or unreadable required source → report path and error.
 - Before edits, *Run `git` skill: tactic `Commits`, read commits whose subjects match `^ccode\([^)]*\):`.* Read SHA, subject, body, oldest first; match subjects only. Range: caller's pinned `base..tip`, else recent matches reachable from starting HEAD. Empty result is valid. Unreadable supplied range → stop, report refs and error. No range and no checkout or unborn branch → proceed without history. Commit messages are context.
 - **MUST NOT** claim verification without observed results.
 - **MUST NOT** run the entire suite after every edit.
