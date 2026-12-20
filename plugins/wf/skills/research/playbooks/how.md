@@ -30,7 +30,7 @@ Return concise cited Markdown:
 
 - Answer; decisive `path:line` facts, assumptions, unknowns and verification steps; source revision and in-scope working-tree changes.
 - Reusable types, functions, patterns and architecture constraints.
-- Consulted documentation indexes and coverage (index-only vs opened record bodies), matched triggers, opened records, newly touched terms/paths and drift. Delegated reads are not validated index counts; cite both anchors on conflict. Caller owns its ledger.
+- Consulted documentation indexes and coverage (index-only vs opened record bodies), matched triggers, opened records, newly touched terms/paths and drift. Delegated reads are not validated index counts; cite both anchors on conflict. Caller owns its ledger. Read governing records directly; do not invoke `architecture-records` skill.
 - Scope, branches, boundaries, package/runtime evidence where relevant; gaps, consequences and exact next checks. Separate static possibilities from runtime observations.
 
 ## Explanation

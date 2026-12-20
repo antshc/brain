@@ -1,47 +1,24 @@
 # Why
 
-Find historical rationale in authors' records, not inferred intent from implementation.
+Investigate the historical reason for a change, constraint or workaround. The code shows what happened; authors' records establish why.
 
-## Workflow
+## Investigation
 
-1. Anchor: spawn one `why` agent through the shared recipe using Source control. Collect target files/lines, symbols, introduction and later commits, PRs/discussion and linked work-item IDs. Start with supplied PR/commit. Anchor depth (code, commit and PR context only) → return anchor and stop; full depth default.
-2. Investigate: one `why` agent per triggered source; parallelize independent sources. Pass anchor, source-specific instructions and scoped question. Evaluate Additional leads until all triggered sources return evidence or blockers.
-3. For Jira/Confluence, *Use `preflight-atlassian` skill: resolve credentialed launcher and site* once. Missing launcher/site/token → inaccessible with prerequisite; no credential inspection, login or identity switching.
-4. Synthesize evidence preserving confidence, quotes and contradictions; deciding gap → bounded follow-up in owning source. Deliver report.
+Spawn a `why` agent through the shared recipe to anchor the question in files, symbols, introduction and later commits, PR discussion and linked work-item IDs. Start from any supplied PR or commit. Anchor depth (code, commit and PR context only) → return anchor; otherwise investigate history and triggered sources.
 
-| Source | Trigger |
-|---|---|
-| Source control | Always |
-| Jira | Linked key/URL or work-item question |
-| Confluence | Linked page or design/ADR/HLD question |
+| Source | When | Access |
+|---|---|---|
+| Git | Always | *Use `git` skill: trace file and line history.* |
+| GitHub | Related PRs/issues | *Use `github` skill: read pull requests, issues and review threads.* |
+| Jira | Linked key/URL or work-item question | *Use `atlassian` skill: search Jira and fetch work items.* |
+| Confluence | Linked page or design/ADR/HLD question | *Use `atlassian` skill: search Confluence and fetch pages.* |
 
-## Investigator brief
+For Jira/Confluence, router first *Use `preflight-atlassian` skill: resolve credentialed launcher and site* once. Pass launcher/site to workers; missing access → report prerequisite, continue other sources. Delegate independent sources in parallel; follow cross-source leads with the owning investigator.
 
-Question, Frame, anchor (files, symbols, commits, PRs, work items), assigned source, task and relevant source instructions. One source per worker; cross-source references become Additional leads.
+## Worker brief
 
-Read deciding records including comments, revisions and follow-ups. Record searches (including empty), quotations with precise location, author/date, dates and later superseding decisions. Distinguish access denial, search errors, truncation and empty results. Keep conflicting evidence together. A diff shows mechanics, not motivation.
+Investigate the question with supplied Frame, anchor and assigned source. Follow introductions, renames, blame, co-changes, linked records, comments, discussions, revisions and superseding decisions. Search by IDs, symbols and domain terms. For defensive changes, check incident fixes and reversions. Quote deciding statements with precise location, author and date; record empty searches, inaccessible sources, contradictions and additional leads.
 
-| Confidence | Meaning |
-|---|---|
-| Direct | Author explicitly states rationale |
-| Supported | Multiple indirect sources converge |
-| Inferred | Evidence-based reasoning; show chain, hedge |
-| Speculative | Plausible but weak evidence |
-| Unknown | Searched without answer |
+Classify findings: Direct (author states rationale), Supported (convergent indirect evidence), Inferred (reasoned and hedged), Speculative (weak evidence), Unknown (no answer in checked sources).
 
-Return inline: source, searches, tiered findings (quote, citation, author/date, relevance, alternative readings), contradictions, gaps and Additional leads.
-
-## Source control
-
-*Use `git` skill: trace file and line history.* Follow renames, text search, blame to introduction, co-changes and named work items. *Use `github` skill: read pull requests and review threads.* Inspect relevant comments, TODOs, ADRs, motivating test cases and release notes; for defensive code look for incident fixes, reversions and reapplications.
-
-## Jira and Confluence
-
-*Use `atlassian` skill: search and read work records* with supplied launcher/site. Start from known links/IDs; vary searches using PRs, symbols, feature and domain terms.
-
-- Jira: work items, parents, linked items, comment and change history; cite key/URL and decision location.
-- Confluence: designs, ADRs/HLDs, alternatives, revision and comment history; cite page/section and motivation.
-
-## Report
-
-Question; code in question; Direct/Supported findings; Inferred findings and competing hypotheses; unknowns; source coverage (including not searched, empty and inaccessible; reasons; note Slack, observability, error tracking and analytics as not searched); confidence summary. When preceding a change include Preserve / Change / Avoid / Risk constraints.
+Return inline: cited rationale, confidence, searches, competing explanations and gaps. Router synthesizes without strengthening confidence; report source coverage and unsearched sources, plus Preserve / Change / Avoid / Risk constraints when preceding a change.

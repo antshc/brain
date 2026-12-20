@@ -1,7 +1,7 @@
 ---
 name: research
 description: >-
-  Investigate technical questions across code, documentation, packages and external evidence. Trace current behavior, historical rationale or provider contracts; save cited findings. Simple symbol lookups use built-in Explore; falsifying a claim belongs to challenge.
+  Investigate technical questions across code, documentation, packages and external evidence. Trace current behavior, historical rationale or provider contracts; save cited findings. Simple symbol lookups use built-in `explore`; falsifying a claim belongs to challenge.
 ---
 
 # Research
@@ -37,9 +37,9 @@ Large fan-out → *Use `principles` skill: bound evidence context; `Guard the co
 
 ## Delivery
 
-- Internal How lookup explicitly requesting inline evidence → cited Markdown verdict, status and gaps; no report, diagrams or Polish.
+- **Internal How lookup** explicitly requesting inline evidence → cited Markdown verdict, status and gaps; no report, diagrams or Polish.
 - Standalone How, Why, Web → one Markdown report per independent question; combine only on request. Default: `<session>/files/research/<question-slug>.md`, fallback `<repository root>/tmp/research/<question-slug>.md`. Explicit destination wins; relative to requester repository, folder gets question slug.
-- Only router writes reports, from worker evidence; synthesize How, preserve Why confidence and Web constraints. Distinguish documented, inferred and observed facts; cite material claims in place and reconcile contradictions or report both. Unavailable evidence → consequence and next check; empty result → sources checked.
-- Before saving, *Use `polish` skill: write research report* with question, draft, sources, methods, environment, confidence, gaps, next steps and destination. Preserve route-specific sections and evidence. Render included Mermaid diagrams.
+- Only the router writes reports, from worker evidence; synthesize How, preserve Why confidence and Web constraints. Distinguish documented, inferred and observed facts; cite material claims in place and reconcile contradictions or report both. Unavailable evidence → consequence and next check; empty result → sources checked.
+- Before saving, *Use `polish` skill: write research report* (route `research`) with question, draft, sources, methods, environment, confidence, gaps, next steps and destination. Preserve route-specific sections and evidence. Render included Mermaid diagrams.
 
 Return report links only, with route and complete/partial/blocked status (gap or blocker for incomplete reports); tell caller to read reports in full before using findings.

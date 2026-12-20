@@ -168,7 +168,7 @@ def test_how_worker_receives_scoped_context_and_returns_evidence():
 
 def test_router_writes_how_explanation_without_worker():
     assert 'explainy' not in HOW + ENTRY
-    assert 'Only router writes reports' in ENTRY
+    assert 'Only the router writes reports' in ENTRY
     assert 'router owns synthesis' in HOW
 
 
@@ -240,10 +240,10 @@ def test_long_research_resources_open_with_contents():
 
 
 def test_why_and_web_select_sources_only_by_trigger():
-    assert '| Source control | Always |' in WHY
+    assert '| Git | Always |' in WHY
     assert '| Jira | Linked key/URL or work-item question |' in WHY
     assert '| Confluence | Linked page or design/ADR/HLD question |' in WHY
-    assert 'Additional leads' in WHY and 'Anchor depth' in WHY
+    assert 'additional leads' in WHY and 'Anchor depth' in WHY
     assert 'preflight-atlassian' in WHY
     assert 'neither otherwise' in WEB
     assert 'one per provider when both' in WEB
