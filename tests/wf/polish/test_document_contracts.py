@@ -102,11 +102,13 @@ def test_root_cause_requires_confirmed_evidence_and_stays_print_only():
 
 def test_investigation_supplies_evidence_and_retains_delivery():
     router = (SKILLS / "research/SKILL.md").read_text()
-    assert "`polish` skill: write research report" in router
-    assert "route `research`" in router
+    human = (SKILLS / "research/references/human.md").read_text()
+    assert "`polish` skill: write research report" in human
+    assert "route `research`" in human
+    assert "`polish` skill" not in router
     assert "Only the router writes reports" in router
     assert 'built-in `explore` agent' in router
     assert 'inline evidence' in router
     assert "**Model-optimized:**" in router
     assert "**Human:**" in router
-    assert "diagrams and Polish" in router.split("- **Model-optimized:**")[1].split("- **Human:**")[0]
+    assert "[Human view](references/human.md) only for this view" in router

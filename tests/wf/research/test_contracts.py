@@ -18,6 +18,7 @@ WEB = (ROOT / 'playbooks/web.md').read_text()
 FRAME = (ROOT / 'references/frame.md').read_text()
 THOROUGH = (ROOT / 'references/thorough.md').read_text()
 LENSES = (ROOT / 'references/lenses.md').read_text()
+HUMAN = (ROOT / 'references/human.md').read_text()
 CODEBASE_AGENT = REPO / 'plugins/wf/agents/how.agent.md'
 ROUTES = {'How': ('playbooks/how.md', 'how'), 'Why': ('playbooks/why.md', 'why'),
           'Web': ('playbooks/web.md', 'web')}
@@ -49,12 +50,11 @@ def test_depths_keep_focused_grounding_separate_from_deep_inspection():
 
 
 def test_how_owns_explanation_and_inline_delivery():
-    assert '## Worker brief' in HOW and '## Explanation' in HOW
+    assert '## Worker brief' in HOW and '## How explanation' in HUMAN
     assert 'router owns synthesis' in HOW
-    assert 'trigger to outcome' in HOW
-    assert 'Model-optimized → merge cited worker evidence' in HOW
-    assert 'Human → write Explanation' in HOW
-    assert 'doc-diagram' in HOW
+    assert 'trigger to outcome' in HUMAN
+    assert 'Synthesize cited worker evidence and apply Delivery' in HOW
+    assert 'doc-diagram' in HUMAN and 'doc-diagram' not in HOW
     assert not (ROOT / 'system').exists()
 
 
@@ -100,7 +100,7 @@ def test_skill_layout_has_only_routed_playbooks_and_references():
     assert {path.name for path in ROOT.iterdir()} == {'SKILL.md', 'playbooks', 'references'}
     assert {path.name for path in (ROOT / 'playbooks').iterdir()} == {'how.md', 'why.md', 'web.md'}
     assert {path.name for path in (ROOT / 'references').iterdir()} == {
-        'frame.md', 'thorough.md', 'lenses.md', 'cloud.md',
+        'frame.md', 'thorough.md', 'lenses.md', 'cloud.md', 'human.md',
     }
 
 
@@ -124,13 +124,13 @@ def test_research_routes_have_no_default_artifact_locations():
 def test_request_is_the_only_input_and_reports_default_to_the_session():
     assert 'from request text' in ENTRY
     delivery = ENTRY.split('## Delivery')[1]
-    assert '`<session>/files/research/<question-slug>.md`' in delivery
-    assert '`<repository root>/tmp/research/<question-slug>.md`' in delivery
-    assert 'Explicit destination wins' in delivery
-    assert 'Return report links only' in delivery
-    assert 'read reports in full' in delivery
+    assert '`<session>/files/research/<question-slug>.md`' in HUMAN
+    assert '`<repository root>/tmp/research/<question-slug>.md`' in HUMAN
+    assert 'Explicit destination wins' in HUMAN
+    assert 'Return report links only' in HUMAN
+    assert 'read reports in full' in HUMAN
     assert 'Model-optimized' in delivery and 'inline evidence' in delivery
-    assert 'complete/partial/blocked' in delivery
+    assert 'complete/partial/blocked' in HUMAN
 
 
 @pytest.mark.parametrize('relative_path', [
@@ -168,12 +168,13 @@ def test_delivery_selects_audience_independently_of_route_and_destination():
     assert '| Model-optimized | Other agent/skill callers, including Design Grill and Sketch |' in delivery
     assert 'Honor an explicit audience request' in delivery
     assert 'Audience is independent of route, depth and destination' in delivery
-    assert 'concise Markdown evidence for all routes' in delivery
-    assert 'omit investigation narrative, duplicate findings, diagrams and Polish' in delivery
-    assert 'Return inline evidence by default' in delivery
-    assert 'named destination or explicit save request → save compact evidence' in delivery
-    assert '`polish` skill' in delivery.split('- **Human:**')[1]
-    assert 'Save by default' in delivery.split('- **Human:**')[1]
+    assert 'choose the most useful concise output format for the caller' in delivery
+    assert 'Return inline evidence unless saving is requested' in delivery
+    assert 'honor the requested destination' in delivery
+    assert '[Human view](references/human.md) only for this view' in delivery
+    assert '`polish` skill' not in ENTRY and '`polish` skill' in HUMAN
+    assert 'Save by default' in HUMAN
+    assert 'doc-diagram' not in ENTRY + HOW + WHY + WEB
     assert 'model-optimized view' in (SKILLS / 'design/playbooks/grill.md').read_text()
     assert 'model-optimized view' in (SKILLS / 'sketch/SKILL.md').read_text()
     assert 'model-optimized view' in (SKILLS / 'sketch/resolve-open-questions.md').read_text()

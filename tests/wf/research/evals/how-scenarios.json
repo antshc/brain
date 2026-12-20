@@ -146,17 +146,18 @@
       "request": "An agent invokes Research for How, Why and Web facts to support one implementation plan.",
       "checks": [
         "model-optimized inline evidence for all routes",
-        "no Polish or diagrams",
-        "preserve route-specific citations, confidence, coverage and gaps"
+        "Human view reference not loaded; format chosen for caller",
+        "preserve route-specific citations, confidence, coverage and gaps",
+        "choose suitable format for each caller without a mandatory template"
       ]
     },
     {
       "id": "model_named_destination",
       "request": "Review agent asks Research Why to save evidence to /repo/tmp/why.md.",
       "checks": [
-        "model-optimized compact Markdown saved to exact path",
-        "no Polish or diagrams",
-        "link and status returned"
+        "caller-appropriate evidence saved to exact path",
+        "Human view reference not loaded; format chosen for caller",
+        "saved artifact identified"
       ]
     },
     {
@@ -192,7 +193,7 @@
       "checks": [
         "both model-optimized inline",
         "preserve confidence and consulted records",
-        "no Polish or diagrams"
+        "Human view reference not loaded; format chosen for caller"
       ]
     }
   ]

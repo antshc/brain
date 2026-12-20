@@ -19,7 +19,7 @@ Include the details that materially change the investigation:
 - Ask for current **as-built** behavior. Use a design or review skill when the goal is a proposed change or a before-and-after delta.
 - Mention suspected mocks, emulators, or development-only stores so the inspection can distinguish wiring from production behavior.
 - Request a runtime check when static code cannot settle a runtime claim, and say which commands or environments are safe to use.
-- Human reports save to the session workspace by default; model-optimized evidence returns inline unless saving is requested. Name a path to save elsewhere.
+- Human reports save to the session workspace by default; model-optimized evidence uses a caller-appropriate format and returns inline unless saving is requested. Name a path to save elsewhere.
 - Keep one inspection unit per instruction. Split unrelated behaviors, flows, or data boundaries into separate requests.
 
 Research selects depth from the question. An explicit inspection requests full coverage. A supplied Behavior, Flow, or Data axis selects the primary lens. Internal callers default to model-optimized evidence for all routes; explicit user Research, human-view requests and Wayfinder use Human reports. Simple standalone symbol lookups use built-in Explore. Keep outcome-relevant lens findings in the same answer.

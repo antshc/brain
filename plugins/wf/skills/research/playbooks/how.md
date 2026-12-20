@@ -16,7 +16,7 @@ Honor explicit depth; otherwise choose Quick for focused questions, Thorough for
 1. Frame target and observable outcome. Unknown topology → scoped discovery of deployables, functional slices, triggers and ownership; known narrow target → combine discovery and tracing.
 2. Spawn the selected agent type through the shared recipe, resolving the `how` role via `subagents` skill for either depth. Pass Worker brief. For Thorough only, load Thorough and relevant Lenses, including applicable Behavior, Flow and Data probes. Default evidence includes documentation and code. Split independent angles when beneficial; keep dependent traces ordered.
 3. Verify deciding evidence. Thorough gaps → fresh bounded worker; provider semantics or live values → Web inline evidence within the How answer. Preserve missing proof, consequence and next check. Quick stops after its bounded pass.
-4. Model-optimized → merge cited worker evidence and apply Delivery. Human → write Explanation and apply Delivery.
+4. Synthesize cited worker evidence and apply Delivery.
 
 ## Worker brief
 
@@ -32,11 +32,3 @@ Return concise cited Markdown:
 - Reusable types, functions, patterns and architecture constraints.
 - Consulted documentation indexes and coverage (index-only vs opened record bodies), matched triggers, opened records, newly touched terms/paths and drift. Delegated reads are not validated index counts; cite both anchors on conflict. Caller owns its ledger.
 - Scope, branches, boundaries, package/runtime evidence where relevant; gaps, consequences and exact next checks. Separate static possibilities from runtime observations.
-
-## Explanation
-
-Lead with Answer, then How it works from trigger to outcome, introducing domain terms where needed. Integrate behavior, handoffs, persistence, provider selection, failure and package evidence at the deciding step. Add locations, edge cases, runtime observations and unknowns only when useful. Write for a senior engineer new to the area, not as annotated source.
-
-Cite each material claim with filename links and visible line ranges, e.g. `[orders.py](../../src/orders.py#L42):L42-54`; inline uses absolute links; permalinks pin revision. Resolve relative links from report location.
-
-Choose prose/table when clearer; diagram only if it improves explanation. *Use `doc-diagram` skill: create architecture or behavior diagram.* Ownership/topology → container or swimlane; cross-deployable flow → swimlane with one lane per deployable and labeled contracts; temporal ordering → sequence; selection/failure → flowchart; data shape → table/class. Show confirmed edges and labeled gaps.

@@ -46,7 +46,5 @@ Honor an explicit audience request. Otherwise infer from caller; direct user req
 
 Both views preserve cited material claims, confidence, documented vs observed vs inferred evidence, contradictions, gaps and next checks. Only the router writes reports, from worker evidence.
 
-- **Model-optimized:** concise Markdown evidence for all routes. Return answer, findings with decisive citations, relevant components/constraints, consulted sources and coverage, unknowns with consequence/next check, and complete/partial/blocked status. Preserve route-specific evidence fields and caller framing; omit investigation narrative, duplicate findings, diagrams and Polish. Return inline evidence by default; named destination or explicit save request → save compact evidence instead.
-- **Human:** synthesize explanation and applicable visuals, preserving route-specific confidence, constraints and evidence. *Use `polish` skill: write research report* (route `research`) with question, draft, sources, methods, environment, confidence, gaps, next steps and destination. Render included Mermaid diagrams. Save by default; explicit inline request → return Human view inline.
-
-Saved output: one Markdown file per independent question; combine only on request. Default: `<session>/files/research/<question-slug>.md`, fallback `<repository root>/tmp/research/<question-slug>.md`. Explicit destination wins; relative to requester repository, folder gets question slug. Return report links only with route and complete/partial/blocked status and gap/blocker for incomplete reports; read reports in full before using findings.
+- **Model-optimized:** choose the most useful concise output format for the caller. Return inline evidence unless saving is requested; honor the requested destination.
+- **Human:** read [Human view](references/human.md) only for this view.
