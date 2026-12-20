@@ -1,0 +1,89 @@
+# GitHub operations
+
+## Contents
+
+- Spec publication
+- Repository and labels
+- Publish spec
+- Attach design artifact
+- Offline spec publishing
+- Spec publication gotchas
+- Task operations
+- Read spec
+- Task labels
+- Reconcile reruns
+- Create sub-issue
+- Link blocking
+- Offline task publishing
+- Task operation gotchas
+- Wayfinder operations
+
+## Spec publication
+
+### Repository and labels
+
+Resolve `{{trackerRepository}}` through *Use `git` skill: run verified Git mechanics* using Repository from the docs/harness root (or current repository for single-repo work). Keep it distinct from `{{repository}}`, the source repository selected by the skill. Use the tracker explicitly for every issue and label operation.
+
+Missing baseline `spec` label → ask the user to follow the [WF installer](https://github.com/antshc/brain/blob/main/plugins/wf/install/install.md) in labels-only mode in the tracker repository, then retry.
+
+### Publish spec
+
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Specs and issues, Design profile. Supply the tracker, source repository, target branch, initiative, title and approved verbatim body. Stop and report the URL on a duplicate. Return the verified issue number and URL. Tasks later become native sub-issues of this spec.
+
+### Attach design artifact
+
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issue artifacts with the verified issue created by this run and the bundle manifest. Attach or update the single `Design sketch` artifact by exact name and read it back. Never edit the spec body to add its name or URL; the body's Design sketch bullet already points to it. After verification, remove this run's temporary files and bundle.
+
+Partial failure → report the published issue URL, the unconfirmed artifact, and retained bundle. Retry the attachment.
+
+### Offline spec publishing
+
+On explicit offline selection, skip GitHub operations. On missing tools, authentication, or API failure, report the failed operation and any known remote changes before saving locally. Save the rendered spec to `docs/specs/{{initiativeIdSlug}}.md`, retaining Initiative, source repository, base branch, and intended title in local metadata. Preserve an existing differing file rather than overwriting it without approval.
+
+If creation may have reached GitHub before failing, reconcile with **Publish spec**'s lookup before retrying. If reconciliation is unavailable, mark the local copy's publication state unknown; never report it as unpublished with certainty or create another remote issue blindly. Return the local path and explicit offline/unknown status, not a GitHub success.
+
+Accepted design package offline → copy the manifest file to `docs/specs/{{initiativeIdSlug}}/artifacts/` under its manifest file name and write the manifest there; the spec body links nothing. Attach it with **Attach design artifact** once the spec is published.
+
+### Spec publication gotchas
+
+Use argument values, not shell interpolation, for user text. Quote values containing whitespace; multiline bodies use `--body-file`. A duplicate spec is a stop condition, not an outage triggering fallback. Do not substitute Jira or a local tracker backend. The artifact name comes from the manifest verbatim. Attach artifacts only to the issue this run created, never to a duplicate found by the lookup.
+
+## Task operations
+
+Use `{{trackerRepository}}` resolved by the skill for all commands. It holds the spec and its tasks; `repo:target:<owner>/<name>` identifies the source repository, not the tracker. Stop and report read/write failures; do not infer absent issues or edges from a failed lookup.
+
+### Read spec
+
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issues to read the qualified spec with comments. Require the `spec` label and exactly one `repo:target:` label before publication.
+
+### Task labels
+
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issues to verify baseline `hitl`, `spec`, and `bug`. If missing, use the WF installer in labels-only mode. Ensure the spec's routing label with color `0e8a16` and description `Source repository for this spec's tickets`.
+
+### Reconcile reruns
+
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issues to read all native children, including closed ones. Map approved slices to exact existing titles, bodies and routing labels. After interrupted creation, also inspect unlinked issues with the routing label and matching title/parent-spec content. Reuse only an unambiguous match. Retain the created issue even if linking failed.
+
+### Create sub-issue
+
+Follow **Task labels**. *Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issues to create the approved title, verbatim body and labels. Record its qualified ref and URL immediately. Link to the qualified parent, verify the native edge and check the read-back body and labels. On failure report the created issue and unfinished link.
+
+### Link blocking
+
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using Issues to read and link native blockers with qualified refs. Reread the dependency list to confirm each edge. Keep the parent spec open and preserve its body.
+
+### Offline task publishing
+
+Explicit offline mode → use supplied local spec content and routing metadata; skip GitHub reads/writes. A missing spec or metadata requires user input, not invented content. An online failure → report the failed operation and preserve any known issue numbers/URLs and completed/pending links.
+
+Save approved issue bodies under `docs/tickets/`, with distinct stable slice filenames. Include intended titles, labels, parent spec, and symbolic blocker graph adjacency (including roots) in local metadata. Never invent GitHub issue numbers for unpublished slices. Preserve differing existing files unless replacement is approved.
+
+Report local paths and unpublished/partially published status, not GitHub success. If a create response was lost, mark publication unknown and reconcile before retrying. Offline output does not satisfy the online native-link completion condition.
+
+### Task operation gotchas
+
+Use native sub-issue and dependency edges for Tasks. GitHub issue bodies and Jira links do not satisfy this contract.
+
+## Wayfinder operations
+
+*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using **Wayfinder operations**. Read that shared resource in full for tracker operations, document/result worktrees, commits and integration. Design owns Work item approval, Prototype approval, Contract selection and HLD synchronization; the shared mechanics preserve these gates.
