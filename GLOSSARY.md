@@ -134,7 +134,7 @@ How a pull treats a repository in the developer's working set, set per repositor
 ### Language
 
 **Codey**:
-The implementation agent. Crew agents run one task in their invocation directory and return the five-field report. The WF agent `wf:codey` also handles `swarm` tasks in assigned worktrees, verifies the change, and commits only when authorized by the caller.
+The implementation agent. Crew agents run one task in their invocation directory and return the five-field report. The WF agent `codey` also handles `swarm` tasks in assigned worktrees, verifies the change, and commits only when authorized by the caller.
 *Avoid*: droid, implementer, coder
 
 **Chorey**:
@@ -349,4 +349,4 @@ The `<axis>-review-guidance.md` co-located with a review axis skill, holding tha
 # Relationships
 
 - **ralph → crew**: Consumers install `ralph` in the `Harness Repo Path` to use its development workflow. Ralph resolves the `Harness Repo Path` once via the `harness` skill, derives the `Codebase Repo Path` from the target repository, creates the `Worktree Path`, and launches `Codey` from that directory — falling back to a general-purpose agent when Codey is unavailable. Ralph owns the commit and surfaces Codey's gotchas with ticket attribution.
-- **wf implementer**: `swarm` delegates to `wf:codey` in an assigned worktree. The worker verifies and commits the task; `swarm` verifies the result before integration. If Codey is unavailable, `swarm` uses `general-purpose` with settings from `subagents`.
+- **wf implementer**: `swarm` delegates to `codey` in an assigned worktree. The worker verifies and commits the task; `swarm` verifies the result before integration. If Codey is unavailable, `swarm` uses `general-purpose` with the `coder` profile from `subagents`. Post-task cleanup uses the `chorey` agent with the `reasoner` profile.

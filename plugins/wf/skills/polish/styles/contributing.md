@@ -18,8 +18,11 @@ This file owns PR format and GitHub prose. Other caller formats own structure, s
 - Title: `[initiative ID] <conventional commit subject>`.
 - Body: `TL;DR: [initiative ID]`.
 - Initiative ID: canonical, matching title/body; omit if unavailable; required for managed initiatives.
-- Include: TL;DR of hard-to-reverse decisions, non-obvious effects, backward-compatibility issues, or changes the diff doesn't show.
-- Omit: scope, requirements, routine changes, obvious explanations, empty decision lists.
+- Write bullets only for what the diff does not show: hard-to-reverse decisions with the reason, non-obvious effects, backward-compatibility breaks, and facts outside the diff (missing dependencies, unwired code, global side effects, unverified assumptions).
+- Omit scope, requirements, task lists, "add X" summaries, routine changes, behavior the code states plainly, "unchanged" claims, and obvious explanations. Zero bullets is valid.
+- Keep a bullet only if it states a decision, effect, break, or outside-diff fact, and gives a reason or consequence.
+- Check every bullet against the diff. Check every write path before claiming "only X changes", and name global side effects.
+- Check the base branch for anything the change references but the diff lacks, and say where it lands.
 - Verification: 3–7 critical feature-scoped results when available; test kind, scenario, observed result. Report failures/gaps; no invented results. Evidence labels: last 1–2 path elements.
 
 Example:

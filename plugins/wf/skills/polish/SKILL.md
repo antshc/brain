@@ -1,13 +1,15 @@
 ---
 name: polish
 description: >-
-  Write, draft, rephrase, tighten or edit prose: messages, guides, PR text,
-  user stories, task descriptions, bug reports, specs and docs.
-  Use for 'write a user story', 'draft a task', 'write a bug report',
-  'rephrase this text', 'unslop this' or 'write the spec'.
-  Auto-load only for requested prose authoring or editing.
-  Not for code implementation, tests or workflow execution; explicit authoring calls allowed.
-  Design decisions → `design`; ADRs → `architecture-records`.
+  Author user stories, task descriptions, bug reports,
+  specifications, guides, documents, messages, pull request
+  (PR) descriptions and comments, commit bodies and release notes.
+  Rephrase, rewrite, polish, tighten or improve wording.
+  Use for drafting, editing, proofreading, shortening,
+  clarifying, restructuring or normalizing prose;
+  turning technical findings into readable reports and
+  root-cause explanations.
+  Not for implementation, tests or workflow execution.
 argument-hint: "tighten · guide|steps|findings|github|message · story|task|bug · spec|hld|toi|research|bottom-line|root-cause|doc [draft|update|normalize]"
 ---
 
@@ -34,7 +36,7 @@ Read [Ambiguity](styles/ambiguity-global-english.md) once per authoring invocati
 |---|---|---|
 | `guide` | README, RFC, guide, explanation, spec or HLD prose | [Diátaxis](styles/modes-diataxis.md) for whole documents, [Sentences](styles/sentences-google.md), [Rhythm](styles/rhythm.md) |
 | `steps` | Procedures, runbooks, reproduction, troubleshooting | [Sentences](styles/sentences-google.md), [STE steps](styles/steps-ste.md) |
-| `github` | PR title/body, commit body, review finding/reply | [Contributing](styles/contributing.md). Caller format wins except PR format owned by Contributing. |
+| `github` | PR title, body, bullets or TL;DR (write, fix or validate), commit body, review finding/reply | [Contributing](styles/contributing.md). Caller format wins except PR format owned by Contributing. |
 | `findings` | Existing review, blast-radius, investigation or status prose | [Rhythm](styles/rhythm.md). Preserve proof status and risk judgments. |
 | `message` | Chat, email, Jira or issue comment | [Communication](styles/communication.md) |
 | `tighten` | Shorten text, remove AI tells | No route-specific reference. Return word counts before/after. |

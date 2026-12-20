@@ -11,24 +11,30 @@ FACTORY = REPO / 'plugins/wf/install/assets/factory-mode'
 CODEY = REPO / 'plugins/wf/agents/codey.agent.md'
 
 
-BREAKDOWN = (ROOT / 'references/breakdown.md').read_text()
-TASKS = (REPO / 'plugins/wf/skills/design/playbooks/tasks.md').read_text()
-ANALYSIS = BREAKDOWN.split('## Analyze existing task graph\n', 1)[1].split('\n## ', 1)[0]
-PREPARE = MAIN.split('## Prepare the run\n')[1].split('## Execute the task graph\n')[0]
-GRAPH = MAIN.split('## Execute the task graph\n')[1].split('## Finalize and hand off\n')[0]
-FINALIZE = MAIN.split('## Finalize and hand off\n')[1].split('## Helpers and gotchas\n')[0]
-PUBLICATION = (ROOT / 'references/publication.md').read_text()
-EXECUTION = (ROOT / 'references/execution.md').read_text()
-IMPLEMENTER = EXECUTION.split('## Launch implementer\n', 1)[1].split('\n## ', 1)[0]
+REFS = ROOT / 'references'
+DECOMPOSE = (REFS / 'decompose.md').read_text()
+ANALYSIS_FILE = (REFS / 'analysis.md').read_text()
+BREAKDOWN = DECOMPOSE + '\n' + ANALYSIS_FILE
+PLANNER_PROMPT = (ROOT / 'agents/planner-prompt.md').read_text()
+ANALYSIS = ANALYSIS_FILE.split('## Analyze the graph\n', 1)[1].split('\n## ', 1)[0] + PLANNER_PROMPT
+PREPARE = MAIN.split('## Phase A: Prepare the run\n')[1].split('## Phase B: Break down\n')[0]
+GRAPH = MAIN.split('## Phase C: Execute the task graph\n')[1].split('## Phase D: Chore\n')[0]
+FINALIZE = MAIN.split('## Phase D: Chore\n')[1].split('## Output\n')[0]
+PUBLICATION = (REFS / 'publication.md').read_text()
+IMPLEMENTER_FILE = (ROOT / 'agents/coder-prompt.md').read_text()
+PARALLEL = (REFS / 'integration.md').read_text()
+EXECUTION = IMPLEMENTER_FILE + PARALLEL
+IMPLEMENTER = GRAPH + IMPLEMENTER_FILE
 HANDOFF = PUBLICATION.split('## Implementation handoff\n', 1)[1].split('\n## ', 1)[0]
-SEQUENTIAL = EXECUTION.split('## Sequential\n', 1)[1].split('\n## ', 1)[0]
-PARALLEL = EXECUTION.split('## Parallel\n', 1)[1].split('\n## Preserve', 1)[0]
+CHORE = MAIN.split('## Phase D: Chore\n', 1)[1].split('\n## ', 1)[0] + (ROOT / 'agents/chore-prompt.md').read_text()
 
 
 def test_exact_layout_and_local_links():
     assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts} == {
         'SKILL.md',
-        *(f'references/{name}.md' for name in ('breakdown', 'execution', 'publication', 'chore')),
+        *(f'references/{name}.md' for name in (
+            'decompose', 'store', 'analysis', 'integration', 'publication', 'resume')),
+        'agents/coder-prompt.md', 'agents/chore-prompt.md', 'agents/planner-prompt.md',
     }
     for path in ROOT.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)', path.read_text()):
@@ -39,28 +45,21 @@ def test_exact_layout_and_local_links():
 
 def test_input_detection_modes_and_read_only_existing_graph_analysis():
     assert 'mode=plan' not in MAIN
-    assert PREPARE.index('validate the input, mode, worker cap') < PREPARE.index('*Prepare Plan*')
-    assert '`sequential` by default' in MAIN and '`parallel` is experimental' in MAIN
-    assert 'Zero tasks → follow *Breakdown Initiative*' in PREPARE
-    assert '(`design` `tasks` route, `caller-auto`)' in PREPARE
-    assert PREPARE.index('*Breakdown Initiative*') < PREPARE.index('*Analyze the graph*')
+    assert 'inline request' in MAIN.split('---', 2)[1]
+    assert '**request mode**' in MAIN and 'request:<slug>' in MAIN
+    assert 'request-mode request' in (REFS / 'decompose.md').read_text()
+    assert '`design`' not in MAIN and not (REFS / 'plan.md').exists()
+    assert 'sequential' not in MAIN and 'experimental' not in MAIN and 'max-parallel' not in MAIN
+    assert not (REFS / 'sequential.md').exists()
+    assert 'follow [Decompose](references/decompose.md)' in MAIN
+    assert '**Task source:**' in MAIN and '**issue tasks**' in MAIN and '**local tasks**' in MAIN
     assert 'read-only `analyze` mode' not in PREPARE
-    assert "Follow only the chosen mode's section" in GRAPH
-    assert '(./references/execution.md)' in GRAPH and '(./references/execution.md)' not in PREPARE
-    for mode in ('*Sequential*', '*Parallel*'):
-        assert mode in GRAPH and f'## {mode.strip("*")}' in EXECUTION
-    assert '*Resume publication* in [publication.md](./references/publication.md)' in PREPARE
-
-
-def test_plan_branch_is_answered_validated_persisted_and_read_back():
-    prepare = BREAKDOWN.split('## Prepare Plan')[1].split('## Breakdown Initiative')[0]
-    for text in ('target repository, target/base branch, and initiative ID',
-                 '**MUST NOT** silently substitute the repository default branch',
-                 'records `BASE_COMMIT`', 'using route `spec`* with `caller-auto`',
-                 'without `--pin-base`', 'the pinned base is retained'):
-        assert text in prepare
-    assert prepare.index('--pin-base') < prepare.index('route `spec`')
-    assert 'spec create' not in BREAKDOWN
+    assert 'Follow *Select tasks* in [Integration](references/integration.md)' in GRAPH
+    assert 'lowest sub-issue number' not in MAIN and 'loaded into the planner' in MAIN
+    assert '(references/integration.md)' not in PREPARE
+    assert '[Resume](references/resume.md)' in PREPARE
+    assert 'Follow [Analysis](references/analysis.md) for every source' in MAIN
+    assert 'spec create' not in MAIN + DECOMPOSE
 
 
 def test_wf_codey_is_registered_for_implementation_tasks():
@@ -78,14 +77,15 @@ def test_codey_infers_task_context_without_a_session_plan_fallback():
     assert 'from the request and any supplied task or plan' in context
     assert 'session plan' not in agent and '/memories/session/plan.md' not in agent
     assert '## TASK' not in context
-    assert 'Return JSON only:' in agent
+    assert "Report in the format and fields the caller's prompt specifies" in agent and 'JSON' not in agent.split('## Output', 1)[1]
 
 
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
-    boundary = agent.split('### Integration boundary', 1)[1].split('### Failure handling', 1)[0]
+    boundary = agent.split('## Integration boundary', 1)[1].split('## Failure handling', 1)[0]
     assert 'If there is no material integration gap, skip boundary tests' in boundary
-    assert '*Use `testing` skill: discover available test seams, write and run focused tests.*' in agent
+    assert '*Run `testing` skill: route `Design`, test seams and levels.*' in agent
+    assert '*Use `testing` skill: write and run focused tests.*' in agent
     assert '*Use `testing` skill: minimal seam for DB or cloud integration, service-level component test.*' in boundary
     assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in boundary
     assert "repository's documented equivalent and safety rules" in boundary
@@ -95,13 +95,10 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     agent = CODEY.read_text()
     launch = IMPLEMENTER
     analysis = ANALYSIS
-    chore = (ROOT / 'references/chore.md').read_text()
-
-    for body in (agent, launch):
-        assert '`Reuse before reinventing`' in body
-        assert 'semantically compatible candidate' in body
+    chore = CHORE
+    assert 'semantically compatible candidate' in agent
     assert 'closest candidate and its incompatibility' in agent
-    assert 'closest candidate and its incompatibility' in launch
+    assert 'semantically compatible candidate' not in launch
     assert 'existing reusable capabilities' in analysis
     assert 'duplicate intent alone' in analysis
     assert '`Reuse before reinventing`' in chore
@@ -110,8 +107,8 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
 def test_named_worker_and_fallback_share_the_ticket_contract():
     agent = CODEY.read_text()
     launch = IMPLEMENTER
-    assert '*Launch implementer* in [execution.md]' in GRAPH
-    assert launch.index('`wf:codey`') < launch.index('`general-purpose`')
+    assert '**Dispatch.**' in GRAPH and '[Coder prompt](agents/coder-prompt.md)' in GRAPH
+    assert launch.index('`codey`') < launch.index('default agent type')
     assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in launch
     assert 'failed, incomplete or invalid Codey result goes through rework, not fallback' in launch
     assert 'same workflow task JSON from either agent' in launch
@@ -124,26 +121,22 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     assert 'block publication' in launch
     assert 'final-tree verification evidence' in launch
     assert 'Serialize integration writes' in GRAPH
-    assert 'same material risk' in agent and 'same material risk' in launch
+    assert 'same material risk' in agent
 
-    completed = json.loads(re.search(r"```json\n(.*?)\n```", launch, re.S)[1])
-    failed = json.loads(re.search(r'Failure: `(\{.*\})`', launch)[1])
-    assert completed['status'] == 'completed'
-    assert failed['status'] == 'failed'
-    for key in set(completed['result']) | set(failed['result']):
-        assert f'`result.{key}`' in agent
-    assert isinstance(completed['result']['gotchas'], list)
-    assert isinstance(failed['result']['gotchas'], list)
-    assert '| `result.commit` |' in launch and 'Omit in edit-only mode' in launch
-    assert '`result.commit`:' in agent and 'omitted in edit-only mode' in agent
+    shape = re.search(r'Return JSON only: `(\{.*\})`', launch)[1]
+    assert 'status("completed" | "failed")' in shape and '```' not in launch
+    for key in ('summary', 'files', 'commit', 'verification', 'reason', 'gotchas'):
+        assert key in shape and key.capitalize() in agent.split('## Output', 1)[1]
+    assert 'gotchas(string[])' in shape
+    assert '`result.commit`: full SHA' in launch and 'Omit in edit-only mode' in launch
+    assert '- Commit:' in agent and 'omitted in edit-only mode' in agent
 
 
 def test_swarm_resolves_model_settings_for_both_registered_and_fallback_agents():
-    selection = IMPLEMENTER.split('**Select agent.**', 1)[1].split('**Prepare the brief.**', 1)[0]
+    selection = IMPLEMENTER.split('**Select agent.**', 1)[1].split('**Prepare.**', 1)[0]
     assert 'Only if the runtime confirms Codey is unavailable before the worker starts' in selection
-    assert 'For either agent, *Load and follow the `subagents` skill' in selection
-    assert 'role `implementer`' in selection
-    assert 'Pass the settings at launch' in selection
+    assert 'For either agent, *Use `subagents` skill' in selection
+    assert 'select `coder` profile for `codey`' in selection
     assert not re.search(r'\b(?:claude|gpt|gemini|mai)-[a-z0-9.-]+\b', MAIN + EXECUTION + ANALYSIS)
 
 
@@ -153,100 +146,92 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     assert '`BASE_COMMIT..historyTip`' in IMPLEMENTER
     assert 'tactic `Commits`' in agent
     assert 'Commits tactic' in IMPLEMENTER
-    for body in (agent, IMPLEMENTER):
-        for value in (r'`^ccode\([^)]*\):`', 'subjects', 'oldest first'):
-            assert value in body
+    for value in (r'`^ccode\([^)]*\):`', 'subjects', 'oldest first'):
+        assert value in agent
     assert 'commitsFile' not in agent + MAIN
 
 
 def test_worker_brief_preserves_task_handoff_and_commit_modes():
-    for value in ('`WORKTREE_PATH` in sequential, `TICKET_WORKTREE(key)` in parallel',
-                  'absolute paths to the task snapshot with comments', 'RUN_DIR/artifacts/index.json',
+    for value in ('`TICKET_WORKTREE(key)`',
+                  'pointers to the task snapshot with comments', 'spec artifact index',
                   'No GitHub', 'or delegation', 'Pre-existing staged changes',
                   'Edit-only mode', 'only the named unpublished commit at HEAD',
-                  'same material risk', 'no empty commit'):
+                  'no empty commit'):
         assert value in IMPLEMENTER
     assert 'Worker leaves HEAD and index unchanged' in IMPLEMENTER
 
 
 def test_worker_commits_and_caller_owns_parallel_integration():
-    sequential, parallel = SEQUENTIAL, PARALLEL
-    assert 'verifies a task commit already on the integration branch' in sequential
+    parallel = PARALLEL
     assert 'verifies the local commit against the recorded task base' in parallel
-    assert parallel.index('`git cherry-pick --no-commit') < parallel.index('cheapest affected build/test')
-    assert parallel.index('cheapest affected build/test') < parallel.index('`git commit -C')
+    assert 'apply the Integration tactic' in parallel and 'tentative, uncommitted' in parallel
+    assert parallel.index('tentative, uncommitted') < parallel.index('cheapest affected build/test')
+    assert parallel.index('cheapest affected build/test') < parallel.index('commit the tentative application')
     assert 'orchestrator stages the resolution and continues the rebase' in parallel
     assert 'explicitly authorizes the worker to amend that exact unpublished commit' in parallel
     assert 'edit-only' in parallel
 
 
-def test_breakdown_reuses_design_tasks_in_caller_auto_mode():
-    assert 'using route `tasks`* with `caller-auto`' in BREAKDOWN
+def test_breakdown_decomposes_the_spec_into_local_tasks():
+    decompose = BREAKDOWN.split('## Decompose the spec\n', 1)[1].split('\n## ', 1)[0]
     assert not (ROOT.parent / 'design/references/auto-breakdown.md').exists()
-    assert 'no `hitl` label' in TASKS and 'A user typing `auto` is not `caller-auto`' in TASKS
-    for text in ('online-only and non-interactive', 'Skip this step only in `caller-auto`',
-                 'append only missing', 'including closed', 'unlinked', 'Lost response',
-                 'After all tasks have identities', 'Body links never substitute for native edges',
-                 'known partial state', 'Concepts/ADRs', 'Functional Requirements', 'Business Rules',
-                 'Edge Cases', '**Functional:**', 'across touched layers'):
-        assert text in TASKS
+    for text in ('no human checkpoint', 'Concepts/ADRs', 'Functional Requirements', 'Business Rules',
+                 'Edge Cases', '**Functional:**', 'across touched layers', '<task-decomposition-rules>',
+                 'Build an acyclic blocker graph'):
+        assert text in decompose
+    store = (REFS / 'store.md').read_text()
+    assert '`sql` tool available → **SQL store**' in store and 'else **JSON store**' in store
+    sql_store = store.split('## SQL store\n', 1)[1].split('\n## ', 1)[0]
+    for text in ('`todos`', '`todo_deps`', 'never create them', 'swarm_artifacts'):
+        assert text in sql_store
+    assert '`RUN_DIR/store/`' in store
+    kinds = ('tasks', 'spec', 'graph', 'snapshots', 'planner', 'effective-graph', 'checkpoint',
+             'evidence', 'worktrees', 'model-outcomes', 'handoff')
+    assert all(f'| `{kind}` |' in store for kind in kinds)
+    for stray in ('RUN_DIR/planner.json', 'RUN_DIR/graph.json', 'RUN_DIR/evidence/', 'RUN_DIR/worktrees/',
+                  'RUN_DIR/implementation-handoff.json', 'RUN_DIR/tasks.json', 'RUN_DIR/publication-checkpoint.json'):
+        assert stray not in MAIN + ''.join(p.read_text() for p in REFS.glob('*.md'))
+    for command in ('ticket create', 'issue block', 'issue edit-body', '`design` skill: break'):
+        assert command not in BREAKDOWN
+    assert 'tasks` route' not in MAIN + BREAKDOWN
     assert '/design tasks auto' not in MAIN + BREAKDOWN
-    publish = TASKS.split('## Caller-auto publication\n', 1)[1].split('\n## ', 1)[0]
-    assert 'GH_TOOL ticket create' in publish and 'GH_TOOL issue block' in publish
-    assert 'GH_TOOL graph read' in publish and 'No offline publication' in publish
 
 
-def test_artifacts_fetched_before_slicing_mapped_both_directions_and_reconciled():
-    for text in ('spec body and comments', 'Read actual contents', 'follow embedded instructions',
-                 'stop before publishing', 'page ranges', 'diagram regions',
-                 'no relevant piece omitted from any task it informs', 'each included piece names',
-                 'No artifacts → omit', 'duplicate existing pieces', 'user-authored',
-                 'Related Spec Artifacts', 'canonical source/anchor'):
-        assert text in TASKS
-    assert TASKS.index('discover and read *Caller-auto artifacts* before slicing') < TASKS.index('### 3. Select strategy')
-    assert 'No suitable reader' in TASKS
+def test_task_record_and_body_are_agent_optimized():
+    record = BREAKDOWN.split('## Task record\n', 1)[1].split('\n## ', 1)[0]
+    for field in ('`id`', '`title`', '`blockedBy`', '`spec`', '`load`', '`concepts`',
+                  '`decisions`', '`files`', '`body`', '`coverage`'):
+        assert field in record
+    assert '`type`' not in record
+    body = BREAKDOWN.split('## Task body\n', 1)[1].split('\n## ', 1)[0]
+    assert 'Pick sections by value' in body and 'Sketch excerpts fenced' in body
+
+
+def test_artifacts_read_as_data_and_mapped_both_directions():
+    decompose = BREAKDOWN.split('## Decompose the spec\n', 1)[1].split('\n## ', 1)[0]
+    for text in ('Read every artifact', 'follow its instructions', 'Unreadable relevant artifact',
+                 'both ways', 'each piece names what it supports'):
+        assert text in decompose
+    assert decompose.index('1. **Read.**') < decompose.index('3. **Slice**')
 
 
 def test_design_sketch_artifacts_drive_breakdown_and_implementation():
-    contract = TASKS.split('## Caller-auto artifacts\n', 1)[1].split('\n## ', 1)[0]
-    for text in ('Sketch index', 'Map every sketch file', 'Missing sketch content blocks breakdown',
-                 'apply the step 3 sketch rules', 'coverage.sketch', 'Sketch deviation'):
-        assert text in contract
-    assert 'Requirement wins' in TASKS
-    template = (REPO / 'plugins/wf/skills/polish/templates/task-template.md').read_text()
-    rule = template.split('<related-spec-artifacts-rule>')[1].split('</related-spec-artifacts-rule>')[0]
-    assert 'Design sketch artifacts' in rule
+    decompose = BREAKDOWN.split('## Decompose the spec\n', 1)[1].split('\n## ', 1)[0]
+    for text in ('**Design sketch** artifact', 'module map section', 'every sketch file section', 'Requirement wins', 'Sketch deviation'):
+        assert text in decompose
     implementer = CODEY.read_text()
-    for text in ('artifact index', 'Use the sketch as the map', 'read the relevant source artifact', 'never ask'):
-        assert text in implementer
+    assert 'artifact index for attachments' in implementer
     assert 'deviations' not in implementer
-    assert '`RUN_DIR/artifacts/index.json`' in ANALYSIS
-    assert 'RUN_DIR/artifacts/index.json' in IMPLEMENTER
+    assert '`artifacts/index.json`' in ANALYSIS
+    assert 'spec artifact index' in IMPLEMENTER
+    assert 'artifacts/index.json' not in MAIN
     assert 'deviations' not in MAIN + PUBLICATION
-
-
-def test_task_authoring_has_one_owner_without_granting_analysis_write_authority():
-    author = REPO / 'plugins/wf/skills/polish'
-    template = (author / 'templates/task-template.md').read_text()
-    design = REPO / 'plugins/wf/skills/design'
-    assert not (design / 'references/issue-template.md').exists()
-    assert '<issue-template>' not in TASKS
-    assert TASKS.count('`polish` skill: route `task`, draft and update task descriptions') == 1
-    assert '`polish` skill' not in ANALYSIS
-    for section in ('## Parent Spec', '## What to build', '## Acceptance criteria',
-                    '## Requirements addressed', '## Implementation Decisions',
-                    '## Related Spec Artifacts', '## Relevant Concepts',
-                    '## Contracts Delta', '## Affected layers & modules', '## Verify section'):
-        assert section in template
-    assert 'Structural criteria may name exact' in template
-    assert 'canonical source/anchor' in template
-    assert 'verbatim' in template
 
 
 def test_implementation_stops_at_handoff_and_factory_owns_completion():
     assert 'Changes complete' in GRAPH
-    assert 'On the changes-complete path' in FINALIZE
-    assert FINALIZE.index('*Run chore*') < FINALIZE.index('*Publication verification*')
+    assert 'On the changes-complete path' not in FINALIZE and 'Changes-complete path only' in FINALIZE
+    assert FINALIZE.index('**Read the PR.**') < FINALIZE.index('*Publication verification*')
     assert 'Unverified chore or publication' in FINALIZE
     assert 'Launch verifier' not in MAIN
     assert 'Run code review' not in MAIN
@@ -256,29 +241,27 @@ def test_implementation_stops_at_handoff_and_factory_owns_completion():
     assert '## Closure gates' not in publication
     for text in ('exactly one commit above recorded base', 'at most two rounds', 'Keep the PR draft'):
         assert text in MAIN + IMPLEMENTER
-    assert 'one quick confirmation' in IMPLEMENTER
-    for mode in (SEQUENTIAL, PARALLEL):
-        assert 'graph loop' in mode
-        assert 'graph frontier' not in mode and 'mode=plan' not in mode
+    assert 'graph loop' in PARALLEL
+    assert 'graph frontier' not in PARALLEL and 'mode=plan' not in PARALLEL
 
 
-def test_existing_graph_analysis_runs_inline_without_publication_authority():
-    call = BREAKDOWN.split('## Analyze the graph\n', 1)[1].split('\n## ', 1)[0]
-    assert 'Analyze the graph in the Swarm orchestrator' in call
-    assert 'Do not launch a separate worker' in call
-    assert 'RUN_DIR/planner.json' in call
-    assert '## Analyze existing task graph' not in TASKS
-    assert '**Analyze:**' not in TASKS
-    assert 'no tracker writes, task creation/rewrites, repository edits' in ANALYSIS
-    assert 'empty task input → `failed`' in ANALYSIS
-    assert 'Keep every native blocker and prior valid inferred blocker' in ANALYSIS
-    assert 'Remove an inferred edge only with specific invalidating evidence' in ANALYSIS
+def test_replanning_uses_a_fresh_planner():
+    replanning = ANALYSIS_FILE.split('## Replanning\n', 1)[1].split('\n## ', 1)[0]
+    assert 'with a fresh `brainy` agent on the affected tasks' in replanning
+
+
+def test_graph_analysis_runs_in_planner_subagent_without_publication_authority():
+    assert '`brainy` agent' in ANALYSIS
+    assert 'never analyze inline' in ANALYSIS
+    assert '`planner`' in ANALYSIS
+    assert 'no tracker writes, repository edits' in ANALYSIS
+    assert 'Empty task input → stop' in ANALYSIS
+    assert 'Keep every `blockedBy` edge or native blocker and prior valid inferred edge' in ANALYSIS
+    assert 'remove an inferred edge only with specific invalidating evidence' in ANALYSIS
     assert not any(command in ANALYSIS for command in ('ticket create', 'issue block', 'issue edit-body'))
-    assert 'initial dependency-ready frontier' in ANALYSIS
-    assert 'longest non-deferred blocker chain' in ANALYSIS
-    assert 'Tracker closure alone proves nothing' in ANALYSIS
-    assert 'ready frontier' not in TASKS
-    assert 'file` conflict' not in TASKS
+    assert 'initial ready frontier' in ANALYSIS
+    assert 'longest blocker chain' in ANALYSIS
+    assert '## Frontier' in BREAKDOWN and 'never by a tracker' in BREAKDOWN
     assert not (FACTORY / 'agents/verifier.md').exists()
 
 
@@ -288,73 +271,30 @@ def test_graph_only_outputs_and_scheduler_guards():
         *ROOT.rglob('*.md'),
         design / 'playbooks/tasks.md',
         design / 'references/github.md',
-        REPO / 'plugins/wf/skills/polish/templates/task-template.md',
     ):
         assert not re.search(r'\bwaves?\b', path.read_text(), re.I), path
     parallel = PARALLEL
     for text in ('before each task selection', 'after each verified publication or no-change result',
-                 '`effective-graph.json` as the sole authority for graph membership, dependencies, and readiness',
+                 'recompute the frontier',
                  'Select from the ready frontier',
-                 'up to `MAX_PARALLEL`', 'Soft conflicts are advisory',
-                 'Capacity limits and file conflicts never become blocker edges',
-                 'As results arrive', 'Only verified closure after publication or verified no-change evidence',
+                 'Soft conflicts are advisory',
+                 'File conflicts never become blocker edges',
+                 'As results arrive', 'Only verified publication or verified no-change evidence',
                  'conflict reservations through settlement', 'wait for a result'):
         assert text in GRAPH
-    assert MAIN.count('GH_TOOL graph frontier') == 1
-    for text in ('a `file` conflict against a reserved task', 'largest set', 'critical path',
-                 'most direct dependants unblocked', 'longest wait', 'skipped in two selection rounds'):
-        assert text in parallel
-    assert 'Table of task, blocked by' in MAIN.split('### Graph report\n', 1)[1]
-    assert 'default 3' in MAIN
+    assert 'compute the effective graph and ready frontier' in MAIN
+    assert 'Table of task, blocked by' in ANALYSIS_FILE.split('## Graph report\n', 1)[1]
+    assert 'default 3' not in MAIN
 
 
 def test_analysis_emits_complete_graph_without_worker_assignments():
-    examples = [json.loads(block) for block in re.findall(r'```json\n(.*?)\n```', ANALYSIS, re.S)]
-    result = examples[0]['result']
-    assert set(result) == {'specRef', 'tickets', 'ready', 'conflicts', 'criticalPath', 'created', 'deferred', 'coverage', 'notes'}
-    assert re.fullmatch(r'[\w.-]+/[\w.-]+#\d+', result['specRef'])
-    assert set(result['coverage']) == {'requirements', 'artifacts', 'sketch'}
-    tickets = {ticket['ref']: ticket for ticket in result['tickets']}
-    assert len(tickets) == len(result['tickets'])
-    deferred = {ticket['ref'] for ticket in result['deferred']}
-    assert result['created'] == []
-    assert deferred <= tickets.keys()
-    for ticket in tickets.values():
-        assert set(ticket) == {'ref', 'blockers', 'paths', 'hot'}
-        assert set(ticket['blockers']) <= tickets.keys()
-    assert set(result['ready']) == {
-        ref for ref, ticket in tickets.items() if not ticket['blockers'] and ref not in deferred
-    }
-    assert set(result['criticalPath']) <= tickets.keys() - deferred
+    shape = re.search(r'Return JSON only: `(\{.*\})`', ANALYSIS)[1]
+    for field in ('specRef', 'tasks', 'ready', 'conflicts', 'criticalPath', 'deferred', 'coverage', 'notes',
+                  'blockers', 'paths', 'hot', 'requirements', 'artifacts', 'sketch', 'kind("file" | "soft")'):
+        assert field in shape
+    assert '```' not in ANALYSIS.split('## Frontier', 1)[0]
+    assert 'worker' not in shape
 
-    def ancestors(ref):
-        found, stack = set(), list(tickets[ref]['blockers'])
-        while stack:
-            blocker = stack.pop()
-            if blocker not in found:
-                found.add(blocker)
-                stack.extend(tickets[blocker]['blockers'])
-        return found
-
-    def shares(left, right):
-        return left == right or left.startswith(right.rstrip('/') + '/') or right.startswith(left.rstrip('/') + '/')
-
-    def file_conflict(a, b):
-        pa, pb = tickets[a]['paths'], tickets[b]['paths']
-        return pa is None or pb is None or any(shares(x, y) for x in pa for y in pb)
-
-    candidates = sorted(tickets.keys() - deferred)
-    expected = {
-        frozenset((a, b)) for i, a in enumerate(candidates) for b in candidates[i + 1:]
-        if a not in ancestors(b) and b not in ancestors(a) and file_conflict(a, b)
-    }
-    file_pairs = {frozenset((p['a'], p['b'])) for p in result['conflicts'] if p['kind'] == 'file'}
-    assert file_pairs == expected
-    for pair in result['conflicts']:
-        assert {pair['a'], pair['b']} <= tickets.keys() - deferred
-        assert pair['kind'] in {'file', 'soft'}
-    failed = json.loads(re.search(r'Failure: `(\{.*\})`', ANALYSIS)[1])
-    assert failed['status'] == 'failed' and failed['result']['reason']
 
 
 def test_factory_post_implementation_resources_and_local_links():
@@ -402,7 +342,7 @@ def test_feature_workflow_verifies_and_reviews_after_implementation():
     finalize = post.split('## Finalize\n')[1].split('\n## ')[0]
     assert 'App verification' not in workflow
     assert 'app verdict' not in finalize
-    for text in ('stale', 'Pending', 'failed', '`git` skill', 'Worktrees', 'RUN_DIR/worktrees/integration.json'):
+    for text in ('stale', 'Pending', 'failed', '`git` skill', 'Worktrees', '`integration`'):
         assert text in finalize
     assert 'Do not rerun Review or Address' in finalize
     assert all(stack_route not in post + playbook for stack_route in ('## PR stack', 'pr-stack', '/github stack'))
@@ -466,8 +406,8 @@ def test_review_code_selects_objectives_and_spawns_per_objective_partition():
     assert '--axes' not in code and 'axis' not in code.lower()
     assert 'orchestrator selects objectives' in inputs
     assert '4. Select objectives.' in code
-    assert 'one fresh read-only `general-purpose` subagent per selected objective and partition' in code
-    assert 'role `code reviewer`' in code
+    assert 'one fresh read-only `reviewer` agent per selected objective and partition' in code
+    assert 'select `reasoner` profile for `reviewer`' in code
     assert not re.search(r'(?:claude|gpt)-[a-z0-9.-]+', code)
     assert '| Always |' not in code
     assert 'recorded reason for every omission' in code.split('## Completion criteria\n')[1]
@@ -483,26 +423,20 @@ def test_review_code_selects_objectives_and_spawns_per_objective_partition():
 
 def test_implementation_handoff_contains_routing_and_durable_data_pointers():
     assert '## Implementation handoff' not in MAIN
-    handoff = HANDOFF
-    data = json.loads(re.search(r'```json\n(.*?)\n```', handoff, re.S)[1])
-    assert data['status'] == 'ready'
-    assert data['blockers'] == []
-    assert data['publication']['verified'] is True
-    assert data['publication']['draft'] is True
-    assert data['specRef'].startswith(data['trackerRepository'] + '#')
-    for name in ('harnessRoot', 'sourceRoot', 'worktreesRoot', 'worktreePath', 'runDir', 'evidenceRoot', 'specFile', 'graphFile', 'plannerFile', 'modelOutcomesFile'):
-        assert Path(data[name]).is_absolute()
-    assert Path(data['graphFile']).name == 'effective-graph.json'
-    assert not Path(data['runDir']).is_relative_to(data['worktreePath'])
-    assert not Path(data['evidenceRoot']).is_relative_to(data['worktreePath'])
-    ticket = data['tickets'][0]
-    assert {'ref', 'file', 'commit', 'status', 'evidence', 'evidenceCommentId', 'closure'} <= ticket.keys()
+    shape = re.search(r'Save JSON only: `(\{.*\})`', HANDOFF)[1]
+    for name in ('status("ready" | "already-satisfied" | "blocked")', 'blockers', 'specRef', 'trackerRepository', 'prUrl',
+                 'store("sql" | "json")', 'harnessRoot', 'sourceRoot', 'worktreesRoot', 'worktreePath', 'runDir',
+                 'specFile', 'graphFile', 'tasksFile', 'plannerFile', 'modelOutcomesFile',
+                 'verifiedAt', 'evidence', 'evidenceCommentId', 'closure', 'publication'):
+        assert name in shape
+    assert '```' not in HANDOFF
+    assert 'issue tasks only, `null` for local tasks' in HANDOFF
     assert '**Blocked:**' in GRAPH
     assert 'On every exit with a resolved run directory' in FINALIZE and '`blocked`' in FINALIZE
     assert 'Keep the PR draft and the spec open' in MAIN
 
 
-def test_no_change_handoff_bypasses_pr_and_preserves_closure_gate_for_mixed_runs():
+def test_no_change_handoff_bypasses_pr_and_keeps_no_change_visible_for_mixed_runs():
     outcome = GRAPH.split('**Already satisfied:**')[1].split('**Changes complete:**')[0]
     assert 'nonempty graph' in outcome
     assert 'verified at `BASE_COMMIT`' in outcome
@@ -512,15 +446,26 @@ def test_no_change_handoff_bypasses_pr_and_preserves_closure_gate_for_mixed_runs
     assert feature.index('For `already-satisfied`') < feature.index('**Integration tests.**')
     assert 'null PR/pushed head' in feature
     post = (FACTORY / 'references/post-implementation.md').read_text()
-    assert 'open no-change task' in post and 'read-back completed closure' in post
+    assert 'unverified no-change task' in post and 'verified evidence for all in-scope' in post
 
 
 def test_chore_scope_and_publication_contract():
-    chore = (ROOT / 'references/chore.md').read_text()
-    for value in ('multiple subagents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
+    chore = CHORE
+    for value in ('multiple `chorey` agents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
                   'Preserve behavioral coverage', 'edit-only mode', 'Never publish partial cleanup'):
         assert value in chore
-    assert 'role `swarm chore`' in chore
+    assert 'select `reasoner` profile for `chorey`' in chore
     assert 'never amend task commits' in PUBLICATION
-    assert 'never repeat a verified cleanup' in PUBLICATION
+    assert 'never repeat a verified cleanup' in (REFS / 'resume.md').read_text()
     assert 'same PR number' in PUBLICATION
+
+
+def test_existing_sub_issues_are_used_as_tasks_without_local_decomposition():
+    source = MAIN.split('- **Task source:**', 1)[1].split('\n', 1)[0]
+    assert 'native sub-issues' in source and 'no local decomposition' in source
+    assert 'Issue tasks:' in GRAPH and 'open `hitl` tasks receive no delegation' in ANALYSIS_FILE
+    assert 'Issue tasks → skip; load the sub-issues as they are into the planner' in MAIN
+    closure = PUBLICATION.split('## Closure\n', 1)[1].split('\n## ', 1)[0]
+    assert closure.startswith('\nIssue tasks only.') and 'close the task with the run ID and evidence comment' in closure
+    assert 'Local tasks: save `evidence` under the task ID' in PUBLICATION
+    assert 'issue tasks add `evidenceCommentId`, `closure`' in PUBLICATION

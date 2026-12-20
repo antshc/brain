@@ -1,7 +1,7 @@
 ---
 name: testing
 description: >-
-  Discover project test levels and seams, design or write tests, and run tests with evidence. Use for 'write tests', 'test design', 'run the tests', 'test my change', 'explore this change', or 'regression run'. Use diagnosing-bugs to root-cause a failure.
+  Discover test levels and seams, design/write tests and run them with evidence. Use for 'write tests', 'add a regression test', 'test design', 'which test seam', 'run the tests', 'test my change', 'verify my change', 'explore this change', or 'regression run'. Failure diagnosis → `diagnosing-bugs`.
 ---
 
 # testing
@@ -10,13 +10,13 @@ Discover the project's test levels, select effective seams for each behavior, an
 
 ## Actions
 
-*Load and follow the `principles` skill to apply `Test behavior, not implementation` to test selection, design and assertions; `Prove it works` when executing or verifying tests; `Explain the number` when measuring or comparing test results; `Fix root causes` when reproducing or diagnosing failures; `Make operations idempotent` when designing restartable test setup or cleanup; and `Build the lever` when nontrivial verification needs a rerunnable check.* Load conditional principles only when their triggers apply.
+*Use `principles` skill: apply `Test behavior, not implementation` to test selection, design and assertions; `Prove it works` when executing or verifying tests; `Explain the number` when measuring or comparing test results; `Fix root causes` when reproducing or diagnosing failures; `Make operations idempotent` when designing restartable test setup or cleanup; and `Build the lever` when nontrivial verification needs a rerunnable check.* Load conditional principles only when their triggers apply.
 
 | Action | Trigger | Does |
 |---|---|---|
-| Design | designing tests or planning test coverage | Discover → Choose the type → Design tests; read-only |
-| Write | adding or changing tests, including during implementation | Discover → Choose the type → Design tests → Write tests → Run → Report |
-| Default | running or verifying tests | Discover → Choose the type → Run → Report |
+| Design | designing tests, choosing the test seam or level, planning test coverage | Discover → Choose the type → Design tests; read-only |
+| Write | adding, changing or fixing tests, regression tests, tests during implementation | Discover → Choose the type → Design tests → Write tests → Run → Report |
+| Default | running, filtering or verifying tests, checking a change passes | Discover → Choose the type → Run → Report |
 | Select | `select <claim>` or caller route `Select` | Discover + Choose the type read-only; return the selection |
 | Explore | `explore <charter>` or caller route `Explore` | Discover → Choose the type (API first) → Exercise the charter → Report |
 | Run selected | caller route `Run selected` + a selection | check it still applies (claim, target, suite, environment), run it, report; stale → Select again and return, never substitute |
@@ -131,7 +131,7 @@ E2E: resolve `localInstance` (skill by name), preflight, start and poll health u
 
 Optional; change how the chosen type runs, never which type.
 
-- **reproduce** — pin test + first error line; get red at the chosen seam; flaky → run N (5–10) times, vary one factor; 2–3 hypotheses, eliminate with runtime evidence (product vs test bug); contested cross-boundary fix → *Load and follow the `challenge` skill to adversarially test a change or design for reproducible counterexamples*; fix, then green with the same command, filter and run count; run the area filter once for neighbors. No fix without red.
+- **reproduce** — pin test + first error line; get red at the chosen seam; flaky → run N (5–10) times, vary one factor; 2–3 hypotheses, eliminate with runtime evidence (product vs test bug); contested cross-boundary fix → adversarially test reproducible counterexamples; fix, then green with the same command, filter and run count; run the area filter once for neighbors. No fix without red.
 - **regression** — scope from changed paths (repo source → test map if documented) or requested area; optional baseline on base branch or last CI; run types bottom-up (unit → integration → component → e2e), cloud/real only when in scope; classify each failure new / known / flaky; report delta vs baseline. Do not fix inside; new failures → reproduce.
 
 ## Autonomy

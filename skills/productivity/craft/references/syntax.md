@@ -4,6 +4,7 @@
 - Rule first; imperative, active, observable, terse. Sacrifice grammar for concision. Use sentence fragments. Omit filler, implied words and repeated context. Preserve meaning, facts and uncertainty.
 - Select the shortest clear wording. Select leading words once; repeat them consistently. One term per concept; one owner per rule.
 - Prefer positive instructions; MUST/MUST NOT for hard constraints only. Name actor when not caller.
+- Name agents in the format `` `agent name` agent `` for spawn, run, spin-up, leg-up and launch instructions. Omit platform namespaces and placement words.
 - Critical constraints: mechanism, failure policy (stop, named fallback or partial result), rationale only when non-obvious. Set freedom by risk.
 - One physical line per paragraph, bullet or table cell. Use exact heading titles. Gotchas only for undiscoverable quirks.
 
@@ -42,25 +43,19 @@ Return JSON only: `{ status("complete" | "blocked"), user: { items({ name(string
 
 ## Skill calls
 
-Italicize executable calls: a verb that fits (Use, Run, Follow), `skill-name` skill, and 3–5 context words taken from the skill's description (its trigger terms) to strengthen triggering. No "load and follow" boilerplate, no copied description. Every form loads the skill per the Loading rule below. Items are named parts a skill indexes (principles, rules, checks). When the skill holds such a list, name every required item in the call; item names extend the call beyond the 3–5 words. Pick the form by what the caller knows:
+Italicize executable calls: *Use `skill-name` skill: \<3–5 context words\>.* Choose a fitting verb (Use, Run, Follow) and describe the requested work in prose using trigger terms from the skill's description. Let the skill select its procedure; omit internal procedure labels, copied descriptions and "load and follow" boilerplate.
 
-| Case | Form |
-|---|---|
-| Whole skill | *Use `skill-name` skill: \<3–5 context words\>.* |
-| Route | *Run `skill-name` skill: route `route-name`, \<3–5 words\>.* Inferred: omit route. |
-| Items | *Follow `skill-name` skill: `Item A`, `Item B`.* Index match: \<3–5 words\> replace the names. Conditional: add a When → item table. |
-| Distributed | Declare once in **Follow skills**; steps cite `Item A`, loaded via `skill-name` skill at step start. |
+- **Items:** Append only specifically required indexed items (principles, rules, checks) after a semicolon, using exact backticked names. Extend the call prose to load any additional indexed items that match the request. Put conditional items in a When → item table; reassess matches when the task or phase changes.
+- **Repeated calls:** Declare shared invocation prose once in **Follow skills**. Each dependent step references that entry by skill name and adds only its specific task, instruction or item names. Give workers without the declaration standalone calls.
 
-Example (conditional): *Follow `principles` skill: `Fix root causes`, `Prove it works`.* `diagnosing` → `Fix root causes`; `before completion` → `Prove it works`.
+**Example:** In **Follow skills**, declare *Follow `principles` skill: debug and verify the fix. Load any additional indexed items that match the request.* At diagnosis: "From `principles` in **Follow skills**, use `Fix root causes`." Before completion: "From `principles` in **Follow skills**, use `Prove it works`."
 
-**Repeated dependencies:** a **Follow skills** section names the dependency skills once: "For every call to the `a` or `b` skill, load and follow its skill content in full and the selected route procedure. Read required resources before acting. Reuse complete content already loaded for the same revision." Then use compact calls: *Run `skill-name` skill: route `route-name`, \<3–5 words\>.* Workers without that section in context get standalone calls.
-
-- Item names are exact and backticked, as in the target's index. Re-evaluate index-match, conditional, and distributed items at phase changes. A missing item blocks only its dependent decision.
-- Honor an explicit valid route; unknown route → report it and the available routes; never substitute.
-- Loading means reading the full skill and selected route procedure through the runtime; names, descriptions, or summaries are not loading. Missing required content blocks dependent work; report it. Reload after context loss or file changes.
-- **Placement:** call at the step that needs the skill, behind an observable condition ("Before completion, …"), never only in a preamble; that step's `**Done when:**` includes the skill and selected route fully read.
+- **User choice:** Honor a valid procedure explicitly requested by the user. Report unknown choices and available options; never substitute.
+- **Loading:** Load the full skill through the runtime. Read its applicable procedure, selected items and required resources before acting. Names, descriptions and summaries do not count. Reuse complete content from the same revision; reload after context loss or file changes. Report missing content; block only dependent work.
+- **Placement:** Invoke at the start of the dependent step, inline or by reference, not in a preamble. Put observable conditions before the call or reference; the step's `**Done when:**` confirms required content was read.
 - **Caller boundary:** invoke the capability and pass caller-owned inputs, conditions and output needs. Never copy the called skill's internal workflow, rationale, resources, state or failure mechanics into the caller.
+- **Subagent prompt file:** a subagent prompt kept as a separate file in the skill is self-contained. No links or section names into the skill's other files; the orchestrator passes needed files as pointers under `Inputs`. Reach other skills by skill call, never by file.
 - **Deterministic triggers:** a skill that must always apply gets a stronger trigger than its description: path-scoped instruction stub (`applyTo` → call), `AGENTS.md` rule, or runtime hook.
-- **Rationale:** caller-side only; optional `(because …)` after the italicized call. State one non-obvious reason for choosing the skill or route. Never carry called-skill requirements or internal rationale. Put conditions before the call and caller-owned constraints beside it. Omit generic benefits.
+- **Rationale:** caller-side only; optional `(because …)` after the italicized call. State one non-obvious reason for the choice, not called-skill requirements, internal rationale or generic benefits. Keep caller-owned constraints beside the call.
 - Human slash examples, descriptions, and citations keep natural form.
 - Skills are instruction documents, not programming languages. Do not invent control-flow syntax, pseudo-code, function signatures or hidden state machines.

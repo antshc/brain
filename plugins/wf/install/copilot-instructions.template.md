@@ -67,7 +67,7 @@ Consult these before searching the code:
 - **REST API/contracts:** [`{{proejctName}}-service.swagger.json`](../docs/building-blocks/{{proejctName}}-service.swagger.json) — request/response shapes, endpoint paths, status codes, schema definitions.
 - **Support REST API/contracts:** [`support-service.swagger.json`](../docs/building-blocks/support-service.swagger.json) — request/response shapes, endpoint paths, status codes, schema definitions for the Support Service.
 - **Configurations/tweaks:** [`{{proejctName}}-service.configuration-tweaks.md`](../docs/building-blocks/{{proejctName}}-service.configuration-tweaks.md) — available configurations/tweaks.
-- **Code and Tests Conventions:** *Load and follow the `coding` skill to load the style rules* when writing or reviewing code or tests.
+- **Code and Tests Conventions:** *Use `coding` skill: style rules for code or tests being written or reviewed.* (because the architecture mandates them).
 
 ## 4. Navigation policy
 
@@ -78,12 +78,12 @@ Consult these before searching the code:
 | Target | Where to look |
 |---|---|
 | {{proejctName}} source, tests, config | local `workspace/{{project}}` — continue to Step 2 |
-| {{proj}} codebase | *Load and follow the `search-{{proj}}` skill to <task>* |
-| `{{proejctPrefix}}.Infrastructure.*` / `{{proejctPrefix}}.Infra.Utils` source | *Load and follow the `search-infra-nuget` skill to <task>* |
-| `AWSSDK.*` / `AWS.Logger.*` packages | *Load and follow the `search-aws-sdk-nuget` skill to <task>* |
-| AWS service behavior, limits, quotas, APIs | *Load and follow the `search-aws-docs` skill to <task>* |
-| Live AWS resource state | *Load and follow the `query-aws` skill to <task>* |
-| Jira / Confluence | *Load and follow the `preflight-atlassian` skill to <task>* |
+| {{proj}} codebase | *Use `search-{{proj}}` skill: <task>* |
+| `{{proejctPrefix}}.Infrastructure.*` / `{{proejctPrefix}}.Infra.Utils` source | *Use `search-infra-nuget` skill: <task>* |
+| `AWSSDK.*` / `AWS.Logger.*` packages | *Use `search-aws-sdk-nuget` skill: <task>* |
+| AWS service behavior, limits, quotas, APIs | *Use `search-aws-docs` skill: <task>* |
+| Live AWS resource state | *Use `query-aws` skill: <task>* |
+| Jira / Confluence | *Use `preflight-atlassian` skill: <task>* |
 
 Each skill's frontmatter carries its full trigger conditions; do not restate them here.
 
@@ -95,13 +95,13 @@ Consult the relevant [authoritative source](#3-authoritative-sources) first, and
 
 | You know | Use | If it fails |
 |---|---|---|
-| The exact symbol, and need definition, references, rename, hover, implementations, or call hierarchy | **LSP** — semantic search cannot perform these | *Load and follow the `lsp-recover` skill to <task>*, then text search |
+| The exact symbol, and need definition, references, rename, hover, implementations, or call hierarchy | **LSP** — semantic search cannot perform these | *Use `lsp-recover` skill: <task>*, then text search |
 | The concept or behavior but not the symbol (e.g. "where is failover progress tracked?") | **Semantic search** | text search on domain terms from `GLOSSARY.md` |
 | A literal, configuration value, or generated file | **Text search** with `includePattern: workspace/{{project}}/**` | manual directory browsing under `workspace/{{project}}` |
 
 Semantic results span both workspace roots: discard reporoot hits when the question is about code, and code hits when the question is about board documentation. Exclude `.artifacts/`, `**/bin/`, `**/obj/`, `TestResults/`, and `bin/review_diff/` from text search.
 
-Resolve each selected skill's exact name and description before rendering *Load and follow the `skill-name` skill to <task>* with 3–6 description keywords; never emit placeholders literally. Bind `<task>` to the requested action with 3–6 keywords from the selected installed description. Routing entries render the selected call; never emit the unfilled template.
+Resolve each selected skill's exact name and description before rendering *Use `skill-name` skill: <task>* with 3–6 description keywords; never emit placeholders literally. Bind `<task>` to the requested action with 3–6 keywords from the selected installed description. Routing entries render the selected call; never emit the unfilled template.
 
 ### Step 4 — Verify, then stop
 
@@ -134,4 +134,4 @@ Docs, contracts, ADRs, and semantic search results are leads, not proof: confirm
 - **AWS Documentation MCP Server** (`aws-knowledge-mcp-server`) — read-only official AWS docs lookup; see the `search-aws-docs` skill.
 - **`mmdc` (`@mermaid-js/mermaid-cli`)** — renders Mermaid diagrams (e.g. from docs) to images/SVG/PDF; installed globally via `npm install -g @mermaid-js/mermaid-cli`. Verify with `mmdc --version`.
 
-*Load and follow the `git` skill to run verified Git mechanics* for branches, commits and worktrees; *Load and follow the `github` skill to run GitHub platform mechanics* for PRs, issues, labels and evidence. Apply the source/tracker guard before routing.
+*Use `git` skill: run verified Git mechanics* for branches, commits and worktrees; *Use `github` skill: run GitHub platform mechanics* for PRs, issues, labels and evidence. Apply the source/tracker guard before routing.

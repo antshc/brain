@@ -6,91 +6,112 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 SKILLS = REPO / "plugins/wf/skills"
+SUBAGENTS = REPO / "plugins/wf/install/assets/subagents/SKILL.md"
 
 
-def test_subagents_owns_model_selection_and_every_role_row():
-    skill = (SKILLS / "subagents/SKILL.md").read_text()
-    assert {path.name for path in (SKILLS / "subagents").iterdir() if path.suffix == ".md"} == {"SKILL.md"}
-    for retired in ("Arena", "## Dispatch", "Swarm", "## Fresh subagents"):
-        assert retired not in skill, retired
-    assert "| how |" in skill
+def test_subagents_owns_model_selection_and_profiles():
+    skill = SUBAGENTS.read_text()
+    assert not (SKILLS / "subagents").exists()
+    frontmatter = skill.split("---", 2)[1]
+    assert all(term in frontmatter for term in ("spawning", "launching", "delegating", "parallel workers"))
+    profiles = skill
+    rows = {}
+    for line in profiles.splitlines():
+        if line.startswith("| ") and not line.startswith("| Profile"):
+            profile, names, value, fallback = (cell.strip() for cell in line.strip("|").split("|"))
+            rows[profile] = (set(names.split(", ")), value, fallback)
+    assert rows == {
+        "lookup": ({"how", "why", "web", "explore"}, "claude-haiku-5.5 high", "mai-code-2 medium"),
+        "coder": ({"codey"}, "mai-code-2 medium", "claude-sonnet-5.5 medium"),
+        "reasoner": ({"brainy", "adversary", "reviewer", "chorey"},
+                     "claude-sonnet-5.5 high", "gpt-6.1-sol high"),
+    }
+    assert "Select explicit profile, else match agent name" in skill
+    assert "**Context tier:** `long_context` by default" in skill
+    assert "Explicit caller settings win" in skill
+    assert "**Title:** Task-specific" in skill
+    assert "3–7 words, action verb first, no agent name or profile prefix" in skill
+    assert "Registered agent replacement uses the same profile" in skill
+    assert "**Agent type:** Skill-capable `general-purpose` by default" in skill
+    assert "Peer diversity" in skill and "equal probability" in skill
+    assert "Ordered panels" not in skill and "prototype designer" not in skill
+    for route in ("code", "ui"):
+        assert "`brainy` agent" in (SKILLS / f"prototype/playbooks/{route}.md").read_text()
+    assert "swarm chore" not in skill
     consumers = {
-        "research/SKILL.md": "why",
-        "challenge/SKILL.md": "adversary",
-        "design/playbooks/architect.md": "architect runner",
-        "prototype/playbooks/code.md": "prototype designers",
-        "swarm/references/execution.md": "implementer",
-        "review/playbooks/code.md": "code reviewer",
+        "research/SKILL.md": "lookup",
+        "challenge/SKILL.md": "reasoner",
+        "sketch/SKILL.md": "reasoner",
+        "swarm/references/analysis.md": "reasoner",
+        "swarm/SKILL.md": "coder",
+        "review/playbooks/code.md": "reasoner",
+        "review/references/investigation.md": "lookup",
+        "prototype/playbooks/code.md": "reasoner",
+        "prototype/playbooks/ui.md": "reasoner",
+        "polish/playbooks/bug.md": "lookup",
+        "polish/playbooks/toi.md": "lookup",
+        "architecture-records/SKILL.md": "lookup",
+        "architecture-records/playbooks/define-concept.md": "lookup",
+        "architecture-records/playbooks/concept.md": "lookup",
+        "show-me-your-work/SKILL.md": "reasoner",
     }
-    for path, role in consumers.items():
-        assert f"| {role} |" in skill, role
+    for path, profile in consumers.items():
         text = (SKILLS / path).read_text()
-        assert "| Role | Value |" not in text, path
-        assert "`subagents` skill" in text, path
-
-    role_rows = "\n".join(line for line in skill.splitlines() if line.startswith("| ") and line.split("|")[1].strip() not in {"Role"})
-    valid_models = {
-        "claude-haiku-5.5", "claude-sonnet-5.5", "gpt-6-luna",
-        "gpt-6.1-sol", "mai-code-2", "mai-code-2-flash",
-    }
-    configured_models = {
-        model
-        for line in role_rows.splitlines()
-        for model in re.findall(r"(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+", line)
-    }
-    assert configured_models == valid_models
-    assert "| implementer | mai-code-2 medium | claude-sonnet-5.5 medium | |" in skill
-    assert "| how | claude-haiku-5.5 high | mai-code-2 medium | long_context |" in skill
-    assert re.search(r"^\| code reviewer \| \S+ high \| \S+ high \|", skill, re.MULTILINE)
-    for agent in ("how", "codey"):
-        frontmatter = (SKILLS.parent / f"agents/{agent}.agent.md").read_text().split("---", 2)[1]
-        assert not re.search(r"^(model|reasoningEffort):", frontmatter, flags=re.MULTILINE)
+        assert f"*Use `subagents` skill: select `{profile}`" in text, path
+        assert "general-purpose" not in text, path
+    assert "*Use `subagents` skill: select model settings" in (SKILLS / "review/playbooks/hitl.md").read_text()
+    assert "select `reasoner` profile for `chorey`" in (SKILLS / "swarm/SKILL.md").read_text()
+    assert not (SKILLS.parent / "agents/how.agent.md").exists()
+    frontmatter = (SKILLS.parent / "agents/codey.agent.md").read_text().split("---", 2)[1]
+    assert not re.search(r"^(model|reasoningEffort):", frontmatter, flags=re.MULTILINE)
 
     for path in (REPO / "plugins/wf").rglob("*.md"):
         text = path.read_text()
         configured_models = set(re.findall(r"\b(?:claude|gpt|grok|gemini|mai)-[a-z0-9.-]+\b", text))
-        if path != SKILLS / "subagents/SKILL.md":
+        if path != SUBAGENTS:
             assert not configured_models, (path, configured_models)
-        assert "models.md" not in text, path
+        assert not re.search(r"\]\((?:[^)#]*/)?models\.md(?:#.*)?\)", text), path
         assert not re.search(r"\bArena\b|arena-agents|cross-judge", text), path
 
 
 def test_challenge_adversaries_prove_their_own_findings():
     skill = (SKILLS / "challenge/SKILL.md").read_text()
     assert "Load and follow the `challenge` skill" not in skill
-    assert "`git` skill to create one detached worktree per target" in skill
+    assert "`git` skill: create one detached worktree per target" in skill
     assert "Rerun each finding's command" in skill
-    assert "one adversary per target" in skill.lower()
+    assert "one `adversary-<id>` agent per target" in skill.lower()
     assert "adversaries=" not in skill
     assert "Prove each finding with a run against the real code" in skill
 
 
-def test_architect_spawns_exactly_one_runner_without_judge():
-    playbook = (SKILLS / "design/playbooks/architect.md").read_text()
-    assert "Exactly one runner subagent creates the design" in playbook
+def test_architect_spawns_exactly_one_brainy_without_judge():
+    playbook = (SKILLS / "sketch/SKILL.md").read_text()
+    brainy = (SKILLS / "sketch/agents/sketch.md").read_text()
+    assert "exactly one `brainy` agent" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
-    assert "`principles` skill to load `Redesign from first principles`, `Fix root causes`" in playbook
-    phase_b = playbook.split("## Phase B: Sketch")[1].split("## Phase C")[0]
-    runner = (SKILLS / "design/references/runner-prompt.md").read_text()
-    assert "`principles` skill to load the selected design principles" in phase_b
     for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
-        assert f"`{name}`" in phase_b, name
-    assert "`principles` skill to load every supplied design principle" in runner
-    assert "Principles applied" in runner
+        assert f"`{name}`" in brainy, name
+    assert "Generate exactly one complete whole-shape design" in brainy
+    assert "Do not draft, compare, or retain alternatives" not in brainy
+
+
+def test_swarm_planner_uses_reasoner_profile():
+    analysis = (SKILLS / "swarm/references/analysis.md").read_text()
+    assert "`brainy` agent" in analysis
+    assert "select `reasoner` profile for `brainy`" in analysis
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():
-    skill = (SKILLS / "research/SKILL.md").read_text()
-    for reference in ("how/how.md", "how/explorer-prompt.md", "how/report.md",
-                      "why/why.md", "why/atlassian.md", "web/web.md", "web/aws.md"):
+    root = SKILLS / "research"
+    skill = (root / "SKILL.md").read_text()
+    for reference in ("playbooks/how.md", "playbooks/why.md", "playbooks/web.md",
+                      "references/thorough.md", "references/cloud.md"):
         assert f"]({reference})" in skill
-        assert (SKILLS / "research" / reference).is_file()
-    assert "Why depth" in skill
-    assert "At anchor depth, deliver the anchor and stop" in (SKILLS / "research/why/why.md").read_text()
+        assert (root / reference).is_file()
+    assert "Anchor depth" in (root / "playbooks/why.md").read_text()
     assert "## Routing" in skill
-    how = (SKILLS / "research/how/how.md").read_text()
-    assert "system/system-inspection.md" not in skill
+    how = (root / "playbooks/how.md").read_text()
     assert "`how`" in how and "`explainy`" not in how
     assert "## Delivery" in skill
 
@@ -118,7 +139,7 @@ def test_review_impact_and_tests_keep_their_analysis_contracts():
     root = SKILLS / "review/playbooks"
     impact = (root / "blast-radius.md").read_text()
     assessment = (root / "tests-gap.md").read_text()
-    assert re.findall(r"\*(?:Load and follow the|Run) `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
+    assert re.findall(r"\*(?:Use|Run|Follow) `([a-z-]+)` skill\b", impact, flags=re.IGNORECASE) == [
         "research", "research", "challenge", "research", "challenge", "polish",
     ]
     for action in ("asking only for code, commit, and PR context", "**How** (`Route: How`", "`polish` skill: route `findings`, tighten blast-radius report prose"):
@@ -136,7 +157,7 @@ def test_pr_review_routes_share_diff_acquisition_and_preserve_posting_contracts(
     root = SKILLS / "review"
     for route in ("code", "hitl"):
         playbook = (root / f"playbooks/{route}.md").read_text()
-        assert "*Load and follow the `github` skill to read pull requests and review evidence*" in playbook
+        assert "*Use `github` skill: read pull requests and review evidence*" in playbook
         assert f"using Pull requests, Diff, {route.upper() if route == 'hitl' else route.title()} setup" in playbook
         assert "../../github/" not in playbook
         assert f"](../references/posting.md#{route})" in playbook
@@ -160,10 +181,9 @@ def test_pr_review_routes_share_diff_acquisition_and_preserve_posting_contracts(
     assert all(path.is_file() for path in (root / "references").iterdir())
 
 
-def test_research_roles_share_models_and_require_task_titles():
-    skill = (SKILLS / 'subagents/SKILL.md').read_text()
-    for role in ('why', 'web'):
-        assert f'| {role} | claude-haiku-5.5 high | mai-code-2 medium | |' in skill
-    assert 'task-specific title for every subagent spawn' in skill
-    for retired in ('codebase', 'whyy', 'weby'):
-        assert f'| {retired} |' not in skill
+def test_research_roles_share_profile_and_require_task_titles():
+    skill = SUBAGENTS.read_text()
+    assert "| lookup | how, why, web, explore | claude-haiku-5.5 high | mai-code-2 medium |" in skill
+    assert "**Title:** Task-specific" in skill
+    for retired in ("codebase", "whyy", "weby"):
+        assert f"| {retired} |" not in skill

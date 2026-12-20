@@ -1,0 +1,9 @@
+# Resume
+
+Reconcile a prior run before any new write or launch.
+
+1. **Match the run.** Read `checkpoint` (store per *Resume* in [Store](store.md)); match spec and routing to read-only preflight. Keep recorded run/evidence paths, mode, branch (a verified run suffix is identity); never repin the base. Verify the pinned SHA is local and the recorded worktree is registered on the recorded branch. Legacy run → resume only when handoff, Git and tracker evidence reconstruct the same facts; validate snapshot refs and ownership; preserve and report legacy worktrees without a managed ownership record.
+2. **Reconcile state.** Compare local and remote integration heads with recorded base and verified SHAs. Inspect every unsettled result before counting it done. Unexpected commits, dirty or ambiguous state, missing proof → preserve, return the exact blocker. Resume unfinished work only when identity and starting state are established. *Use `git` skill: reuse the worktree using the Worktrees tactic* with the `worktrees` `integration` record and reconciled HEAD; missing record blocks reuse.
+3. **Resume publication** from the first *Task publication* step in [Publication](publication.md) lacking read-back. Lost push or PR response → read back remote head or PR (by number or source/head) before retrying. Reuse recorded evidence text, run ID, comment ID; read back before retrying closure. Checkpoint each recovered step. Verified closure since changed → preserve tracker state, report the mismatch.
+4. **Reconcile chore.** Compare recorded starting head, commits, remote head, ownership, evidence; never repeat a verified cleanup at the same head. Ambiguous edits → preserve, block. A new task commit invalidates the prior chore result; keep its record.
+5. **Return** to Phase A step 3 (*Preflight*); revalidate completion evidence in the graph loop. Blocked → keep checkpoint, worktree, evidence, unverified local changes.

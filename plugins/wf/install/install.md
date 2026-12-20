@@ -46,7 +46,7 @@ Seed content: [copilot-instructions.template.md](./copilot-instructions.template
 
 ## 3. Bootstrap the docs
 
-*Load and follow the `architecture-records` skill to initialize missing docs* with route `initialize` at the docs root (reporoot for a wrapping repo). Read its entire `SKILL.md`, selected route playbook, and required or triggered resources before acting. Pass the confirmed topology and system/glossary context; preserve existing files. Continue after both files are confirmed present; otherwise report the bootstrap blocker.
+*Use `architecture-records` skill: initialize missing docs* with route `initialize` at the docs root (reporoot for a wrapping repo). Read its entire `SKILL.md`, selected route playbook, and required or triggered resources before acting. Pass the confirmed topology and system/glossary context; preserve existing files. Continue after both files are confirmed present; otherwise report the bootstrap blocker.
 
 ## 4. Set up GitHub labels
 
@@ -74,7 +74,7 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to add a ru
 
 ## 7. Install coding
 
-Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules, loaded on demand by `codey` and the swarm chore. Yes → run from the reporoot:
+Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules and architectural practices, loaded on demand by `codey` and the `chorey` agent. Yes → run from the reporoot:
 
 ```bash
 gh skill install antshc/brain plugins/wf/install/assets/coding/SKILL.md --agent github-copilot --scope project
@@ -90,6 +90,6 @@ Already installed → skip; never overwrite (no `-f`), the repo copy carries use
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
-- User asked about `coding`; if accepted, it is installed at project scope.
+- User asked about `coding`; if accepted, it is installed at project scope; it includes architectural practices.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.

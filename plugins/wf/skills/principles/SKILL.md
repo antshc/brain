@@ -1,7 +1,7 @@
 ---
 name: principles
 description: >-
-  Load only the engineering principles a task needs, verbatim, from an indexed list. Use when a step cites a principle by name, e.g. 'laziness protocol', 'attack the premise'. Not for running checks → `challenge`; debugging → `diagnosing-bugs`.
+  Load only needed engineering principles verbatim from the index. Use before coding, designing types, reuse, testing, debugging, refactoring or declaring done; also when a principle is cited. Not for checks → `challenge`; diagnosis → `diagnosing-bugs`.
 ---
 
 # Principles
@@ -23,29 +23,30 @@ Unknown name, unavailable skill or unreadable file → report the exact gap; blo
 
 | Principle | Load when | File |
 |---|---|---|
-| Attack the premise | two or more fixes sharing one premise failed the same gate | [principles/attack-the-premise.md](principles/attack-the-premise.md) |
-| Boundary discipline | wiring validation, error handling, or framework adapters | [principles/boundary-discipline.md](principles/boundary-discipline.md) |
-| Build the lever | nontrivial edits, migrations, analyses or verification need a rerunnable artifact | [principles/build-the-lever.md](principles/build-the-lever.md) |
-| Design it twice | prototyping an interface, state model or UI shape with competing options | [principles/design-it-twice.md](principles/design-it-twice.md) |
-| Encode lessons in structure | writing the same instruction twice, or a recurring correction | [principles/encode-lessons-in-structure.md](principles/encode-lessons-in-structure.md) |
-| Exhaust the design space | novel UI interaction or architectural decision with no precedent | [principles/exhaust-the-design-space.md](principles/exhaust-the-design-space.md) |
-| Experience first | product, UX, scope or consumer/maintainer experience tradeoffs | [principles/experience-first.md](principles/experience-first.md) |
-| Explain the number | before measuring, or trusting, reporting, or acting on a measured number | [principles/explain-the-number.md](principles/explain-the-number.md) |
-| Fix root causes | debugging | [principles/fix-root-causes.md](principles/fix-root-causes.md) |
-| Foundational thinking | before writing logic; choosing core types, scaffold vs feature order, shared state | [principles/foundational-thinking.md](principles/foundational-thinking.md) |
-| Guard the context window | large outputs, long files, repeated reads or fan-out planning | [principles/guard-the-context-window.md](principles/guard-the-context-window.md) |
-| Laziness protocol | refactoring, judging diff size, or tempted to add abstractions or layers | [principles/laziness-protocol.md](principles/laziness-protocol.md) |
-| Make operations idempotent | commands, lifecycle steps, or loops amid crashes, restarts, retries | [principles/make-operations-idempotent.md](principles/make-operations-idempotent.md) |
-| Migrate callers, then delete legacy APIs | replacing an internal API; coordinated migration is possible and external compatibility is not required | [principles/migrate-callers-then-delete-legacy-apis.md](principles/migrate-callers-then-delete-legacy-apis.md) |
-| Minimize reader load | reviewing or shaping code that is hard to trace | [principles/minimize-reader-load.md](principles/minimize-reader-load.md) |
-| Model the domain | stateful or branch-heavy logic, or repeated shape assumptions across files | [principles/model-the-domain.md](principles/model-the-domain.md) |
-| Never block on the human | routine reversible execution choices would otherwise prompt for permission | [principles/never-block-on-the-human.md](principles/never-block-on-the-human.md) |
-| Outcome-oriented execution | planned rewrites and migrations with explicit phase boundaries | [principles/outcome-oriented-execution.md](principles/outcome-oriented-execution.md) |
-| Prove it works | after completing a task, before declaring done | [principles/prove-it-works.md](principles/prove-it-works.md) |
-| Redesign from first principles | integrating a new requirement into an existing design | [principles/redesign-from-first-principles.md](principles/redesign-from-first-principles.md) |
-| Reuse before reinventing | implementing or refactoring functionality that may already exist in the codebase, framework or dependencies | [principles/reuse-before-reinventing.md](principles/reuse-before-reinventing.md) |
-| Separate before serializing shared state | concurrent actors might write the same file, branch, key, or state | [principles/separate-before-serializing-shared-state.md](principles/separate-before-serializing-shared-state.md) |
-| Sequence verifiable units | multi-step work (sweeps, migrations, similar edits); stacking commits and PRs | [principles/sequence-verifiable-units.md](principles/sequence-verifiable-units.md) |
-| Subtract before you add | sequencing an addition, refactor, or rewrite | [principles/subtract-before-you-add.md](principles/subtract-before-you-add.md) |
-| Test behavior, not implementation | writing, changing, or keeping a test | [principles/test-behavior-not-implementation.md](principles/test-behavior-not-implementation.md) |
-| Type system discipline | designing or reviewing types, signatures, semantic primitives, variants or parsed external data | [principles/type-system-discipline.md](principles/type-system-discipline.md) |
+| Attack the premise | two or more fixes sharing one premise failed the same gate; repeated failed fix, same error after retries, stuck debugging loop | [principles/attack-the-premise.md](principles/attack-the-premise.md) |
+| Boundary discipline | wiring validation, error handling, exceptions, input parsing, framework adapters, controllers, API or service boundaries | [principles/boundary-discipline.md](principles/boundary-discipline.md) |
+| Build the lever | nontrivial edits, bulk or mechanical changes, migrations, analyses, scripts or verification needing a rerunnable artifact | [principles/build-the-lever.md](principles/build-the-lever.md) |
+| Design it twice | prototyping an interface, API shape, state model or UI shape with competing options | [principles/design-it-twice.md](principles/design-it-twice.md) |
+| Encode lessons in structure | writing the same instruction twice, a recurring correction, repeated review comment, lint or test that could enforce a rule | [principles/encode-lessons-in-structure.md](principles/encode-lessons-in-structure.md) |
+| Exhaust the design space | novel UI interaction or architectural decision with no precedent, open-ended design choice | [principles/exhaust-the-design-space.md](principles/exhaust-the-design-space.md) |
+| Experience first | product, UX, scope, user-facing behavior, or consumer/maintainer experience tradeoffs | [principles/experience-first.md](principles/experience-first.md) |
+| Explain the number | before measuring, benchmarking, or trusting, reporting, or acting on a measured number, metric, count or timing | [principles/explain-the-number.md](principles/explain-the-number.md) |
+| Fix root causes | debugging, bug fix, failing test, regression, error, crash, unexpected behavior | [principles/fix-root-causes.md](principles/fix-root-causes.md) |
+| Foundational thinking | before writing logic or new code; choosing core types, data shapes, scaffold vs feature order, shared state, module placement | [principles/foundational-thinking.md](principles/foundational-thinking.md) |
+| Guard the context window | large outputs, long files or logs, repeated reads, search results, or fan-out planning | [principles/guard-the-context-window.md](principles/guard-the-context-window.md) |
+| Laziness protocol | refactoring, judging diff size, simplifying, or tempted to add abstractions, layers, helpers or flags | [principles/laziness-protocol.md](principles/laziness-protocol.md) |
+| Make operations idempotent | commands, scripts, lifecycle steps, setup/cleanup or loops amid crashes, restarts, retries, reruns | [principles/make-operations-idempotent.md](principles/make-operations-idempotent.md) |
+| Migrate callers, then delete legacy APIs | replacing, renaming or deprecating an internal API, function or type; coordinated migration is possible and external compatibility is not required | [principles/migrate-callers-then-delete-legacy-apis.md](principles/migrate-callers-then-delete-legacy-apis.md) |
+| Minimize reader load | reviewing or shaping code that is hard to trace, long functions, deep nesting, unclear flow, naming | [principles/minimize-reader-load.md](principles/minimize-reader-load.md) |
+| Model the domain | stateful or branch-heavy logic, state machines, status flags, enums, many conditionals, or repeated shape assumptions across files | [principles/model-the-domain.md](principles/model-the-domain.md) |
+| Never block on the human | routine reversible execution choices (naming, ordering, tool selection) that would otherwise prompt for permission | [principles/never-block-on-the-human.md](principles/never-block-on-the-human.md) |
+| Outcome-oriented execution | planned rewrites and migrations with explicit phase boundaries, large multi-phase plans | [principles/outcome-oriented-execution.md](principles/outcome-oriented-execution.md) |
+| Prove it works | after completing a task, before declaring done, before reporting completed or verified | [principles/prove-it-works.md](principles/prove-it-works.md) |
+| Redesign from first principles | integrating a new requirement, feature or constraint into an existing design | [principles/redesign-from-first-principles.md](principles/redesign-from-first-principles.md) |
+| Reuse before reinventing | implementing, adding or refactoring a helper, utility, abstraction, module, model or dependency that may already exist in the codebase, framework or dependencies | [principles/reuse-before-reinventing.md](principles/reuse-before-reinventing.md) |
+| Screen design red flags | creating or reviewing code shape, module boundaries, interfaces, class or API design, shallow wrappers | [principles/screen-design-red-flags.md](principles/screen-design-red-flags.md) |
+| Separate before serializing shared state | concurrent actors, parallel workers or agents might write the same file, branch, key, or state | [principles/separate-before-serializing-shared-state.md](principles/separate-before-serializing-shared-state.md) |
+| Sequence verifiable units | multi-step work (sweeps, migrations, similar edits, many files); stacking commits and PRs | [principles/sequence-verifiable-units.md](principles/sequence-verifiable-units.md) |
+| Subtract before you add | sequencing an addition, refactor, or rewrite; removing dead code, duplication or legacy paths first | [principles/subtract-before-you-add.md](principles/subtract-before-you-add.md) |
+| Test behavior, not implementation | writing, changing, reviewing, selecting or keeping a test, assertion, mock, fixture or regression test | [principles/test-behavior-not-implementation.md](principles/test-behavior-not-implementation.md) |
+| Type system discipline | designing or reviewing types, signatures, semantic primitives, variants, nullability, enums or parsed external data | [principles/type-system-discipline.md](principles/type-system-discipline.md) |

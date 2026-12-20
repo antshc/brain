@@ -4,7 +4,7 @@ Own the interview and session design state: when to look up, log, ask, or write.
 
 ## Caller dispatch
 
-Wayfinder runs Grill in its own session: lookups follow the Fact lookup contract with Research default dispatch; no wrapper subagent. Preserve lookup evidence and full resource-loading requirements. Wayfinder retains control, records each actual user answer and synchronizes root fog/HLD. Standalone dispatch below remains unchanged.
+When invoked by a caller, run in its session; lookups follow the Fact lookup contract with Research default dispatch, without a wrapper subagent. Preserve lookup evidence, resource-loading requirements and actual user answers. Honor the supplied interview scope and phase boundaries.
 
 ## Scope
 
@@ -20,10 +20,12 @@ Produce **questions** and **records**. Writable surface: `GLOSSARY.md`, `ARCHITE
 
 ## Session start
 
+If installed, *Follow `coding` skill: all architectural practices in the target language's index, before interviewing.* (because the architecture mandates them); **MUST** apply every one in full, never skip one. Use architectural practices to shape recommendations, not to bypass the Decision states gates. If absent, continue with repository records.
+
 1. **Claim state** — load [track-ledger.md](../references/track-ledger.md) before ledger access. Resolve session storage and ownership using its protocol; restore the frontier, answers, pending writes, and blockers. An unknown owner starts fresh without overwriting the old ledger.
-2. **Check docs** — existence-check `ARCHITECTURE.md` and `GLOSSARY.md`. If either is missing, *Load and follow the `architecture-records` skill to initialize missing docs* with route `initialize` at the same docs root. Proceed only when both exist; otherwise apply *Gotchas*.
-3. **Load the index** — *Load and follow the `architecture-records` skill to load an index and maintain architecture indexes*, route `index`, action `load` on `ARCHITECTURE.md` with `Summary` omitted (visible text only; each row's hidden trigger and default remain); this covers every row of `Deployables`, `Architecture Decision Records`, and `Crosscutting Concepts`. MUST use that operation's Python loader and consume every returned row; MUST NOT substitute manual reads, search, or counts-only output, even if simpler. Rationale: script counts and validation make completeness observable. Log per-table total/loaded counts and source in the ledger's `Index loaded` header. MUST NOT scan/match until every row is loaded; script unavailable or incomplete output → Index failure. Missing sections are optional, not gaps.
-4. **Seed the surface** — extract terms and concrete file/folder paths from the initial request; run *Scan and match*. On resume, apply only newly surfaced inputs; retain same-session match history, reloading needed evidence absent from context.
+2. **Check docs** — existence-check `ARCHITECTURE.md` and `GLOSSARY.md`. If either is missing, *Use `architecture-records` skill: initialize missing docs* with route `initialize` at the same docs root. Proceed only when both exist; otherwise apply *Gotchas*.
+3. **Load the index** — *Use `architecture-records` skill: load an index and maintain architecture indexes*, route `index`, action `load` on `ARCHITECTURE.md` with `Summary` omitted (visible text only; each row's hidden trigger and default remain); this covers every row of `Deployables`, `Architecture Decision Records`, and `Crosscutting Concepts`. MUST use that operation's Python loader and consume every returned row; MUST NOT substitute manual reads, search, or counts-only output, even if simpler. Rationale: script counts and validation make completeness observable. Log per-table total/loaded counts and source in the ledger's `Index loaded` header. MUST NOT scan/match until every row is loaded; script unavailable or incomplete output → Index failure. Missing sections are optional, not gaps.
+4. **Seed the surface** — extract terms and concrete file/folder paths from the initial request; use Fact lookup (`how`) for bounded architecture and code grounding, then run *Scan and match*. On resume, apply only newly surfaced inputs; retain same-session match history, reloading needed evidence absent from context.
 5. **Interview** — restore or construct the dependency tree and its ready questions; apply *Decision states*, persist the ledger, and use the pre-question status below.
 
 ## Skill contracts
@@ -32,11 +34,11 @@ For every `architecture-records` call in this playbook, read its entire `SKILL.m
 
 | Operation | Invocation and inputs | Required result |
 |---|---|---|
-| Fact lookup | Spawn the wf plugin's `how` agent per independent track in one parallel batch, each with its bounded question, target checkout/ref, thoroughness, and matching loaded index rows and glossary terms; sequence dependent tracks. Spawn it per the `research` skill's `how` spawn rule, including the model and effort from the `subagents` skill's `how` role. Rationale or external facts → *Load and follow the `research` skill to investigate technical questions across source code, docs, and external evidence and return cited findings*, in this session, with default routing. Blocked lookup → record it; continue independent tracks. | `how` route line or selected research route, plus findings with `path:line`, symbol, commit/PR or source URL evidence, confidence (Why), unknowns, and completion/blocker status. |
-| Index load/scan/sync | *Load and follow the `architecture-records` skill to load an index and maintain architecture indexes.* Use route `index`, action `load`, `scan`, or `sync-row`, and required metadata; row mutations use `rowAction`. | Per-table counts and every row, matched/checked clauses and rationale, or the updated row/sync result; explicit errors. |
-| Record | *Load and follow the `architecture-records` skill to record ADRs, Concepts, and glossary terms.* Select route `term`, `adr`, or `concept-record`; pass the resolved term/decision, governing scope, source evidence, and existing record/owning index when known. Apply its gate before writing; recording settled content adds no discovery interview. | Gate result, written path, and required index/pointer result, an explicit blocker, or an ADR scope question — ask it next; keep the write pending until answered. |
+| Fact lookup | *Use `research` skill: investigate technical questions and return cited findings*, in this session with default routing and model-optimized view; for How use `thorough` depth. Pass each independent question, target checkout/ref, docs root/revision, matching loaded index rows, glossary and relevant ledger context (consulted records, touched surface and unresolved questions); sequence dependent tracks. Consume cited inline evidence for every route. Blocked lookup → record it; continue independent tracks. | `how` route line or selected research route, plus findings, consulted indexes and coverage, opened records and match reasons, touched terms/paths, drift, and `path:line`, symbol, commit/PR or source URL evidence, confidence (Why), unknowns, and completion/blocker status. |
+| Index load/scan/sync | *Use `architecture-records` skill: load an index and maintain architecture indexes.* Use route `index`, action `load`, `scan`, or `sync-row`, and required metadata; row mutations use `rowAction`. | Per-table counts and every row, matched/checked clauses and rationale, or the updated row/sync result; explicit errors. |
+| Record | *Use `architecture-records` skill: record ADRs, Concepts, and glossary terms.* Select route `term`, `adr`, or `concept-record`; pass the resolved term/decision, governing scope, source evidence, and existing record/owning index when known. Apply its gate before writing; recording settled content adds no discovery interview. | Gate result, written path, and required index/pointer result, an explicit blocker, or an ADR scope question — ask it next; keep the write pending until answered. |
 
-Integrate lookup evidence into the frontier and touched surface; integrate record/index results into the ledger. Mark a record written only after the returned result confirms its persistence and required sync.
+Integrate lookup evidence into the frontier and touched surface; log How's consulted records and index coverage separately from parent body reads and validated index counts. Use returned paths to scope formal matching and load any newly discovered governing indexes through Index load/scan/sync. Deduplicate and apply Decision states; read governing record bodies before treating policy as settled. Integrate record/index results into the ledger. Mark a record written only after the returned result confirms its persistence and required sync.
 
 ## Interview
 
@@ -168,7 +170,7 @@ Re-check each tactic's trigger after every user answer or new fact. A later answ
 
 When the user asks to close, confirms closure, or requests implementation, load [closing-sweep.md](../references/closing-sweep.md). Complete its reconciliation, repairs, and trigger refinement before handoff. If the user resumes questioning, persist outstanding work and return to the interview.
 
-After the sweep, pass the saved context to the [Spec playbook](./spec.md) for a requested spec handoff. For a requested authoritative feature design, *Load and follow the `design` skill to produce a high-level feature design* in `hld` route with the saved context. If a handoff was requested and its output is unclear, return the saved context and ask which output the user wants.
+After the sweep, pass the saved context to the [Spec playbook](./spec.md) for a requested spec handoff. For a requested authoritative feature design, *Use `design` skill: produce a high-level feature design* in `hld` route with the saved context. If a handoff was requested and its output is unclear, return the saved context and ask which output the user wants.
 
 ## Completion criteria
 
@@ -177,4 +179,4 @@ After the sweep, pass the saved context to the [Spec playbook](./spec.md) for a 
 - Required records and indexes are confirmed written, or individually reported pending; source code, tests, configuration, and scaffolding remain unchanged.
 - The persisted ledger and handoff identify decisions, assumptions, evidence, unanswered questions, verification scope, blockers, and next action. Report closure as incomplete when storage, writes, or checks remain blocked.
 
-When called by Wayfinder, return confirmed answers and remaining questions after each session or pause for automatic document synchronization. Keep control with Wayfinder; do not independently publish the HLD or bypass the closing sweep when resolving the session. Ordinary requested handoffs remain unchanged.
+When invoked by a caller, return confirmed answers, remaining questions and ledger state after each session or pause. Return control; do not independently publish or bypass the closing sweep when resolving the session. Ordinary requested handoffs remain unchanged.

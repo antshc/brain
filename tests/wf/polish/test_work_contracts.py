@@ -70,8 +70,7 @@ def test_task_affected_layers_and_modules_render_collapsed():
     assert section.endswith("\n</details>\n")
 
 
-def test_design_tasks_delegates_one_task_to_the_work_author():
+def test_design_tasks_write_their_own_issue_body_without_the_work_author():
     tasks = (SKILLS / "design/playbooks/tasks.md").read_text()
-    publication = tasks.split("### 5. Publish tasks\n", 1)[1].split("\n## ", 1)[0]
-    assert "route `task`, draft and update task descriptions*, once per slice" in publication
-    assert "`polish` skill" in publication
+    assert "<issue-template>" in tasks
+    assert "polish" not in tasks

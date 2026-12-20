@@ -67,49 +67,26 @@ Boundary conditions and their expected handling. Open with the boundary conditio
 
 ## Implementation Decisions
 
-<!-- Omit the Design sketch decision when no accepted design package exists. -->
-
-- **Design sketch (binding):** the selected design sketch is attached to this issue as artifacts. Use it as the map for where logic goes and how code is structured: its types, signatures, module boundaries, and file locations. Start from the **Sketch index**; the module map, when attached, maps sketch files to target locations. When the sketch conflicts with the Requirements or the codebase, the Requirements win; choose the option that best fits them.
-  - [{{artifactName}}]({{artifactUrl}}) — one entry per artifact, Sketch index first.
+<!-- The first bullet names the Design sketch artifact; when no accepted design package exists, describe the modules in prose instead. -->
 
 A list of implementation decisions that were made. This can include:
 
-- The modules that will be built/modified
+- if this spec has the **Design sketch** artifact  mention it existence
+- The modules that will be built/modified:
 - The interfaces of those modules that will be modified
 - Architectural decisions and Concepts
 - Technical clarifications from the developer
 - Specific interactions
 
-MUST NOT include specific file paths or code snippets. They may end up being outdated very quickly. Target paths belong only in **Module map**.
+MUST NOT include specific file paths or code snippets. They may end up being outdated very quickly. Target paths belong in the **Design sketch** artifact.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
-
-## Module map
-
-<!-- Omit when no accepted module map exists. -->
-
-<details>
-<summary>Module map</summary>
-
-<module-map-rule>
-- One table per group in this order: prefactor, production, tests, configuration, deleted, docs; a bold group label ending in a colon (`**Production:**`) above each table, never a heading. Omit empty groups.
-- Columns: Change (`new`, `modify`, `delete`, `unchanged`), Target path (repository-relative), Sketch (sketch file, `same`, or `—`), Responsibility (one terse sentence).
-- Keep the blank line after `<summary>` and before `</details>` so the tables render.
-</module-map-rule>
-
-**{{group}}:**
-
-| Change | Target path | Sketch | Responsibility |
-|---|---|---|---|
-| {{change}} | `{{targetPath}}` | {{sketchFile}} | {{responsibility}} |
-
-</details>
 
 ## Contracts Delta
 
 <!-- Omit only when the Contracts gate listed no kinds. -->
 
-*Load and follow the `doc-contracts` skill to write an API, database, resource, or GUI contract delta as a terse diff* once per touched kind (API, Database, Resource, other, GUI); inline its output verbatim, one block per kind, ordered API → Database → Resource → other → GUI.
+*Use `doc-contracts` skill: write an API, database, resource, or GUI contract delta as a terse diff* once per touched kind (API, Database, Resource, other, GUI); inline its output verbatim, one block per kind, ordered API → Database → Resource → other → GUI.
 
 ## Testing Decisions
 
