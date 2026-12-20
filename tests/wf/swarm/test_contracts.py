@@ -252,7 +252,7 @@ def test_replanning_uses_a_fresh_planner():
 
 
 def test_graph_analysis_runs_in_planner_subagent_without_publication_authority():
-    assert '*Use `subagents` skill: spawn exactly one `brainy` agent as `planner` to analyze the task graph.*' in ANALYSIS
+    assert '*Use `subagents` skill: spawn exactly one `planner` agent to analyze the task graph.*' in ANALYSIS
     assert 'never analyze inline' in ANALYSIS
     assert '`planner`' in ANALYSIS
     assert 'no tracker writes, repository edits' in ANALYSIS

@@ -24,7 +24,7 @@ def test_subagents_owns_model_selection_and_every_role_row():
         "research/SKILL.md": "why",
         "challenge/SKILL.md": "adversary",
         "sketch/SKILL.md": "brainy",
-        "swarm/references/analysis.md": "brainy",
+        "swarm/references/analysis.md": "planner",
         "prototype/playbooks/code.md": "prototype designers",
         "swarm/SKILL.md": "codey",
         "review/playbooks/code.md": "code reviewer",
@@ -86,7 +86,7 @@ def test_architect_spawns_exactly_one_brainy_without_judge():
 
 def test_swarm_planner_is_a_brainy_subagent():
     analysis = (SKILLS / "swarm/references/analysis.md").read_text()
-    assert "*Use `subagents` skill: spawn exactly one `brainy` agent as `planner` to analyze the task graph.*" in analysis
+    assert "*Use `subagents` skill: spawn exactly one `planner` agent to analyze the task graph.*" in analysis
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():
@@ -180,9 +180,13 @@ def test_research_roles_share_models_and_require_task_titles():
 
 def test_subagents_owns_agent_type_and_invocation_style():
     skill = SUBAGENTS.read_text()
-    assert "Default agent type: skill-capable `general-purpose`" in skill
-    assert "Registered `how` and `codey` roles use their matching agents" in skill
-    assert "`librarian` uses `how` model settings but the default agent type" in skill
+    assert "Agent type `default` means skill-capable `general-purpose`" in skill
+    assert "| how | claude-haiku-5.5 high | mai-code-2 medium | long_context | how |" in skill
+    assert "| codey | mai-code-2 medium | claude-sonnet-5.5 medium | | codey |" in skill
+    assert "| librarian | same as how | | | default |" in skill
+    assert "| planner | same as brainy | | | default |" in skill
+    for role in ("ui designer", "investigator", "worker"):
+        assert f"| {role} | inherit-parent | | | default |" in skill
     assert "only if the runtime confirms Codey is unavailable before the worker starts" in skill
     assert "Failed, incomplete or invalid results → caller rework, not agent-type fallback" in skill
     assert "Unknown roles use the default agent type and harness model settings" in skill

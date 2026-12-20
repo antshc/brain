@@ -10,7 +10,7 @@ description: >-
 
 Invoke in the caller's session: resolve each named role and launch its brief with the caller's scope, permissions, count and sequencing. Explicit caller values take precedence.
 
-Default agent type: skill-capable `general-purpose` (harness default when agent types are unsupported). Registered `how` and `codey` roles use their matching agents. `librarian` uses `how` model settings but the default agent type. Unknown roles use the default agent type and harness model settings.
+Agent type `default` means skill-capable `general-purpose` (harness default when agent types are unsupported). Unknown roles use the default agent type and harness model settings.
 
 For `codey`, use the default agent type with the same brief and settings only if the runtime confirms Codey is unavailable before the worker starts. Uncertain launch → reconcile before retrying. Failed, incomplete or invalid results → caller rework, not agent-type fallback.
 
@@ -18,21 +18,25 @@ Supply a concise, task-specific title for every subagent spawn in the harness ti
 
 ## Role rows
 
-Format: `| Role | Value | Fallback | Context tier |`.
-**Value** and **Fallback** hold `<model> <effort>` entries. Panels list comma-separated entries in seat order.
+**Value** and **Fallback** hold `<model> <effort>` entries. `same as <role>` inherits that row's model, effort, fallback and context tier, not agent type. Panels list comma-separated entries in seat order.
 Pass `model`, `reasoning_effort`, and `context_tier` (`default` | `long_context`) only when set. Blank tier → omit. `inherit-parent` or `auto` → omit model and effort.
 
-| Role | Value | Fallback | Context tier |
-|---|---|---|---|
-| brainy | claude-sonnet-5.5 high | gpt-6.1-sol high | |
-| prototype designers | claude-sonnet-5.5 medium, gpt-6.1-sol medium, mai-code-2 medium | claude-haiku-5.5 medium, gpt-6-luna medium, mai-code-2-flash medium | |
-| adversary | claude-sonnet-5.5 high | gpt-6.1-sol high | |
-| why | claude-haiku-5.5 high | mai-code-2 medium | |
-| web | claude-haiku-5.5 high | mai-code-2 medium | |
-| how | claude-haiku-5.5 high | mai-code-2 medium | long_context |
-| codey | mai-code-2 medium | claude-sonnet-5.5 medium | |
-| swarm chore | claude-haiku-5.5 low | gpt-6-luna low | |
-| code reviewer | claude-sonnet-5.5 high | gpt-6.1-sol high | |
+| Role | Value | Fallback | Context tier | Agent type |
+|---|---|---|---|---|
+| brainy | claude-sonnet-5.5 high | gpt-6.1-sol high | | default |
+| planner | same as brainy | | | default |
+| prototype designers | claude-sonnet-5.5 medium, gpt-6.1-sol medium, mai-code-2 medium | claude-haiku-5.5 medium, gpt-6-luna medium, mai-code-2-flash medium | | default |
+| adversary | claude-sonnet-5.5 high | gpt-6.1-sol high | | default |
+| why | claude-haiku-5.5 high | mai-code-2 medium | | default |
+| web | claude-haiku-5.5 high | mai-code-2 medium | | default |
+| how | claude-haiku-5.5 high | mai-code-2 medium | long_context | how |
+| librarian | same as how | | | default |
+| codey | mai-code-2 medium | claude-sonnet-5.5 medium | | codey |
+| swarm chore | claude-haiku-5.5 low | gpt-6-luna low | | default |
+| code reviewer | claude-sonnet-5.5 high | gpt-6.1-sol high | | default |
+| ui designer | inherit-parent | | | default |
+| investigator | inherit-parent | | | default |
+| worker | inherit-parent | | | default |
 
 ## Selection
 
