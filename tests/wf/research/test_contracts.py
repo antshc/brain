@@ -228,7 +228,7 @@ def test_codebase_dispatch_reuses_cited_contracts_at_their_own_revision():
 def test_playbooks_spawn_only_bundled_prompt_agents_through_the_recipe():
     spawning = ENTRY.split('## Spawning agents')[1].split('\n## ')[0]
     assert '`general-purpose`' in spawning
-    assert 'use role as name, not agent type' in spawning
+    assert 'use role as name, not agent type' in spawning.lower()
     assert 'selected playbook' in spawning
     for path in ROOT.rglob('*.md'):
         for name in re.findall(r'[Ss]pawn(?:s| one)? `([a-z]+)` agent', path.read_text()):
