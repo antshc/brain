@@ -6,11 +6,23 @@ The one brief for every implementer.
 
 The caller passes pointers to the task snapshot with comments, the spec artifact index with relevant artifacts, qualified task ref and spec ref, absolute workspace path, pinned `BASE_COMMIT..historyTip` range, allowed write paths, mode, and the commit subject and body requirements; never inline bodies, comments or logs. Report any missing input.
 
+Read task snapshot with comments first, required references in full from caller's reference root and artifact index for attachments. Missing required context → fail with path and error.
+
 Before edits, *Run `git` skill: tactic `Commits`, read commits whose subjects match `^ccode\([^)]*\):`.* Read SHA, subject and body, oldest first; match subjects only. Use pinned `BASE_COMMIT..historyTip` in the assigned workspace. Empty result valid; missing or unreadable range → fail with refs and error. Commit messages are context.
 
 ## Worker authority
 
 Workers write only to their assigned workspace, Git metadata for their authorized local commit, approved test scratch; handoff files read-only. Stage and commit only in commit mode; amend only the exact authorized unpublished commit. No GitHub, worktree/branch changes, rebases, publication, cross-task actions, or delegation. Set runtime write restrictions where supported, record any unavailable; enforce with post-run Git-state checks.
+
+## Planning invalidated
+
+Validate assigned scope, exclusions and producer contracts against implementation. Unexpected dependency, material scope, contract or footprint mismatch, unusable verification seam or capability mismatch → stop dependent edits, preserve work; return `failed` with `planning invalidated:`, evidence and affected scope. Never rewrite tasks or invent prerequisites.
+
+## Failure handling
+
+- Same error after three correction cycles → `failed`.
+- Environment, network, Docker, port, SDK, dependency, credential or external-service failure → one quick confirmation; no diagnosis, reconfiguration or workarounds. Use an adequate fake, mock or in-memory seam; report unavailable check and error.
+- Substitute only when allowed by caller scope; exercise the same material risk. No adequate seam → `failed`; otherwise report both results.
 
 ## Commit mode
 
