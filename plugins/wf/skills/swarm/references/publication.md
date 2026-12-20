@@ -39,7 +39,8 @@ Keep task checkpoint entries and evidence SHAs unchanged. *Use `git` skill: crea
 1. Implementation and chore changes verified, committed, pushed, worktree clean; chore checkpoint `published` for the exact final head.
 2. *Use `github` skill: read the PR with the initiative ID and expected refs for the spec and every integrated issue task using the Pull requests tactic*; draft points to the pushed head and covers spec and implemented tasks.
 3. *Use `github` skill: refresh the graph read using the Specs and issues tactic.* Tracker changes invalidating completion → `blocked`. Keep open no-change issue tasks visible for the caller's closure gate.
-4. Missing push, coverage, metadata or unreadable evidence → fix and read back, or `blocked` with the spec open.
+4. **Finalize the PR body.** Read the latest body, final PR diff, and verification evidence. *Use `polish` skill: revise the PR description.* Drop stale, duplicate, or irrelevant managed bullets. Preserve user-authored text, initiative markers, and issue refs. Re-read if the head or body changes. Publish only a changed body to the same draft via the Pull requests tactic. Verify by read-back or mark `blocked`.
+5. Missing push, coverage, metadata or unreadable evidence → fix and read back, or `blocked` with the spec open.
 
 ## Implementation handoff
 
