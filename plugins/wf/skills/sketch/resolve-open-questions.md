@@ -4,7 +4,7 @@ Sketch runs this in Phase C, after screening the sketch.
 
 Run identically in both modes, before any human answer. Never call the ask-user tool. Spawn subagents in parallel for independent questions, risks and unknowns in `rationale.md`; resolve dependent ones in order. For each:
 
-1. Clear it with evidence: documentation or code → use `research` skill as in Phase A, route `how`, `quick` depth, inline evidence with the bounded question and new evidence; design risk → `challenge` skill.
+1. Clear it with evidence: documentation or code → *Use `research` skill: route `how`, `quick` depth, inline evidence* with the bounded question and new evidence as in Phase A; design risk → `challenge` skill.
 2. Record each answer in `rationale.md`; update the sketch.
 3. Still open → list its options with evidence and mark the best one `(recommended)`.
 4. Decide:

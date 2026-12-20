@@ -18,7 +18,7 @@ Fill the brief and pass it with exactly one depth prompt: `quick.md` or `thoroug
 ## Rules
 
 - Investigate documentation and source together. **MUST NOT** edit, create, move or delete files, run builds, restores, git writes, clones or fetches, except tool/cache operations explicitly allowed by Thorough.
-- **MUST NOT** spawn subagents or load the `research`, `challenge` or `architecture-records` skills. Return gaps to the router.
+- **MUST NOT** spawn subagents or invoke skills (`research`, `challenge`, `architecture-records`). Return gaps to the router.
 - Use the supplied docs root, source checkout/ref, boundaries and prior evidence. Default to the launch repository when no target is supplied. Inspect the requested revision, never substitute another checkout or remote source; report unavailable targets as unresolved. Cite docs and source revisions separately. Reuse matching evidence.
 
 ## Documentation exploration
