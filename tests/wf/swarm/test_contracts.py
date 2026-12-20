@@ -82,7 +82,7 @@ def test_codey_infers_task_context_without_a_session_plan_fallback():
 
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
-    workflow = agent.split('## Workflow', 1)[1].split('## Planning invalidated', 1)[0]
+    workflow = agent.split('## Workflow', 1)[1].split('## Strategy by risk', 1)[0]
     prepare, implement, verify = (
         workflow.split(f'**{step}.**', 1)[1].split('\n', 1)[0]
         for step in ('Prepare', 'Implement', 'Verify')
@@ -119,8 +119,8 @@ def test_codey_explicitly_invokes_principles_and_architectural_practices():
     agent = CODEY.read_text()
     principles = ('Foundational thinking', 'Model the domain', 'Type system discipline',
                   'Reuse before reinventing', 'Laziness protocol', 'Build the lever',
-                  'Boundary discipline', 'Sequence verifiable units',
-                  'Test behavior, not implementation', 'Prove it works', 'Fix root causes')
+                  'Boundary discipline', 'Sequence verifiable units', 'Guard the context window',
+                  'Test behavior, not implementation', 'Prove it works', 'Fix root causes', 'Attack the premise')
     practices = ('Contract-first design', 'Composition over inheritance', 'Resource access encapsulation',
                  'Application orchestration', 'Anti-corruption layer')
     for principle in principles:
@@ -132,6 +132,18 @@ def test_codey_explicitly_invokes_principles_and_architectural_practices():
     assert 'Design sketch' not in agent
     fix_root_causes = (ROOT.parent / 'principles/principles/fix-root-causes.md').read_text()
     assert 'Do not bypass quality gates to hide defects.' in fix_root_causes
+
+
+def test_swarm_owns_delegated_task_and_failure_policy():
+    agent = CODEY.read_text()
+    assert '**Explore.**' not in agent
+    for requirement in ('task snapshot with comments first', 'producer contracts',
+                        'planning invalidated:', 'three correction cycles',
+                        'no diagnosis, reconfiguration or workarounds',
+                        'same material risk'):
+        assert requirement in IMPLEMENTER_FILE
+        assert requirement not in agent
+    assert 'already satisfied → verify without edits' in agent
 
 
 def test_named_worker_and_fallback_share_the_ticket_contract():
@@ -151,7 +163,7 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     assert 'block publication' in launch
     assert 'final-tree verification evidence' in launch
     assert 'Serialize integration writes' in GRAPH
-    assert 'same material risk' in agent
+    assert 'same material risk' in IMPLEMENTER_FILE
 
     shape = re.search(r'Return JSON only: `(\{.*\})`', launch)[1]
     assert 'status("completed" | "failed")' in shape and '```' not in launch
@@ -252,7 +264,8 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     for text in ('**Design sketch** artifact', 'module map section', 'every sketch file section', 'Requirement wins', 'Sketch deviation'):
         assert text in decompose
     implementer = CODEY.read_text()
-    assert 'artifact index for attachments' in implementer
+    assert 'artifact index for attachments' in IMPLEMENTER_FILE
+    assert 'artifact index for attachments' not in implementer
     assert 'deviations' not in implementer
     assert '`artifacts/index.json`' in ANALYSIS
     assert 'spec artifact index' in IMPLEMENTER
