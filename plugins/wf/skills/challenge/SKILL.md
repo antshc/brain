@@ -14,7 +14,7 @@ A target is what the caller names: a change (default: branch diff from merge bas
 
 ## Fan out
 
-1. *Use `subagents` skill: select `reasoner` profile for `adversary`.*
+1. For each target, *Use `subagents` skill: select `reasoner` profile for `adversary` from a different model family than the producer.* Use the producer's model family when known; otherwise exclude the caller's known model family and report producer independence unverified. If neither is known, report the limitation; never claim cross-model independence.
 2. *Use `git` skill: create one detached worktree per target, plus one per baseline ref, from the pinned revision with the scope's uncommitted changes, using route `Worktrees`.* Keep evidence folders outside the worktrees. No isolation → that target is blocked.
 3. Spawn one `adversary-<id>` agent per target in one parallel response, general-purpose type, writes limited to its worktree and evidence folder. Targets sharing a mutable resource run one after another. Give each: target (intent or criteria), worktree, baseline worktree, evidence folder, known facts, suites, limits, caller method skills, this brief. *Done when* every adversary returned or is blocked.
 

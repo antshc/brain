@@ -118,7 +118,8 @@ def test_one_adversary_per_target_in_parallel() -> None:
     root = SKILLS / 'challenge'
     entry = (root / 'SKILL.md').read_text()
     assert {p.name for p in root.rglob('*') if p.is_file()} == {'SKILL.md', 'README.md'}
-    assert re.search(r'`subagents` skill.*select `reasoner` profile for `adversary`', entry)
+    assert re.search(r'`subagents` skill.*select `reasoner` profile for `adversary` from a different model family than the producer', entry)
+    assert 'producer independence unverified' in entry
     assert re.search(r'`git` skill.*Worktrees', entry)
     assert re.search(r'one parallel response', entry)
     assert re.search(r'`challenge` skill[^\n]*batch', (SKILLS / 'review/playbooks/blast-radius.md').read_text())
