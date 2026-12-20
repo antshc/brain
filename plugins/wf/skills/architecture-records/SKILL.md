@@ -41,7 +41,7 @@ Define a Concept, record settled knowledge, maintain architecture indexes, or di
 - A Deployable describes what a block is; topology describes where it runs. Load both only when both artifacts are requested or topology requires a missing Deployable. Apply each prerequisite's gate before continuing.
 - Index tables are `{{Title}} | Summary`: Summary is human-facing (responsibility, location, references); Trigger and Default live only in its trailing `<!-- Trigger: …. Default: … -->` comment. Docs grow gradually — an unlinked row in `ARCHITECTURE.md` is a valid record until its content outgrows the row.
 - Record routes author body-grounded index values; index actions perform mechanics. Record and index changes belong in the same change; never invent policy to fill a row.
-- *Use `doc-diagram` skill: create Mermaid flowchart, swimlane, or sequence diagrams* for diagrams. For code inspection, spawn a built-in `explore` subagent with a bounded, read-only question and `path:line` evidence return. Access other skills through invocation, never their private resources.
+- *Use `doc-diagram` skill: create Mermaid flowchart, swimlane, or sequence diagrams* for diagrams. For code inspection, *Use `subagents` skill: select `lookup` profile.* Spawn a built-in `explore` agent with a bounded, read-only question and `path:line` evidence return. Access other skills through invocation, never their private resources.
 
 ## Index actions
 
