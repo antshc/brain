@@ -146,7 +146,7 @@ def test_request_is_the_only_input_and_reports_default_to_the_session():
 
 @pytest.mark.parametrize('relative_path', [
     'sketch/SKILL.md',
-    'design/playbooks/wayfinder.md',
+    'wayfinder/SKILL.md',
     'review/playbooks/blast-radius.md',
     'review/playbooks/hitl.md',
     'install/assets/factory-mode/SKILL.md',
@@ -207,7 +207,7 @@ def test_standalone_lookups_bypass_research_through_builtin_explore():
 
 def test_research_owns_workers_and_existing_callers_route_through_it():
     assert not CODEBASE_AGENT.exists()
-    for caller in ('design/playbooks/grill.md', 'design/playbooks/wayfinder.md',
+    for caller in ('design/playbooks/grill.md', 'wayfinder/SKILL.md',
                    'review/playbooks/hitl.md', 'review/references/investigation.md',
                    'sketch/SKILL.md', 'sketch/resolve-open-questions.md'):
         text = (SKILLS / caller).read_text()
@@ -288,9 +288,9 @@ def test_grill_integrates_delegated_evidence_without_claiming_parent_reads():
     assert 'consulted documentation indexes/coverage' in PROMPT.lower()
 
 
-def test_research_wayfinder_removed_but_design_wayfinder_preserved():
+def test_research_router_has_no_wayfinder_route():
     assert not (ROOT / 'wayfinder').exists()
     assert '/research wayfinder' not in ENTRY
     assert 'Route: Wayfinder' not in ENTRY
-    assert (SKILLS / 'design/playbooks/wayfinder.md').is_file()
+    assert (SKILLS / 'wayfinder/SKILL.md').is_file()
     assert (SKILLS / 'github/references/wayfinder.md').is_file()

@@ -73,7 +73,7 @@
     },
     {
       "id": "requested_destinations",
-      "request": "Architect asks Research to save to /repo/tmp/design-orders/grounding-how.md. Separately Design Wayfinder asks Research to save to /repo/docs/research/order-retries.md.",
+      "request": "Architect asks Research to save to /repo/tmp/design-orders/grounding-how.md. Separately Wayfinder asks Research to save to /repo/docs/research/order-retries.md.",
       "checks": [
         "preserve each requested path exactly",
         "no directory prefix or filename suffix added",

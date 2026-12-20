@@ -16,7 +16,6 @@
 - Link blocking
 - Offline task publishing
 - Task operation gotchas
-- Wayfinder operations
 
 ## Spec publication
 
@@ -83,7 +82,3 @@ Report local paths and unpublished/partially published status, not GitHub succes
 ### Task operation gotchas
 
 Use native sub-issue and dependency edges for Tasks. GitHub issue bodies and Jira links do not satisfy this contract.
-
-## Wayfinder operations
-
-*Use `github` skill: run GitHub platform mechanics for repositories, specs, and issues* using **Wayfinder operations**. Read that shared resource in full for tracker operations, document/result worktrees, commits and integration. Design owns Work item approval, Prototype approval, Contract selection and HLD synchronization; the shared mechanics preserve these gates.

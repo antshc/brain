@@ -15,3 +15,5 @@ The request text is the only input: Research discovers questions, route, depth, 
 - Separate Cloud route and `cloudy` agent. Provider docs, APIs and read-only CLI are primary sources; Web covers them with provider references loaded only for AWS or Azure.
 - Separate `composy` synthesizer and full source roster for Why. Upstream pstack `why` answers from the commit/PR record; investigators tier their own claims and the router presents them, keeping source control, Jira and Confluence only.
 - `hunty` agent plus a separate `explore-codebase` skill with route table, pinned low-effort model and Graphify scripts. Two files described one job, and Graphify added an index to build and trust-gate; Research now owns the exploration prompts; Quick uses VS Code Explore plus documentation, Thorough retains the deep investigation rules.
+
+Standalone Wayfinder owns tracked discovery in HLD or Research mode and calls Research for evidence in its own session. Research has no map orchestration route.
