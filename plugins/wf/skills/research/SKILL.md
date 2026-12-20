@@ -14,7 +14,7 @@ Frame questions, delegate evidence gathering and deliver cited answers. For Conc
 |---|---|---|---|---|
 | How | How does the current system work? | [How](playbooks/how.md) | `how` | [Quick](references/quick.md) or [Thorough](references/thorough.md); [Lenses](references/lenses.md) for deep inspection |
 | Why | Why was this built or changed? | [Why](playbooks/why.md) | `why` | Source-specific sections in playbook |
-| Web | What do external sources establish? | [Web](playbooks/web.md) | `web` | [AWS](references/aws.md), [Azure](references/azure.md) for matching providers |
+| Web | What do external sources establish? | [Web](playbooks/web.md) | `web` | [Cloud](references/cloud.md) for AWS or Azure |
 
 Simple codebase lookup without explicit route, explanation or report → bypass Research routes; use Spawning agents with built-in `explore` agent, bounded question, local checkout/ref and `path:line` evidence; return inline.
 

@@ -182,7 +182,7 @@ Microsoft documentation, SDK reference, Azure CLI setup, authentication, and res
 
 AWS documentation and SDK reference skills.
 
-- [AWS research](plugins/wf/skills/research/references/aws.md): AWS service documentation and SDK for .NET package contracts.
+- [Cloud research](plugins/wf/skills/research/references/cloud.md): AWS and Azure documentation, SDK contracts and live evidence.
 
 ### productivity
 

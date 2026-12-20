@@ -95,7 +95,7 @@ def test_research_preserves_why_and_routes_system_evidence_to_codebase():
     root = SKILLS / "research"
     skill = (root / "SKILL.md").read_text()
     for reference in ("playbooks/how.md", "playbooks/why.md", "playbooks/web.md",
-                      "references/quick.md", "references/thorough.md", "references/aws.md"):
+                      "references/quick.md", "references/thorough.md", "references/cloud.md"):
         assert f"]({reference})" in skill
         assert (root / reference).is_file()
     assert "Anchor depth" in (root / "playbooks/why.md").read_text()

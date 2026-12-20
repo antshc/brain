@@ -97,7 +97,7 @@ def test_skill_layout_has_only_routed_playbooks_and_references():
     assert {path.name for path in ROOT.iterdir()} == {'SKILL.md', 'playbooks', 'references'}
     assert {path.name for path in (ROOT / 'playbooks').iterdir()} == {'how.md', 'why.md', 'web.md'}
     assert {path.name for path in (ROOT / 'references').iterdir()} == {
-        'frame.md', 'quick.md', 'thorough.md', 'lenses.md', 'aws.md', 'azure.md',
+        'frame.md', 'quick.md', 'thorough.md', 'lenses.md', 'cloud.md',
     }
 
 
@@ -250,10 +250,12 @@ def test_why_and_web_select_sources_only_by_trigger():
     assert 'additional leads' in WHY and 'Anchor depth' in WHY
     assert 'preflight-atlassian' in WHY
     assert 'neither otherwise' in WEB
-    assert 'one per provider when both' in WEB
-    for provider in ('aws', 'azure'):
-        assert (ROOT / f'references/{provider}.md').is_file()
-        assert f'](references/{provider}.md)' in ENTRY
+    assert 'one worker per provider when both' in WEB
+    cloud = (ROOT / 'references/cloud.md').read_text()
+    assert '](references/cloud.md)' in ENTRY
+    assert 'Cloud reference for AWS or Azure' in WEB
+    for term in ('AWS Knowledge/documentation MCP', 'Azure MCP', 'Microsoft Learn MCP', 'read-only', 'AWS/Azure CLI'):
+        assert term in cloud
 
 
 def test_grill_integrates_delegated_evidence_without_claiming_parent_reads():
