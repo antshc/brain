@@ -203,4 +203,3 @@ General-purpose skills not tied to a specific platform.
 - [architecture-drift](skills/engineering/architecture-drift/SKILL.md): audit the codebase against `ARCHITECTURE.md` and SSRs; log or resolve drift. Docs-only.
 - [daily-briefing](skills/engineering/daily-briefing/SKILL.md): report your blocked Jira items and unanswered or answered @mentions; read-only. Requires the `atlassian` skill and its installer-generated `preflight-atlassian` skill.
 - [factory-mode](plugins/wf/install/assets/factory-mode/SKILL.md): repo-level engineering instructions; restate the goal, route to a playbook, delegate, and verify on the real artifact; its `review` route triages a PR, runs objective-based code review and blast radius, explores changed behavior with API-first exploratory charters, proves claims, then hands off to human-led review; its `feature` Review phase runs the same exploration. Installed per repo by the WF installer and customized by its users.
-
