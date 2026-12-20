@@ -6,14 +6,14 @@ Investigate the historical reason for a change, constraint or workaround. The co
 
 Spawn a `why` agent through the shared recipe to anchor the question in files, symbols, introduction and later commits, PR discussion and linked work-item IDs. Start from any supplied PR or commit. Anchor depth (code, commit and PR context only) → return anchor; otherwise investigate history and triggered sources.
 
-| Source | When | Access |
-|---|---|---|
-| Git | Always | *Use `git` skill: trace file and line history.* |
-| GitHub | Related PRs/issues | *Use `github` skill: read pull requests, issues and review threads.* |
-| Jira | Linked key/URL or work-item question | *Use `atlassian` skill: search Jira and fetch work items.* |
-| Confluence | Linked page or design/ADR/HLD question | *Use `atlassian` skill: search Confluence and fetch pages.* |
+| Source | When |
+|---|---|
+| Git | Always |
+| GitHub | Related PRs/issues |
+| Jira | Linked key/URL or work-item question |
+| Confluence | Linked page or design/ADR/HLD question |
 
-For Jira/Confluence, router first *Use `preflight-atlassian` skill: resolve credentialed launcher and site* once. Pass launcher/site to workers; missing access → report prerequisite, continue other sources. Delegate independent sources in parallel; follow cross-source leads with the owning investigator.
+Select tools and skills from source and context. Resolve Jira/Confluence access before dispatch; pass site and access context to workers. Missing access → report the prerequisite and continue other sources. Delegate independent sources in parallel; follow cross-source leads with the owning investigator.
 
 ## Worker brief
 

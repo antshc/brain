@@ -273,7 +273,9 @@ def test_why_and_web_select_sources_only_by_trigger():
     assert '| Jira | Linked key/URL or work-item question |' in WHY
     assert '| Confluence | Linked page or design/ADR/HLD question |' in WHY
     assert 'additional leads' in WHY and 'Anchor depth' in WHY
-    assert 'preflight-atlassian' in WHY
+    assert 'Select tools and skills from source and context' in WHY
+    assert 'Resolve Jira/Confluence access before dispatch' in WHY
+    assert not re.search(r'`[^`]+` skill', WHY)
     assert 'neither otherwise' in WEB
     assert 'one worker per provider when both' in WEB
     cloud = (ROOT / 'references/cloud.md').read_text()
