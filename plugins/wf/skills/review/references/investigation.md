@@ -12,7 +12,7 @@ Prioritize these matched skills over generic search/read tools for any issue wit
 
 Spawn one subagent per substantive `issue`, in a single parallel batch of at most 3. Issues have separate `evidence` paths, so they never wait on each other.
 
-For an `issue` answerable from this codebase alone, spawn the `how` agent, passing the checkout path/ref and `thorough` coverage. *Use `subagents` skill: select the model, effort, and context tier for a named subagent role* with role `how`; pass the result to the spawn. The caller renders the calls from Discover the investigation skills, reads each full body, selected route and required resources, and briefs `how` on applicable instructions compatible with its read-only and no-subagent rules; report incompatible checks as gaps. `how` performs those checks with its available tools and reports capability gaps; do not ask it to invoke skills. Spawn unavailable → report the blocked investigation.
+For an `issue` answerable from this codebase alone, *Use `research` skill: route `how`, `thorough` depth, return inline evidence*, passing checkout path/ref. The caller renders the calls from Discover the investigation skills, reads each full body, selected route and required resources, and passes applicable read-only instructions; report incompatible checks as gaps. Research returns findings and capability gaps. Blocked lookup → report the investigation gap.
 
 Omit `agentName` when the issue turns on an external fact — a package's real API, a framework's documented behaviour, a spec — so the general-purpose subagent inherits skill, web, docs, and package tools. Investigation workers never load `research` or spawn subagents.
 

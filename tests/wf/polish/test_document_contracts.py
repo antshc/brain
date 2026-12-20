@@ -102,9 +102,7 @@ def test_root_cause_requires_confirmed_evidence_and_stays_print_only():
 
 def test_investigation_supplies_evidence_and_retains_delivery():
     router = (SKILLS / "research/SKILL.md").read_text()
-    living = (SKILLS / "research/wayfinder/living-document.md").read_text()
     assert "`polish` skill: route `research`, draft research report prose" in router
     assert "Only the router writes reports" in router
     assert not re.search(r"\bExplore\b", router)
-    assert "`research update`" in living
-    assert "`polish` skill" in living
+    assert "**Internal How lookup**" in router

@@ -12,26 +12,24 @@ def test_design_is_the_only_entry_point_for_its_routes():
     assert router.split("---", 2)[1].startswith("\nname: design\n")
     assert "disable-model-invocation: true" not in router
     assert list(DESIGN.rglob("SKILL.md")) == [DESIGN / "SKILL.md"]
-    for mode in ("grill", "hld", "publish-hld", "spec", "tasks", "wayfinder", "review"):
+    for mode in ("grill", "hld", "publish-hld", "spec", "tasks", "review"):
         assert f"](playbooks/{mode}.md)" in router
         assert not (DESIGN / f"playbooks/{mode}.md").read_text().startswith("---")
-    for old_name in ("grill-design", "to-spec", "to-tickets", "wayfinder", "review-design"):
+    for old_name in ("grill-design", "to-spec", "to-tickets", "review-design"):
         assert not (SKILLS / old_name / "SKILL.md").exists()
     assert ARCHITECT.joinpath("SKILL.md").is_file()
-    assert "Select `tasks`, `wayfinder`, or `review` only on an explicit user request" in router
+    assert "Select `tasks` or `review` only on an explicit user request" in router
     assert "ask which outcome" in router
     assert "continue the active route" in router
 
 
 def test_code_sketches_belong_to_the_sketch_skill_not_design():
     router = (DESIGN / "SKILL.md").read_text()
-    wayfinder = (DESIGN / "playbooks/wayfinder.md").read_text()
 
     assert "| `sketch` |" not in router
     assert "Code sketches belong to the `sketch` skill" in router
     for removed in ("playbooks/sketch.md", "references/sketch-contract.md", "references/rationale.template.md", "scripts/package_sketch.py"):
         assert not (DESIGN / removed).exists(), removed
-    assert "Code Sketch" not in wayfinder + (DESIGN / "references/wayfinder-topic-types.md").read_text()
 
 
 def test_spec_accepts_both_design_packages():
@@ -66,23 +64,5 @@ def test_playbook_links_resolve_to_bundled_references_and_sections():
     for mode, section in (
         ("spec", "spec-publication"),
         ("tasks", "task-operations"),
-        ("wayfinder", "wayfinder-operations"),
     ):
         assert f"](../references/github.md#{section})" in (DESIGN / f"playbooks/{mode}.md").read_text()
-
-
-def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
-    wayfinder = (DESIGN / "playbooks/wayfinder.md").read_text()
-    approval = wayfinder.split("## Work item approval", 1)[1].split("\n## ", 1)[0]
-    execution = wayfinder.split("## Helper execution", 1)[1].split("\n## ", 1)[0]
-
-    assert "- Work item approval" in wayfinder
-    assert "before creating the map or any map child or sub-issue and before dispatching Research" in approval
-    assert "- **Create the map**: only after Work item approval." in wayfinder
-    assert "- **Create a topic**: only after Work item approval." in wayfinder
-    assert "- **Create a sub-issue**: only after Work item approval." in wayfinder
-    assert "**MUST NOT** wrap a helper in a subagent." in execution
-    assert "lookups via the `how` agent" in execution
-    for helper in ("Research", "Challenge", "Prototype", "Grill"):
-        assert f"| {helper} |" in execution
-    assert "`prove` skill" not in execution

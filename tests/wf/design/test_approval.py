@@ -15,7 +15,7 @@ def test_auto_rejected_without_approval_exception():
     assert SKILL.count('`auto`') == 1
     assert 'caller-auto' not in SKILL
     github = (ROOT / 'references/github.md').read_text()
-    github = github.split('## Task operations', 1)[1].split('## Wayfinder operations', 1)[0]
+    github = github.split('## Task operations', 1)[1]
     assert 'auto`' not in github
     assert 'auto`' not in (ROOT.parent / 'polish/templates/task-template.md').read_text()
 

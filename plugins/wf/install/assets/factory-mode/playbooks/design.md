@@ -5,7 +5,7 @@ Resolve unknowns into a spec and authoritative design. Design-only.
 1. **Ground.** Use [Evidence](../references/evidence.md) to cite the current flow, location, architecture, and terms.
 2. **Resolve.**
    - One session → *Use `design` skill: resolve decisions and record glossary terms, assumptions, and ADRs, using route `grill`.*
-   - Larger → ask the user to run `/design wayfinder` for an HLD, decision tasks, and automatic research/proof. Reuse its local HLD and integration branch.
+   - Larger → ask the user to run `/wayfinder hld` for an HLD, decision tasks, and automatic research/proof. Reuse its local HLD and integration branch.
    - Runnable discriminator → use [Select the evidence](../references/evidence.md#select-the-evidence) and apply the observation.
 3. **Sketch.** If requested or code shape is contested, *Use `sketch` skill: types, signatures and module boundaries, with a checkpoint.* Stop at its checkpoint; never implement. Show usage, map, key signatures, questions, and absolute paths. Ask for approval or corrections. Apply corrections to sketch and rationale and repeat. On approval, suggest `/design spec` with both paths. Keep edits in sketch artifacts.
 4. **Spec.** Skip for Wayfinder unless separately requested. Otherwise *Use `design` skill: publish resolved decisions, using route `spec`.* Pass the target branch, Initiative ID, and approved sketch/rationale paths if present. Verify issue URL or offline Markdown path.

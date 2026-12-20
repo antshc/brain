@@ -4,13 +4,13 @@ Produce the one design package for the caller's task. Never spawn subagents.
 
 ## Inputs
 
-The caller passes the sharpened task, the librarian's prose with doc links, the repository root, the `synthesis/` path to write outputs, and the rationale template path.
+The caller passes the sharpened task, How findings with documentation and code links, the repository root, the `synthesis/` path to write outputs, and the rationale template path.
 
 Output a design package under `synthesis/`: `sketch/` with real source files (type sketch, function signatures, `not implemented` bodies), `module-map.md`, and `rationale.md` shaped per the rationale template. Modify no production code. If touched code is unreadable, report the blocker rather than inventing its shape.
 
 ## Load first
 
-1. Read the librarian's prose and every linked doc. Follow docs over drifting code. Honor the Concepts and ADRs; cite them in Docs basis.
+1. Read How findings and the linked governing documents. Follow docs over drifting code; use cited existing implementations to ground the sketch. Honor Concepts and ADRs; cite them in Docs basis.
 2. *Use `coding` skill: all architectural practices and coding style rules in each sketched language's index.* (because the architecture mandates them); **MUST** apply every one in full, never skip one; repo constraints win.
 3. *Use `principles` skill: apply design principles; `Exhaust the design space`, `Screen design red flags`, `Model the domain`, `Type system discipline`, `Foundational thinking`, `Boundary discipline`, `Laziness protocol`, `Minimize reader load`, `Encode lessons in structure`, `Reuse before reinventing`.* Add `Separate before serializing shared state` for concurrent writers and `Make operations idempotent` for retries, restarts or lifecycle loops. Cite each in the Synthesis decision.
 
