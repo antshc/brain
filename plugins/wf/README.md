@@ -191,6 +191,7 @@ swimlane-beta TB
 | Task | Entry |
 |---|---|
 | Architecture, behavior, or code diagrams | `/doc-diagram <diagram type>` with optional current or delta mode |
+| Editable Draw.io SVG diagrams | `/doc-diagram-svg <diagram type>` with optional current or delta mode |
 | Check architecture currency | `/architecture-records route: doctor` |
 | Define a Concept | `/architecture-records route: define-concept` |
 | Initialize docs | `/architecture-records route: initialize` |
@@ -208,7 +209,7 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 |---|---|
 | Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge`, agent `how`, `research` (route roles `why`, `web`; spawns `how`) |
 | Design and backlog | `sketch`; `design` (`grill`, `hld`, `publish-hld`, `spec`, `tasks`, `wayfinder`, `review`); `factory-mode` Stories playbook (repo-level) |
-| Documentation and drafting | `doc-contracts`, `doc-diagram`, `polish`, `sharpen`, `architecture-records`, `suggest` |
+| Documentation and drafting | `doc-contracts`, `doc-diagram`, `doc-diagram-svg`, `polish`, `sharpen`, `architecture-records`, `suggest` |
 | Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `principles`, `show-me-your-work`, `subagents` |
 
 Research Wayfinder confirms the destination, then interviews breadth-first one question at a time directly in session, without Decision topics. Clear one-session efforts can choose standalone research before map/worktree setup. Mapped efforts keep coarse fog in the GitHub root, precise questions/risks in explicitly approved sub-issues, and uncreated proposals in retained drafts/pending state. It maintains `docs/ongoing/<slug>-research.md` on `wayfinder/<slug>`, gathers reports in owned `research/<slug>` worktrees, and retains experiment prototypes in `prototype/<slug>` until exact-payload approval. Evidence routes retain their standalone delivery defaults. Results and the Bottom line update incrementally; no automatic push, PR, base merge or Confluence publication.
