@@ -174,11 +174,13 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
     assert 'integration HEAD at launch (`historyTip`)' in IMPLEMENTER
     assert '`BASE_COMMIT..historyTip`' in IMPLEMENTER
-    assert 'tactic `Commits`' in agent
+    assert 'tactic `Commits`' in IMPLEMENTER_FILE
     assert 'Commits tactic' in IMPLEMENTER
-    for value in (r'`^ccode\([^)]*\):`', 'subjects', 'oldest first'):
-        assert value in agent
-    assert 'commitsFile' not in agent + MAIN
+    for value in (r'`^ccode\([^)]*\):`', 'subjects', 'oldest first', 'Before edits',
+                  'Empty result valid', 'missing or unreadable range'):
+        assert value in IMPLEMENTER_FILE
+    assert 'ccode' not in agent
+    assert 'commitsFile' not in agent + MAIN + IMPLEMENTER_FILE
 
 
 def test_worker_brief_preserves_task_handoff_and_commit_modes():
