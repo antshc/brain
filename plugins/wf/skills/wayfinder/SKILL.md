@@ -237,7 +237,7 @@ For a How question, choose `Behavior` for one deployable, `Flow` for handoffs ac
 
 Record one bullet per research part in `## Research scope`: route, target (if known for Web), system axis (for How), and the part's question when the topic spans multiple parts. For a cloud provider question on Web, include the provider, service, and need for live values.
 
-For every research dispatch, explicitly request a saved report (including focused lookups), then read returned reports in full. Write one request holding the topic's Question, its Research scope bullets, content framing, and an exact absolute save path per part under the topic worktree: preserve an explicit topic destination; otherwise `docs/research/<initiative-slug>/<ticket-slug>.md` for one part or `docs/research/<initiative-slug>/<ticket-slug>-<part-slug>.md` for separate parts. Wayfinder owns this convention. For older topics infer and persist scope before dispatch.
+For every research dispatch, explicitly request Human view and a saved report (including focused lookups), then read returned reports in full. Write one request holding the topic's Question, its Research scope bullets, content framing, and an exact absolute save path per part under the topic worktree: preserve an explicit topic destination; otherwise `docs/research/<initiative-slug>/<ticket-slug>.md` for one part or `docs/research/<initiative-slug>/<ticket-slug>-<part-slug>.md` for separate parts. Wayfinder owns this convention. For older topics infer and persist scope before dispatch.
 
 ## Fog of war
 
