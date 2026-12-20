@@ -252,7 +252,7 @@ def test_replanning_uses_a_fresh_planner():
 
 
 def test_graph_analysis_runs_in_planner_subagent_without_publication_authority():
-    assert '`planner` agent, general-purpose type' in ANALYSIS
+    assert '`brainy` agent, general-purpose type' in ANALYSIS
     assert 'never analyze inline' in ANALYSIS
     assert '`planner`' in ANALYSIS
     assert 'no tracker writes, repository edits' in ANALYSIS
@@ -407,8 +407,8 @@ def test_review_code_selects_objectives_and_spawns_per_objective_partition():
     assert '--axes' not in code and 'axis' not in code.lower()
     assert 'orchestrator selects objectives' in inputs
     assert '4. Select objectives.' in code
-    assert 'one fresh read-only `general-purpose` subagent per selected objective and partition' in code
-    assert 'select `reasoner` profile for `code reviewer`' in code
+    assert 'one fresh read-only `reviewer` agent per selected objective and partition' in code
+    assert 'select `reasoner` profile for `reviewer`' in code
     assert not re.search(r'(?:claude|gpt)-[a-z0-9.-]+', code)
     assert '| Always |' not in code
     assert 'recorded reason for every omission' in code.split('## Completion criteria\n')[1]
@@ -452,10 +452,10 @@ def test_no_change_handoff_bypasses_pr_and_keeps_no_change_visible_for_mixed_run
 
 def test_chore_scope_and_publication_contract():
     chore = CHORE
-    for value in ('multiple `chore` agents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
+    for value in ('multiple `chorey` agents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
                   'Preserve behavioral coverage', 'edit-only mode', 'Never publish partial cleanup'):
         assert value in chore
-    assert 'select `reasoner` profile for `chore`' in chore
+    assert 'select `reasoner` profile for `chorey`' in chore
     assert 'never amend task commits' in PUBLICATION
     assert 'never repeat a verified cleanup' in (REFS / 'resume.md').read_text()
     assert 'same PR number' in PUBLICATION

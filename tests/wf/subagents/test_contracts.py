@@ -23,12 +23,13 @@ def test_subagents_owns_model_selection_and_profiles():
     assert rows == {
         "lookup": ({"how", "why", "web", "explore"}, "claude-haiku-5.5 high", "mai-code-2 medium"),
         "coder": ({"codey", "prototype designer"}, "mai-code-2 medium", "claude-sonnet-5.5 medium"),
-        "reasoner": ({"brainy", "planner", "adversary", "code reviewer", "chore"},
+        "reasoner": ({"brainy", "adversary", "reviewer", "chorey"},
                      "claude-sonnet-5.5 high", "gpt-6.1-sol high"),
     }
     assert "explicit profile for any agent name" in skill
     assert "All agents default to `long_context`; honor explicit context tier" in skill
     assert "task-specific title for every subagent spawn" in skill
+    assert "3–7 words, action verb first, no agent name or profile prefix" in skill
     assert "same profile for a registered agent and its general-purpose replacement" in skill
     assert "peer diversity" in skill and "equal probability" in skill
     assert "Ordered panels" not in skill and "prototype designers |" not in skill
@@ -54,7 +55,7 @@ def test_subagents_owns_model_selection_and_profiles():
         text = (SKILLS / path).read_text()
         assert f"*Use `subagents` skill: select `{profile}`" in text, path
     assert "*Use `subagents` skill: select model settings" in (SKILLS / "review/playbooks/hitl.md").read_text()
-    assert "select `reasoner` profile for `chore`" in (SKILLS / "swarm/SKILL.md").read_text()
+    assert "select `reasoner` profile for `chorey`" in (SKILLS / "swarm/SKILL.md").read_text()
     assert not (SKILLS.parent / "agents/how.agent.md").exists()
     frontmatter = (SKILLS.parent / "agents/codey.agent.md").read_text().split("---", 2)[1]
     assert not re.search(r"^(model|reasoningEffort):", frontmatter, flags=re.MULTILINE)
@@ -92,8 +93,8 @@ def test_architect_spawns_exactly_one_brainy_without_judge():
 
 def test_swarm_planner_uses_reasoner_profile():
     analysis = (SKILLS / "swarm/references/analysis.md").read_text()
-    assert "`planner` agent, general-purpose type" in analysis
-    assert "select `reasoner` profile for `planner`" in analysis
+    assert "`brainy` agent, general-purpose type" in analysis
+    assert "select `reasoner` profile for `brainy`" in analysis
 
 
 def test_research_preserves_why_and_routes_system_evidence_to_codebase():

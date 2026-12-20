@@ -196,7 +196,7 @@ General-purpose skills not tied to a specific platform.
 - [be-terse](skills/engineering/be-terse/SKILL.md): rephrase or tighten a selection into terse, agent-optimized text.
 - [testing](plugins/wf/install/assets/testing/SKILL.md): select the minimal seam (unit, integration, component, e2e) and run it with evidence, including reproduce and regression runs.
 - [runtime](plugins/wf/install/assets/runtime/SKILL.md): repo-level skill to start and stop the repo's environments, navigate GUIs and APIs, arrange state, and prove outcomes through feature maps, including regression and exploratory modes. Discovers repo facts at run time; installed per repo by the WF installer.
-- [coding](plugins/wf/install/assets/coding/SKILL.md): repo-level indexed code and test style rules (Python, .NET) with per-repo `overrides/`; `codey` and the `chore` agent load only the styles matching the touched files. Installed per repo by the WF installer.
+- [coding](plugins/wf/install/assets/coding/SKILL.md): repo-level indexed code and test style rules (Python, .NET) with per-repo `overrides/`; `codey` and the `chorey` agent load only the styles matching the touched files. Installed per repo by the WF installer.
 - [render-mermaid-png](skills/engineering/render-mermaid-png/SKILL.md): render Mermaid diagrams as high-resolution PNGs.
 - [ask-dev](skills/engineering/ask-dev/SKILL.md): answer a manual tester's question about a codebase in black-box terms.
 - [sync-skill](skills/productivity/sync-skill/SKILL.md): merge upstream skill improvements into a customized local copy.

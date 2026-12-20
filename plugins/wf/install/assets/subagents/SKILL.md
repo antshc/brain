@@ -12,7 +12,7 @@ Resolve settings before every spawn; caller launches. Explicit caller settings w
 |---|---|---|---|
 | lookup | how, why, web, explore | claude-haiku-5.5 high | mai-code-2 medium |
 | coder | codey, prototype designer | mai-code-2 medium | claude-sonnet-5.5 medium |
-| reasoner | brainy, planner, adversary, code reviewer, chore | claude-sonnet-5.5 high | gpt-6.1-sol high |
+| reasoner | brainy, adversary, reviewer, chorey | claude-sonnet-5.5 high | gpt-6.1-sol high |
 
 - Select an explicit profile for any agent name, else match default name. Unknown profile → report available profiles; unknown agent without profile → harness model and effort defaults.
 - Use the same profile for a registered agent and its general-purpose replacement.
@@ -20,4 +20,4 @@ Resolve settings before every spawn; caller launches. Explicit caller settings w
 - All agents default to `long_context`; honor explicit context tier. Preserve tier on fallback.
 - No eligible pair → blocked; parent defaults only when caller permits. Report fallbacks and limitations.
 
-Pass `model`, `reasoning_effort`, `context_tier` (`default` or `long_context`) when set; `inherit-parent` or `auto` → omit model and effort. Supply a task-specific title for every subagent spawn, separate from name and agent type.
+Pass `model`, `reasoning_effort`, `context_tier` (`default` or `long_context`) when set; `inherit-parent` or `auto` → omit model and effort. Use concise responsibility-based names. Supply a task-specific title for every subagent spawn: 3–7 words, action verb first, no agent name or profile prefix. Keep title, name and agent type separate.

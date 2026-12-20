@@ -34,7 +34,7 @@ Track phases as todos `phase-prepare`, `phase-breakdown`, `phase-execute`, `phas
 ## Phase B: Break down
 
 1. **Decompose.** Local tasks (new) → follow [Decompose](references/decompose.md). Local tasks (resume) → reload the store. Issue tasks → skip; load the sub-issues as they are into the planner.
-2. **Analyze.** Follow [Analysis](references/analysis.md) for every source (the `planner` agent); save `planner`; show the *Graph report* before the first launch.
+2. **Analyze.** Follow [Analysis](references/analysis.md) for every source (the `brainy` agent); save `planner`; show the *Graph report* before the first launch.
 
 ## Phase C: Execute the task graph
 
@@ -59,7 +59,7 @@ Changes-complete path only.
 
 1. **Read the PR.** Require a clean integration worktree and remote head equal to `HEAD`. *Use `github` skill: read the existing draft PR using the Pull requests tactic.* Verify repository, base, branch, head. Review scope = PR merge base; task evidence stays at `BASE_COMMIT`.
 2. **Checkpoint.** Reconcile the chore checkpoint in [Publication](references/publication.md). Verified for the current head → skip to step 6. Else record starting head, PR identity, planned worker scopes.
-3. **Launch.** *Use `subagents` skill: select `reasoner` profile for `chore`.* Small PR → one fresh `chore` agent; large PR → multiple `chore` agents partitioned by component, responsibility, test ownership, plus cross-component duplication when applicable. Use general-purpose type. Assign disjoint write scopes; shared edits get one owner. Brief: [Chore prompt](agents/chore-prompt.md), assigned workspace, pinned PR range, spec/evidence pointers, allowed paths. One worker → integration worktree in edit-only mode. Several → separate managed worktrees from the pinned head (*Use `git` skill: apply the Worktrees tactic*); record ownership and starting SHA outside each.
+3. **Launch.** *Use `subagents` skill: select `reasoner` profile for `chorey`.* Small PR → one fresh `chorey` agent; large PR → multiple `chorey` agents partitioned by component, responsibility, test ownership, plus cross-component duplication when applicable. Use general-purpose type. Assign disjoint write scopes; shared edits get one owner. Brief: [Chore prompt](agents/chore-prompt.md), assigned workspace, pinned PR range, spec/evidence pointers, allowed paths. One worker → integration worktree in edit-only mode. Several → separate managed worktrees from the pinned head (*Use `git` skill: apply the Worktrees tactic*); record ownership and starting SHA outside each.
 4. **Settle.** Inspect actual edits, paths, verification evidence. Orchestrator alone commits, serialized, with the *Integrate a result* checks; preserve conflicts and failed work. Never publish partial cleanup.
 5. **Verify.** *Use `testing` skill: run affected cumulative builds and tests.* Revalidate affected task acceptance at the final tree. No changes still need completed investigation evidence. Failure → preserve, handoff `blocked`.
 6. **Publish.** *Chore publication*, then *Publication verification* in [Publication](references/publication.md). *Use `git` skill: remove only verified recoverable clean worker worktrees using the Worktrees tactic.* Unverified chore or publication → handoff `blocked`.

@@ -4,7 +4,7 @@ Orchestrator launches one `planner` subagent; the orchestrator alone saves resul
 
 ## Analyze the graph
 
-*Use `subagents` skill: select `reasoner` profile for `planner`.* Spawn exactly one `planner` agent, general-purpose type, read-only. Pass [Planner prompt](../agents/planner-prompt.md) as its prompt, with pointers to the task inputs (local tasks from `tasks`; issue tasks from `graph` and `snapshots` `tickets/`), the pinned commit and the source checkout path. Spawn unavailable → stop and report the blocker; never analyze inline.
+*Use `subagents` skill: select `reasoner` profile for `brainy`.* Spawn exactly one `brainy` agent, general-purpose type, read-only. Pass [Planner prompt](../agents/planner-prompt.md) as its prompt, with pointers to the task inputs (local tasks from `tasks`; issue tasks from `graph` and `snapshots` `tickets/`), the pinned commit and the source checkout path. Spawn unavailable → stop and report the blocker; never analyze inline.
 
 The planner returns the `planner` JSON as its only output. The orchestrator validates it against the envelope in the prompt, then alone saves it (spec artifact index: `snapshots` key `artifacts/index.json`). Invalid or incomplete → relaunch a fresh `planner` with the named defects, at most twice, then stop.
 
