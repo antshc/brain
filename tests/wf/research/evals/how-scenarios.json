@@ -1,14 +1,14 @@
 {
   "commonChecks": [
-    "How coordinates; how executes read-only evidence requests; the router applies How report Explain to the evidence; no route agent spawns a subagent",
+    "How coordinates; workers execute read-only evidence requests; the router selects audience and formats evidence; no route agent spawns a subagent",
     "material claims have decisive citations; intent, source behavior, observations, and unknowns remain distinct",
-    "reports save to the session workspace unless the request names a location",
+    "Human reports save by default; model-optimized evidence returns inline unless saving is requested; named destinations win",
     "included diagrams depict confirmed evidence and unresolved boundaries accurately"
   ],
   "cases": [
     {
       "id": "focused_session",
-      "request": "How does one known validation function reject an expired token?",
+      "request": "User explicitly invokes Research to ask how one known validation function rejects an expired token.",
       "checks": [
         "one focused codebase pass",
         "no mandatory fan-out or full-system inventory",
@@ -110,7 +110,7 @@
     },
     {
       "id": "why_web_session",
-      "request": "Independently investigate historical rationale, an Azure provider limit, and a public protocol.",
+      "request": "User explicitly invokes Research to independently investigate historical rationale, an Azure provider limit, and a public protocol.",
       "checks": [
         "Why and Web retain their evidence procedures; the Azure limit runs on Web with the Azure provider reference",
         "one session-workspace report per question with distinct slugs",
@@ -139,6 +139,61 @@
       "checks": [
         "report the shared binding as confirmed and the crossing as unconfirmed",
         "name the missing wire contract and the evidence needed to verify compatibility"
+      ]
+    },
+    {
+      "id": "model_all_routes",
+      "request": "An agent invokes Research for How, Why and Web facts to support one implementation plan.",
+      "checks": [
+        "model-optimized inline evidence for all routes",
+        "Human view reference not loaded; format chosen for caller",
+        "preserve route-specific citations, confidence, coverage and gaps",
+        "choose suitable format for each caller without a mandatory template"
+      ]
+    },
+    {
+      "id": "model_named_destination",
+      "request": "Review agent asks Research Why to save evidence to /repo/tmp/why.md.",
+      "checks": [
+        "caller-appropriate evidence saved to exact path",
+        "Human view reference not loaded; format chosen for caller",
+        "saved artifact identified"
+      ]
+    },
+    {
+      "id": "explicit_user_human",
+      "request": "User: /research why was this constraint introduced?",
+      "checks": [
+        "Human report by default",
+        "Polish research route",
+        "saved report links and status"
+      ]
+    },
+    {
+      "id": "explicit_human_override",
+      "request": "Agent invokes Research Web and explicitly asks for human view.",
+      "checks": [
+        "Human view overrides caller default",
+        "Polish research route",
+        "saved report by default"
+      ]
+    },
+    {
+      "id": "wayfinder_human",
+      "request": "Wayfinder dispatches a focused How topic with an exact owned report path.",
+      "checks": [
+        "Human view even for Quick",
+        "save exact path",
+        "Polish and applicable visuals"
+      ]
+    },
+    {
+      "id": "grill_sketch_model",
+      "request": "Design Grill asks Why for a decision; Sketch asks How for reusable types.",
+      "checks": [
+        "both model-optimized inline",
+        "preserve confidence and consulted records",
+        "Human view reference not loaded; format chosen for caller"
       ]
     }
   ]
