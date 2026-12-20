@@ -14,13 +14,27 @@ def phase(text: str, heading: str) -> str:
 def test_architect_is_flat_with_brainy_prompt_and_no_design_internals():
     skill = (ARCHITECT / "SKILL.md").read_text()
 
-    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "agents", "rationale-template.md", "resolve-open-questions.md"]
+    assert sorted(p.name for p in ARCHITECT.iterdir()) == ["SKILL.md", "agents", "rationale-template.md", "resolve-open-questions.md", "simple-design.md"]
     assert sorted(p.name for p in (ARCHITECT / "agents").iterdir()) == ["librarian.md", "sketch.md"]
     assert not DESIGN.joinpath("references/runner-prompt.md").exists()
     for internal in ("design/playbooks/", "design/references/", "route `sketch`"):
         assert internal not in skill
     assert "route `spec`" not in skill
     assert "arena" not in skill.lower() and "**why**" not in skill and "`why`" not in skill
+
+
+def test_simple_design_runs_inline_without_full_flow_workers():
+    skill = (ARCHITECT / "SKILL.md").read_text()
+    simple = (ARCHITECT / "simple-design.md").read_text()
+
+    assert "[Simple design](simple-design.md)" in phase(skill, "## Fast path")
+    assert "complete A–C there and proceed to Phase D" in skill
+    assert "Full flow only. Spawn exactly one" in phase(skill, "## Phase B")
+    assert "[Sketch prompt](agents/sketch.md)" in simple
+    assert "Perform A–C inline" in simple
+    assert "Skip Fill design gaps and Resolve open questions" in simple
+    assert "No subagents, `challenge` or checkpoint" in simple
+    assert "Phase E trigger → full flow" in simple
 
 
 def test_ground_sharpens_then_librarian_scraps_docs_for_brainy():
