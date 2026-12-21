@@ -18,3 +18,4 @@ plugins.MD060.enabled = false
 markdown-style = "pymarkdown --strict-config scan --recurse --respect-gitignore --alternate-extensions .md,.markdown ."
 markdown-repo = "python .github/scripts/check-markdown.py"
 markdown = { sequence = ["markdown-style", "markdown-repo"], ignore_fail = "return_non_zero" }
+quality = { sequence = ["check", "markdown"], ignore_fail = "return_non_zero" }
