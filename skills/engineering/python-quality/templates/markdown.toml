@@ -1,0 +1,20 @@
+[tool.pymarkdown]
+extensions.front-matter.enabled = true
+extensions.markdown-tables.enabled = true
+plugins.MD004.style = "dash"
+plugins.MD007.indent = 2
+plugins.MD009.br_spaces = 0
+plugins.MD013.enabled = false
+plugins.MD024.siblings_only = true
+plugins.MD025.enabled = false
+plugins.MD026.enabled = false
+plugins.MD033.allowed_elements = "!--,![CDATA[,!DOCTYPE,summary,details,kbd,br"
+plugins.MD034.enabled = false
+plugins.MD041.enabled = false
+plugins.MD049.style = "asterisk"
+plugins.MD060.enabled = false
+
+[tool.poe.tasks]
+markdown-style = "pymarkdown --strict-config scan --recurse --respect-gitignore --alternate-extensions .md,.markdown ."
+markdown-repo = "python .github/scripts/check-markdown.py"
+markdown = { sequence = ["markdown-style", "markdown-repo"], ignore_fail = "return_non_zero" }

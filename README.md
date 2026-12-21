@@ -87,6 +87,8 @@ gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --age
 
 Install [python-quality](skills/engineering/python-quality/README.md) to configure repository-local Ruff (Pythonic style and formatting), BasedPyright (strict typing), optional Import Linter (DDD dependency boundaries), and Poe the Poet (CLI quality gate). The [Python coding style](plugins/wf/install/assets/practices/python/styles/python.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
 
+The skill can also add Python-native Markdown style and local-link checks. Brain keeps its existing [Markdown workflow](.github/workflows/markdown.yml).
+
 ```sh
 gh skill install antshc/brain engineering/python-quality --agent github-copilot --scope user -f
 ```
