@@ -82,13 +82,21 @@ def test_codey_infers_task_context_without_a_session_plan_fallback():
 
 def test_codey_selects_focused_integration_tests_by_risk():
     agent = CODEY.read_text()
-    boundary = agent.split('## Integration boundary', 1)[1].split('## Failure handling', 1)[0]
-    assert 'If there is no material integration gap, skip boundary tests' in boundary
-    assert '*Run `testing` skill: route `Design`, test seams and levels.*' in agent
-    assert '*Use `testing` skill: write and run focused tests.*' in agent
-    assert '*Use `testing` skill: minimal seam for DB or cloud integration, service-level component test.*' in boundary
-    assert 'fastest adequate configuration, narrowest filter, documented test directory within the workspace, and safety gates' in boundary
-    assert "repository's documented equivalent and safety rules" in boundary
+    workflow = agent.split('## Workflow', 1)[1].split('## Strategy by risk', 1)[0]
+    prepare, implement, verify = (
+        workflow.split(f'**{step}.**', 1)[1].split('\n', 1)[0]
+        for step in ('Prepare', 'Implement', 'Verify')
+    )
+    for step in (prepare, implement, verify):
+        assert re.search(r'\*Use `testing` skill: [^*]+\*', step)
+    assert 'design tests' in prepare
+    assert 'focused tests' in implement
+    assert 'verify affected behavior' in verify
+    assert 'documented equivalent tooling and safety rules' in agent
+    testing = (REPO / 'plugins/wf/install/assets/testing/SKILL.md').read_text()
+    assert 'Stop at the first sufficient supported level' in testing
+    assert 'Honor an explicitly requested type' in testing
+    assert 'Zero collected ≠ proof' in testing
 
 
 def test_implementation_paths_require_reuse_search_before_custom_code():
@@ -96,12 +104,62 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     launch = IMPLEMENTER
     analysis = ANALYSIS
     chore = CHORE
-    assert 'semantically compatible candidate' in agent
+    assert re.search(r'\*Use `principles` skill: [^*]*matching indexed principles for implementation\.\*', agent)
+    reuse = (ROOT.parent / 'principles/principles/reuse-before-reinventing.md').read_text()
+    assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
     assert 'semantically compatible candidate' not in launch
     assert 'existing reusable capabilities' in analysis
     assert 'duplicate intent alone' in analysis
     assert '`Reuse before reinventing`' in chore
+
+
+def test_codey_loads_contextual_principles_and_practices_indexes():
+    agent = CODEY.read_text()
+    for phase in ('Prepare', 'Implement', 'Verify'):
+        step = agent.split(f'**{phase}.**', 1)[1].split('\n', 1)[0]
+        call = re.search(r'\*Use `principles` skill: ([^*]+)\*', step)[1]
+        assert call.strip()
+    loading = agent.split('## Grounding and Reassessment', 1)[1].split('## Workflow', 1)[0]
+    for rule in ('through EOF', 'every applicable repository instruction and index entry',
+                 'Never substitute summaries or memory'):
+        assert rule in loading
+    practices_call = re.search(r'\*Use `practices` skill: ([^*]+)\*', agent)[1]
+    assert 'matching repository styles and architectural practices' in practices_call
+    assert '`coding` skill' not in agent
+    assert 'Design sketch' not in agent
+    fix_root_causes = (ROOT.parent / 'principles/principles/fix-root-causes.md').read_text()
+    assert 'Do not bypass quality gates to hide defects.' in fix_root_causes
+
+
+def test_practices_skill_rename_keeps_indexed_styles_and_practices():
+    upstream = REPO / 'plugins/wf/install/assets/practices'
+    local = REPO / '.github/skills/practices'
+    for root in (upstream, local):
+        assert 'name: practices' in (root / 'SKILL.md').read_text().split('---', 2)[1]
+        assert not root.with_name('coding').exists()
+    for language in ('python', 'dotnet'):
+        index = upstream / language / 'index.md'
+        for target in re.findall(r'\]\(([^)]+\.md)\)', index.read_text()):
+            assert (index.parent / target).is_file()
+    local_python_index = local / 'python/index.md'
+    for target in re.findall(r'\]\(([^)]+\.md)\)', local_python_index.read_text()):
+        assert (local_python_index.parent / target).is_file()
+    installer = (REPO / 'plugins/wf/install/install.md').read_text()
+    assert 'assets/practices/SKILL.md' in installer
+    assert 'Preserve local files and overrides' in installer
+
+
+def test_swarm_owns_delegated_task_and_failure_policy():
+    agent = CODEY.read_text()
+    assert '**Explore.**' not in agent
+    for requirement in ('task snapshot with comments first', 'producer contracts',
+                        'planning invalidated:', 'three correction cycles',
+                        'no diagnosis, reconfiguration or workarounds',
+                        'same material risk'):
+        assert requirement in IMPLEMENTER_FILE
+        assert requirement not in agent
+    assert 'already satisfied → verify without edits' in agent
 
 
 def test_named_worker_and_fallback_share_the_ticket_contract():
@@ -121,7 +179,7 @@ def test_named_worker_and_fallback_share_the_ticket_contract():
     assert 'block publication' in launch
     assert 'final-tree verification evidence' in launch
     assert 'Serialize integration writes' in GRAPH
-    assert 'same material risk' in agent
+    assert 'same material risk' in IMPLEMENTER_FILE
 
     shape = re.search(r'Return JSON only: `(\{.*\})`', launch)[1]
     assert 'status("completed" | "failed")' in shape and '```' not in launch
@@ -144,11 +202,13 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
     agent = CODEY.read_text()
     assert 'integration HEAD at launch (`historyTip`)' in IMPLEMENTER
     assert '`BASE_COMMIT..historyTip`' in IMPLEMENTER
-    assert 'tactic `Commits`' in agent
+    assert 'tactic `Commits`' in IMPLEMENTER_FILE
     assert 'Commits tactic' in IMPLEMENTER
-    for value in (r'`^ccode\([^)]*\):`', 'subjects', 'oldest first'):
-        assert value in agent
-    assert 'commitsFile' not in agent + MAIN
+    for value in (r'`^ccode\([^)]*\):`', 'subjects', 'oldest first', 'Before edits',
+                  'Empty result valid', 'missing or unreadable range'):
+        assert value in IMPLEMENTER_FILE
+    assert 'ccode' not in agent
+    assert 'commitsFile' not in agent + MAIN + IMPLEMENTER_FILE
 
 
 def test_worker_brief_preserves_task_handoff_and_commit_modes():
@@ -220,7 +280,8 @@ def test_design_sketch_artifacts_drive_breakdown_and_implementation():
     for text in ('**Design sketch** artifact', 'module map section', 'every sketch file section', 'Requirement wins', 'Sketch deviation'):
         assert text in decompose
     implementer = CODEY.read_text()
-    assert 'artifact index for attachments' in implementer
+    assert 'artifact index for attachments' in IMPLEMENTER_FILE
+    assert 'artifact index for attachments' not in implementer
     assert 'deviations' not in implementer
     assert '`artifacts/index.json`' in ANALYSIS
     assert 'spec artifact index' in IMPLEMENTER
