@@ -194,7 +194,7 @@ Run each helper in Wayfinder with default dispatch. **MUST NOT** wrap a helper i
 |---|---|
 | Research | Facts — *Use `research` skill: investigate technical questions.* Apply Research routing. |
 | Prototype | Runnable question, risk or contract options — *Use `prototype` skill: run a prototype.* Risk verification uses `verify`; Contract design uses `code`. |
-| Human interview | Human choices — use `design` Grill as in Interview phases. |
+| Human interview | Human choices — follow Interview phases (Grill). |
 
 Choose cheapest useful evidence. Supply question/scope, harness root, pinned revision/environment, limits, unknown IDs, owner, prerequisites, absolute worktree root and exact outputs. Run helpers sequentially; use parallel artifact work within helper dispatch. Record actual worker type/model, findings, coverage, artifacts and blockers. Required worker unavailable → block owner; continue independent work.
 
