@@ -46,10 +46,10 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 <!-- adf:wide-table -->
 | **#** | **Requirement** | **Priority** | **Details** | **Source** |
 |---|---|---|---|---|
-| 1 | {{stakeholderRequirement\|states the desired outcome}} | {{priority\|MVP / Should have / Nice to have}} |  | {{requirementSource\|PO / Dev team}} |
-| 1.1 | *{{functionalRequirement\|states the required behavior}}* | {{priority\|MVP / Should have / Nice to have}} | • {{businessRule\|State invariants, or None.}}<br>• {{edgeCase\|Boundary handling, or None.}} | {{requirementSource\|PO / Dev team}} |
-| 1.2 | *{{functionalRequirement\|states the required behavior}}* | {{priority\|MVP / Should have / Nice to have}} | • {{businessRule\|State invariants, or None.}}<br>• {{edgeCase\|Boundary handling, or None.}} | {{requirementSource\|PO / Dev team}} |
-| 2 | {{stakeholderRequirement\|states the desired outcome}} | {{priority\|MVP / Should have / Nice to have}} |  | {{requirementSource\|PO / Dev team}} |
+| 1 | {{stakeholderRequirement; states the desired outcome}} | {{priority; MVP / Should have / Nice to have}} |  | {{requirementSource; PO / Dev team}} |
+| 1.1 | *{{functionalRequirement; states the required behavior}}* | {{priority; MVP / Should have / Nice to have}} | • {{businessRule; State invariants, or None.}}<br>• {{edgeCase; Boundary handling, or None.}} | {{requirementSource; PO / Dev team}} |
+| 1.2 | *{{functionalRequirement; states the required behavior}}* | {{priority; MVP / Should have / Nice to have}} | • {{businessRule; State invariants, or None.}}<br>• {{edgeCase; Boundary handling, or None.}} | {{requirementSource; PO / Dev team}} |
+| 2 | {{stakeholderRequirement; states the desired outcome}} | {{priority; MVP / Should have / Nice to have}} |  | {{requirementSource; PO / Dev team}} |
 
 </details>
 
@@ -91,10 +91,10 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 </details>
 
-- **ElementName**: {{DiagramElementResponsibility| 1-3 sentences}}
-- **ElementName**: {{DiagramElementResponsibility| 1-3 sentences}}
+- **ElementName**: {{diagramElementResponsibility; 1-3 sentences}}
+- **ElementName**: {{diagramElementResponsibility; 1-3 sentences}}
 
-**{{the flow title| Cross Deployable Flow}}**
+**{{flowTitle; Cross Deployable Flow}}**
 
 <!-- Cross Deployable Flow only when multiple deployables participate. Use producer output. -->
 
@@ -125,7 +125,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 **Decisions**
 
-{{compactDecisions| one or more compact bullets rendered from the Decisions reference }}
+{{compactDecisions; one or more compact bullets rendered from the Decisions reference}}
 
 # Testing Guidelines
 
@@ -303,6 +303,6 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 | **Source** | **Kind** | **Contribution** |
 |---|---|---|
-| {{canonicalSource}} | {{sourceKind \| Spec / GitHub issue / Wayfinder map / Wayfinder decision / Wayfinder evidence / Grill conversation}} | {{consumedEvidence}} |
+| {{canonicalSource}} | {{sourceKind; Spec / GitHub issue / Wayfinder map / Wayfinder decision / Wayfinder evidence / Grill conversation}} | {{consumedEvidence}} |
 
 <!-- adf:ignore:end -->

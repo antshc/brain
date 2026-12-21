@@ -4,7 +4,7 @@ Use this exact structure without wrapper prose:
 
 ```markdown
 **Impact**
-{{impact|prose, business language; PO impact: affected behavior/users, impact on users and the system, boundaries, definition of fixed. Exclude implementation/root cause unless impact-relevant}}
+{{impact; prose, business language; PO impact: affected behavior/users, impact on users and the system, boundaries, definition of fixed. Exclude implementation/root cause unless impact-relevant}}
 
 **Preconditions**
 - {{Required state/setup}}

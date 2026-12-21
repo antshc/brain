@@ -28,33 +28,33 @@ Every mechanism claim MUST cite re-checkable evidence via an Evidence row ID. Om
 
 ```markdown
 <!-- @: terse; every claim traces to checked hypotheses or current-run evidence; no placeholder left unresolved -->
-# {{title|symptom + affected feature or page, one line, business language}}
+# {{title; symptom + affected feature or page, one line, business language}}
 
 ## Summary of issue
 
-{{fewest sentences needed|setup, what was reported vs what actually happened; business language}}
+{{summary; setup, what was reported vs what actually happened; business language; fewest sentences needed}}
 
-**Current system behaviour.** {{one line|context of the rules below}}
-- **{{surface|page, tab, or state}}:** {{when it shows what; bold deciding qualifier}}
+**Current system behaviour.** {{context; one line of context for the rules below}}
+- **{{surface; page, tab, or state}}:** {{when it shows what; bold deciding qualifier}}
 
 <!-- @: Assessment states whether reported expectation matches design and, if not, what each layer would need -->
-**Assessment.** {{1-2 sentences|design vs reported expectation}}
-- **{{layer|Backend, Frontend, …}}:** {{needed change}}
+**Assessment.** {{assessment; design vs reported expectation in 1-2 sentences}}
+- **{{layer; Backend, Frontend, …}}:** {{needed change}}
 
-This reads as a **{{verdict|regression, bug, works as designed, feature request}}**{{, not a …|optional contrast}}.
+This reads as a **{{verdict; regression, bug, works as designed, feature request}}**{{contrast; optional, starting with ", not a "}}.
 
 ## Impact
 
-{{fewest sentences needed|affected users/roles/tenants, pages, REST endpoints, cloud resources; triggering conditions; volume (users, requests, records) and frequency; business consequence (wrong data, blocked action, financial, SLA/SLO breach); what is not affected; since when; unsupported facts `Unknown`; business language; cite Evidence row ids}}
+{{impact; affected users/roles/tenants, pages, REST endpoints, cloud resources; triggering conditions; volume (users, requests, records) and frequency; business consequence (wrong data, blocked action, financial, SLA/SLO breach); what is not affected; since when; unsupported facts `Unknown`; business language; cite Evidence row ids; fewest sentences needed}}
 
 ## Root cause & mechanism
 
-{{1-2 sentences|confirmed hypothesis and setup facts the mechanism depends on; business language}}
+{{rootCause; confirmed hypothesis and setup facts the mechanism depends on; business language; 1-2 sentences}}
 
 **Why this fails:**
 
 <!-- @: one item per mechanism-chain link, cause first; business language; cite Evidence row ids -->
-1. **{{label|short mechanism name}}:** {{one line}} ({{E1, E2}})
+1. **{{label; short mechanism name}}:** {{one line}} ({{E1, E2}})
 
 ## Evidence
 
@@ -77,7 +77,7 @@ This reads as a **{{verdict|regression, bug, works as designed, feature request}
 <!-- @: one row per analysis input artifact; omit section if none supplied -->
 | Artifact | Type | Used for |
 |---|---|---|
-| {{name or path; archive entries as archive!entryPath}} | {{screenshot \| log archive \| log \| HAR \| dump \| recording}} | {{what it showed or proved; cite Evidence row ids; `not relevant` if unused}} |
+| {{name or path; archive entries as archive!entryPath}} | {{artifactType; screenshot \| log archive \| log \| HAR \| dump \| recording}} | {{what it showed or proved; cite Evidence row ids; `not relevant` if unused}} |
 
 ## Known gap / tracking
 

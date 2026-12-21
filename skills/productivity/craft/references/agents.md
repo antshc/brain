@@ -10,17 +10,17 @@
 Use the smallest template that proves the agent contract. Replace every placeholder with output or remove it when optional.
 
 ```markdown
-# {{agentName|sentence-case agent name}}
+# {{agentName; sentence-case agent name}}
 
-{{scope|required; one responsibility, boundaries and material exclusions in 1-3 sentences}}
+{{scope; required; one responsibility, boundaries and material exclusions in 1-3 sentences}}
 
-## {{executionHeading|required; Workflow, Strategy, Routing or role-specific heading}}
+## {{executionHeading; required; Workflow, Strategy, Routing or role-specific heading}}
 
-{{execution|required; ordered procedure, conditional routing or unordered rules}}
+{{execution; required; ordered procedure, conditional routing or unordered rules}}
 
 ## Output
 
-{{outputContract|required; result shape, incomplete or blocked status, and failure information}}
+{{outputContract; required; result shape, incomplete or blocked status, and failure information}}
 ```
 
 ### Required sections

@@ -88,7 +88,7 @@ Render applicable sections. Omit Parent Spec for standalone tasks.
 </merge-safety-rule>
 
 - **Safe to merge alone because:** {{reason}}
-- **Toggle:** {{mechanism}} `{{name}}` default `{{default}}` hides {{hiddenBehavior|or none}}
+- **Toggle:** {{mechanism}} `{{name}}` default `{{default}}` hides {{hiddenBehavior; or none}}
 - **Enabled by:** {{taskRefOrThisTask}}
 
 ## Relevant Concepts

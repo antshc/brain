@@ -222,7 +222,7 @@ Try it in Swagger UI: `<host>/<swagger UI route>#/<tag>/<operationId>`
 
 <!-- @: external URLs only (Jira, design doc, demo, public docs/KB); never workspace Markdown files -->
 
-- Epic: `{{KEY-123| The epic title with the link. Format : <ID>: <title> }}` — epic only; no user stories or bugs
+- Epic: `{{epicLink; linked epic title in <ID>: <title> format}}` — epic only; no user stories or bugs
 - Design: `<link>`
 - Demo: `<link>`
 - Docs / KB: `<public link>`

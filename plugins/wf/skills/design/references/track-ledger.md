@@ -45,9 +45,9 @@ Keep legacy entries readable; add key/condition/anchors when next evaluated. Con
 
 Gap forms:
 
-- `{{id}} {{item}} — asked, key: {{decisionKey}}, gate miss: {{gates}}, nearest source: {{sourceAnchors|none}}`
+- `{{id}} {{item}} — asked, key: {{decisionKey}}, gate miss: {{gates}}, nearest source: {{sourceAnchors; none}}`
 - `{{id}} {{item}} — corrected, evidence was: {{path}}#{{key}}, answer: "{{userCorrection}}"`
-- `{{id}} {{item}} — drift, code contradicts: {{path}}#{{key}}, code evidence: {{codePath:line|symbol}}, finding: "{{contradiction}}"`
+- `{{id}} {{item}} — drift, code contradicts: {{path}}#{{key}}, code evidence: {{codeEvidence; path:line and symbol if available}}, finding: "{{contradiction}}"`
 
 For a suspected contradiction without proof, use `code evidence: unverified` and link a fact-gap frontier entry; this is not established Drift.
 
@@ -67,7 +67,7 @@ Rewrite corrected assumptions or delete stale ones as directed by the parent, pr
 
 Use session-stable IDs (`Q1`, `Q2`, ...), never renumbering after an answer. Record every question, including decision, term, fact-gap, authorization, and close questions:
 
-`{{id}} — kind: {{kind}}; question: "{{text}}"; recommendation: "{{answer|none}}"; prerequisites: {{ids|none}}; status: {{ready|asked|blocked|answered|deferred}}; answer: "{{answer|pending}}"; evidence: "{{source|unknown}}"; next: "{{action}}"`
+`{{id}} — kind: {{kind}}; question: "{{text}}"; recommendation: "{{answer; none}}"; prerequisites: {{ids; none}}; status: {{status; ready | asked | blocked | answered | deferred}}; answer: "{{answer; pending}}"; evidence: "{{source; unknown}}"; next: "{{action}}"`
 
 Retain answered entries for closing reconciliation; a gate-miss line references the same decision-question ID. Track unresolved lookups and dependent questions as blocked with the operation/error. Store the ready IDs, blocked prerequisites, one next question ID, and next action; do not invent questions to fill these fields. After each answer, update affected assumptions/dependencies and rebuild the frontier when needed. Unanswered questions stay pending; newly unblocked questions become eligible immediately. Read legacy round fields without restoring batch behavior.
 
@@ -75,7 +75,7 @@ On resume, use these entries and decision evidence to rebuild dependencies befor
 
 ## Pending writes
 
-`{{id}} {{item}} — pending write, mode: {{term|adr|concept-record|index-sync|external-source}}, target: {{pathOrURL|unresolved}}, approved content: "{{answer}}", gate: {{passed|pending|not applicable}}, blocker: "{{error}}", next: "{{action}}"`
+`{{id}} {{item}} — pending write, mode: {{mode; term | adr | concept-record | index-sync | external-source}}, target: {{pathOrURL; unresolved}}, approved content: "{{answer}}", gate: {{gate; passed | pending | not applicable}}, blocker: "{{error}}", next: "{{action}}"`
 
 Keep partial-write paths and missing sync work. On recovery, inspect target state, apply only the missing operation through its owning skill, and replace pending status with the confirmed result. Report pending items at closure; never label them recorded.
 

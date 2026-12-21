@@ -23,15 +23,15 @@ Evaluation on request: baseline without skill, smallest fixing instruction, reru
 Use the smallest template that proves the contract. Replace every placeholder with output or remove it when optional.
 
 ```markdown
-# {{skillName|sentence-case skill name}}
+# {{skillName; sentence-case skill name}}
 
-{{scope|required; purpose, scope and material boundary in 1-3 sentences}}
+{{scope; required; purpose, scope and material boundary in 1-3 sentences}}
 
-## {{executionHeading|required; Workflow, Routing, Probes or role-specific heading}}
+## {{executionHeading; required; Workflow, Routing, Probes or role-specific heading}}
 
 ## Output
 
-{{outputContract|required; result shape, incomplete or blocked status, and failure information}}
+{{outputContract; required; result shape, incomplete or blocked status, and failure information}}
 ```
 
 ### Required sections

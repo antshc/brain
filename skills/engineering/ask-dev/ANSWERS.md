@@ -105,12 +105,12 @@ Prefer the front door: when an endpoint writes the same record, give that reques
 **Open:** {{the console or client to use, and how to get to the table in it}}
 
 **Find your record**
-```{{sql | json}}
+```{{language; sql | json}}
 {{the lookup, in the store's own format, with real key values}}
 ```
 
 **Change it**
-```{{sql | json}}
+```{{language; sql | json}}
 {{the write, in the store's own format}}
 ```
 
@@ -131,7 +131,7 @@ These are the settings a tester can set to make the application behave different
 |---|---|---|---|
 
 **To {{the tester's goal}}**
-```{{json | ini | env}}
+```{{language; json | ini | env}}
 {{the fragment exactly as it appears in the file, with the new value in place}}
 ```
 

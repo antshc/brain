@@ -6,7 +6,7 @@
 
 Legend: `+` added · `~` changed · `-` removed · `% old → new` rename (same meaning) · `->` interaction/navigation · `<-` data binding · `*` default item · `@` shared component · `match:` existing implementation anchor.
 
-#### {{surfaceHeader| e.g. a new page name, or an existing route/component name/visible label when modifying one}}
+#### {{surfaceHeader; e.g. a new page name, or an existing route/component name/visible label when modifying one}}
 
 <details>
 <summary>{{surfaceHeader}}</summary>
@@ -100,7 +100,7 @@ match: AlertsTable
 
 **Behaviour changes:**
 
-- `{{changeType| One of (+|-|~)}}` {{change| one line}}.
+- `{{changeType; One of (+|-|~)}}` {{change; one line}}.
 
 **Scenarios:**
 
