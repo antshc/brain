@@ -31,7 +31,7 @@ Read [Syntax](references/syntax.md) for all work; [Skills](references/skills.md)
 
 ## Shrink
 
-Inventory behavior; consolidate equivalent instructions. Remove filler, rules evident from minimal examples, engineering practices models reliably follow by default, and overly defensive rules; retain constraints justified by risk or explicit requirements. Preserve essential meaning, literals, paths, commands, metadata and failure policies. Prefer the actual rule first; add rationale only when it changes behavior. Run applicable checks; flag uncertain preservation rather than silently deleting it.
+Inventory behavior; consolidate equivalent instructions. Remove filler, rules evident from minimal examples, engineering practices models reliably follow by default, and overly defensive rules; retain constraints justified by risk or explicit requirements. Replace prescriptive steps with outcome-oriented guidance unless the procedure is essential. Preserve essential meaning, literals, paths, commands, metadata and failure policies. Prefer the actual rule first; add rationale only when it changes behavior. Run applicable checks; flag uncertain preservation rather than silently deleting it.
 
 ## Output
 
