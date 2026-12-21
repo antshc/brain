@@ -1,6 +1,6 @@
-# Python quality
+# Kickstart Python
 
-Installs repository-local CLI quality tools for developers, coding agents and CI. Markdown checks run in Python; no Node.js, IDE extensions or global linters required.
+Bootstraps Python projects with repository-local CLI quality tools for developers, coding agents and CI. Mandatory Markdown checks run in Python; no Node.js, IDE extensions or global linters required.
 
 | Style | Enforcement |
 |---|---|
@@ -14,12 +14,12 @@ Poe the Poet provides one verification entry point. Use the existing package man
 ## Installation
 
 ```sh
-gh skill install antshc/brain engineering/python-quality --agent github-copilot --scope user -f
+gh skill install antshc/brain engineering/kickstart-python --agent github-copilot --scope user -f
 ```
 
-Open Copilot in the target repository and invoke `/python-quality`.
+Open Copilot in the target repository and invoke `/kickstart-python`.
 
-The skill merges configuration into `pyproject.toml` or existing authoritative files, installs development dependencies, and configures existing CI. It adds architecture checks only when a real boundary can be defined. For tracked Markdown, it keeps equivalent checks already in use and installs any missing checks.
+The skill merges configuration into `pyproject.toml` or existing authoritative files, installs development dependencies, and configures existing CI. It adds architecture checks only when a real boundary can be defined. It keeps equivalent Markdown checks already in use and installs any missing checks.
 
 ## Commands
 
