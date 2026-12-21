@@ -1,7 +1,7 @@
 ---
 name: prototype
 description: >-
-  Build runnable artifacts to answer design and feasibility questions: logic drivers, interface options, UI variants, cloud experiments or scoped risk verification. Use for /prototype, 'prototype this', 'compare interface options', 'show me UI variants', 'verify a risk'. Adversarial review → `challenge`; source analysis → `research`.
+  Build runnable prototypes: logic drivers, interface options, UI variants, cloud experiments or scoped risk verification. Use for 'prototype this', 'compare interface options', 'show me UI variants', 'verify a risk'. Adversarial review → `challenge`; source analysis → `research`.
 ---
 
 # Prototype
@@ -10,7 +10,7 @@ A prototype is **throwaway code that answers a question**. The question decides 
 
 ## Pick a branch
 
-Identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around. Read only the selected playbook in full before acting.
+Honor explicit routes. Otherwise identify which question is being answered, using the user's prompt, the surrounding code, or by asking if the user is around. Read only the selected playbook in full before acting.
 
 - **"Does this logic / state model feel right?"** → [Logic](playbooks/logic.md), route `logic`. A single shareable HTML file (free-play buttons plus tabbed guided walkthroughs) that pushes the state machine through cases that are hard to reason about on paper, and that a non-developer can drive.
 - **"What should this module's interface be?"** → [Code](playbooks/code.md), route `code`. Several radically different runnable interface options for a deep module, built in parallel by subagents, compared by depth, locality and seam placement. Read [Deep modules](references/deep-modules.md) in full first; only this branch uses it.
