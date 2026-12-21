@@ -105,9 +105,10 @@ def test_risk_investigation_uses_existing_prototype_routes():
     integration = (ROOT / "references/integration.md").read_text()
     assert "risk" in ENTRY and "root" in ENTRY
     assert "no suitable runnable route" in integration
-    for route in ("logic", "code", "ui", "cloud"):
+    for route, playbook in (("logic", "logic"), ("code", "deep-module"), ("ui", "ui"), ("cloud", "cloud")):
         assert f"| `{route}` |" in prototype
-        assert (SKILLS / f"prototype/playbooks/{route}.md").is_file()
+        assert (SKILLS / f"prototype/playbooks/{playbook}.md").is_file()
+    assert not (SKILLS / "prototype/playbooks/code.md").exists()
     assert not (SKILLS / "prototype/playbooks/verify.md").exists()
     assert "`challenge` skill" not in ENTRY + HLD + RESEARCH
 

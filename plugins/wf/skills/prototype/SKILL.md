@@ -15,7 +15,7 @@ Honor explicit routes. Otherwise choose by question; ask if ambiguous, or infer 
 | Route | Question | Read |
 |---|---|---|
 | `logic` | Behavior, state transitions or data shape | [Logic](playbooks/logic.md) |
-| `code` | Interface, module depth or seam | [Code](playbooks/code.md), [Deep modules](references/deep-modules.md) |
+| `code` | Interface, module depth or seam | [Deep module](playbooks/deep-module.md), [Deep modules](references/deep-modules.md) |
 | `ui` | Visual layout or interaction | [UI](playbooks/ui.md) |
 | `cloud` | AWS/Azure API behavior or integration | [Cloud](playbooks/cloud.md) |
 

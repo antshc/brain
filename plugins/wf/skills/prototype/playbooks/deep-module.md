@@ -1,4 +1,4 @@
-# Code prototype
+# Deep module prototype
 
 Compare radically different runnable interfaces for one module. Use Deep modules vocabulary and constraints.
 
