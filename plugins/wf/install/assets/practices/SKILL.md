@@ -10,7 +10,7 @@ Indexed code and test style rules for this repository. **MUST** load and follow 
 
 ## Index
 
-Select the entry matching the files being written, reviewed or designed; read its index file through EOF, then load its matching style rows. Always load the shared practices in the `Always-load practices` table. Load a conditional practice only when its `Load when` condition matches the task. Never mix the Python and .NET indexes.
+Select the entry matching the files being written, reviewed or designed; read its index file through EOF, then load its matching style rows. Always load the shared practices in the `Always-load practices` table. Load matching conditional shared practices across all languages; load other conditional practices only when their `Load when` condition matches. Never mix the Python and .NET indexes.
 
 | Language | Load when | Index |
 |---|---|---|
@@ -23,3 +23,14 @@ TypeScript and JavaScript have no style file; follow their lint config:
 |---|---|---|
 | TypeScript, JavaScript (frontend) | writing or reviewing `*.ts`, `*.tsx`, `*.js` | `.prettierrc`, `eslint.config.js`, `tsconfig*.json` |
 | JavaScript (`.mjs` runtime tools) | writing or reviewing `*.mjs` | `eslint.config.mjs` |
+
+## Conditional shared practices
+
+| Practice | Load when | File |
+|---|---|---|
+| Semantic refactoring | renaming, moving, extracting or consolidating symbols | [semantic-refactoring.md](semantic-refactoring.md) |
+| Contract compatibility | changing or refactoring integration boundaries, serialized models or independently consumed APIs | [contract-compatibility.md](contract-compatibility.md) |
+| Generated code ownership | modifying generated code or generator inputs | [generated-code-ownership.md](generated-code-ownership.md) |
+| Build variants | changing code with multiple supported runtimes, platforms or conditional configurations | [build-variants.md](build-variants.md) |
+
+Adapted from Microsoft's [breaking changes](https://github.com/dotnet/skills/tree/main/plugins/dotnet/skills/dotnet-breaking-changes) and [C# refactoring](https://github.com/dotnet/skills/tree/main/plugins/dotnet/skills/csharp-refactoring) skills.

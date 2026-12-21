@@ -44,4 +44,3 @@ Each item is a review failure.
 - MUST NOT verify behavior by internal DB/state inspection instead of public API.
 - MUST NOT accept tests that break on refactor with no behavior change.
 - MUST NOT accept a `[Theory]` with a single `[InlineData]` case.
-- MUST NOT accept a leftover unused private/internal method.
