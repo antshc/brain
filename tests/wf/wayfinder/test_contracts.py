@@ -20,11 +20,17 @@ def test_standalone_modes_and_resume():
     assert not (SKILLS / "design/playbooks/wayfinder.md").exists()
 
 
-def test_modes_keep_authoring_and_interviews_separate():
+def test_modes_share_discovery_and_differ_only_in_document_authoring():
     assert "`design` skill" in HLD and "route `hld`" in HLD
     assert "`polish` skill: route `research`" in RESEARCH
-    assert "Research and Experiment only" in RESEARCH
-    assert "MUST NOT invoke Design" in RESEARCH
+    assert "Both modes use the same discovery procedure and topic types" in ENTRY
+    assert "`design` skill: resolve decisions through Grill" in ENTRY
+    for mode in (HLD, RESEARCH):
+        assert "## Interview" not in mode
+        assert "## Additional topic types" not in mode
+        assert "Small effort:" not in mode
+    for topic in ("Research", "Experiment", "Decision", "Task", "Contract design"):
+        assert f"| {topic} |" in TOPICS
     assert "docs/ongoing/<initiative-slug>-research.md" in RESEARCH
     assert "docs/ongoing/<initiative-slug>.md" in HLD
     assert not list(ROOT.rglob("*.template.md"))
@@ -42,8 +48,8 @@ def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
     assert "- **Create a topic**: only after Work item approval." in wayfinder
     assert "- **Create a sub-issue**: only after Work item approval." in wayfinder
     assert "**MUST NOT** wrap a helper in a subagent." in execution
-    assert "mode reference" in execution
-    for helper in ("Research", "Challenge", "Prototype"):
+    assert "Interview phases" in execution
+    for helper in ("Research", "Prototype", "Human interview"):
         assert f"| {helper} |" in execution
     assert "`prove` skill" not in execution
 
@@ -67,3 +73,17 @@ def test_design_handoff_uses_generic_caller_contracts():
     assert "If the caller explicitly owns risk verification" in hld
     assert "The caller owns integration, commits and synchronization" in hld
     assert "retain risk verification, dispatch and integration ownership" in HLD
+
+
+def test_prototype_owns_runnable_risk_verification():
+    prototype = (SKILLS / "prototype/SKILL.md").read_text()
+    verification = (SKILLS / "prototype/playbooks/verify.md").read_text()
+    integration = (SKILLS / "github/references/wayfinder.md").read_text()
+    assert "Risk verification uses `verify`" in ENTRY
+    assert "verificationMethod=prototype" in ENTRY
+    assert "Research and verification evidence integrate automatically" in ENTRY
+    assert "Research and Prototype verification evidence integrate automatically" in integration
+    assert "playbooks/verify.md" in prototype
+    assert "independently rerun" in verification
+    assert "`challenge` skill" not in ENTRY + TOPICS + HLD + RESEARCH
+    assert "Challenge" not in integration

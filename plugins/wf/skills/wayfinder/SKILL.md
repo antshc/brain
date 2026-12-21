@@ -1,7 +1,7 @@
 ---
 name: wayfinder
 description: >-
-  Chart or resume a GitHub discovery map with a living HLD or research document. Alternate human questions, research, experiments and challenge verification. Use for 'wayfinder hld', 'wayfinder research', 'chart a map' or 'resume a map'.
+  Chart or resume a GitHub discovery map with a living HLD or research document. Alternate human questions, research and runnable prototypes to resolve uncertainty. Use for 'wayfinder hld', 'wayfinder research', 'chart a map' or 'resume a map'.
 ---
 
 # Wayfinder
@@ -28,14 +28,14 @@ Chart a GitHub discovery map and maintain one living document. Resolve uncertain
 
 ## Mode
 
-`/wayfinder hld <idea>` or `/wayfinder research <question>` starts a map; otherwise ask for the mode. `/wayfinder <map URL or number> [topic number]` resumes the persisted mode. Recover legacy mode from verified document type/path; ambiguous or conflicting explicit mode → ask. Persist mode in session, ownership record and map. Read exactly one mode reference in full:
+`/wayfinder hld <idea>` or `/wayfinder research <question>` starts a map; otherwise ask for the mode. `/wayfinder <map URL or number> [topic number]` resumes the persisted mode. Recover legacy mode from verified document type/path; ambiguous or conflicting explicit mode → ask. Persist mode in session, ownership record and map. Both modes use the same discovery procedure and topic types. Read exactly one mode reference in full for document authoring:
 
 | Mode | Reference |
 |---|---|
 | `hld` | [HLD](references/hld.md) |
 | `research` | [Research](references/research.md) |
 
-Read [Topic types](references/topic-types.md) and [Living document](references/living-document.md) in full before use. For material risks, read and apply Design's shared Risk verification reference (`design/references/risk-verification.md` relative to the WF skills directory), not Design execution. The mode governs interviews, topic eligibility, authoring, standalone continuation and completion.
+Read [Topic types](references/topic-types.md) and [Living document](references/living-document.md) in full before use.
 
 *Use `sharpen` skill: sharpen the supplied request.* *Use `principles` skill: apply matching principles before each phase.*
 
@@ -53,23 +53,23 @@ After Interview phases and Small effort confirm a mapped effort, resolve detache
 | Research topic | `research/<slug>` |
 | Experiment topic | `prototype/<slug>` |
 
-Use Git skill conventions for slug normalization, collision authorization and verified resumes; preserve standalone conventions. Pin results to current integration HEAD, not session base. Independent runs may share a base; dependent runs wait for integrated prerequisites. Experiment and Prototype use owned result worktrees; Challenge creates one per adversary; Research may use a pinned checkout with isolated outputs.
+Use Git skill conventions for slug normalization, collision authorization and verified resumes; preserve standalone conventions. Pin results to current integration HEAD, not session base. Independent runs may share a base; dependent runs wait for integrated prerequisites. Prototype uses owned result worktrees; Research may use a pinned checkout with isolated outputs.
 
 **Synchronize the document** after every integrated result, human answer/session/pause, experiment review, Contract design phase and resume. Before mapped setup, persist interview state instead. Apply Living document reconciliation through mode authoring; **Commit the document** and record synchronized result/integrated/document SHAs and pending steps. Serialize integration/document writes, not evidence runs. Pending prototypes update progress/fog only.
 
-Resume from verified local refs, ancestry, artifacts and approval identities. Missing local state blocks affected recovery. Resume pending integration or synchronization rather than duplicating runs/merges. Preserve legacy PR history; adopt verified evidence locally and record the transition. Keep candidate and reproduction state until approval, integration, synchronization and all consumers finish.
+Resume from verified local refs, ancestry, artifacts and approval identities. Missing local state blocks affected recovery. Resume pending integration or synchronization rather than duplicating runs/merges. Preserve legacy PR history and verification records; adopt verified evidence locally and record the transition. Migrate legacy research-map Markdown through approved tracker transfer; retire only after verification. Keep candidate and reproduction state until approval, integration, synchronization and all consumers finish.
 
 ## Interview phases
 
-Use the mode interview; ask one ready question at a time, wait for the user's answer, and persist phase, coverage, answers, dependencies, pending lookups and next question.
+*Use `design` skill: resolve decisions through Grill.* Pass scoped question, phase boundaries, session state and caller-owned handoff. Ask one ready question at a time; wait for actual answers. Persist Grill ledger, coverage, dependencies, pending lookups and next question; apply closing sweep at confirmed phase boundaries.
 
-1. **Destination:** Confirm outcome, scope, exclusions and completion boundary with the user.
-2. **Frontier:** Separately cover major in-scope areas breadth-first before deeper threads. Map precise questions, criteria, blockers and coarse fog instead of resolving every downstream question. Hold questions awaiting lookups; ask independent ready questions. User confirms sufficient shared understanding; apply mode closure.
+1. **Destination:** Confirm subject, outcome, scope, exclusions, constraints and sufficient evidence with the user.
+2. **Frontier:** Separately cover major in-scope areas breadth-first (e.g. feasibility, reliability, scale, security, operations) before deeper threads. Map precise questions, criteria, blockers and coarse fog instead of resolving every downstream question. Hold questions awaiting lookups; ask independent ready questions. User confirms sufficient shared understanding; apply Grill closure.
 3. **Return:** Apply Small effort before infrastructure creation. For mapped efforts, prepare the document, then propose map and topics through Work item approval. Run Automatic runs after approved issues and blocker links are verified.
 
 ## Small effort
 
-Clear route, no coarse fog and journey fits one session → ask whether to use the mode's standalone continuation or a tracked map; wait before creating branches/worktrees, document seeds or issues. Numerous precise questions or dependencies can still warrant a map. No automatic handoff or implementation.
+Clear route, no coarse fog and journey fits one session → ask whether to continue the relevant standalone work/document or tracked map; wait before creating branches/worktrees, document seeds or issues. Numerous precise questions or dependencies can still warrant a map. No automatic handoff or implementation.
 
 ## The Map
 
@@ -119,7 +119,7 @@ Size topics to one 100K token agent session.
 ## Work
 - Mode: AFK | HITL
 - Helper: research | prototype | grill | none
-- Supporting verification: challenge-this | none
+- Supporting verification: prototype | none
 - Scope/inputs: <context, evidence, limits>
 - Done when: <deciding evidence or user choice>
 - Output: <exact destinations>
@@ -133,25 +133,25 @@ Size topics to one 100K token agent session.
 
 Research adds `## Research scope` after Question. After dispatch, add `## Result`: branch/worktree, pinned integration base SHA, result/integrated/document commit SHAs, report paths, question/revision/environment, worker model/effort and pending steps. For gated prototypes also record review state, payload identity and approval revision; integration SHAs remain pending until approved. Contract design records Options/Choice state. Answer in resolution comment.
 
-Challenge records run identity, scope, `verificationMethod=challenge-this`, actual method, worker/model, coverage, evidence, mitigation criteria and pending steps on existing owner/root run.
+Risk verification records run identity, scope, `verificationMethod=prototype`, actual method, worker/model if used, coverage, evidence, mitigation criteria and pending steps on existing owner/root run.
 
 ## Topic Types
 
-Use Topic types and the mode reference; validate existing topic types on resume; incompatible topics block affected work until reconciled with the user.
+Use Topic types for classification and Contract design.
 
 | Topic | Label | Resolution |
 |---|---|---|
 | Research | `wayfinder:research` | AFK; integrated deciding evidence |
 | Experiment | `wayfinder:experiment` | AFK runnable Prototype; HITL payload approval |
-| Decision (HLD) | `wayfinder:grilling` | HITL Grill |
-| Task (HLD) | `wayfinder:task` | Authorized prerequisite, not destination implementation |
-| Contract design (HLD) | `wayfinder:contract-design` | AFK Options; HITL Choice on same issue |
+| Decision | `wayfinder:grilling` | HITL Grill |
+| Task | `wayfinder:task` | Authorized prerequisite, not destination implementation |
+| Contract design | `wayfinder:contract-design` | AFK Options; HITL Choice on same issue |
 
-Challenge is supporting verification, never its own topic. Human preferences, contract choice and risk acceptance require actual user answers.
+Risk verification is supporting work on an existing owner/root, never its own topic. Human preferences, contract choice and risk acceptance require actual user answers.
 
 ## Work item approval
 
-**MUST** get explicit approval before creating the map or any map child or sub-issue and before dispatching Research or other evidence work for it. Unchanged approved topics need no further dispatch approval; changed question/scope requires renewed approval. Root-owned Challenge is not a topic.
+**MUST** get explicit approval before creating the map or any map child or sub-issue and before dispatching Research or other evidence work for it. Unchanged approved topics need no further dispatch approval; changed question/scope requires renewed approval. Root-owned verification is not a topic.
 
 - Save complete untracked Markdown drafts under `<document-worktree>/tmp/wayfinder/<initiative-slug>/proposals/<batch-id>/r<revision>/`: `map.md` and unique numbered topic files. Include `Draft — unapproved`, proposal key/revision, title, labels, parent, blockers and rendered body. For Experiment include claim, criteria and report path; Contract design includes contract scope, option count and option root. Both identify owned worktree and Prototype approval gate. Use proposal keys for unpublished links.
 - Use collision-safe batch IDs. Record paths/revisions in ownership record and Pending proposals. Present one bullet per draft, map first, title linked to verified file (ChatGPT: `[Title](sandbox:/absolute/path/file.md)`), with type/mode summary. Ask to approve all/selected titles or edit/add/drop/merge. Opening links, destination confirmation and silence are not approval.
@@ -193,13 +193,12 @@ Run each helper in Wayfinder with default dispatch. **MUST NOT** wrap a helper i
 | Helper | Select when / call |
 |---|---|
 | Research | Facts — *Use `research` skill: investigate technical questions.* Apply Research routing. |
-| Challenge | Risks or unknowns — *Use `challenge` skill: adversarially verify design.* Apply Risk verification. |
-| Prototype | Runnable shape or contract options — *Use `prototype` skill: build runnable prototypes.* Contract design uses `code`. |
-| Human interview | Human choices — follow mode reference; one question at a time. |
+| Prototype | Runnable question, risk or contract options — *Use `prototype` skill: run a prototype.* Risk verification uses `verify`; Contract design uses `code`. |
+| Human interview | Human choices — use `design` Grill as in Interview phases. |
 
 Choose cheapest useful evidence. Supply question/scope, harness root, pinned revision/environment, limits, unknown IDs, owner, prerequisites, absolute worktree root and exact outputs. Run helpers sequentially; use parallel artifact work within helper dispatch. Record actual worker type/model, findings, coverage, artifacts and blockers. Required worker unavailable → block owner; continue independent work.
 
-Wayfinder owns exact destinations, commits, local merge and cleanup; producers never commit/push. Research and Challenge evidence integrate automatically. Validate citations and independently reproduce empirical findings; retain proof patches, not production edits. Challenge can target a bounded design or entire document; no approval gate even for isolated code changes/tests. It does not authorize fixes or human risk acceptance.
+Wayfinder owns exact destinations, commits, local merge and cleanup; producers never commit/push. Research and verification evidence integrate automatically. Validate citations and independent reproduction; retain probe patches, not production edits. Risk verification can target a bounded concern or whole document; frame trigger, failure, impact, mitigation, deciding observation and limits. Missing facts → Research; no safe runnable boundary → record blocker. Verify mitigations separately from reproduced risks; keep partial coverage explicit. No counterexample found establishes tested coverage, not verified mitigation. No evidence run authorizes fixes or human risk acceptance.
 
 ## Research routing
 
@@ -217,7 +216,7 @@ Record one Research scope bullet per part: route, target, How axis, question if 
 
 ## Prototype approval
 
-Experiment and Contract design payloads: generated → verified → awaiting approval → approved → integrated. Gate applies regardless of custom destination; Research and Challenge evidence are automatic.
+Experiment and Contract design payloads: generated → verified → awaiting approval → approved → integrated. Gate applies regardless of custom destination; Research and risk-verification reports/probes are automatic; candidate payloads still require approval.
 
 - Validate runnable result; retain reports, proof patches and reproduction state in owned worktree; restore production-source edits. Record exact payload inventory/content identity, pinned base, evidence/limits and review state.
 - Present result, limits and exact payload; release claim and keep issue Awaiting human. Contract Options await Choice. Pending payloads and conclusions stay outside integration/document; independent work may continue.
@@ -226,21 +225,21 @@ Experiment and Contract design payloads: generated → verified → awaiting app
 
 ## Automatic runs
 
-Reconcile fog and children after each answer/result/resume. Reuse matching evidence (question/scope/revision/dependencies/environment); propose newly precise work through Work item approval. Claim eligible frontier topics or persist root-owned Challenge run identity. Skip pending approvals. Invoke helpers with exact paths:
+Reconcile fog and children after each answer/result/resume. Reuse matching evidence (question/scope/revision/dependencies/environment); propose newly precise work through Work item approval. Claim eligible frontier topics or persist root-owned verification run identity. Skip pending approvals. Invoke helpers with exact paths:
 
 - Experiment: `docs/prototype/<initiative-slug>/<ticket-slug>/`.
-- Challenge: `docs/prototype/<initiative-slug>/<owner-or-root-run>/challenge-this/<run>/report.md`.
-- Contract Options: HLD mode reference.
+- Risk verification: `docs/prototype/<initiative-slug>/<owner-or-root-run>/verify/<run>/report.md`.
+- Contract Options: Topic types.
 - Research: Research routing.
 
 Preserve valid explicit destinations. Validate results; apply Prototype approval or **Integrate a result** and **Synchronize the document** automatically for eligible evidence. Update owner and fog, resolve sufficient factual results, retain partial risks with limits/next action. Do not repeat unchanged inconclusive runs; change prerequisites, method or evidence. Continue newly ready approved independent work until input, prerequisites or scope decisions are needed.
 
 ## Work through the map
 
-For existing maps, verify current document/base/integration/worktree identities and resume pending approvals, integration and synchronization before new work. Run Automatic runs; then claim the named or next ready human topic. Use mode interview, Prototype approval or HLD Contract Choice. Synchronize confirmed outcomes even on pause; apply mode closure. Reconcile fog and follow-up work, then repeat Automatic runs.
+For existing maps, verify current document/base/integration/worktree identities and resume pending approvals, integration and synchronization before new work. Run Automatic runs; then claim the named or next ready human topic. Use Grill, Prototype approval or Contract Choice. Synchronize confirmed outcomes even on pause; apply Grill closure. Reconcile fog and follow-up work, then repeat Automatic runs.
 
 ## Output
 
-Report living document path and HEAD, supported conclusions, linked evidence, next human choice and precise blockers/pending steps. **Done when:** mode-specific destination obligations are covered by document/evidence or explicit blockers; open topics, coarse fog, pending proposals, human choices, root verification and synchronization are accounted for. Empty fog alone is not completion. Preserve mode-specific question protections; document conclusions link evidence rather than copying reports.
+Report living document path and HEAD, supported conclusions, linked evidence, next human choice and precise blockers/pending steps. **Done when:** destination obligations are covered by document/evidence or explicit blockers; open topics, coarse fog, pending proposals, human choices, root verification and synchronization are accounted for. Empty fog alone is not completion. Preserve document authoring protections; document conclusions link evidence rather than copying reports.
 
 No automatic push, PR creation/merge/close or merge into session base. Preserve existing legacy PRs and evidence; never invent remote links for unpushed artifacts. Explicit `design publish-hld` publishes HLD only, not evidence, and grants no GitHub publication authority.

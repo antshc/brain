@@ -2,34 +2,34 @@
 
 | Request | Outcome |
 |---|---|
-| `/wayfinder hld <idea>` | Living HLD; Design Grill and Design HLD authoring |
-| `/wayfinder research <question>` | Living research report; direct questions and Polish Research authoring |
+| `/wayfinder hld <idea>` | Living HLD; Design HLD authoring |
+| `/wayfinder research <question>` | Living research report; Polish Research authoring |
 | `/wayfinder <map URL>` | Resume persisted mode |
 
-Both modes alternate human decisions and autonomous evidence. GitHub tracks discovery; one local document reflects supported conclusions. Research mode allows Research and Experiment topics; HLD also allows Decision, Task and Contract design. Neither implements or publishes automatically.
+Both modes share a single discovery workflow: Grill, Research, Prototype, all topic types, GitHub tracking and local integration. Only document authoring differs. Neither implements or publishes automatically.
 
-## HLD mode flow
+## Shared discovery flow
 
 ### Alternating loop
 
 ```mermaid
 %% diagram-id: design-wayfinder-to-confluence-flow
 flowchart TD
-    start(["Living HLD"])
+    start(["Living document"])
     setup["1 - Confirm destination"]
     breadth["1a - Separate breadth-first interview; one question at a time"]
     small{"1b - Clear one-session effort with no coarse fog?"}
     handoff(["Ask continuation; wait before setup"])
-    mapped["1c - Set up mapped HLD and approved issues"]
+    mapped["1c - Set up document and approved issues"]
     grill[["2 - Human decisions through Grill"]]
     fog["3 - Update root Not yet specified fog"]
     helpers[["4 - Fog solving"]]
-    sync["5 - Reconcile progress and supported HLD conclusions"]
+    sync["5 - Reconcile progress and supported document conclusions"]
     next{"6 - Next ready work?"}
     technical(["Next iteration - back to step 4"])
     human(["Next iteration - back to step 2"])
     blocked(["Pause with blocker and next action"])
-    ready["6d.1 - Report design readiness"]
+    ready["6d.1 - Report document readiness"]
     publish[["6d.2 - Publish HLD page only"]]
     finish(["Confluence HLD"])
 
@@ -40,7 +40,7 @@ flowchart TD
     next -- "Human choice" --> human
     next -- "Prerequisite missing" --> blocked
     next -- "Scope covered" --> ready
-    ready -. "User requests publication" .-> publish
+    ready -. "User requests HLD publication" .-> publish
     publish --> finish
 
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
@@ -61,7 +61,7 @@ flowchart TD
     verify["5 - Verify findings, artifacts and coverage"]
     outcome{"6 - Evidence and required approval ready?"}
     clear["6a.1 - Record outcome in Decisions so far"]
-    update["6a.2 - Update supported HLD conclusions"]
+    update["6a.2 - Update supported document conclusions"]
     waitApproval(["Await user approval; retain prototype worktree"])
     remain["6c.1 - Update precise owner or coarse fog and next action"]
     repeat(["Next iteration - back to step 2"])
@@ -75,7 +75,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Precise questions belong to topics or pending proposals; only unframeable concerns remain in root fog. Research and Challenge integrate sufficient evidence automatically; Experiment and Contract payloads wait for explicit approval of the reviewed revision. Challenge verifies on an existing owner/root, never its own topic.
+Precise questions belong to topics or pending proposals; only unframeable concerns remain in root fog. Research and Prototype verification integrate sufficient evidence automatically; Experiment and Contract payloads wait for explicit approval of the reviewed revision. Risk verification stays on an existing owner/root, never its own topic.
 
 ### Contract design
 
@@ -109,9 +109,8 @@ Prepare 3+ runnable alternatives with individual rationales; retain candidates u
 | User | Scope, preferences, work item/prototype approval, contract choice, risk acceptance and publication |
 | Wayfinder | Fog, scheduling, claims, dispatch, integration, synchronization and recovery |
 | Research | Cited facts and limits |
-| Challenge | Reproducible verification and tested coverage |
-| Prototype | Runnable alternatives and experiment evidence |
-| Grill / direct interview | Human choices and session state |
+| Prototype | Runnable experiments, risk verification and contract options |
+| Grill | Human choices and session state |
 | Mode authoring | Supported living document conclusions |
 | Git / GitHub | Verified worktrees, commits, merges and tracker operations |
 
