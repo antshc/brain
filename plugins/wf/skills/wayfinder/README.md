@@ -75,7 +75,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Precise questions belong to topics or pending proposals; only unframeable concerns remain in root fog. Research and Prototype verification integrate sufficient evidence automatically; Experiment and HLD Contract payloads wait for explicit approval of the reviewed revision. Risk verification stays on an existing owner/root, never its own topic.
+Precise questions belong to topics or pending proposals; only unframeable concerns remain in root fog. Research and evidence-only prototype experiments integrate sufficient evidence automatically; Experiment and HLD Contract payloads wait for explicit approval of the reviewed revision. Risk verification stays on an existing owner/root, never its own topic.
 
 ### Contract design (HLD only)
 
@@ -109,7 +109,7 @@ Prepare 3+ runnable alternatives with individual rationales; retain candidates u
 | User | Scope, preferences, work item/prototype approval, contract choice, risk acceptance and publication |
 | Wayfinder | Fog, scheduling, claims, dispatch, integration, synchronization and recovery |
 | Research | Cited facts and limits |
-| Prototype | Runnable experiments, risk verification and HLD contract options |
+| Prototype | Runnable experiments and HLD contract options |
 | Grill | Human choices and session state |
 | Mode authoring | Supported living document conclusions |
 | Git / GitHub | Verified worktrees, commits, merges and tracker operations |

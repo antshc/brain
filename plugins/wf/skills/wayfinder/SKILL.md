@@ -143,7 +143,7 @@ Size topics to one 100K token agent session.
 
 Research adds `## Research scope` after Question. After dispatch, add `## Result`: branch/worktree, pinned integration base SHA, result/integrated/document commit SHAs, report paths, question/revision/environment, worker model/effort and pending steps. For gated prototypes also record review state, payload identity and approval revision; integration SHAs remain pending until approved. Answer in resolution comment.
 
-Risk verification records run identity, scope, `verificationMethod=prototype`, actual method, worker/model if used, coverage, evidence, mitigation criteria and pending steps on existing owner/root run.
+Risk verification records run identity, scope, `verificationMethod=prototype`, selected route, actual method, worker/model if used, coverage, evidence, mitigation criteria and pending steps on existing owner/root run.
 
 ## Topic selection
 
@@ -195,12 +195,12 @@ Run each helper in Wayfinder with default dispatch. **MUST NOT** wrap a helper i
 | Helper | Select when / call |
 |---|---|
 | Research | Facts — *Use `research` skill: investigate technical questions.* Apply Research routing. |
-| Prototype | Runnable question or risk — *Use `prototype` skill: run a prototype.* Risk verification uses `verify`. |
+| Prototype | Runnable question or risk — *Use `prototype` skill: run a prototype.* For risk experiments, select a suitable Prototype route; no suitable runnable route → record blocker. |
 | Human interview | Human choices — follow Interview phases (Grill). |
 
 Choose cheapest useful evidence. Supply question/scope, harness root, pinned revision/environment, limits, unknown IDs, owner, prerequisites, absolute worktree root and exact outputs. Run helpers sequentially; use parallel artifact work within helper dispatch. Record actual worker type/model, findings, coverage, artifacts and blockers. Required worker unavailable → block owner; continue independent work.
 
-Wayfinder owns exact destinations, commits, local merge and cleanup; producers never commit/push. Research and verification evidence integrate automatically. Validate citations and independent reproduction; retain probe patches, not production edits. Risk verification can target a bounded concern or whole document; frame trigger, failure, impact, mitigation, deciding observation and limits. Missing facts → Research; no safe runnable boundary → record blocker. Verify mitigations separately from reproduced risks; keep partial coverage explicit. No counterexample found establishes tested coverage, not verified mitigation. No evidence run authorizes fixes or human risk acceptance.
+Wayfinder owns exact destinations, commits, local merge and cleanup; producers never commit/push. Research and evidence-only prototype results integrate automatically. Candidate shapes require Prototype approval. Validate citations and independent reproduction; retain probe patches, not production edits. Risk verification can target a bounded concern or whole document; frame trigger, failure, impact, mitigation, deciding observation and limits. Missing facts → Research; no safe runnable boundary → record blocker. Verify mitigations separately from reproduced risks; keep partial coverage explicit. No counterexample found establishes tested coverage, not verified mitigation. No evidence run authorizes fixes or human risk acceptance.
 
 ## Research routing
 

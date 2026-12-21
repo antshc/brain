@@ -84,19 +84,22 @@ def test_design_handoff_uses_generic_caller_contracts():
     assert "retain risk verification, dispatch and integration ownership" in HLD
 
 
-def test_prototype_owns_runnable_risk_verification():
+def test_wayfinder_uses_existing_prototype_routes_for_risk_experiments():
     prototype = (SKILLS / "prototype/SKILL.md").read_text()
-    verification = (SKILLS / "prototype/playbooks/verify.md").read_text()
     integration = (SKILLS / "github/references/wayfinder.md").read_text()
-    assert "Risk verification uses `verify`" in ENTRY
+    assert "For risk experiments, select a suitable Prototype route" in ENTRY
+    assert "no suitable runnable route" in ENTRY
     assert "verificationMethod=prototype" in ENTRY
-    assert "Research and verification evidence integrate automatically" in ENTRY
-    assert "Research and Prototype verification evidence integrate automatically" in integration
-    assert "playbooks/verify.md" in prototype
-    assert "independently rerun" in verification
+    assert "Research and evidence-only prototype results integrate automatically" in ENTRY
+    assert "Research and evidence-only Prototype results integrate automatically" in integration
+    for route in ("logic", "code", "ui", "cloud"):
+        assert f"| `{route}` |" in prototype
+        assert (SKILLS / f"prototype/playbooks/{route}.md").is_file()
+    assert "| `verify` |" not in prototype
+    assert "playbooks/verify.md" not in prototype
+    assert not (SKILLS / "prototype/playbooks/verify.md").exists()
     assert "`challenge` skill" not in ENTRY + TOPICS + HLD + RESEARCH
     assert "Challenge" not in integration
-
 
 def test_inline_approval_precedes_map_creation_and_document_setup():
     approval = ENTRY.split("## Work item approval", 1)[1].split("\n## ", 1)[0]
