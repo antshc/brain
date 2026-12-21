@@ -5,15 +5,19 @@ ROOT = SKILLS / "wayfinder"
 ENTRY = (ROOT / "SKILL.md").read_text()
 HLD = (ROOT / "references/hld.md").read_text()
 RESEARCH = (ROOT / "references/research.md").read_text()
-TOPICS = (ROOT / "references/topic-types.md").read_text()
+TRACKER = (SKILLS / "github/references/wayfinder.md").read_text()
+
+
+def section(text: str, heading: str) -> str:
+    return text.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
 
 
 def test_standalone_modes_and_resume():
     assert "name: wayfinder" in ENTRY
     assert "references/hld.md" in ENTRY and "references/research.md" in ENTRY
     assert "exactly one mode reference" in ENTRY
-    assert "Mode: <hld | research>" in ENTRY
-    assert "conflicting explicit mode" in ENTRY
+    assert "map URL or number" in ENTRY
+    assert "conflicting mode" in ENTRY
     for skill in ("design", "research"):
         assert not (SKILLS / skill / "wayfinder").exists()
         assert "| `wayfinder` |" not in (SKILLS / skill / "SKILL.md").read_text()
@@ -23,43 +27,56 @@ def test_standalone_modes_and_resume():
 def test_modes_share_discovery_with_hld_only_contract_design():
     assert "`design` skill" in HLD and "route `hld`" in HLD
     assert "`polish` skill: route `research`" in RESEARCH
-    assert "Both modes share discovery; HLD additionally supports Contract design" in ENTRY
-    assert "`design` skill: resolve decisions through Grill" in ENTRY
-    for mode in (HLD, RESEARCH):
-        assert "## Interview" not in mode
-        assert "## Additional topic types" not in mode
-        assert "Small effort:" not in mode
-    for topic in ("Research", "Prototype", "Decision", "Task"):
-        assert f"| {topic} |" in TOPICS
-    for label in ("research", "prototype", "grilling", "task"):
-        assert f"`wayfinder:{label}`" in TOPICS
-        assert f"`wayfinder:{label}`" not in ENTRY
-    assert "`wayfinder:contract-design`" in HLD
-    assert "`wayfinder:contract-design`" not in ENTRY + TOPICS + RESEARCH
-    assert "Before proposing, classifying or resuming topics, read [Topic types](references/topic-types.md) in full" in ENTRY
-    assert "Read [Living document](references/living-document.md) in full and reconcile" in ENTRY
-    assert "## Contract design" in HLD and "## Contract selection" in HLD
-    assert "## Contract design" not in RESEARCH + TOPICS
-    assert "`principles` skill" not in ENTRY
-    assert "Artifact locations" in RESEARCH and "Artifact locations" in HLD
-    assert not list(ROOT.rglob("*.template.md"))
-    assert "Code Sketch" not in ENTRY + TOPICS + HLD
+    topics = section(ENTRY, "Ticket types")
+    for topic, label, mode in (
+        ("Research", "research", "AFK"),
+        ("Prototype", "prototype", "AFK"),
+        ("Grilling", "grilling", "HITL"),
+        ("Task", "task", "AFK/HITL"),
+        ("Contract design", "contract-design", "AFK"),
+    ):
+        assert f"| {topic} | `wayfinder:{label}` | {mode} |" in topics
+    assert "HLD only" in topics
+    assert "## Contract design" in HLD and "## Contract design" not in RESEARCH
 
 
-def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
-    wayfinder = ENTRY
-    approval = wayfinder.split("## Work item approval", 1)[1].split("\n## ", 1)[0]
-    execution = wayfinder.split("## Helper execution", 1)[1].split("\n## ", 1)[0]
+def test_worktree_and_review_map_precede_publication():
+    chart = section(ENTRY, "Chart the map")
+    assert chart.index("Small effort") < chart.index("Create the Wayfinder worktree")
+    assert chart.index("Create the Wayfinder worktree") < chart.index("map.md")
+    assert chart.index("map.md") < chart.index("explicit approval")
+    assert chart.index("explicit approval") < chart.index("Publish the GitHub map")
+    assert chart.index("Publish the GitHub map") < chart.index("living document")
+    assert "GitHub map is canonical" in ENTRY
+    assert "wayfinder:map" in ENTRY
+    assert "No GitHub writes before approval" in chart
+    assert "native sub-issues" in ENTRY
 
-    assert "before creating the map or any map child or sub-issue and before dispatching Research" in approval
-    assert "- **Create the map**: only after Work item approval." in wayfinder
-    assert "- **Create a topic**: only after Work item approval." in wayfinder
-    assert "- **Create a sub-issue**: only after Work item approval." in wayfinder
-    assert "**MUST NOT** wrap a helper in a subagent." in execution
-    assert "Interview phases" in execution
-    for helper in ("Research", "Prototype", "Human interview"):
-        assert f"| {helper} |" in execution
-    assert "`prove` skill" not in execution
+
+def test_afk_evidence_has_separate_prs_and_manual_merge():
+    integration = (ROOT / "references/integration.md").read_text()
+    assert "`subagents` skill" in ENTRY and "parallel" in ENTRY
+    for prefix in ("research/<topic-slug>", "prototype/<topic-slug>"):
+        assert prefix in ENTRY
+    for behavior in ("commit", "push", "PR", "checks", "worktree"):
+        assert behavior in integration
+    assert "Only the user merges PRs" in ENTRY
+    assert "Only the user merges PRs" in TRACKER
+    assert "merged PR" in integration
+    assert "independent" in ENTRY and "prerequisite" in ENTRY
+    assert "prototype-approval.md" not in ENTRY
+    assert not (ROOT / "references/prototype-approval.md").exists()
+    assert not (ROOT / "references/topic-types.md").exists()
+    assert not (ROOT / "references/living-document.md").exists()
+
+
+def test_contract_options_are_autonomous_and_share_one_branch():
+    assert "one branch and worktree" in HLD
+    assert "one PR" in HLD
+    assert "3+" in HLD
+    assert "recommendation" in HLD
+    assert "no human choice gate" in HLD
+    assert "selected-only" not in HLD + TRACKER
 
 
 def test_dependency_direction_is_one_way():
@@ -83,34 +100,16 @@ def test_design_handoff_uses_generic_caller_contracts():
     assert "retain risk verification, dispatch and integration ownership" in HLD
 
 
-def test_wayfinder_uses_existing_prototype_routes_for_risk_experiments():
+def test_risk_investigation_uses_existing_prototype_routes():
     prototype = (SKILLS / "prototype/SKILL.md").read_text()
-    integration = (SKILLS / "github/references/wayfinder.md").read_text()
-    assert "For risk experiments, select a suitable Prototype route" in ENTRY
-    assert "no suitable runnable route" in ENTRY
-    assert "verificationMethod=prototype" in ENTRY
-    assert "Research and evidence-only prototype results integrate automatically" in ENTRY
-    assert "Research and evidence-only Prototype results integrate automatically" in integration
+    integration = (ROOT / "references/integration.md").read_text()
+    assert "risk" in ENTRY and "root" in ENTRY
+    assert "no suitable runnable route" in integration
     for route in ("logic", "code", "ui", "cloud"):
         assert f"| `{route}` |" in prototype
         assert (SKILLS / f"prototype/playbooks/{route}.md").is_file()
-    assert "| `verify` |" not in prototype
-    assert "playbooks/verify.md" not in prototype
     assert not (SKILLS / "prototype/playbooks/verify.md").exists()
-    assert "`challenge` skill" not in ENTRY + TOPICS + HLD + RESEARCH
-    assert "Challenge" not in integration
-
-def test_inline_approval_precedes_map_creation_and_document_setup():
-    approval = ENTRY.split("## Work item approval", 1)[1].split("\n## ", 1)[0]
-    setup = ENTRY.split("## Session and document", 1)[1].split("\n## ", 1)[0]
-    tracker = (SKILLS / "github/references/wayfinder.md").read_text()
-    assert "Present the map and proposed topics inline" in approval
-    assert "No proposal files" in approval
-    assert "approval identity" in approval and "reapprove" in approval
-    assert "tmp/wayfinder" not in ENTRY and "sandbox:" not in approval
-    assert setup.index("Create the map") < setup.index("resolve the initiative ID") < setup.index("Prepare a document worktree")
-    assert "before topic evidence dispatch" in setup
-    assert "No proposal review files" in tracker
+    assert "`challenge` skill" not in ENTRY + HLD + RESEARCH
 
 
 def test_new_maps_use_one_flat_type_first_artifact_directory():
@@ -120,19 +119,15 @@ def test_new_maps_use_one_flat_type_first_artifact_directory():
         "research-<initiative-id>-<initiative-slug>.md",
         "research-<topic-id>-<topic-slug>.md",
         "prototype-<topic-id>-<topic-slug>/",
-        "prototype-<topic-id>-<topic-slug>-verify/",
-        "prototype-root-verify/",
+        "map.md",
     ):
         assert name in ENTRY
     assert "Existing maps retain verified paths" in ENTRY
-    for document in (ENTRY, HLD, RESEARCH, TOPICS):
-        assert "docs/research/<initiative-slug>" not in document
-        assert "docs/prototype/<initiative-slug>" not in document
 
 
-def test_candidate_prototype_approval_is_disclosed_on_demand():
-    approval = (ROOT / "references/prototype-approval.md").read_text()
-    assert "[Prototype approval](references/prototype-approval.md)" in ENTRY
-    assert "awaiting approval" in approval
-    assert "Require explicit approval of current payload" in approval
-    assert "Require explicit approval of current payload" not in ENTRY
+def test_references_are_disclosed_directly():
+    assert "## Contents" not in ENTRY
+    refs = {path.name for path in (ROOT / "references").glob("*.md")}
+    assert refs == {"hld.md", "research.md", "integration.md"}
+    for ref in refs:
+        assert f"references/{ref}" in ENTRY
