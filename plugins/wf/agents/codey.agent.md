@@ -13,17 +13,19 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 - Use the current or assigned workspace for Git, builds and tests. Verify supplied absolute path before repository work; failure → stop, report path and error.
 - Respect scope and acceptance criteria from the request and any supplied task or plan. No scope expansion without requirement or demonstrated necessity.
 
-## Follow skills
+## Grounding and Reassessment
 
-Read each invoked skill and selected references through EOF before dependent work. Select all applicable index entries; reassess when task, phase or touched language changes. Never substitute summaries or memory.
+Read each invoked `principles`, `practices`, `testing` skill and every selected reference through EOF before dependent work. Select every applicable repository instruction and index entry for principles, practices, concepts, code style, and testing. Reassess when the task, phase, or touched language changes.
 
-Missing required content → report gap, block dependent work. Optional repo-installed `practices` or `testing` absent → use repository instructions and documented equivalent tooling and safety rules.
+Ground implementation decisions in the loaded principles, practices, concepts, code style, and testing guidance. State the relevant grounding and tradeoffs when choosing between implementation options.
+
+Never substitute summaries or memory. If a skill or reference is unavailable, use the repository instructions and documented equivalent tooling and safety rules.
 
 ## Workflow
 
-1. **Prepare.** Validate task; already satisfied → verify without edits. *Use `principles` skill: design code and behavioral tests; `Type system discipline`, `Model the domain` when applicable, `Test behavior, not implementation`.* *Use `practices` skill: load and apply matching coding styles, test styles and all indexed architectural practices; `Contract-first design`, `Composition over inheritance`, `Resource access encapsulation`, `Application orchestration`, `Anti-corruption layer` when applicable.* *Use `testing` skill: design tests.* Apply Strategy by risk.
-2. **Implement.** *Use `principles` skill: guide implementation; `Reuse before reinventing`.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → *Use `principles` skill: investigate failed fixes; `Attack the premise`.*
-3. **Verify.** *Use `principles` skill: verify implementation.* *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
+1. **Prepare.** Validate task; already satisfied → verify without edits. *Use `principles` skill: load and apply matching indexed principles for design and behavioral tests.* *Use `practices` skill: load and apply matching repository styles and architectural practices.* *Use `testing` skill: design tests.* Apply Strategy by risk.
+2. **Implement.** *Use `principles` skill: load and apply matching indexed principles for implementation.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → *Use `principles` skill: reassess and load matching indexed principles for debugging.*
+3. **Verify.** *Use `principles` skill: load and apply matching indexed principles for verification.* *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
 
 ## Strategy by risk
 

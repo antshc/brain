@@ -10,7 +10,7 @@ Indexed code and test style rules for this repository. **MUST** load and follow 
 
 ## Index
 
-Select the entry matching the files being written, reviewed or designed; read its index file through EOF, then load its matching style rows and every practice row. Never mix the Python and .NET indexes.
+Select the entry matching the files being written, reviewed or designed; read its index file through EOF, then load its matching style rows. Always load the shared practices in the `Always-load practices` table. Load a conditional practice only when its `Load when` condition matches the task. Never mix the Python and .NET indexes.
 
 | Language | Load when | Index |
 |---|---|---|
