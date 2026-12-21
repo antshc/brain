@@ -1,6 +1,6 @@
 # Deep modules
 
-Code-route design vocabulary: maximize caller leverage and maintainer locality through small interfaces hiding substantial behavior. Adapted from mattpocock/skills `codebase-design` (MIT).
+Deep module route design vocabulary: maximize caller leverage and maintainer locality through small interfaces hiding substantial behavior. Adapted from mattpocock/skills `codebase-design` (MIT).
 
 ## Vocabulary
 

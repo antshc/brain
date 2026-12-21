@@ -10,6 +10,6 @@ Preserve user Open Questions, including blank answers, and diagram approval gate
 
 New or significantly changed contract or inheritance abstraction → Deep module design. Run autonomously as one AFK topic using one branch and worktree.
 
-*Use `prototype` skill: route `code`, build 3+ materially different runnable interface options with comparison and recommendation.* Supply grounded callers, constraints, AFK mode and the topic prototype directory from Artifact locations. Keep individual runnable caller usages, rationales and comparison. *Use `doc-diagram` skill: create Mermaid class diagrams in delta mode* for each option's type relationships.
+*Use `prototype` skill: route `deep-module`, build 3+ materially different runnable interface options with comparison and recommendation.* Supply grounded callers, constraints, AFK mode and the topic prototype directory from Artifact locations. Keep individual runnable caller usages, rationales and comparison. *Use `doc-diagram` skill: create Mermaid class diagrams in delta mode* for each option's type relationships.
 
 Retain all alternatives in one PR, not branches per option. Return recommendation and trade-offs, no human choice gate. The user manually merges evidence; any later substantive preference belongs to a Grilling topic, not Deep module design execution.

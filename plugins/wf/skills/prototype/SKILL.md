@@ -15,7 +15,7 @@ Honor explicit routes. Otherwise choose by question; ask if ambiguous, or infer 
 | Route | Question | Read |
 |---|---|---|
 | `logic` | Behavior, state transitions or data shape | [Logic](playbooks/logic.md) |
-| `code` | Interface, module depth or seam | [Deep module](playbooks/deep-module.md), [Deep modules](references/deep-modules.md) |
+| `deep-module` | Interface, module depth or seam | [Deep module](playbooks/deep-module.md), [Deep modules](references/deep-modules.md) |
 | `ui` | Visual layout or interaction | [UI](playbooks/ui.md) |
 | `cloud` | AWS/Azure API behavior or integration | [Cloud](playbooks/cloud.md) |
 
@@ -23,7 +23,7 @@ Unknown route → list available routes. No suitable runnable experiment → rep
 
 ## Shared workflow
 
-*Use `principles` skill: apply `Prove it works` and, for Code/UI, `Design it twice`.*
+*Use `principles` skill: apply `Prove it works` and, for Deep module/UI, `Design it twice`.*
 
 - Use caller-owned worktree; otherwise *Use `git` skill: create owned worktree from current revision.* Mark prototype code; keep it near the relevant module/page unless caller assigns an output location.
 - Keep scope minimal. Use in-memory state by default; persistence/cloud questions use isolated test resources. Skip production hardening, generalized abstractions and new test suites.
