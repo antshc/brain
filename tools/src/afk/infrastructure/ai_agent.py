@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import subprocess
+from io import TextIOBase
 
 from modules.github.shared.json_fields import decode_json, require_object, require_type
 
@@ -48,10 +49,9 @@ class AIAgent:
 
     def _stream_text(self, proc: subprocess.Popen[str]) -> str:
         logger.debug("streaming output", extra={"pid": proc.pid})
-        if proc.stdout is None:
-            raise RuntimeError("Copilot process stdout is not piped")
+        stdout = require_type(proc.stdout, TextIOBase, "Copilot process stdout")
         full_text = ""
-        for raw_line in iter(proc.stdout.readline, ""):
+        for raw_line in stdout:
             line = raw_line.strip()
             logger.info(line)
             if not line.startswith("{"):
