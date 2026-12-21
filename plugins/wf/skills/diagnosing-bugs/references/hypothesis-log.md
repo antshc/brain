@@ -60,6 +60,6 @@ Secrets MUST be represented by environment-variable names or `<REDACTED>`. Keep 
 - Prediction: {{observable result if true}}
 - Verification: {{how it was checked}}
 - Fact: {{actual observed fact}}
-- Evidence: {{path:line | command/request → redacted signal | archive!entryPath:line | image + quoted text | authoritative statement + canonical URL}}
-- Result: {{confirmed | falsified | blocked}}
+- Evidence: {{evidence; path:line | command/request → redacted signal | archive!entryPath:line | image + quoted text | authoritative statement + canonical URL}}
+- Result: {{result; confirmed | falsified | blocked}}
 ```

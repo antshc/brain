@@ -41,8 +41,8 @@ C4Deployment
 
 - **OS:** {{osAndVersion}}
 - **Instances:** {{count}} — {{sizingOrRole}}
-- **Provisioned by:** {{provisioningMechanism| e.g. Terraform module, Ansible playbook, manual }}
-- **Process manager:** {{unitName| e.g. systemd unit app.service }} — {{restartPolicy}}
+- **Provisioned by:** {{provisioningMechanism; e.g. Terraform module, Ansible playbook, manual}}
+- **Process manager:** {{unitName; e.g. systemd unit app.service}} — {{restartPolicy}}
 - **Runs as:** {{userAndGroup}}
 - **Listens on:** {{port}}/{{protocol}} — {{boundInterface}}
 
@@ -60,7 +60,7 @@ C4Deployment
 - **Built from:** `{{dockerfilePath}}`
 - **Orchestrated by:** `{{composeFilePath}}` — service `{{composeServiceName}}`
 - **Published ports:** `{{hostPort}}:{{containerPort}}`
-- **Configuration:** {{envAndSecretInjection| e.g. .env file, compose environment:, Docker secret }}
+- **Configuration:** {{envAndSecretInjection; e.g. .env file, compose environment:, Docker secret}}
 - **Restart policy:** {{restartPolicy}}
 - **Healthcheck:** {{healthcheckCommandOrEndpoint}}
 - **Resource limits:** {{cpuAndMemoryLimits}}
@@ -76,10 +76,10 @@ C4Deployment
 #### Orchestrated (Kubernetes and similar)
 
 - **Cluster / namespace:** {{clusterName}} / {{namespace}}
-- **Workload:** {{workloadKind| e.g. Deployment, StatefulSet, CronJob }} × {{replicas}}
+- **Workload:** {{workloadKind; e.g. Deployment, StatefulSet, CronJob}} × {{replicas}}
 - **Manifests:** `{{manifestOrChartPath}}`
 - **Image:** `{{registry}}/{{image}}:{{tag}}`
-- **Exposed via:** {{serviceAndIngress| e.g. ClusterIP Service + Ingress host }}
+- **Exposed via:** {{serviceAndIngress; e.g. ClusterIP Service + Ingress host}}
 - **Configuration:** {{configMapsAndSecrets}}
 - **Storage:** {{pvcName}} → `{{mountPath}}` ({{accessMode}})
 - **Probes:** {{livenessAndReadiness}}
@@ -87,11 +87,11 @@ C4Deployment
 
 #### Managed / serverless
 
-- **Service:** {{providerService| e.g. Azure Container Apps, AWS Lambda, Cloud Run }} — {{tierOrPlan}}
+- **Service:** {{providerService; e.g. Azure Container Apps, AWS Lambda, Cloud Run}} — {{tierOrPlan}}
 - **Region:** {{region}}
 - **Deployed by:** {{artifactAndPipeline}}
 - **Triggers / bindings:** {{triggersAndBindings}}
-- **Identity:** {{identityModel| e.g. managed identity, execution role }}
+- **Identity:** {{identityModel; e.g. managed identity, execution role}}
 - **Attached storage:** {{mountedShareOrBucket}} → `{{mountPath}}`
 - **Scaling:** {{minInstances}}–{{maxInstances}} on {{scalingSignal}}
 
@@ -105,9 +105,9 @@ C4Deployment
 
 | # | Source | Location | Supplied by | Overrides |
 |---|--------|----------|-------------|-----------|
-| 1 | {{sourceKind\| e.g. appsettings.json, per-environment appsettings overlay, environment variables, mounted secret file, key vault, command-line args }} | `{{pathOrVariablePrefix}}` | {{whoSuppliesIt\| e.g. baked into the image, compose environment:, ConfigMap, systemd EnvironmentFile }} | {{previousRowOrNone}} |
+| 1 | {{sourceKind; e.g. appsettings.json, per-environment appsettings overlay, environment variables, mounted secret file, key vault, command-line args}} | `{{pathOrVariablePrefix}}` | {{whoSuppliesIt; e.g. baked into the image, compose environment:, ConfigMap, systemd EnvironmentFile}} | {{previousRowOrNone}} |
 
-- **Environment selector:** {{selectorVariable\| e.g. ASPNETCORE_ENVIRONMENT=Production }} — {{whatItSwitches}}
+- **Environment selector:** {{selectorVariable; e.g. ASPNETCORE_ENVIRONMENT=Production}} — {{whatItSwitches}}
 - **Secrets:** {{secretSourceAndInjection}} — never committed; {{whereTheyLand}}
 - **Reload behaviour:** {{restartRequiredOrHotReload}}
 
@@ -123,12 +123,12 @@ C4Deployment
 
 <!-- How a user proves who they are and how that identity reaches the building blocks at runtime. Deployment facts only — issuer, token flow, where keys and callbacks live. Role and permission modelling belongs in a Concept, not here. -->
 
-- **Identity provider:** {{issuer\| e.g. Entra ID tenant, Keycloak realm, Cognito user pool, in-house identity service }} — {{hostedWhere}}
-- **Flow:** {{authFlow\| e.g. OIDC authorization code + PKCE, SAML, cookie session, API key }} — entry point `{{loginEndpoint}}`, callback `{{redirectUri}}`
-- **Token / session carrier:** {{carrier\| e.g. JWT bearer header, encrypted cookie, session store }} — lifetime {{lifetime}}, refresh {{refreshMechanism}}
-- **Validated by:** {{whichBuildingBlocksValidate}} — {{validationMaterial\| e.g. JWKS endpoint, signing certificate, shared secret }} at `{{keyLocation}}`
-- **Terminated at:** {{terminationPoint\| e.g. reverse proxy, ingress, the application itself }}
-- **Service-to-service:** {{internalAuth\| e.g. managed identity, mTLS, client credentials, none — network-isolated }}
+- **Identity provider:** {{issuer; e.g. Entra ID tenant, Keycloak realm, Cognito user pool, in-house identity service}} — {{hostedWhere}}
+- **Flow:** {{authFlow; e.g. OIDC authorization code + PKCE, SAML, cookie session, API key}} — entry point `{{loginEndpoint}}`, callback `{{redirectUri}}`
+- **Token / session carrier:** {{carrier; e.g. JWT bearer header, encrypted cookie, session store}} — lifetime {{lifetime}}, refresh {{refreshMechanism}}
+- **Validated by:** {{whichBuildingBlocksValidate}} — {{validationMaterial; e.g. JWKS endpoint, signing certificate, shared secret}} at `{{keyLocation}}`
+- **Terminated at:** {{terminationPoint; e.g. reverse proxy, ingress, the application itself}}
+- **Service-to-service:** {{internalAuth; e.g. managed identity, mTLS, client credentials, none — network-isolated}}
 - **TLS:** {{certificateSourceAndRenewal}} — certificate at `{{certPath}}`
 
 ## Observability
@@ -141,9 +141,9 @@ C4Deployment
 
 | Producer | Format | Local location | Shipped by | Destination | Retention |
 |----------|--------|----------------|------------|-------------|-----------|
-| {{mermaidComponentName}} | {{format\| e.g. structured JSON, plain text }} | `{{pathOrStdout}}` | {{shipper\| e.g. Promtail, Fluent Bit, Docker logging driver, agent sidecar, none }} | {{sink\| e.g. Loki, Elasticsearch, CloudWatch, Application Insights }} | {{retentionPeriod}} |
+| {{mermaidComponentName}} | {{format; e.g. structured JSON, plain text}} | `{{pathOrStdout}}` | {{shipper; e.g. Promtail, Fluent Bit, Docker logging driver, agent sidecar, none}} | {{sink; e.g. Loki, Elasticsearch, CloudWatch, Application Insights}} | {{retentionPeriod}} |
 
-- **Rotation:** {{rotationPolicy\| e.g. logrotate daily ×7, Docker max-size/max-file }}
+- **Rotation:** {{rotationPolicy; e.g. logrotate daily ×7, Docker max-size/max-file}}
 - **Levels:** {{defaultLevelAndHowToChangeIt}}
 - **Correlation:** {{correlationIdMechanism}}
 
@@ -152,8 +152,8 @@ C4Deployment
 **Optional:** <!-- What exposes metrics, on which endpoint/port, what scrapes or receives them, and where they're visualised. -->
 
 - **Exposed by:** {{mermaidComponentName}} on `{{metricsEndpoint}}`
-- **Collected by:** {{collector\| e.g. Prometheus scrape, OTLP push, provider agent }}
-- **Dashboards:** {{dashboardToolAndLocation\| e.g. Grafana, folder or dashboard link }}
+- **Collected by:** {{collector; e.g. Prometheus scrape, OTLP push, provider agent}}
+- **Dashboards:** {{dashboardToolAndLocation; e.g. Grafana, folder or dashboard link}}
 
 ### Traces
 

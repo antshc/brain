@@ -6,23 +6,23 @@
 
 Legend: `+` add · `-` remove · `% old → new` rename · `~` modify (same name, `oldSpec → newSpec`; spec = type, constraint, validation, default, or required↔optional) · `{{tag}}` {{meaning}} · `{{tag}}` {{meaning}}.
 
-#### {{resourceHeader| e.g. "METHOD /path?[sort]&[order]", "{{table}}", or "{{resourceType}}: {{resourceName}}"; CSV multiple resources sharing the same delta: "{{resourceHeader1}}, {{resourceHeader2}}"}}
+#### {{resourceHeader; e.g. "METHOD /path?[sort]&[order]", a table name, or "resource type: resource name"; list resources sharing the same delta as CSV}}
 
 <details>
 <summary>{{resourceHeader}}</summary>
 
 ```text
-+ {{tag}}  {{field}}            {{type|type name+constraint, e.g. string≤4000}}    {{notes}}
++ {{tag}}  {{field}}            {{type; type name+constraint, e.g. string≤4000}}    {{notes}}
 % {{tag}}  {{old}} → {{new}}    {{type}}                                           {{renameReason}}
 ~ {{tag}}  {{field}}            {{oldSpec}} → {{newSpec}}                          {{modifyReason}}
 - {{tag}}  {{field}}            {{type}}                                           {{removalReason}}
-+ {{tag}}  {{statusCode}}       {{type}}                                           {{meaning| e.g. "accepted, async started"}}
++ {{tag}}  {{statusCode}}       {{type}}                                           {{meaning; e.g. "accepted, async started"}}
 - {{tag}}  {{statusCode}}       {{type}}                                           {{removalReason}}
 ```
 
 **Behaviour changes:**
 
-- `{{changeType| One of (+|-|~)}}` {{change| one line}}.
+- `{{changeType; One of (+|-|~)}}` {{change; one line}}.
 
 **Scenarios:**
 
@@ -51,7 +51,7 @@ Content-Type: application/json
 <summary>Objects referenced</summary>
 
 ```text
-{{name}} (object) = { "type":"{{typeName}}", {{field}}({{type|type name+constraint, e.g. string≤4000}}), {{field}}?({{type|type name+constraint}}) }
+{{name}} (object) = { "type":"{{typeName}}", {{field}}({{type; type name+constraint, e.g. string≤4000}}), {{field}}?({{type; type name+constraint}}) }
 {{name}} (enum)   = {{member}}={{value}} | {{member}}={{value}}
 ```
 

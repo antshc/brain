@@ -6,14 +6,14 @@ Write the body for Product Owners and QA in plain business language, without cod
 - **Contracts Delta** — omit unless this User story changes an API, GUI, Database, Resource, or other contract. Order its blocks API → Database → Resource → other → GUI.
 
 ```text
-**Title:** {{[initiativeTag]|optional}}{{deployableKind|[FE] or [BE]}} {{stakeholderRequirement|verbatim Stakeholder requirement}}
-**Feature:** {{feature|verbatim supplied Feature}}
-**Functional slice:** {{functionalSlice|verbatim supplied Functional slice}}
+**Title:** {{initiativeTag; optional, in brackets followed by one space}}{{deployableKind; [FE] or [BE]}} {{stakeholderRequirement; verbatim Stakeholder requirement}}
+**Feature:** {{feature; verbatim supplied Feature}}
+**Functional slice:** {{functionalSlice; verbatim supplied Functional slice}}
 
 **Requirements:**
 <!-- @: fewest bullets stating what must change -->
-- {{functionalRequirement|verbatim reference or statement}}
-- {{functionalRequirement|verbatim reference or statement}}
+- {{functionalRequirement; verbatim reference or statement}}
+- {{functionalRequirement; verbatim reference or statement}}
 
 **Acceptance Criteria**
 <!-- @: fewest criteria covering every obligation; one obligation each; open with the behavior, not a shared phrase; never restate Requirements -->
@@ -31,7 +31,7 @@ Write the body for Product Owners and QA in plain business language, without cod
 
 **Contracts Delta**
 <!-- Omit this section unless a contract changes. -->
-{{contractsDeltaOutput|sections}}
+{{contractsDeltaOutput; sections}}
 
 </details>
 ```

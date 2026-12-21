@@ -72,7 +72,7 @@ def test_report_ownership_and_bottom_line_reuse():
     assert "| `bottom-line` | Document | Standalone conclusion" in entry
     assert not (SKILLS / "polish/references/bottom-line.md").exists()
     assert not (ROOT / "templates/bottom-line-template.md").exists()
-    assert "{{finding|" in (ROOT / "playbooks/bottom-line.md").read_text()
+    assert "{{finding; " in (ROOT / "playbooks/bottom-line.md").read_text()
     assert not (SKILLS.parent.parent.parent / "skills/engineering/bottom-line").exists()
     template = (ROOT / "templates/research-template.md").read_text()
     for heading in ("Bottom line", "What we did", "Open questions / decisions",

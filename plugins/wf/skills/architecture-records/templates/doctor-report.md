@@ -4,8 +4,8 @@
 
 ## Summary
 
-- **Outcome:** {{outcome|findings, incomplete, or clean}}
-- **Coverage:** {{coverage|complete or incomplete}}; {{currentCount}} current, {{driftCount}} drift, {{obsoleteCount}} obsolete, {{unknownCount}} unknown artifacts.
+- **Outcome:** {{outcome; findings, incomplete, or clean}}
+- **Coverage:** {{coverage; complete or incomplete}}; {{currentCount}} current, {{driftCount}} drift, {{obsoleteCount}} obsolete, {{unknownCount}} unknown artifacts.
 
 <!-- @: Count each artifact once by aggregate verdict; claim findings may exceed artifact counts. Findings takes precedence over incomplete, while Coverage preserves blockers. -->
 
@@ -13,7 +13,7 @@
 
 - **Revision / inspected at:** {{revision}} / {{time}}
 - **Roots and artifacts:** {{scope}}
-- **Exclusions:** {{exclusions|None}}
+- **Exclusions:** {{exclusions; None}}
 - **Available evidence:** {{sourcesAndAccess}}
 
 ## Coverage
@@ -26,19 +26,19 @@
 
 | Index / table | Total rows | Consumed rows | Load result / gaps |
 |---|---|---|---|
-| {{indexAndTable}} | {{total \| unknown if loading failed}} | {{consumed}} | {{loadResult}} |
+| {{indexAndTable}} | {{total; unknown if loading failed}} | {{consumed}} | {{loadResult}} |
 
 ## Findings
 
 | ID | Artifact / claim | Verdict | Impact | Documented statement | Observed evidence | Suggested correction / owning route |
 |---|---|---|---|---|---|---|
-| {{id}} | {{recordAndSection}} | {{verdict \| drift, obsolete, or unknown}} | {{impact}} | {{statementAndCitation}} | {{observationAndCitation}} | {{correctionAndRoute}} |
+| {{id}} | {{recordAndSection}} | {{verdict; drift, obsolete, or unknown}} | {{impact}} | {{statementAndCitation}} | {{observationAndCitation}} | {{correctionAndRoute}} |
 
 ## Current records
 
 | Artifact | Verdict | Evidence / implementation state |
 |---|---|---|
-| {{record}} | current | {{supportingEvidence \| Explicit approved decision awaiting implementation, with decision citation}} |
+| {{record}} | current | {{supportingEvidence; Explicit approved decision awaiting implementation, with decision citation}} |
 
 ## Unknowns and blockers
 
@@ -48,4 +48,4 @@
 
 ## Recommended next actions
 
-1. {{action|Correction and owning route/action, or decision required; recommendation only}}
+1. {{action; Correction and owning route/action, or decision required; recommendation only}}

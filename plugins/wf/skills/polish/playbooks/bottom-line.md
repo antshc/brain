@@ -9,5 +9,5 @@ Use supplied findings, subjects, consequences, actions and confidence. No invest
 Keep method, detailed evidence, open questions and work items in caller sections. Apply Reporting. Return only bullets, standalone or back into Research without reloading the skill. Omit a heading for standalone output unless requested. Remove all placeholders.
 
 ```markdown
-- **{{finding|what did we find; plain language}}** {{soWhat|why it matters}} {{nowWhat|recommended action, or status ending in bold **Not confirmed**}}
+- **{{finding; what did we find; plain language}}** {{soWhat; why it matters}} {{nowWhat; recommended action, or status ending in bold **Not confirmed**}}
 ```

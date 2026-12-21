@@ -67,7 +67,7 @@ No frontmatter — the record opens directly with its heading.
 ```md
 # {{decisionTitle}}
 
-{{1-3 sentences: what context required a decision, what was decided, and why.}} {{scopeSentence|Applies only to <entity>. — or — Applies to every <class>: <checkable property>.}}
+{{1-3 sentences: what context required a decision, what was decided, and why.}} {{scopeSentence; Applies only to <entity>. — or — Applies to every <class>: <checkable property>.}}
 
 ## Considered Options
 
