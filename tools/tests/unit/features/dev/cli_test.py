@@ -6,7 +6,10 @@ every method name is the Scenario in snake_case.
 When a test or scenario changes, update both sides to stay in sync.
 """
 
+from __future__ import annotations
+
 import argparse
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -55,10 +58,22 @@ class TestDevCli:
         with pytest.raises(argparse.ArgumentTypeError, match="Expected owner/repo"):
             dev_cli._github_repo("owner-repo")
 
-    def test_repo_dir_validator_rejects_missing_directory(self):
-        # Scenario: Repo dir validator rejects missing directory
-        with pytest.raises(argparse.ArgumentTypeError, match="repo-dir does not exist"):
-            dev_cli._repo_dir("__missing_repo_dir__")
+    @pytest.mark.parametrize(
+        ("arguments", "message"),
+        [
+            ([], "--github_repo_board is required"),
+            (["--github_repo_board", "owner/repo", "--max_executions"], "--max_executions requires a value"),
+        ],
+    )
+    def test_main_reports_missing_cli_values(
+        self, arguments: list[str], message: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        # Scenario: Main reports missing CLI values
+        monkeypatch.setattr(sys, "argv", ["afk_dev", *arguments])
+        with pytest.raises(SystemExit) as result:
+            dev_cli.main()
+        assert result.value.code == 2
+        assert message in capsys.readouterr().err
 
     def test_main_calls_configure_logging_with_dated_log_file(self, monkeypatch):
         # Scenario: Main calls configure_logging with a dated log file path
@@ -73,7 +88,7 @@ class TestDevCli:
         captured_dev_call = {}
 
         class FakeParser:
-            def parse_args(self):
+            def parse_args(self, *, namespace: argparse.Namespace) -> argparse.Namespace:
                 return args
 
         monkeypatch.setattr(dev_cli, "_build_parser", lambda: FakeParser())
@@ -118,7 +133,7 @@ class TestDevCli:
         configure_logging_calls = []
 
         class FakeParser:
-            def parse_args(self):
+            def parse_args(self, *, namespace: argparse.Namespace) -> argparse.Namespace:
                 return args
 
         monkeypatch.setattr(dev_cli, "_build_parser", lambda: FakeParser())

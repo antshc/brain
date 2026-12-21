@@ -3,9 +3,26 @@
 
 from __future__ import annotations
 
+from typing import TypedDict
+
 from ...domain.issue import Issue
 from ...domain.services.issue_filter import IssueFilter
 from ...infrastructure.vcs_client import VCSClient
+
+
+class _IssueCommentPayload(TypedDict):
+    id: str
+    body: str
+    created_at: str
+
+
+class IssuePayload(TypedDict):
+    number: int
+    title: str
+    body: str
+    url: str
+    labels: list[str]
+    comments: list[_IssueCommentPayload]
 
 
 def fetch_issues(
@@ -14,7 +31,7 @@ def fetch_issues(
     *,
     spec_number: int | None = None,
     vcs: VCSClient | None = None,
-) -> list[dict]:
+) -> list[IssuePayload]:
     """Fetch and return actionable issues for a repository as serialisable dicts."""
     vcs = vcs or VCSClient()
     issue_filter = IssueFilter()
@@ -25,7 +42,7 @@ def fetch_issues(
     return [_issue_to_dict(issue) for issue in actionable_issues]
 
 
-def _issue_to_dict(issue: Issue) -> dict:
+def _issue_to_dict(issue: Issue) -> IssuePayload:
     return {
         "number": issue.number,
         "title": issue.title,

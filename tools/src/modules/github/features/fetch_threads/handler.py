@@ -1,16 +1,34 @@
 """Fetch Threads use case: fetches actionable review threads for a single PR URL."""
 
-from ...domain.services.thread_filter import ThreadFilter
+from __future__ import annotations
+
+from typing import TypedDict
+
 from ...domain.review_thread import ReviewThread
+from ...domain.services.thread_filter import ThreadFilter
 from ...infrastructure.vcs_client import VCSClient
 from ...shared.pr_url import parse_pr_url
+
+
+class _CommentPayload(TypedDict):
+    author: str
+    body: str
+
+
+class ThreadPayload(TypedDict):
+    thread_id: str
+    prefix: str
+    path: str
+    lines: str
+    actionable_comment: str
+    comments: list[_CommentPayload]
 
 
 def fetch_threads(
     pr_url: str,
     *,
     vcs: VCSClient | None = None,
-) -> list[dict]:
+) -> list[ThreadPayload]:
     """Fetch and return actionable review threads for a PR URL as serialisable dicts.
 
     The returned shape matches the format consumed by the Copilot fix skill:
@@ -37,11 +55,15 @@ def fetch_threads(
     return [_thread_to_dict(t) for t in actionable_threads]
 
 
-def _thread_to_dict(t: ReviewThread) -> dict:
+def _thread_to_dict(t: ReviewThread) -> ThreadPayload:
     return {
         "thread_id": t.thread_id,
         "prefix": next(
-            (lbl.value for c in reversed(t.comments) if (lbl := c.get_label()) is not None),
+            (
+                lbl.value
+                for c in reversed(t.comments)
+                if (lbl := c.get_label()) is not None
+            ),
             "",
         ),
         "path": t.path,

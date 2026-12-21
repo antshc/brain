@@ -1,5 +1,7 @@
 """Regex-based YAML frontmatter and heading extraction (no PyYAML dependency)."""
 
+from __future__ import annotations
+
 import re
 
 _FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)

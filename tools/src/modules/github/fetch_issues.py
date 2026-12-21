@@ -36,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     if len(argv[1:]) % 2:
         print(_USAGE, file=sys.stderr)
         return 1
-    for option, value in zip(argv[1::2], argv[2::2]):
+    for option, value in zip(argv[1::2], argv[2::2], strict=True):
         if option != "--spec" or option in options:
             print(_USAGE, file=sys.stderr)
             return 1
@@ -46,7 +46,11 @@ def main(argv: list[str] | None = None) -> int:
         print(_USAGE, file=sys.stderr)
         return 1
 
-    print(json.dumps(fetch_issues(owner, repo, spec_number=int(spec) if spec else None), indent=2))
+    print(
+        json.dumps(
+            fetch_issues(owner, repo, spec_number=int(spec) if spec else None), indent=2
+        )
+    )
     return 0
 
 

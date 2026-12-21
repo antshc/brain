@@ -1,5 +1,7 @@
 """Utility for parsing GitHub PR URLs."""
 
+from __future__ import annotations
+
 from urllib.parse import urlparse
 
 

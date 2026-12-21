@@ -1,20 +1,29 @@
 """ExecutionLog: reads/writes per-PR attempt counts to cap retries."""
 
+from __future__ import annotations
+
 import json
 import logging
+from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 
 from modules.github.domain.execution_record import ExecutionRecord
+from modules.github.shared.json_fields import (
+    JsonObject,
+    decode_json,
+    require_objects,
+    require_type,
+)
 
 _log = logging.getLogger(__name__)
 
 
 class ExecutionLog:
-    def __init__(self, log_dir: Path, repo: str, log_name: str):
+    def __init__(self, log_dir: Path, repo: str, log_name: str) -> None:
         self._log_dir = log_dir
         self._log_name = log_name
-        self._log: list[dict] = []
+        self._log: list[JsonObject] = []
         self._init()
 
     def _log_path(self) -> Path:
@@ -26,13 +35,12 @@ class ExecutionLog:
         path = self._log_path()
         if not path.exists():
             path.write_text("[]")
-        payload = json.loads(path.read_text())
-        if not isinstance(payload, list):
-            raise ValueError("Execution log must be a JSON array of records")
-        self._log = payload
+        self._log = require_objects(decode_json(path.read_text()), "Execution log")
 
     def _save(self) -> None:
-        self._log_path().write_text(f"{json.dumps(self._log, separators=(',', ':'))}\n\n")
+        self._log_path().write_text(
+            f"{json.dumps(self._log, separators=(',', ':'))}\n\n"
+        )
 
     def _find_entry_index(self, task: str) -> int | None:
         for index, entry in enumerate(self._log):
@@ -44,12 +52,12 @@ class ExecutionLog:
         index = self._find_entry_index(task)
         if index is None:
             return 0
-        return int(self._log[index].get("count", 0))
+        return require_type(self._log[index].get("count", 0), int, "Execution count")
 
     def update(
         self,
         task: str,
-        item_ids: list[str | int],
+        item_ids: Sequence[str | int],
         owner: str,
         repo: str,
         type: str,
@@ -59,14 +67,18 @@ class ExecutionLog:
         now = datetime.now(timezone.utc)
         ts = now.strftime("%Y-%m-%dT%H:%M:%SZ")
         index = self._find_entry_index(task)
-        entry = self._log[index] if index is not None else {}
+        count = (
+            require_type(self._log[index].get("count", 0), int, "Execution count")
+            if index is not None
+            else 0
+        )
         record = ExecutionRecord(
             task=task,
-            count=entry.get("count", 0) + 1,
+            count=count + 1,
             last_run=ts,
-            last_items=item_ids,
+            last_items=list(item_ids),
         )
-        persisted = {
+        persisted: JsonObject = {
             "owner": owner,
             "repo": repo,
             "type": type,
@@ -82,20 +94,7 @@ class ExecutionLog:
         else:
             self._log[index] = persisted
         self._save()
-        _log.info(
-            "execution log persisted",
-            extra={
-                "owner": owner,
-                "repo": repo,
-                "type": type,
-                "task_id": str(id),
-                "title": title,
-                "task": record.task,
-                "count": record.count,
-                "last_run": record.last_run,
-                "last_items": record.last_items,
-            },
-        )
+        _log.info("execution log persisted", extra=persisted)
 
     def reset(self, task: str) -> None:
         self._log = [entry for entry in self._log if entry.get("task") != task]

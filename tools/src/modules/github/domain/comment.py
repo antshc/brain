@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import re
 from dataclasses import dataclass
 from typing import ClassVar
@@ -10,7 +12,7 @@ class Comment:
     author: str
     body: str
 
-    _LABEL_PATTERNS: ClassVar[list[tuple[ThreadLabel, re.Pattern]]] = [
+    _LABEL_PATTERNS: ClassVar[list[tuple[ThreadLabel, re.Pattern[str]]]] = [
         (ThreadLabel.FIX, re.compile(r"fix!:")),
         (ThreadLabel.SUGGEST_BANG, re.compile(r"suggest!:")),
         (ThreadLabel.SUGGEST, re.compile(r"suggest:")),

@@ -1,11 +1,16 @@
 """Thin wrapper around the Copilot CLI for code-review operations."""
 
+from __future__ import annotations
+
 import json
 import logging
 import os
 import subprocess
 
+from modules.github.shared.json_fields import decode_json, require_object, require_type
+
 logger = logging.getLogger(__name__)
+
 
 def _is_dry_run() -> bool:
     """Return True (dry-run on) unless AFK_DRY_RUN is explicitly '0' or 'false'."""
@@ -29,7 +34,7 @@ class AIAgent:
             self._stream_text(proc)
         logger.info("run() finished")
 
-    def _run(self, prompt: str) -> subprocess.Popen | None:
+    def _run(self, prompt: str) -> subprocess.Popen[str] | None:
         cmd = [self._alias, "-p", prompt]
 
         if _is_dry_run():
@@ -37,23 +42,30 @@ class AIAgent:
             return None
 
         logger.debug("spawning process", extra={"cmd": cmd})
-        return subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        return subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+        )
 
-    def _stream_text(self, proc: subprocess.Popen) -> str:
+    def _stream_text(self, proc: subprocess.Popen[str]) -> str:
         logger.debug("streaming output", extra={"pid": proc.pid})
+        if proc.stdout is None:
+            raise RuntimeError("Copilot process stdout is not piped")
         full_text = ""
-        for line in proc.stdout:
-            line = line.strip()
+        for raw_line in iter(proc.stdout.readline, ""):
+            line = raw_line.strip()
             logger.info(line)
             if not line.startswith("{"):
                 continue
             try:
-                event = json.loads(line)
+                event = require_object(decode_json(line), "Copilot event")
             except json.JSONDecodeError:
                 logger.debug("non-JSON line skipped", extra={"line": line})
                 continue
             if event.get("type") == "assistant.message_delta":
-                delta = event.get("data", {}).get("deltaContent", "")
+                data = require_object(event.get("data", {}), "Copilot event data")
+                delta = require_type(
+                    data.get("deltaContent", ""), str, "Copilot message delta"
+                )
                 if delta:
                     full_text += delta
 

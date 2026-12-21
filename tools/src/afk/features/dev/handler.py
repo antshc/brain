@@ -1,12 +1,14 @@
 """Dev use case: processes actionable specs and drives the Copilot agent."""
 
+from __future__ import annotations
+
+import logging
 from pathlib import Path
 
 from modules.github.domain.services.issue_filter import IssueFilter
-from afk.infrastructure.ai_agent import AIAgent
 from modules.github.infrastructure.vcs_client import VCSClient
-import logging
 
+from afk.infrastructure.ai_agent import AIAgent
 from afk.shared.execution_log import ExecutionLog
 
 _log = logging.getLogger(__name__)
@@ -46,7 +48,9 @@ def dev(
         _log.info("No open specs found", extra={"owner": owner, "repo": repo})
         return
 
-    _log.info("Found open specs", extra={"count": len(specs), "owner": owner, "repo": repo})
+    _log.info(
+        "Found open specs", extra={"count": len(specs), "owner": owner, "repo": repo}
+    )
 
     for spec in specs:
         _log.info("Processing spec", extra={"spec_url": spec.url, "title": spec.title})
@@ -60,25 +64,42 @@ def dev(
             exec_count = exec_log.get_count(spec.url)
             if exec_count > 0:
                 exec_log.reset(spec.url)
-                _log.info("Reset execution count (all issues resolved)", extra={"spec_url": spec.url})
+                _log.info(
+                    "Reset execution count (all issues resolved)",
+                    extra={"spec_url": spec.url},
+                )
             continue
 
         exec_count = exec_log.get_count(spec.url)
         if exec_count >= max_executions:
             _log.warning(
                 "Spec exceeded max executions, skipping",
-                extra={"spec_url": spec.url, "count": exec_count, "max": max_executions, "actionable_issues": len(actionable_issues)},
+                extra={
+                    "spec_url": spec.url,
+                    "count": exec_count,
+                    "max": max_executions,
+                    "actionable_issues": len(actionable_issues),
+                },
             )
             continue
 
         _log.info(
             "Running copilot agent",
-            extra={"spec_url": spec.url, "issues": len(actionable_issues), "attempt": exec_count + 1},
+            extra={
+                "spec_url": spec.url,
+                "issues": len(actionable_issues),
+                "attempt": exec_count + 1,
+            },
         )
 
         (agent or AIAgent(alias=agent_name, prompt=f"{prompt} {spec.number}")).run()
 
-        exec_log.update(spec.url, issue_ids, owner, repo, "spec", spec.number, spec.title)
-        _log.info("Completed spec processing", extra={"spec_url": spec.url, "attempt": exec_count + 1})
+        exec_log.update(
+            spec.url, issue_ids, owner, repo, "spec", spec.number, spec.title
+        )
+        _log.info(
+            "Completed spec processing",
+            extra={"spec_url": spec.url, "attempt": exec_count + 1},
+        )
 
     _log.info("Service run completed")
