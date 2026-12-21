@@ -1,0 +1,15 @@
+[tool.ruff.lint]
+extend-select = ["ANN", "B", "N", "UP", "I", "SLF", "RUF", "SIM", "C4"]
+
+[tool.basedpyright]
+typeCheckingMode = "strict"
+reportAny = "error"
+reportExplicitAny = "error"
+reportMatchNotExhaustive = "error"
+reportImplicitOverride = "error"
+
+[tool.poe.tasks]
+lint = "ruff check ."
+format = "ruff format --check ."
+types = "basedpyright"
+check = ["lint", "format", "types"]
