@@ -30,7 +30,7 @@ Group code around domain knowledge and ownership. Methods that run at different 
 
 A method forwards the same arguments to another method with the same shape, adding a layer without hiding complexity.
 
-Remove it or move responsibility to the module that can complete the operation. Keep a forwarding boundary only when it adds policy, adaptation, or a distinct abstraction.
+Remove it or move responsibility to the module that can complete the operation. Keep a forwarding boundary only when it adds policy, adaptation, a distinct abstraction, or required compatibility.
 
 ## Split ownership
 
@@ -42,7 +42,7 @@ Give each piece of state one owner. Other modules read it or ask the owner to ch
 
 The design supports more than one way to do the same task. An agent copies whichever it finds first, so every way keeps gaining callers.
 
-Keep one way. Move callers off the others and delete them in the same change.
+Keep one behavioral implementation. Move callers off removable entry points; compatibility entry points may delegate to the canonical implementation.
 
 ## Importable internals
 

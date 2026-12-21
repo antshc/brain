@@ -12,6 +12,8 @@
 2. Existing local project conventions in touched files.
 3. This policy.
 
+Required contract compatibility overrides naming and signature evolution rules.
+
 Rule groups below are ordered MUST, MUST NOT, SHOULD, MAY.
 
 ## Style source of truth
@@ -52,7 +54,8 @@ Rule groups below are ordered MUST, MUST NOT, SHOULD, MAY.
 - MUST use block bodies.
 - MUST make private helper methods instance methods by default.
 - MUST NOT use expression-bodied methods (`=>`), including single-line cases. `.editorconfig` allows single-line expression bodies (`when_on_single_line`) and will not flag them; this policy is stricter and still applies.
-- MUST remove private/internal methods, parameters and fields as soon as they have no remaining callers; leave no dead code behind a refactor.
+- MUST remove unused private/internal members and parameters unless needed for compatibility.
+- Include all partial declarations when modifying a split type.
 
 ## Formatting
 
@@ -91,8 +94,8 @@ Enforced as build errors by `.editorconfig` (`IDE0055` plus the listed StyleCop 
 
 ## Build and verify
 
-- MUST build the smallest unit owning the changed files: the affected `.csproj`, never the solution; find test projects by project references and coverage, not folder proximity.
-- MUST prefer a filtered `dotnet test` when it compiles the changed project, else `dotnet build` on the affected `.csproj`.
+- MUST build the smallest set of projects owning changed files and affected friend assemblies; find test projects by project references and coverage, not folder proximity.
+- MUST prefer a filtered `dotnet test` when it covers the affected projects and required build variants, else `dotnet build` on the affected `.csproj` files.
 - MUST run `dotnet format --verify-no-changes --include <changed files>` for formatting and style.
 
 ## Final checklist

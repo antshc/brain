@@ -9,3 +9,5 @@ Before writing new code, discover existing implementations. Prefer, in order:
 5. Custom implementation when existing solutions do not fit.
 
 Verify semantic compatibility. Avoid duplicating functionality, introducing unnecessary dependencies or forcing inappropriate reuse.
+
+Preserve canonical ownership and dependency direction when consolidating implementations.
