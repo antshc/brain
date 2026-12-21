@@ -68,8 +68,9 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch
     assert brainy.index("`practices` skill") < brainy.index("`principles` skill")
-    assert "architectural practices" in brainy and "coding style" in brainy
-    assert "design principles" in brainy
+    assert "full architecture and coding-style set" in brainy
+    assert "each sketched language's index" in brainy
+    assert "`principles` skill: select `Exhaust the design space`, `Screen design red flags`" in brainy
     assert "Never spawn subagents" in brainy
     combined = "\n".join((skill, brainy, rationale))
     assert "Generate exactly one complete whole-shape design" in skill

@@ -1,78 +1,27 @@
 # Wayfinder operations
 
-Mechanics for the standalone Wayfinder skill (HLD or Research mode). The calling Wayfinder owns document format, scope, work item approval, payload eligibility and reconciliation. Preserve the caller-selected document format and mode.
+Wayfinder owns scope, approvals, scheduling and document synthesis. GitHub owns verified tracker and PR operations; Git owns branch, worktree and commit mechanics.
 
-## Operations
+## Tracker
 
-### Repository and errors
+Resolve the tracker repository from the harness root using Git Repository. Qualify refs and requests. Missing labels → ask for WF installer labels-only. Reconcile partial operations before retry.
 
-Resolve `{{trackerRepository}}` through *Use `git` skill: run verified Git mechanics* using Repository from the docs/harness root or current single repository. An issue URL must belong to this tracker; resolve conflicting targets before acting. Use the explicit repository in every command.
+| Intent | Operation |
+|---|---|
+| Create map | After approved worktree review draft, create `wayfinder:map` issue and return verified number. |
+| Create topic | Create approved issue, link native parent, verify edge and resolve ID-derived paths. |
+| Wire blockers | After issue IDs exist, record linked Blocked by entries; verify links. |
+| Find frontier | Recursively list open children; check assignees and body-listed blockers. Inaccessible blockers are not ready. |
+| Claim/release | Assign or unassign current user; verify sole claimant before dispatch. |
+| Record result | Update topic with branch, PR, findings, coverage, pending steps; preserve concurrent edits. |
+| Resolve | After document synchronization, post verified resolution comment, close topic and index linked title on map. |
 
-Missing workflow labels → ask the user to follow the [WF installer](https://github.com/antshc/brain/blob/main/plugins/wf/install/install.md) in labels-only mode. Missing tools, authentication, permissions, or failed writes → stop the dependent operation and report known remote changes; persist pending work where possible and continue independent questions. Do not claim a map/claim/resolution exists until confirmed; no Jira/local tracker fallback.
+*Use `github` skill: manage issues using Issues.* Read latest bodies before writes; reuse verified identities for retries. Scope exclusions belong in Out of scope, not Decisions so far. Root-owned investigations record results on the map. Do not create issues from unapproved review content.
 
-Use `--body-file <file>` with a temporary UTF-8 file for literal multiline bodies, evidence, and comments. Remove disposable transport files after use. Wayfinder Work item approval review drafts are retained separately: keep pending/approved revisions through approval pauses, publication failures and reconciliation; clean only this run’s owned drafts after verified issue/link publication or explicit discard. Preserve unrelated files and pending proposals. Create from the recorded approved revision; resolve symbolic parent/blocker keys only to verified issue links, preserving all other approved content. Placeholder values are arguments, not shell expressions.
+## Branches and PRs
 
-### Create issue
+*Use `git` skill: create owned worktrees and manage branches.* The dedicated Wayfinder branch starts at the captured session base before map publication; push it after approval and document setup. Evidence branches start from current Wayfinder HEAD and target the remote Wayfinder branch.
 
-*Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues to create the supplied title, approved body and label. Record the verified issue number and URL. Reconcile an interrupted create before retrying.
+*Use `github` skill: publish and inspect pull requests, then verify checks.* Record exact PR head/base, URL, status and merged commit. Reuse an existing verified PR on resume. Only the user merges PRs. Do not enable auto-merge or perform local integration of open PRs.
 
-### Create Wayfinder sub-issue
-
-List the parent's children first. Reuse an unambiguous match. For a prior partial create, reconcile unlinked issues by exact title and **Part of** map link. *Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues to create or reuse, record the qualified ref, then link the native child and verify the edge. Retry only missing work.
-
-### Read issue
-
-*Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues to read the qualified issue with comments and assignees. Fetch body-listed blockers to confirm closure. An inaccessible blocker keeps the issue off the frontier.
-
-### List sub-issues
-
-*Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues to list native children. Recurse through open children to find the frontier. Use **Blocked by** in bodies for Wayfinder blocker decisions.
-
-### Assign issue
-
-*Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues to assign `@me` to an open unassigned issue. Require confirmed sole ownership. A conflicting claim requires another issue or ownership resolution.
-
-### Unassign issue
-
-*Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues to unassign `@me` and verify read-back. The open issue returns to its recorded phase: a verified prototype awaits approval, Contract Options await HITL Choice; neither triggers an automatic rerun.
-
-### Comment on issue
-
-*Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues **Evidence** to post and verify the verbatim resolution comment. Confirm the comment URL before closing.
-
-### Close issue
-
-*Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues to close as completed with the verified factual answer or recorded human decision after document synchronization and detailed evidence are verified. Put out-of-scope closures in the map's **Out of scope**.
-
-### Update map or issue
-
-Read the latest body through *Use `github` skill: run GitHub platform mechanics for repositories, issues, and specs* using Issues. Preserve concurrent edits, decisions, coarse fog, issue/pending-proposal state and scope boundaries. Graduation transfers stable IDs, criteria and evidence to verified owners before removing duplicate fog rows; approval-pending precise work is not fog. Apply the intended section edit and verify the new body. Reconcile partial comment/close/map-update failures before retrying.
-
-### Prepare a document worktree
-
-**Reads:** captured harness root, repository, session base branch/SHA, summary and Wayfinder-selected prefix. Verify origin belongs to the tracker repository. *Use `git` skill: run verified Git mechanics for branch naming and creation* using Branches with the explicit prefix, summary and pinned base; inspect local/remote availability and reconcile a known resume before creation. *Use `git` skill: run verified worktree lifecycle* using Worktrees with that branch/SHA. Save ownership outside all disposable worktrees. Done when the dedicated document worktree and base/branch identity are verified.
-
-### Prepare a result worktree
-
-Read the persisted integration branch/worktree and pin its current local HEAD. Require prerequisite artifacts already integrated. Reuse the issue's verified local branch/worktree on resume; otherwise use Prepare a document worktree with this integration SHA and Wayfinder's prefix. Persist branch, base SHA, ownership and question/revision/environment before dispatch. Producers receive exact paths and cleanup handoff; Wayfinder owns commits and integration. Done when the scoped worktree contains required evidence.
-
-### Commit the document
-
-1. Verify the integration worktree is on its recorded branch and read its latest local document. Preserve concurrent work; serialize writes. Stage only the living document and artifacts already eligible for integration; pending approval-gated prototypes stay in their result worktrees; temporary proposal review drafts remain untracked. Document synchronization cannot bypass Prototype approval. *Use `git` skill: run verified Git mechanics for commit messages and history* using Commits. Done when the local commit contains only intended changes.
-2. Verify document/artifact paths at HEAD and record synchronized result identity and document SHA through Update map or issue. Keep tracker failures pending; do not repeat an already verified commit. Done when local synchronization and tracker state are separately confirmed. No push or PR.
-
-### Integrate a result
-
-Apply Wayfinder Prototype approval before any approval-gated prototype commit/merge. Require explicit approval of the exact payload inventory/content identity, including custom destinations; otherwise retain the owned worktree and return to Prototype approval. Research and Challenge evidence integrate automatically without approval, including Challenge test/probe patches; verify findings, retain evidence and restore production-source edits before integration. Contract design Options are review-only until explicit user Choice: retain candidate worktree/paths/revision, release claim and keep the issue open. No Options commit/merge or document candidate inventory. After Choice use the Wayfinder Contract selection payload: selected sketch/rationale/module map and considered-option notes only. If candidate commits contain rejected source trees, prepare a clean selected-only result branch through the Git skill before this procedure; deletion commits do not exclude rejected sources from ancestry. A changed contract after integration drift returns to the user. Done when the exact chosen payload is eligible for integration.
-
-For Research or Challenge read-only inspection without an isolated worktree, Wayfinder serializes a verified artifact-only commit into the integration worktree; preserve caller-owned dirty files and require prerequisite SHA verification. Record result identity without inventing a merge. Approval-gated prototypes and Challenge code changes or test execution use Prepare a result worktree. Artifact-only integration cannot bypass approval for gated prototypes; Challenge remains automatic. Root-owned Challenge records its run/result on the map, never creates a tracking child.
-
-1. For approval-gated prototypes, verify current payload identity against recorded user approval before committing. Verify source citations and the selected Challenge skill's independent reproduction. Review the entire branch diff from its pinned integration base. Retain reports, logs, proof patches and accepted code sketches at assigned destinations. Keep source probes as patches under the prototype directory and restore production-source edits; reject any unintended production code in the branch. *Use `git` skill: run verified Git mechanics for commit messages and creation* using Commits. Done when the scoped result commit and artifact inventory are verified.
-2. In the dedicated integration worktree, *Use `git` skill: run verified Git mechanics for branch creation and history* using Integration. Supply exact result SHA, integration branch and expected integration HEAD. Serialize merges; verify full incoming diff and artifact paths before merging. Existing result ancestry skips a duplicate merge. Preserve conflicts as pending; never overwrite ambiguous edits. Reproduce affected claims again if resolution changes their tested mechanism; material changes to the approved payload return to Prototype approval before merge. Done when result ancestry and retained artifacts are verified at the local integration HEAD.
-3. Return control to Wayfinder for Synchronize the document. Persist result/integrated/document SHAs and missing steps through Update map or issue. Resolve factual issues only after synchronized content and verified resolution comment; approval-gated prototype results additionally require recorded approval and verified integration; Contract design closes only after selected-only integration and recorded human Choice. Embedded Challenge completion does not close its owner or clear unresolved fog. Done when local integration, document reconciliation and tracker writes are individually confirmed.
-4. Awaiting approval retains the worktree without commit/merge or cleanup. Changed/rejected prototypes remain pending; missing state blocks recovery. Approved prototypes and automatic Challenge evidence resume integration. Resume the first unconfirmed step: merged evidence needs reconciliation only; synchronized HLD needs pending tracker writes only. Preserve worktrees on conflict or missing local state; report precise blockers. Done when a rerun creates no duplicate merge, source or question.
-5. After integration, synchronization and every reproduction/review consumer finishes, *Use `git` skill: run verified worktree lifecycle and removal* using Worktrees with ownership and expected HEAD. Keep branches by default; never remove the sole retained evidence. Done when each owned worktree is removed or retained with owner/reason.
-
-### Wayfinder operation gotchas
-
-Verify native parent/child links independently from body links. Wayfinder blocker decisions use body references; implementation tasks use native blocker edges. Tracker writes may contain local branch/path/SHA identifiers, never fictional remote URLs. A failed read is not proof an issue or local ref is absent. No automatic push, PR creation or merge into the original session base. Legacy PRs remain untouched; Confluence publishing is a separate explicit Design route.
+After a confirmed merge, return merged commit and artifact state to Wayfinder for document reconciliation. A closed-unmerged PR remains pending. Preserve existing local edits and branches; worktree cleanup requires recoverable evidence and completed consumers. Never merge into the session base.

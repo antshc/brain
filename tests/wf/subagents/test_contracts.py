@@ -35,7 +35,7 @@ def test_subagents_owns_model_selection_and_profiles():
     assert "**Agent type:** Skill-capable `general-purpose` by default" in skill
     assert "Peer diversity" in skill and "equal probability" in skill
     assert "Ordered panels" not in skill and "prototype designer" not in skill
-    for route in ("code", "ui"):
+    for route in ("deep-module", "ui"):
         assert "`brainy` agent" in (SKILLS / f"prototype/playbooks/{route}.md").read_text()
     assert "swarm chore" not in skill
     consumers = {
@@ -46,7 +46,7 @@ def test_subagents_owns_model_selection_and_profiles():
         "swarm/SKILL.md": "coder",
         "review/playbooks/code.md": "reasoner",
         "review/references/investigation.md": "lookup",
-        "prototype/playbooks/code.md": "reasoner",
+        "prototype/playbooks/deep-module.md": "reasoner",
         "prototype/playbooks/ui.md": "reasoner",
         "polish/playbooks/bug.md": "lookup",
         "polish/playbooks/toi.md": "lookup",

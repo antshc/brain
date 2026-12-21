@@ -1,6 +1,6 @@
 # Prototype examples
 
-Example prompts that should trigger Prototype, grouped by route. A prototype answers a design question with a runnable artifact the user reacts to. A true/false technical claim belongs to Challenge; source-only tracing belongs to Research.
+Example prompts that should trigger Prototype, grouped by route. A prototype answers a design or feasibility question with a runnable artifact. Source-only tracing belongs to Research.
 
 ## Logic
 
@@ -8,11 +8,11 @@ Example prompts that should trigger Prototype, grouped by route. A prototype ans
 - Does this retry-budget reducer feel right when two failures arrive at once?
 - Build a quick driver for the proposed quota data shape and walk the over-limit case.
 
-## Code
+## Deep module (`deep-module`)
 
 - Compare interface options for the pricing module before we refactor it.
 - Deepen the alert-dispatch cluster; show me three seams.
-- Challenge broke the `IVolumeAttacher` contract; prototype replacement interfaces.
+- Prototype replacement interfaces for the broken `IVolumeAttacher` contract.
 
 ## UI
 

@@ -15,7 +15,7 @@ Vague or layered request within a route → *Use `sharpen` skill: clarify and de
 Use the smallest change. Apply YAGNI, reuse suitable models and utilities, and follow repo iDesign layering, implementation patterns, and local overrides. Name the data shape and its organizing structure before coding.
 
 - Function boundary → *Use `sketch` skill: ground, sketch and screen types, signatures and module boundaries.*
-- Interface, seam, or testability choice → *Use `prototype` skill: compare radically different runnable interfaces and recommend one, using route `code`.*
+- Interface, seam, or testability choice → *Use `prototype` skill: compare radically different runnable interfaces and recommend one, using route `deep-module`.*
 - Unresolved or contested design → use the [Design playbook](../playbooks/design.md) if the current route lacks a design loop.
 
 ## Autonomy

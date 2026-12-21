@@ -179,7 +179,7 @@ def test_delivery_selects_audience_independently_of_route_and_destination():
     assert 'model-optimized view' in (SKILLS / 'sketch/SKILL.md').read_text()
     assert 'model-optimized view' in (SKILLS / 'sketch/resolve-open-questions.md').read_text()
     assert 'explicitly request Human view and a saved report' in (SKILLS / 'wayfinder/SKILL.md').read_text()
-    assert 'Human view' in (SKILLS / 'wayfinder/references/research.md').read_text()
+    assert 'Human view' not in (SKILLS / 'wayfinder/references/research.md').read_text()
 
 
 def test_how_worker_receives_scoped_context_and_returns_evidence():
