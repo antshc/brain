@@ -61,7 +61,7 @@ Use `docs/ongoing/<initiative-id>-<initiative-slug>/` in the assigned worktree. 
 | Review map | `map.md` |
 | Research report | `research-<topic-id>-<topic-slug>.md` |
 | Multipart report | `research-<topic-id>-<topic-slug>-<part-slug>.md` |
-| Prototype / Contract design | `prototype-<topic-id>-<topic-slug>/` |
+| Prototype / Deep module design | `prototype-<topic-id>-<topic-slug>/` |
 
 Supporting risk evidence stays under the owner's prototype directory, or `prototype-root-<slug>/` for root-owned work. Retain reports, runnable artifacts and probe patches, not production edits. Use exact absolute output paths. Keep recovery and worktree ownership records outside disposable worktrees.
 
@@ -73,7 +73,7 @@ Supporting risk evidence stays under the owner's prototype directory, or `protot
 | Prototype | `wayfinder:prototype` | AFK | Runnable behavior or feasibility — *Use `prototype` skill: run a prototype.* |
 | Grilling | `wayfinder:grilling` | HITL | Human preferences or trade-offs — *Use `design` skill: resolve decisions through Grill.* |
 | Task | `wayfinder:task` | AFK/HITL | Access, data or other prerequisites that unblock a decision. |
-| Contract design | `wayfinder:contract-design` | AFK | HLD only — runnable interface alternatives; follow HLD reference. |
+| Deep module design | `wayfinder:deep-module-design` | AFK | HLD only — runnable interface alternatives; follow HLD reference. |
 
 Size each topic to one worker session. Task workers do authorized prerequisite work or return a checklist when human action is unavoidable. Supporting risk investigation uses Prototype on the existing topic or root, not a separate tracking issue.
 
@@ -101,7 +101,7 @@ Out of scope is not fog. Close mis-scoped topics with linked reasons under Out o
 Read the map and [Integration](references/integration.md) on resume or before evidence dispatch. Restore mode, ownership, worktree and pending state. Reconcile merged PRs before scheduling dependent work.
 
 - **Frontier:** open, unclaimed topics with closed blockers and integrated prerequisite evidence. Claim before work; release unresolved topics when awaiting input or merge.
-- **AFK:** *Use `subagents` skill: select `reasoner` profile for a skill-capable worker.* Dispatch independent topics in parallel, each with a dedicated worktree pinned to current Wayfinder HEAD. Research uses `research/<topic-slug>`; Prototype and Contract design use `prototype/<topic-slug>`. Workers invoke the appropriate skill, commit, push, create a PR targeting the Wayfinder branch and verify checks. Only the user merges; do not merge locally, enable auto-merge or require a separate prototype approval.
+- **AFK:** *Use `subagents` skill: select `reasoner` profile for a skill-capable worker.* Dispatch independent topics in parallel, each with a dedicated worktree pinned to current Wayfinder HEAD. Research uses `research/<topic-slug>`; Prototype and Deep module design use `prototype/<topic-slug>`. Workers invoke the appropriate skill, commit, push, create a PR targeting the Wayfinder branch and verify checks. Only the user merges; do not merge locally, enable auto-merge or require a separate prototype approval.
 - **HITL:** work the named or next ready Grilling topic with the user, using Design Grill; do not substitute the agent's preferences for the user's.
 - **Reconcile:** synchronize confirmed answers, merged evidence, fog and pending state. Close a topic only once its deciding result is recorded and the document is synchronized. A recommendation is evidence, not an accepted human choice. Propose newly precise topics for approval; continue independent work while PRs await merge.
 

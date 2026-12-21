@@ -1,6 +1,6 @@
 # Research mode
 
-Use shared ticket types except Contract design.
+Use shared ticket types except Deep module design.
 
 *Run `polish` skill: route `research`, draft or update research report.* Pass the living document path from Artifact locations, scope, merged findings, methods, environments, confidence, confirmed decisions, canonical evidence links, gaps and next steps.
 

@@ -2,7 +2,7 @@
 
 | Request | Outcome |
 |---|---|
-| `/wayfinder hld <idea>` | Living HLD; Contract design available |
+| `/wayfinder hld <idea>` | Living HLD; Deep module design available |
 | `/wayfinder research <question>` | Living research report |
 | `/wayfinder <map URL>` | Resume GitHub map |
 
@@ -17,7 +17,7 @@
 
 ## Evidence
 
-Research, Prototype and Contract design are AFK. Each worker uses a separate branch/worktree, commits and pushes evidence, creates a PR targeting the Wayfinder branch and verifies checks. All contract alternatives share one PR. Only the user merges PRs; independent topics continue while PRs await merge.
+Research, Prototype and Deep module design are AFK. Each worker uses a separate branch/worktree, commits and pushes evidence, creates a PR targeting the Wayfinder branch and verifies checks. All module alternatives share one PR. Only the user merges PRs; independent topics continue while PRs await merge.
 
 ## State
 

@@ -24,7 +24,7 @@ def test_standalone_modes_and_resume():
     assert not (SKILLS / "design/playbooks/wayfinder.md").exists()
 
 
-def test_modes_share_discovery_with_hld_only_contract_design():
+def test_modes_share_discovery_with_hld_only_deep_module_design():
     assert "`design` skill" in HLD and "route `hld`" in HLD
     assert "`polish` skill: route `research`" in RESEARCH
     topics = section(ENTRY, "Ticket types")
@@ -33,11 +33,11 @@ def test_modes_share_discovery_with_hld_only_contract_design():
         ("Prototype", "prototype", "AFK"),
         ("Grilling", "grilling", "HITL"),
         ("Task", "task", "AFK/HITL"),
-        ("Contract design", "contract-design", "AFK"),
+        ("Deep module design", "deep-module-design", "AFK"),
     ):
         assert f"| {topic} | `wayfinder:{label}` | {mode} |" in topics
     assert "HLD only" in topics
-    assert "## Contract design" in HLD and "## Contract design" not in RESEARCH
+    assert "## Deep module design" in HLD and "## Deep module design" not in RESEARCH
 
 
 def test_worktree_and_review_map_precede_publication():
@@ -70,7 +70,7 @@ def test_afk_evidence_has_separate_prs_and_manual_merge():
     assert not (ROOT / "references/living-document.md").exists()
 
 
-def test_contract_options_are_autonomous_and_share_one_branch():
+def test_deep_module_options_are_autonomous_and_share_one_branch():
     assert "one branch and worktree" in HLD
     assert "one PR" in HLD
     assert "3+" in HLD

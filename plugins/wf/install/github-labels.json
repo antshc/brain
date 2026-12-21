@@ -40,8 +40,8 @@
     "description": "Prerequisite or code-sketch work ticket"
   },
   {
-    "name": "wayfinder:contract-design",
+    "name": "wayfinder:deep-module-design",
     "color": "c5def5",
-    "description": "Contract-design decision ticket"
+    "description": "Deep module design decision ticket"
   }
 ]
