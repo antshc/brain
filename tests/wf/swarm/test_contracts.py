@@ -104,7 +104,7 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     launch = IMPLEMENTER
     analysis = ANALYSIS
     chore = CHORE
-    assert re.search(r'\*Use `principles` skill: [^*]*`Reuse before reinventing`[^*]*\*', agent)
+    assert re.search(r'\*Use `principles` skill: [^*]*matching indexed principles for implementation\.\*', agent)
     reuse = (ROOT.parent / 'principles/principles/reuse-before-reinventing.md').read_text()
     assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
@@ -114,24 +114,18 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     assert '`Reuse before reinventing`' in chore
 
 
-def test_codey_selects_principles_by_context_and_names_architectural_practices():
+def test_codey_loads_contextual_principles_and_practices_indexes():
     agent = CODEY.read_text()
-    practices = ('Contract-first design', 'Composition over inheritance', 'Resource access encapsulation',
-                 'Application orchestration', 'Anti-corruption layer')
     for phase in ('Prepare', 'Implement', 'Verify'):
         step = agent.split(f'**{phase}.**', 1)[1].split('\n', 1)[0]
         call = re.search(r'\*Use `principles` skill: ([^*]+)\*', step)[1]
         assert call.strip()
-    loading = agent.split('## Follow skills', 1)[1].split('## Workflow', 1)[0]
-    for rule in ('through EOF', 'all applicable index entries', 'Never substitute summaries or memory'):
+    loading = agent.split('## Grounding and Reassessment', 1)[1].split('## Workflow', 1)[0]
+    for rule in ('through EOF', 'every applicable repository instruction and index entry',
+                 'Never substitute summaries or memory'):
         assert rule in loading
-    for principle in ('Type system discipline', 'Model the domain', 'Reuse before reinventing',
-                      'Test behavior, not implementation', 'Attack the premise'):
-        assert f'`{principle}`' in agent
     practices_call = re.search(r'\*Use `practices` skill: ([^*]+)\*', agent)[1]
-    assert 'matching coding styles, test styles and all indexed architectural practices' in practices_call
-    for practice in practices:
-        assert f'`{practice}`' in practices_call
+    assert 'matching repository styles and architectural practices' in practices_call
     assert '`coding` skill' not in agent
     assert 'Design sketch' not in agent
     fix_root_causes = (ROOT.parent / 'principles/principles/fix-root-causes.md').read_text()
@@ -148,7 +142,9 @@ def test_practices_skill_rename_keeps_indexed_styles_and_practices():
         index = upstream / language / 'index.md'
         for target in re.findall(r'\]\(([^)]+\.md)\)', index.read_text()):
             assert (index.parent / target).is_file()
-    assert (local / 'styles/dotnet-zerto-utils.md').is_file()
+    local_python_index = local / 'python/index.md'
+    for target in re.findall(r'\]\(([^)]+\.md)\)', local_python_index.read_text()):
+        assert (local_python_index.parent / target).is_file()
     installer = (REPO / 'plugins/wf/install/install.md').read_text()
     assert 'assets/practices/SKILL.md' in installer
     assert 'Preserve local files and overrides' in installer

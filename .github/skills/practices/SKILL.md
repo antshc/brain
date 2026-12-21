@@ -1,35 +1,24 @@
 ---
 name: practices
 description: >-
-  Load only the repository code and test style rules a change needs, from an indexed list with repo overrides. Use before writing, reviewing or simplifying Python or C# code or tests, or when a step cites `practices`. Not for design principles → `principles`; running tests → `testing`.
+  Follow code/test styles and architectural practices for Python, TypeScript and JavaScript. Use before writing, reviewing, refactoring or designing code, tests, boundaries, domain models, contracts and sketches or when cited. Not for principles → `principles`; test execution → `testing`.
 ---
 
 # Practices
 
-Indexed code and test style rules, installed per repository because repositories differ. Baseline rules live in `styles/`; repo-specific differences live in `overrides/` and win on conflict.
-
-## Load
-
-1. **MUST** read this entire `SKILL.md` through EOF before selection. Continue truncated reads; descriptions, summaries and the Index alone do not count.
-2. Set `@needed` to every style the caller names, plus each Index row whose **Load when** matches the languages and kinds of files being written, reviewed or simplified. Done when `@needed` is listed by name.
-3. Resolve every path against this skill's installation folder, never caller CWD. **MUST** read each selected `styles/` file through EOF, then its `overrides/<same file name>` when that file exists. **MUST NOT** load unmatched rows.
-4. An override rule wins over the baseline rule it contradicts; an override adds rules the baseline lacks. Both lose to a direct user instruction and, where the file says so, to neighboring code.
-5. Apply the loaded rules at write, review and cleanup time. Re-evaluate `@needed` when the touched files change language or kind.
-
-Unknown style, unreadable file or missing skill → report the exact gap; block dependent decisions and continue independent work. **MUST NOT** substitute memory, summaries or partial reads. Fresh workers load for themselves; reuse completed reads only while their full content stays available and unchanged.
+Indexed code and test style rules for this repository. **MUST** load and follow matching styles before writing, reviewing or simplifying code or tests.
 
 ## Index
 
+Read the matching index through EOF, then load every matching style and architectural practice.
+
+| Language | Load when | Index |
+|---|---|---|
+| Python | writing, reviewing, simplifying or designing `.py` code, tests, modules, domain models or contracts | [python/index.md](python/index.md) |
+
+TypeScript and JavaScript have no style file; follow their lint config:
+
 | Style | Load when | File |
 |---|---|---|
-| Python | writing, reviewing or simplifying `.py` files | [styles/python.md](styles/python.md) |
-| .NET | writing, reviewing or simplifying `.cs` files | [styles/dotnet.md](styles/dotnet.md) |
-| .NET tests | adding, changing or reviewing C# tests, fakes or test data | [styles/dotnet-tests.md](styles/dotnet-tests.md) |
-| .NET Zerto utils | C# code in a repo that references `Zerto.Infrastructure.Utils` | [styles/dotnet-zerto-utils.md](styles/dotnet-zerto-utils.md) |
-| .NET API contracts | C# changing serialized types, REST controllers or response models | [styles/dotnet-api-contracts.md](styles/dotnet-api-contracts.md) |
-
-## Repo overrides
-
-Installed copies add `overrides/<style file name>.md` beside the matching `styles/` file for repo facts: `.editorconfig` path, line-ending and encoding recipe, package architecture, and rules that deliberately differ from the baseline. Keep each override to differences only; never copy baseline rules into it. Add a row to the Index for a new stack and put its rules in `styles/`.
-
-Upstream updates: *Load and follow the `sync-skill` skill to merge upstream changes while preserving repo-local edits.*
+| TypeScript, JavaScript (frontend) | writing or reviewing `*.ts`, `*.tsx`, `*.js` | `package.json`, `tsconfig*.json`, Prettier and ESLint config |
+| JavaScript (`.mjs` runtime tools) | writing or reviewing `*.mjs` | `eslint.config.mjs` |
