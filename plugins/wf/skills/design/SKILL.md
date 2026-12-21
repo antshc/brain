@@ -8,6 +8,14 @@ description: >-
 
 One entry point; route to one playbook. Do not load unrelated routes.
 
+## Grounding and Reassessment
+
+Read each invoked skill and every selected reference through EOF before dependent work. Select every applicable repository instruction and index entry for principles, practices, concepts, architecture, code style, and testing. Reassess when the task, phase, route, or touched language changes.
+
+Ground design decisions in the loaded principles, practices, concepts, architecture records, code style, and testing guidance. State the relevant grounding and tradeoffs when choosing between design options.
+
+Never substitute summaries or memory. If a skill or reference is unavailable, use the repository instructions and documented equivalent tooling and safety rules.
+
 | Route | Select for | Playbook |
 |---|---|---|
 | `grill` | Challenge a plan or interview domain decisions. | [Grill](playbooks/grill.md) |
