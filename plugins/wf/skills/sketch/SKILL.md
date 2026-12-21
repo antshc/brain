@@ -27,7 +27,7 @@ For potentially simple changes, follow [Simple design](simple-design.md). If eli
 
 Build a real mental model of every system the new code touches. Naming a file isn't grounding. Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.
 
-1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill: routes `in your own words` then `sharpen`, on the user request in the glossary's ubiquitous language.* The sharpened task is the task from here on.
+1. **Sharpen.** Read the repository glossary. *Use `sharpen` skill: sharpen the user request in the glossary's ubiquitous language.* The sharpened task is the task from here on.
 2. **Ground with How.** *Use `research` skill: route `how`, `quick` depth, return cited findings inline.* Request model-optimized view. Supply the sharpened task, repository/docs root, touched paths, known checkout/ref, and request documentation, code patterns, constraints, dependencies and unknowns. Reruns include new evidence. Blocked lookup → record the gap; do not invent findings.
 
 The sharpened task and How findings go straight into Phase B.
