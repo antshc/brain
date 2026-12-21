@@ -14,13 +14,13 @@ Architectural practices (anemic, data-behavior separation): favor them when mult
 
 | Practice | Load when | File |
 |---|---|---|
-| Contract-first design | defining component interactions | [../practices/contract-first-design.md](../practices/contract-first-design.md) |
-| Composition over inheritance | combining business operations or designing reusable components | [../practices/composition-over-inheritance.md](../practices/composition-over-inheritance.md) |
-| Application orchestration | coordinating use cases or workflows | [../practices/application-orchestration.md](../practices/application-orchestration.md) |
-| Anti-corruption layer | integrating external systems | [../practices/anti-corruption-layer.md](../practices/anti-corruption-layer.md) |
-| Resource access encapsulation | designing resource access | [../practices/resource-access-encapsulation.md](../practices/resource-access-encapsulation.md) |
-| Design sketch | the task includes or references a design sketch or module map | [../practices/design-sketch.md](../practices/design-sketch.md) |
-| Data-behavior separation | assigning domain data and behavior | [practices/data-behavior-separation.md](practices/data-behavior-separation.md) |
-| IDesign method | decomposing responsibilities around volatility | [practices/idesign.md](practices/idesign.md) |
-| Modular architecture | defining module boundaries | [practices/modular-architecture.md](practices/modular-architecture.md) |
-| Policy-mechanism separation | separating decisions from execution | [practices/policy-mechanism-separation.md](practices/policy-mechanism-separation.md) |
+| Contract-first design | defining component interactions | [../contract-first-design.md](../contract-first-design.md) |
+| Composition over inheritance | combining business operations or designing reusable components | [../composition-over-inheritance.md](../composition-over-inheritance.md) |
+| Application orchestration | coordinating use cases or workflows | [../application-orchestration.md](../application-orchestration.md) |
+| Anti-corruption layer | integrating external systems | [../anti-corruption-layer.md](../anti-corruption-layer.md) |
+| Resource access encapsulation | designing resource access | [../resource-access-encapsulation.md](../resource-access-encapsulation.md) |
+| Design sketch | the task includes or references a design sketch or module map | [../design-sketch.md](../design-sketch.md) |
+| Data-behavior separation | assigning domain data and behavior | [data-behavior-separation.md](data-behavior-separation.md) |
+| IDesign method | decomposing responsibilities around volatility | [idesign.md](idesign.md) |
+| Modular architecture | defining module boundaries | [modular-architecture.md](modular-architecture.md) |
+| Policy-mechanism separation | separating decisions from execution | [policy-mechanism-separation.md](policy-mechanism-separation.md) |
