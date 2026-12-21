@@ -1,5 +1,6 @@
 ---
 name: wayfinder
+disable-model-invocation: true
 description: >-
   Chart or resume a GitHub discovery map with a living HLD or research document. Alternate human questions with autonomous research and runnable prototypes. Use for 'wayfinder hld', 'wayfinder research', 'chart a map' or 'resume a map'.
 ---
