@@ -1,10 +1,10 @@
 ---
-name: coding
+name: practices
 description: >-
-  Load only the repository code and test style rules a change needs, from an indexed list with repo overrides. Use before writing, reviewing or simplifying Python or C# code or tests, or when a step cites `coding`. Not for design principles → `principles`; running tests → `testing`.
+  Load only the repository code and test style rules a change needs, from an indexed list with repo overrides. Use before writing, reviewing or simplifying Python or C# code or tests, or when a step cites `practices`. Not for design principles → `principles`; running tests → `testing`.
 ---
 
-# Coding
+# Practices
 
 Indexed code and test style rules, installed per repository because repositories differ. Baseline rules live in `styles/`; repo-specific differences live in `overrides/` and win on conflict.
 

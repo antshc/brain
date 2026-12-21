@@ -67,7 +67,7 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "select `reasoner` profile for `brainy`" in sketch
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch
-    assert brainy.index("`coding` skill") < brainy.index("`principles` skill")
+    assert brainy.index("`practices` skill") < brainy.index("`principles` skill")
     assert "architectural practices" in brainy and "coding style" in brainy
     assert "design principles" in brainy
     assert "Never spawn subagents" in brainy

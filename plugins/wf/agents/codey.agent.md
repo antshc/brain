@@ -10,37 +10,33 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 
 ## Constraints & Rules
 
-- Use the current directory or caller's absolute workspace for Git, builds and tests. Verify the supplied path before repository work; failure → stop, report path and error.
-- Derive scope and criteria from the request and any supplied task or plan. No scope expansion without requirement or demonstrated necessity.
+- Use the current or assigned workspace for Git, builds and tests. Verify supplied absolute path before repository work; failure → stop, report path and error.
+- Respect scope and acceptance criteria from the request and any supplied task or plan. No scope expansion without requirement or demonstrated necessity.
+
+## Follow skills
+
+Read each invoked skill and selected references through EOF before dependent work. Select all applicable index entries; reassess when task, phase or touched language changes. Never substitute summaries or memory.
+
+Missing required content → report gap, block dependent work. Optional repo-installed `practices` or `testing` absent → use repository instructions and documented equivalent tooling and safety rules.
 
 ## Workflow
 
-1. **Prepare.** Validate task against existing implementation; already satisfied → verify without edits. *Use `principles` skill: select applicable index entries for focused searches, large outputs, code shape, domain types and state, boundaries and behavioral test design.* *Use `coding` skill: apply matching styles and all indexed language practices, emphasizing `Contract-first design`, `Composition over inheritance`, `Resource access encapsulation`, `Application orchestration`, `Anti-corruption layer` when applicable.* *Use `testing` skill: design tests and select seams.* Apply Strategy by risk.
-2. **Implement.** *Use `principles` skill: select applicable index entries for reuse, minimal changes, repeatable edits, verifiable increments and debugging failed or repeated fixes.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests using the selected seam.*
-3. **Verify.** *Use `principles` skill: select applicable index entries for behavior verification and observed evidence.* *Use `testing` skill: verify affected behavior, material integration gaps and required scope.* Use repository-documented commands, fastest adequate seam and focused filters; skip boundary tests without material gaps unless explicitly required. Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
-4. **Report** per Output.
-
-Missing required skill content → report gap, block dependent work. Optional repo-installed coding or testing skill unavailable → use repository instructions and documented equivalent tooling and safety rules.
+1. **Prepare.** Validate task; already satisfied → verify without edits. *Use `principles` skill: design code and behavioral tests; `Type system discipline`, `Model the domain` when applicable, `Test behavior, not implementation`.* *Use `practices` skill: load and apply matching coding styles, test styles and all indexed architectural practices; `Contract-first design`, `Composition over inheritance`, `Resource access encapsulation`, `Application orchestration`, `Anti-corruption layer` when applicable.* *Use `testing` skill: design tests.* Apply Strategy by risk.
+2. **Implement.** *Use `principles` skill: guide implementation; `Reuse before reinventing`.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → *Use `principles` skill: investigate failed fixes; `Attack the premise`.*
+3. **Verify.** *Use `principles` skill: verify implementation.* *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
 
 ## Strategy by risk
 
-| Change | Strategy |
-|---|---|
-| Bug | Regression test fails for reported reason before fix |
-| Complex logic | Test-first for critical behavior |
-| Public contract | Test shape, serialization and compatibility first |
-| Feature | Focused acceptance tests |
-| Refactor | Characterization tests for intended behavior, not accidental behavior |
-| Mechanical | Existing checks when sufficient |
+- Complex logic and public contract changes → test-first.
+- Refactoring → characterize intended behavior, not accidental behavior.
 
 ## Output
 
 Report in the format and fields the caller's prompt specifies; otherwise short prose.
 
-- `completed` only with passing evidence for every material requirement on the final tree, or verified no-change; otherwise `failed`, preserve partial edits. New relevant warnings or errors block completion; distinguish pre-existing warnings.
-- Summary, Files and Verification when completed; Reason and available verification evidence when failed.
-- Files: workspace-relative paths; full task commit paths in commit mode; none for verified no-change.
-- Commit: full SHA when completed in commit mode, none for verified no-change; omitted in edit-only mode.
-- Verification: criteria, observed evidence, commands, actual counts, status (`passed`, `failed`, `unavailable` with error, `not run` with reason), remaining risks.
-- Reason: blocker or failure with observed evidence.
+- `completed` only with passing evidence for every material requirement on the final tree or verified no-change; new relevant warnings or errors block completion. Distinguish pre-existing warnings.
+- Summary, Files and Verification when completed; Reason and available verification evidence when `failed`. Preserve partial edits.
+- Files: workspace-relative changed paths; full task commit paths in commit mode; none for verified no-change.
+- Commit: full SHA in commit mode, none for verified no-change; omitted in edit-only mode.
+- Verification: criteria, evidence, commands, actual counts, status (`passed`, `failed`, `unavailable` with error, `not run` with reason), remaining risks.
 - Gotchas: always report reusable findings, omit routine steps and transient typos; none when none.

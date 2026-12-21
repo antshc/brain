@@ -1,10 +1,10 @@
 ---
-name: coding
+name: practices
 description: >-
   Follow code/test styles and architectural practices for Python, C#/.NET, TypeScript and JavaScript. Use before writing, reviewing, refactoring or designing code, tests, boundaries, domain models, contracts and sketches or when cited. Not for principles → `principles`; test execution → `testing`.
 ---
 
-# Coding
+# Practices
 
 Indexed code and test style rules for this repository. **MUST** load and follow the matching styles before writing, reviewing or simplifying code or tests; loaded styles win over surrounding code, even when neighboring files differ. **MUST** also follow the language's formatter and linter config listed in the Index; its `error`-severity rules are build-enforced.
 
