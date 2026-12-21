@@ -1,14 +1,14 @@
 ---
 name: kickstart-python
 description: >-
-  Bootstrap a Python project with repository-local linting, formatting, strict typing, optional architecture checks, and mandatory Markdown rules.
+  Bootstrap a Python project with repository-local linting, formatting, strict typing, optional architecture checks, pytest-bdd with Allure, and mandatory Markdown rules.
 disable-model-invocation: true
 ---
 
 # Kickstart Python
 
 1. Resolve the target Git repository. Discover Python version, package manager, source roots, existing quality commands, configurations and CI. Report missing Python project metadata as a blocker.
-2. Reuse existing equivalent tools and dependency groups. Prefer uv for new projects; otherwise preserve the package manager. Install missing Ruff, BasedPyright and Poe the Poet as development dependencies, not globally. Install Import Linter only for confirmed architecture contracts. For uv, use `uv add --dev` and commit the generated lockfile with the project configuration.
+2. Reuse existing equivalent tools and dependency groups. Prefer uv for new projects; otherwise preserve the package manager. Install missing Ruff, BasedPyright, Poe the Poet, pytest, pytest-bdd and allure-pytest as development dependencies, not globally. `pytest-bdd` supports `.feature` behavior specifications; `allure-pytest` publishes pytest results in Allure format. Install Import Linter only for confirmed architecture contracts. For uv, use `uv add --dev` and commit the generated lockfile with the project configuration.
 3. Merge [quality settings](templates/pyproject.toml) into the authoritative configuration. Preserve unrelated settings and deliberate repository overrides; report conflicts before replacing rules. Scope commands and type checking to actual source roots, excluding generated, vendored and archived files.
 4. For layered repositories, render [architecture contract](templates/import-linter.toml) into the project configuration using real importable package names and intended dependency direction. Remove unresolved placeholders; omit the contract and task if no boundary is established. Add `architecture = "lint-imports"` to Poe tasks and include it in `check`.
 5. Expose one static quality gate through existing task tooling or `poe check`. Integrate it into existing CI. Run the individual checks and the gate; separate pre-existing failures from installation failures. For legacy adoption, document an explicit temporary advisory gate rather than suppressing diagnostics. Do not reformat or refactor unrelated code.

@@ -8,6 +8,7 @@ Bootstraps Python projects with repository-local CLI quality tools for developer
 | Strong typing | BasedPyright strict typing, unsafe types and exhaustive variants |
 | OOP | Coding instructions for composition, encapsulation and invariants; Ruff detects selected smells |
 | DDD | Coding instructions for semantic primitives and value objects; Import Linter enforces declared dependency boundaries |
+| Behavior | pytest-bdd for `.feature` specifications and allure-pytest for Allure results |
 
 Poe the Poet provides one verification entry point. Use the existing package manager; uv is preferred for new projects.
 
@@ -19,7 +20,7 @@ gh skill install antshc/brain engineering/kickstart-python --agent github-copilo
 
 Open Copilot in the target repository and invoke `/kickstart-python`.
 
-The skill merges configuration into `pyproject.toml` or existing authoritative files, installs development dependencies, and configures existing CI. It adds architecture checks only when a real boundary can be defined. It keeps equivalent Markdown checks already in use and installs any missing checks.
+The skill merges configuration into `pyproject.toml` or existing authoritative files, installs development dependencies, and configures existing CI. Development dependencies include `pytest`, `pytest-bdd`, and `allure-pytest`; the skill does not create test or `.feature` files. It adds architecture checks only when a real boundary can be defined. It keeps equivalent Markdown checks already in use and installs any missing checks.
 
 ## Commands
 
