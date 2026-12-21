@@ -14,13 +14,13 @@
 | *italic* | Skill call |
 | `**Done when:**` | Correct bold-label form for an observable completion check; never a Markdown heading |
 | `@camelCase` | Agent-resolved value |
-| `{{camelCase}}` | Placeholder; optional hint after pipe |
+| `{{camelCase; guidance}}` | Placeholder with optional fill guidance |
 | `[optional]` | Optional input |
 | `a \| b` | Allowed values |
 | `literal` | Fixed value, path, command |
 | `$snake_case`, `$UPPER_CASE`, `${UPPER}` | Shell variables |
 
-- Templates use `{{camelCase|hint}}` placeholders for required fill guidance and optional omission decisions. Replace every placeholder in rendered output; remove optional placeholders with no value. Use one-sentence HTML comments only for hidden structural or rendering directives.
+- Templates use `{{camelCase; guidance}}` placeholders for required fill guidance and optional omission decisions. Replace every placeholder in rendered output; remove optional placeholders with no value. Use one-sentence HTML comments only for hidden structural or rendering directives.
 
 ## Output format
 
