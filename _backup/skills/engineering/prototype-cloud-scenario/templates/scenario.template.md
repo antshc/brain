@@ -1,5 +1,4 @@
 <!-- Prompt XML and literal placeholders are intentional. -->
-<!-- markdownlint-disable MD033 -->
 
 # {{scenarioSlug}} — {{title|one-line scenario title}}: cloud scenario ({{optionUnderTest|fix option under test, or reproduce-only}})
 

@@ -101,12 +101,12 @@ if [ ! -x .venv/bin/python ]; then
 fi
 uv pip install --python .venv/bin/python -e '.[dev]'
 . .venv/bin/activate
-poe check
+poe quality
 ```
 
 If you use the [Conda environment](environment.yml), activate `brain-agent` and use `python3 -m pip install -e '.[dev]'` instead of the `uv` setup.
 
-Run `poe lint`, `poe format`, `poe types`, or `poe architecture` to check one area. Style, formatting, and typing cover `tools/src`. The import contract checks that the GitHub domain does not depend on infrastructure or features. `poe check` runs all four and exits nonzero if any fail. CI requires both the quality gate and the unit tests to pass.
+Run `poe lint`, `poe format`, `poe types`, or `poe architecture` to check one Python area. Style, formatting, and typing cover `tools/src`. The import contract checks that the GitHub domain does not depend on infrastructure or features. `poe check` runs all four, `poe markdown` runs PyMarkdown style and repository checks, and `poe quality` runs both gates. CI requires the quality gate and unit tests to pass.
 
 ### Brain productivity skills
 

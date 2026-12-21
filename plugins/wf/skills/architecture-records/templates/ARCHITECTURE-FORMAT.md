@@ -1,7 +1,9 @@
 # ARCHITECTURE.md Format
+
 <!-- `ARCHITECTURE.md` is the map of the system: how the codebase is organized, the layering it follows, and the indexes of Architecture Decision Records and Crosscutting Concepts. It is the structural counterpart to `GLOSSARY.md` (which is the glossary). Keep it about *shape and rules*, not implementation detail — the detail lives in the code and in the Crosscutting Concepts it links to. -->
 
 ## Structure
+
 <!--
 ADR
 “Why did we choose this approach?”

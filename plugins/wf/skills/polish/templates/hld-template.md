@@ -294,6 +294,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 </details>
 ````
+
 <!-- adf:ignore:start -->
 
 # Source Material
@@ -303,4 +304,5 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 | **Source** | **Kind** | **Contribution** |
 |---|---|---|
 | {{canonicalSource}} | {{sourceKind \| Spec / GitHub issue / Wayfinder map / Wayfinder decision / Wayfinder evidence / Grill conversation}} | {{consumedEvidence}} |
+
 <!-- adf:ignore:end -->

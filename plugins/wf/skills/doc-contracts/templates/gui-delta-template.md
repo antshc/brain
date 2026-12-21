@@ -1,5 +1,4 @@
 <!-- Delta fragments use heading levels required by the containing document. -->
-<!-- markdownlint-disable MD001 -->
 
 ## GUI delta
 
@@ -115,6 +114,7 @@ Scenario: {{intent}}
 </details>
 
 #### Components referenced
+
 <!-- Declare reusable components once. Reference them from surfaces: @Header -->
 
 <details>

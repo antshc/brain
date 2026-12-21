@@ -43,6 +43,7 @@ Goal: decide whether body fetch and publish can move to `twg`, and through which
 <summary>Requirements</summary>
 
 <!-- adf:wide-table -->
+
 | **#** | **Requirement** | **Priority** | **Details** | **Source** |
 |---|---|---|---|---|
 | 1 | The `atlassian` skill has one selected twg body route backed by evidence. | MVP |  | Dev team |
@@ -244,4 +245,5 @@ Not applicable — no containers or appliance.
 | tests/wf/atlassian/regression/scripts/capabilities.py | Spec | Capability catalogue for matrix rows. |
 | https://github.com/antshc/brain/issues/396 | Wayfinder map | Destination, notes, test targets. |
 | docs/research/atlassian-twg-conversion/twg-feature-support.md | Wayfinder evidence | Combined twg-html vs twg-md documented-support matrix (partial: authenticated body-formats and live samples blocked); baseline inventory of 51 rows; Jira ADF read path; non-body twg commands. |
+
 <!-- adf:ignore:end -->

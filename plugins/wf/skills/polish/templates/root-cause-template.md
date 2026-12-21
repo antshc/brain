@@ -1,7 +1,6 @@
 # Root-cause template
 
 <!-- Evidence tables intentionally use HTML details. -->
-<!-- markdownlint-disable MD033 -->
 
 Every mechanism claim MUST cite re-checkable evidence via an Evidence row ID. Omit unsupported claims or mark Unknown. Preserve canonical URLs.
 

@@ -1,5 +1,4 @@
 <!-- Delta fragments use heading levels required by the containing document. -->
-<!-- markdownlint-disable MD001 -->
 
 # GUI delta — worked example
 

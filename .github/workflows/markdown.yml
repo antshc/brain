@@ -15,14 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: '24'
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run test:markdown
-      - run: npm run lint:markdown
-      - run: npm run lint:links
+          python-version: '3.14'
+      - run: python -m pip install -e '.[dev]'
+      - run: poe markdown
 
   skills:
     name: Skill validation

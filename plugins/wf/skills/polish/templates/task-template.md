@@ -1,5 +1,4 @@
 <!-- Prompt XML and literal placeholders are intentional. -->
-<!-- markdownlint-disable MD033 -->
 
 # Implementation task template
 
@@ -78,6 +77,7 @@ Render applicable sections. Omit Parent Spec for standalone tasks.
 - {{implementationDecision2}}
 
 ## Merge safety
+
 <!-- @: omit unless the caller supplies merge-safety decisions for stacked delivery -->
 
 <merge-safety-rule>
@@ -105,6 +105,7 @@ Render applicable sections. Omit Parent Spec for standalone tasks.
 If a summary above isn't enough to implement its rule, open the linked record for full detail before implementing.
 
 ## Contracts Delta
+
 <!-- Omit this section entirely if this slice touches no API, Database, Resource, or GUI contract. -->
 
 Inline authoritative Contracts producer output verbatim, one block per kind.

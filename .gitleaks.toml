@@ -9,5 +9,4 @@ paths = [
   '''(^|/)_backup/''',
   '''(^|/)_in-progress/''',
   '''(^|/)node_modules/''',
-  '''(^|/)package-lock\.json$''',
 ]

@@ -4,7 +4,6 @@ description: >-
   Authorize Azure CLI with a service principal on Windows or Linux. Use when az authentication is missing or expired, 'az login fails', or for /ms:auth-principal.
 ---
 
-
 **Step 0 — Detect OS:**
 Run `uname -s 2>/dev/null`. If it fails or returns a Windows-like environment, use the Windows steps. Otherwise use the Linux steps.
 
