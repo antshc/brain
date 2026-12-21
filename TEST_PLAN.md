@@ -432,6 +432,11 @@ Scenario: Missing issue labels and comments map to empty lists
   Given GhCli returns one raw issue dict with number 21 and no labels or comments keys
   When fetch_issues() is called
   Then the result Issue has empty labels and empty comments lists
+
+Scenario: Invalid issue number fails at the VCS boundary
+  Given GhCli returns a raw issue with a boolean issue number
+  When fetch_issues() is called
+  Then a ValueError identifies the invalid issue number
 ```
 
 **Coverage:** Unit test

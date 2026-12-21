@@ -104,7 +104,7 @@ poe check
 
 If you use the [Conda environment](environment.yml), activate `brain-agent` and use `python3 -m pip install -e '.[dev]'` instead of the `uv` setup.
 
-Run `poe lint`, `poe format`, `poe types`, or `poe architecture` to check one area. Style, formatting, and typing cover `tools/src`. The import contract checks that the GitHub domain does not depend on infrastructure or features. `poe check` runs all four and exits nonzero if any fail. CI treats the gate as advisory until the existing violations are fixed. Unit tests remain blocking.
+Run `poe lint`, `poe format`, `poe types`, or `poe architecture` to check one area. Style, formatting, and typing cover `tools/src`. The import contract checks that the GitHub domain does not depend on infrastructure or features. `poe check` runs all four and exits nonzero if any fail. CI requires both the quality gate and the unit tests to pass.
 
 ### Brain productivity skills
 
