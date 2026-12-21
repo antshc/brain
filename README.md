@@ -87,7 +87,7 @@ gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --age
 
 Install [kickstart-python](skills/engineering/kickstart-python/README.md) to configure repository-local Ruff (Pythonic style and formatting), BasedPyright (strict typing), optional Import Linter (DDD dependency boundaries), Poe the Poet (CLI quality gate), pytest-bdd for `.feature` specifications, and allure-pytest for Allure results. The [Python coding style](plugins/wf/install/assets/practices/python/styles/python.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
 
-The skill requires Python-native Markdown style and local-link checks. Brain keeps its existing [Markdown workflow](.github/workflows/markdown.yml).
+The skill requires Python-native Markdown style and local-link checks. GitHub Actions integration is optional; Brain keeps its existing [Markdown workflow](.github/workflows/markdown.yml).
 
 ```sh
 gh skill install antshc/brain engineering/kickstart-python --agent github-copilot --scope user -f
