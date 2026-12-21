@@ -43,7 +43,7 @@ Capture absolute harness root, repository, invocation worktree, dirty state, `@s
 
 After Interview phases and Small effort confirm a mapped effort, resolve detached HEAD and **Prepare a document worktree** from the session base. Derive branch summary from destination. Persist branch, mode and ownership outside disposable worktrees. Seed the document through mode authoring and **Commit the document** before topic evidence dispatch.
 
-*Use `git` skill: create branches and manage owned worktrees.* Document branch: `wayfinder/<slug>`; root verification: `prototype/<slug>`; topic prefixes come from Topic selection.
+*Use `git` skill: create branches and manage owned worktrees.* Document branch: `wayfinder/<slug>`; risk verification: `prototype/<slug>`; topic prefixes come from Topic selection.
 
 Use Git skill conventions for slug normalization, collision authorization and verified resumes; preserve standalone conventions. Pin results to current integration HEAD, not session base. Independent runs may share a base; dependent runs wait for integrated prerequisites. Prototype uses owned result worktrees; Research may use a pinned checkout with isolated outputs.
 
