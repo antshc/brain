@@ -22,6 +22,8 @@ Follow neighboring conventions for unspecified style.
 ## Naming & structure
 
 - MUST use `snake_case` for functions/variables, `PascalCase` for classes.
+- MUST use `snake_case` attributes on serialized models; map wire names with explicit aliases (`pr_url: str = Field(alias="prUrl")`) and serialize with `model_dump(by_alias=True)`. Ruff `N815` enforces attribute casing.
+- SHOULD use Pydantic v2 for validated API/JSON boundaries; use a lightweight explicit serializer for simple dataclasses without validation.
 - MUST use `@dataclass(frozen=True)` for simple immutable value objects.
 - Prefer functions over stateless service classes.
 - MUST use f-strings for interpolation.
