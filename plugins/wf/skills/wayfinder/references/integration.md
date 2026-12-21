@@ -8,13 +8,9 @@ Supply each skill-capable worker with its question, scope, criteria, prerequisit
 
 Workers retain evidence, run artifacts and probe patches, restore temporary production edits and verify the scoped diff. *Use `git` skill: commit and push the result branch.* *Use `github` skill: create one PR targeting the Wayfinder branch and verify checks.* Resolve check failures within scope or record blockers; report missing checks as unconfigured. Return PR URL, head SHA, findings, citations, limits and outputs; never merge. Deep module alternatives stay together. The Wayfinder session records results and releases the claim while awaiting manual merge. Continue independent work.
 
-## Reconcile merged evidence
-
-Read verified PR state, including merge commit and changed artifacts. A successful check or closed unmerged PR is not integration. Fetch the Wayfinder branch and update the dedicated checkout without overwriting dirty work. Verify the merged PR artifacts at current HEAD, including squash/rebase merges. Record integrated PR identity and retain branches/results until the evidence is recoverable; clean only owned worktrees no longer needed.
-
-Keep unresolved or closed-unmerged results pending with their next action. Do not retry unchanged evidence or duplicate a PR on resume. Dependent work waits for merged prerequisites and a synchronized result.
-
 ## Synchronize the living document
+
+On resume, refresh the Wayfinder branch and verify merged PR artifacts at current HEAD. Keep unmerged topics pending; dependent work waits for synchronized prerequisites. Retain recoverable evidence and clean only owned worktrees no longer needed. Reuse existing PRs rather than repeating work.
 
 Serialize document and tracker writes. Reconcile merged evidence and confirmed human answers against the current document; use mode authoring to update affected sections, preserving unrelated conclusions, links, citations and source history. Do not treat unmerged findings or recommendations as resolved decisions. Return precise gaps to their owners and coarse gaps to fog. Commit and push document updates to the Wayfinder branch; reconcile remote changes before retrying.
 
