@@ -40,11 +40,6 @@ Follow neighboring conventions for unspecified style.
 - MUST print user-facing errors to `sys.stderr`.
 - SHOULD reuse the module's existing `logging` pattern for diagnostic detail when one already exists.
 
-## Verification
-
-- Run repository-configured quality gates for affected code.
-- Fix new violations in affected code.
-
 ## Scope discipline
 
 - MUST NOT add docstrings/comments that restate the next line.
