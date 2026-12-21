@@ -4,15 +4,13 @@
 |---|---|
 | `/wayfinder hld <idea>` | Living HLD; Design Grill and Design HLD authoring |
 | `/wayfinder research <question>` | Living research report; direct questions and Polish Research authoring |
-| `/wayfinder <map URL>` | Resume the persisted mode |
+| `/wayfinder <map URL>` | Resume persisted mode |
 
-Both modes share GitHub map, approvals, research, experiments, Challenge, local integration and synchronization. Research mode has only Research and Experiment topics; HLD mode additionally supports Decision, Task and Contract design. Research mode uses `docs/ongoing/<slug>-research.md` and the existing Polish Research template; it never runs Grill or architectural recording. Neither mode publishes automatically.
+Both modes alternate human decisions and autonomous evidence. GitHub tracks discovery; one local document reflects supported conclusions. Research mode allows Research and Experiment topics; HLD also allows Decision, Task and Contract design. Neither implements or publishes automatically.
 
 ## HLD mode flow
 
 ### Alternating loop
-
-Wayfinder first confirms the destination, then runs a separate breadth-first frontier interview. Ask one question at a time and wait for its answer; cover major areas before deeper follow-ups. If the route is clear, no coarse fog remains and the journey fits one session, ask whether to continue standalone Grill/HLD/Spec or create a tracked map, before branch/worktree, HLD seed or issue creation. Existing maps retain their state and resume normally. Mapped efforts chart the path from uncertain idea to supported HLD. Every Grill answer or helper result can reveal more unknowns; control returns to Wayfinder to select useful technical investigation or the next human choice.
 
 ```mermaid
 %% diagram-id: design-wayfinder-to-confluence-flow
@@ -48,9 +46,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Solid edges are work within Wayfinder; dotted edges require a separately requested handoff. Repeat connectors resume the numbered step. User answers are explicit; only the user ends Grill. Experiment prototype artifacts enter integration/HLD after explicit payload approval; Challenge evidence updates root fog/HLD automatically without approval. Contract design additionally requires Choice.
-
-Wayfinder saves proposed map and topic bodies as temporary Markdown review drafts, then presents a clickable bullet list before asking for approval. Review files contain full bodies and metadata; opening them grants no approval. Drafts survive pauses and publication retries; changed proposals receive fresh revision links and require renewed approval. Tracker creation and topic evidence dispatch wait for approval of the exact proposal.
+Destination confirmation is followed by a separate breadth-first interview. Clear one-session efforts may continue standalone, by user choice. Mapped efforts save proposed issue drafts and request explicit approval before issue creation or evidence dispatch.
 
 ### Fog solving
 
@@ -79,7 +75,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Research clarifies facts, Challenge works risks and unknowns into reproduced failures, Prototype exposes runnable and code shapes for user approval, and Grill settles human choices. These are alternatives and follow-ups, not a mandatory sequence. Challenge may target the whole HLD; record it on the existing issue/root, never its own tracking issue. A bounded passing check clears only its supported claim after required approval/integration; precise residual risks remain open on their owning topics/runs; unframeable remainder stays in fog. Prototype approval gates Experiment and Contract payloads. Challenge requires no approval: code changes or tests run in an owned result worktree, followed by automatic evidence integration and root fog/HLD updates. For approval-gated prototypes, retain the owned worktree and open issue/root state until the user approves the exact revision; Research and Challenge integration remain automatic.
+Precise questions belong to topics or pending proposals; only unframeable concerns remain in root fog. Research and Challenge integrate sufficient evidence automatically; Experiment and Contract payloads wait for explicit approval of the reviewed revision. Challenge verifies on an existing owner/root, never its own topic.
 
 ### Contract design
 
@@ -104,52 +100,33 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Contract design keeps its `wayfinder:contract-design` topic across AFK Options and HITL Choice. Each option contains `sketch/`, `module-map.md` and its own Markdown `rationale.md`; `comparison.md` compares, never replaces, those rationales. Merge after user selection only: chosen source sketches/rationale plus notes describing considered alternatives and rejection reasons. Rejected source trees stay out of incoming integration history.
+Prepare 3+ runnable alternatives with individual rationales; retain candidates until human Choice. Only approved selected artifacts and considered-option notes enter integration history.
 
-## Key decisions
+## Responsibilities
 
-| Decision | Purpose |
+| Owner | Responsibility |
 |---|---|
-| Alternate human decisions and autonomous helpers | Answers and findings can reveal more work; Wayfinder keeps control |
-| Root Not yet specified is the fog of war | Only in-scope concerns too vague to frame as a topic; precise questions graduate to approved owners or durable pending drafts |
-| Child issues track concrete work | Progress, claims and dependencies stay distinct from design uncertainty |
-| Approve Experiment prototypes before integration | Retain its owned worktree, paths and reviewed revision; merge only the explicitly approved payload |
-| Keep Contract design Options → Choice | Agent prepares options; user selects; only then merge chosen artifacts and considered-option notes |
-| Challenge is embedded and automatic | Verify scoped design or whole HLD without approval; isolate code changes/tests, then update fog/HLD |
-| Helpers run in Wayfinder session | No wrapper subagent; each helper's own dispatch is the only worker level (Research → its route agents) |
-| Git skill owns worktrees | Isolate gated prototypes and Challenge code changes/tests; Wayfinder owns commits and serialized local integration |
-| HLD contains supported conclusions | Open Questions belong to users during presentation; reports/sketches remain local |
-| Explicit HLD-page-only publication | No evidence appendices, research subpages or report/sketch attachments |
+| User | Scope, preferences, work item/prototype approval, contract choice, risk acceptance and publication |
+| Wayfinder | Fog, scheduling, claims, dispatch, integration, synchronization and recovery |
+| Research | Cited facts and limits |
+| Challenge | Reproducible verification and tested coverage |
+| Prototype | Runnable alternatives and experiment evidence |
+| Grill / direct interview | Human choices and session state |
+| Mode authoring | Supported living document conclusions |
+| Git / GitHub | Verified worktrees, commits, merges and tracker operations |
 
-## Responsibilities and handoffs
+Wayfinder invokes helpers in its own session; helpers own their worker dispatch. Prototype candidates remain in owned worktrees through review. Evidence is local until explicitly published.
 
-Wayfinder runs every helper in its own session; helpers spawn their own workers (Research → its route agents). These rows describe responsibilities, not worker types.
-
-| Owner/helper | Responsibility | Returns to Wayfinder |
-|---|---|---|
-| User | Scope, requirements, preferences, work item approval, prototype approval, contract choice, residual-risk acceptance and publish request | Explicit decisions |
-| Wayfinder | Fog, scheduling, claims, dispatch, human relay, verification, prototype approval relay, commits/local integration and HLD synchronization | Next investigation, human choice, readiness or precise blocker |
-| Grill | One human decision at a time, session ledger and closing sweep | Actual user answers and new unknowns |
-| Research | Facts from code, cloud, history and primary sources | Cited findings and limits |
-| Challenge | Reproduce counterexamples; code changes/tests in owned worktree; no production fixes or own tracking issue | Automatic evidence integration and fog/HLD updates, no approval |
-| Prototype | Throwaway runnable artifact (logic, code options, UI variants, cloud) through the `prototype` skill | Run output, options and recommendation for user approval or Choice |
-| HLD authoring | Synthesize supported design conclusions, preserve user presentation questions | Updated design and remaining root gaps |
-| Git skill | Verified branches, worktrees, selected-result integration and cleanup | Paths/refs/SHAs or recovery blocker |
-| HLD publisher | Explicit Confluence HLD-page create/update | Verified page URL; evidence remains local |
-
-## Where state lives
+## State
 
 | Location | Records |
 |---|---|
-| Root Not yet specified | Coarse concerns, stable IDs, missing framing, context, next action and owner |
-| Child issues | Precise questions/risks and their stable IDs, criteria, evidence/limits, concrete progress, blockers, claims, worker/model, result/worktree/commit identities and resolution comments |
-| Root Decisions so far | Supported resolved outcomes and topic pointers; graduated work leaves active fog after verified owner transfer |
-| Local `docs/research/` and `docs/prototype/` | Research/proof evidence, chosen contract options and considered-option notes |
-| HLD `docs/ongoing/<initiative-slug>.md` | Supported current design and ignored local provenance; no evidence appendices |
-| HLD Open Questions | User-filled presentation questions; agents preserve entries and blank answers |
+| Root issue | Destination, document identity, coarse fog, decision index and pending state |
+| Child issues | Precise questions/risks, criteria, blockers, claims, results and resolution comments |
+| `docs/research/`, `docs/prototype/` | Local reports and runnable proof evidence |
+| `docs/ongoing/<initiative-slug>.md` | Living HLD; user Open Questions preserved |
+| `docs/ongoing/<initiative-slug>-research.md` | Living research report |
 
-Wayfinder runs Research, Challenge, Prototype and Grill in its own session, never inside a wrapper subagent; each uses its default worker dispatch, so Research spawns its own route agents. Every tracker issue Wayfinder creates (map, child, sub-issue or follow-up) is first shown to the user and created only after explicit approval of that exact proposal; prototype topics also show their claim or contract scope, artifact paths and worktree. Wayfinder research waits for the same approval. Research may reuse a pinned checkout. Experiment prototypes use Git-skill worktrees; Challenge creates one per adversary from the pinned target. Producers do not commit/push. Wayfinder retains approval-gated prototypes without commit/merge until explicit approval of the exact reviewed payload, then integrates locally; Contract design also requires Choice. Challenge evidence integrates automatically and updates fog/HLD without approval. Changes need renewed approval; silence or passing checks do not approve a prototype. Resume retains the same worktree and pending step; cleanup waits for verified integration, HLD/tracker synchronization and every consumer.
-
-Discovery creates no push/PR or publication. Explicit `/design publish-hld` publishes the HLD page only; reports, proof artifacts and sketch packages remain local, without appendices, subpages or artifact attachments. Existing remote artifacts are not automatically deleted.
+Explicit `/design publish-hld` publishes only the HLD page; evidence remains local.
 
 See [Skill](SKILL.md), [HLD mode](references/hld.md), [Research mode](references/research.md).
