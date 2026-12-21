@@ -9,7 +9,8 @@ description: >-
   clarifying, restructuring or normalizing prose;
   turning technical findings into readable reports and
   root-cause explanations.
-  Not for implementation, tests or workflow execution.
+  Not for implementation, tests or workflow execution;
+  agent-facing instructions → `craft`.
 argument-hint: "tighten · guide|steps|findings|github|message · story|task|bug · spec|hld|toi|research|bottom-line|root-cause|doc [draft|update|normalize]"
 ---
 
