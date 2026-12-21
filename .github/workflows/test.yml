@@ -45,3 +45,13 @@ jobs:
 
       - name: Run Python unit tests
         run: python .github/scripts/run-python-tests.py --unit-only
+
+      - name: Python quality baseline (advisory)
+        continue-on-error: true
+        shell: bash
+        run: |
+          status=0
+          for task in lint format types architecture; do
+            poe "$task" || status=1
+          done
+          exit "$status"

@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-xdist", "PyYAML"]
+dev = ["pytest", "pytest-xdist", "PyYAML", "ruff", "basedpyright", "import-linter", "poethepoet"]
 
 [project.scripts]
 afk_fix_prs = "afk.features.fix_prs.cli:main"
@@ -27,3 +27,30 @@ include = ["afk*", "modules*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tools/tests"]
+
+[tool.ruff.lint]
+extend-select = ["ANN", "B", "N", "UP", "I", "SLF", "RUF", "SIM", "C4"]
+
+[tool.basedpyright]
+include = ["tools/src"]
+typeCheckingMode = "strict"
+reportAny = "error"
+reportExplicitAny = "error"
+reportMatchNotExhaustive = "error"
+reportImplicitOverride = "error"
+
+[tool.poe.tasks]
+lint = "ruff check tools/src"
+format = "ruff format --check tools/src"
+types = "basedpyright"
+architecture = "lint-imports"
+check = ["lint", "format", "types", "architecture"]
+
+[tool.importlinter]
+root_package = "modules"
+
+[[tool.importlinter.contracts]]
+name = "GitHub domain does not depend on infrastructure or features"
+type = "forbidden"
+source_modules = ["modules.github.domain"]
+forbidden_modules = ["modules.github.infrastructure", "modules.github.features"]
