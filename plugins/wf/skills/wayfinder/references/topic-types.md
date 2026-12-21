@@ -2,14 +2,18 @@
 
 Classify by what resolves the question:
 
-| Type | Select when |
-|---|---|
-| Research | Facts or a bounded lookup clarify coarse fog |
-| Experiment | User needs to react to a runnable prototype |
-| Decision | Requirements, preferences or trade-offs need human choice |
-| Task | Access/data/manual prerequisite blocks a decision |
+| Type | Label | Select when / resolution |
+|---|---|---|
+| Research | `wayfinder:research` | Facts or bounded lookup clarify fog → AFK integrated deciding evidence |
+| Experiment | `wayfinder:experiment` | Runnable prototype for user reaction → AFK generation, HITL payload approval |
+| Decision | `wayfinder:grilling` | Human requirements/preferences/trade-offs → HITL Grill |
+| Task | `wayfinder:task` | Access/data/manual prerequisite → authorized work, never destination implementation |
 
-HLD adds Contract design through its mode reference. Narrower discoveries become approved sub-issues of their parent. Task: agent executes authorized prerequisite work; otherwise hand the user a precise checklist. Record resulting facts needed by dependent topics.
+Apply additional types only from the selected mode reference. Result branch prefixes: Research `research/<slug>`, Experiment `prototype/<slug>`.
+
+Experiment: include claim, deciding criteria, report path, owned worktree and Prototype approval in proposal. Default output `docs/prototype/<initiative-slug>/<ticket-slug>/`.
+
+Narrower discoveries become approved sub-issues of their parent. Task: agent executes authorized prerequisite work; otherwise hand the user a precise checklist. Record resulting facts needed by dependent topics.
 
 ## Source
 

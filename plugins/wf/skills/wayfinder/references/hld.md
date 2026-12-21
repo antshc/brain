@@ -10,7 +10,9 @@ Preserve user Open Questions, including blank answers, and diagram approval gate
 
 ## Contract design
 
-New/significantly changed contract or inheritance abstraction → Contract design instead of Decision. Keep Options and Choice on the same issue.
+Label: `wayfinder:contract-design`. New/significantly changed contract or inheritance abstraction → Contract design instead of Decision. Keep AFK Options and HITL Choice on the same issue; record candidate phase and user choice in Result.
+
+Proposal: contract scope, option count, option root, owned worktree and Prototype approval. Branch prefix: `wayfinder/<slug>`.
 
 ### Options (AFK)
 

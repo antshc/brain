@@ -31,7 +31,13 @@ def test_modes_share_discovery_with_hld_only_contract_design():
         assert "Small effort:" not in mode
     for topic in ("Research", "Experiment", "Decision", "Task"):
         assert f"| {topic} |" in TOPICS
-    assert "| Contract design (HLD only) |" in ENTRY
+    for label in ("research", "experiment", "grilling", "task"):
+        assert f"`wayfinder:{label}`" in TOPICS
+        assert f"`wayfinder:{label}`" not in ENTRY
+    assert "`wayfinder:contract-design`" in HLD
+    assert "`wayfinder:contract-design`" not in ENTRY + TOPICS + RESEARCH
+    assert "Before proposing, classifying or resuming topics, read [Topic types](references/topic-types.md) in full" in ENTRY
+    assert "Read [Living document](references/living-document.md) in full and reconcile" in ENTRY
     assert "## Contract design" in HLD and "## Contract selection" in HLD
     assert "## Contract design" not in RESEARCH + TOPICS
     assert "`principles` skill" not in ENTRY
