@@ -33,7 +33,7 @@ def test_modes_share_discovery_with_hld_only_deep_module_design():
         ("Prototype", "prototype", "AFK"),
         ("Grilling", "grilling", "HITL"),
         ("Task", "task", "AFK/HITL"),
-        ("Deep module design", "deep-module-design", "AFK"),
+        ("Deep module design", "deep-module", "AFK"),
     ):
         assert f"| {topic} | `wayfinder:{label}` | {mode} |" in topics
     assert "HLD only" in topics

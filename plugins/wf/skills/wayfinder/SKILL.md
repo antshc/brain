@@ -74,7 +74,7 @@ Supporting risk evidence stays under the owner's prototype directory, or `protot
 | Prototype | `wayfinder:prototype` | AFK | Runnable behavior or feasibility — *Use `prototype` skill: run a prototype.* |
 | Grilling | `wayfinder:grilling` | HITL | Human preferences or trade-offs — *Use `design` skill: resolve decisions through Grill.* |
 | Task | `wayfinder:task` | AFK/HITL | Access, data or other prerequisites that unblock a decision. |
-| Deep module design | `wayfinder:deep-module-design` | AFK | HLD only — runnable interface alternatives; follow HLD reference. |
+| Deep module design | `wayfinder:deep-module` | AFK | HLD only — runnable interface alternatives; follow HLD reference. |
 
 Size each topic to one worker session. Task workers do authorized prerequisite work or return a checklist when human action is unavoidable. Supporting risk investigation uses Prototype on the existing topic or root, not a separate tracking issue.
 

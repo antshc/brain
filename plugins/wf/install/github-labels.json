@@ -40,7 +40,7 @@
     "description": "Prerequisite or code-sketch work ticket"
   },
   {
-    "name": "wayfinder:deep-module-design",
+    "name": "wayfinder:deep-module",
     "color": "c5def5",
     "description": "Deep module design decision ticket"
   }
