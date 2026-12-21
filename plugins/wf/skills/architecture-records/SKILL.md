@@ -70,10 +70,9 @@ Read selected resources fully; all links resolve from this skill's base director
 | [Index defaults](references/defaults.md) | `adr` or `concept-record` authors or repairs a row |
 | [Architecture format](templates/ARCHITECTURE-FORMAT.md) | Ensure section exists needs a skeleton or section position; includes record-route index prerequisites |
 | [Architecture bootstrap](templates/ARCHITECTURE-BOOTSTRAP-FORMAT.md) | `initialize` finds ARCHITECTURE.md missing |
-| [Glossary bootstrap](templates/GLOSSARY-BOOTSTRAP-FORMAT.md) | `initialize` finds GLOSSARY.md missing |
 | [Building block format](templates/BUILDING-BLOCK-FORMAT.md) | `building-block` writes a full record |
 | [Deployment format](templates/DEPLOYMENT-VIEW-FORMAT.md) | `deployment-view` creates or updates topology |
-| [Glossary format](templates/GLOSSARY-FORMAT.md) | `term` captures a resolved term |
+| [Glossary format](templates/GLOSSARY-FORMAT.md) | `initialize` finds GLOSSARY.md missing or `term` captures a resolved term |
 | [Domain body](templates/domain-business-process.md) | Concept Body selects `dom`, business capabilities and processes |
 | [Structure body](templates/structure-implementation.md) | Concept Body selects `str`, structural patterns and implementation rules |
 | [Operations body](templates/ops-policy.md) | Concept Body selects `ops`, operational policies |
