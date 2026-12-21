@@ -1,9 +1,11 @@
 # Living document
 
-Wayfinder owns dispatch, fog, progress, persistence and local integration. The selected mode owns the authoring handoff; Polish owns templates/rendering. Do not start investigations from authoring.
+Reconcile the current integration-branch document with incoming supported results and confirmed human answers. Wayfinder owns persistence; mode authoring owns handoff; Polish owns rendering. Authoring does not start investigations.
 
-1. Read latest integration-branch document and incoming result/session; compare source identities, stronger/conflicting evidence and affected obligations. Pending approval-gated prototypes remain outside integrated conclusions until approved; HLD Contract Options also require Choice. Done when supported evidence and pending payloads are separated.
-2. Use the selected mode's authoring handoff with the exact current document, destination, supported integrated evidence, human decisions and mode-specific protections. Update affected sections only; preserve unaffected findings, choices, citations and source history. Done when supported consequences and precise authoring gaps return.
-3. Classify gaps: precise topic/proposal/run or coarse root fog; never create a second discovery register. Preserve local evidence and stable IDs. Keep blocked or conflicting findings explicit. Validate local links against integrated artifacts; never fabricate remote URLs.
-4. Save the rendered document and Commit the document through shared GitHub operations. Record reconciled evidence identity and document SHA; no-change reruns create no duplicate commit. Then synchronize child/root state, preserving concurrent edits.
-5. Persist first unconfirmed synchronization step on failure; resume only that step after verifying state. Done when document identity, reconciliation and pending gaps are persisted.
+- Compare source identities, conflicting/stronger evidence and affected obligations. Exclude pending prototype payloads.
+- Pass current document, destination, supported evidence, human decisions and mode protections to authoring. Update affected sections; preserve unaffected findings, choices, citations and source history.
+- Return gaps to their precise owner or coarse fog; preserve stable IDs and local evidence. Validate links against integrated artifacts.
+- Save rendered document, **Commit the document**, record reconciled evidence identity and document SHA, then synchronize tracker. No-change reruns create no duplicate commit.
+- On failure persist first unconfirmed synchronization step and resume from verified state.
+
+**Done when:** document, reconciliation identity and pending gaps are persisted.
