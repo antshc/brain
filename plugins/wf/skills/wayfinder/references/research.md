@@ -1,6 +1,8 @@
-# Research authoring
+# Research mode
 
-Document: `docs/ongoing/<initiative-slug>-research.md`.
+Document: `docs/ongoing/<initiative-slug>-research.md`. Use shared topic types only.
+
+## Authoring
 
 *Run `polish` skill: route `research`, draft or update research report.* Pass exact destination/current document, scope, integrated subjects, findings, methods, environments, confidence, human decisions, canonical evidence links, gaps and next steps. Use Polish's Research template and Bottom line.
 

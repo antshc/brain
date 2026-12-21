@@ -20,17 +20,21 @@ def test_standalone_modes_and_resume():
     assert not (SKILLS / "design/playbooks/wayfinder.md").exists()
 
 
-def test_modes_share_discovery_and_differ_only_in_document_authoring():
+def test_modes_share_discovery_with_hld_only_contract_design():
     assert "`design` skill" in HLD and "route `hld`" in HLD
     assert "`polish` skill: route `research`" in RESEARCH
-    assert "Both modes use the same discovery procedure and topic types" in ENTRY
+    assert "Both modes share discovery; HLD additionally supports Contract design" in ENTRY
     assert "`design` skill: resolve decisions through Grill" in ENTRY
     for mode in (HLD, RESEARCH):
         assert "## Interview" not in mode
         assert "## Additional topic types" not in mode
         assert "Small effort:" not in mode
-    for topic in ("Research", "Experiment", "Decision", "Task", "Contract design"):
+    for topic in ("Research", "Experiment", "Decision", "Task"):
         assert f"| {topic} |" in TOPICS
+    assert "| Contract design (HLD only) |" in ENTRY
+    assert "## Contract design" in HLD and "## Contract selection" in HLD
+    assert "## Contract design" not in RESEARCH + TOPICS
+    assert "`principles` skill" not in ENTRY
     assert "docs/ongoing/<initiative-slug>-research.md" in RESEARCH
     assert "docs/ongoing/<initiative-slug>.md" in HLD
     assert not list(ROOT.rglob("*.template.md"))
