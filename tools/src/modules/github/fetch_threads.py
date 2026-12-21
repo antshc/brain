@@ -30,6 +30,8 @@ Exit codes:
     1 - usage / argument error
 """
 
+from __future__ import annotations
+
 import json
 import pathlib
 import re
@@ -42,7 +44,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from github.features.fetch_threads.handler import fetch_threads
 
 _USAGE = "Usage: fetch_threads.py <pr-url>"
-_PR_URL_RE = re.compile(r"^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/pull/\d+$")
+_PR_URL_RE = re.compile(
+    r"^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/pull/\d+$"
+)
 
 
 def main() -> None:

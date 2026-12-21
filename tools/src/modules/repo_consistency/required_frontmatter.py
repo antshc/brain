@@ -1,5 +1,7 @@
 """Checks that every agent/skill file carries its required frontmatter fields."""
 
+from __future__ import annotations
+
 from pathlib import Path
 
 from modules.repo_consistency.discovery import find_skill_and_agent_files
@@ -22,5 +24,7 @@ def find_frontmatter_violations(repo_root: Path) -> list[Violation]:
             continue
         for field in REQUIRED_FIELDS:
             if not fields.get(field):
-                violations.append(Violation(rel, f"missing required frontmatter field `{field}`"))
+                violations.append(
+                    Violation(rel, f"missing required frontmatter field `{field}`")
+                )
     return violations

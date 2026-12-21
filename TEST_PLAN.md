@@ -629,10 +629,10 @@ Scenario: GitHub repo validator rejects invalid repository format
   When _github_repo() is called
   Then an ArgumentTypeError is raised
 
-Scenario: Repo dir validator rejects missing directory
-  Given a path to a directory that does not exist
-  When _repo_dir() is called
-  Then an ArgumentTypeError is raised
+Scenario: Main reports missing CLI values
+  Given the repository argument is missing or --max_executions has no value
+  When main() is called
+  Then argparse names the missing value on stderr and exits with code 2
 
 Scenario: Main delegates to handler with info logging
   Given parsed arguments for repository "owner/repo" and custom execution settings

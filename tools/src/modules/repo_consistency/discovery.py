@@ -28,7 +28,9 @@ def find_skill_and_agent_files(repo_root: Path) -> list[Path]:
             continue
         files.extend(root.rglob("SKILL.md"))
         files.extend(root.rglob("*.agent.md"))
-    return sorted(path for path in files if not is_excluded(path.relative_to(repo_root)))
+    return sorted(
+        path for path in files if not is_excluded(path.relative_to(repo_root))
+    )
 
 
 def find_skill_names(repo_root: Path) -> set[str]:
@@ -50,4 +52,3 @@ def find_skill_names(repo_root: Path) -> set[str]:
             if re.fullmatch(r"[a-z][a-z0-9-]*", name):
                 names.add(name)
     return names
-

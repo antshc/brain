@@ -1,5 +1,7 @@
 """Classify review threads by priority."""
 
+from __future__ import annotations
+
 from ..review_thread import ReviewThread
 
 

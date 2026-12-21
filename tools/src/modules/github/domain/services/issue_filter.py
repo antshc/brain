@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from ..issue import Issue
 
+
 class IssueFilter:
     """Filters Issue entities by actionability."""
 

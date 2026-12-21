@@ -7,6 +7,8 @@ Attaches two handlers to the root logger:
 AFK_LOG_LEVEL environment variable controls the log level (default: info).
 """
 
+from __future__ import annotations
+
 import datetime
 import logging
 import os
@@ -14,21 +16,26 @@ import sys
 from pathlib import Path
 
 from pythonjsonlogger.json import JsonFormatter
+from typing_extensions import override
 
 
 class _EcsJsonFormatter(JsonFormatter):
     """Rename stdlib fields to ECS names: levelname→level, name→logger."""
 
-    def formatTime(self, record: logging.LogRecord, datefmt: str | None = None) -> str:
-        ct = datetime.datetime.fromtimestamp(record.created, tz=datetime.timezone.utc)
-        if datefmt:
-            return ct.strftime(datefmt)
-        return ct.isoformat()
-
-    def add_fields(self, log_record: dict, record: logging.LogRecord, message_dict: dict) -> None:
-        super().add_fields(log_record, record, message_dict)
-        log_record["level"] = log_record.pop("levelname", record.levelname)
-        log_record["logger"] = log_record.pop("name", record.name)
+    @override
+    def add_fields(
+        self,
+        log_data: dict[str, object],
+        record: logging.LogRecord,
+        message_dict: dict[str, object],
+    ) -> None:
+        super().add_fields(log_data, record, message_dict)
+        timestamp = datetime.datetime.fromtimestamp(
+            record.created, tz=datetime.timezone.utc
+        )
+        log_data["@timestamp"] = timestamp.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+        log_data["level"] = log_data.pop("levelname", record.levelname)
+        log_data["logger"] = log_data.pop("name", record.name)
 
 
 def configure_logging(log_file: Path, level: str | None = None) -> None:
@@ -57,11 +64,7 @@ def configure_logging(log_file: Path, level: str | None = None) -> None:
     log_file = Path(log_file)
     log_file.parent.mkdir(parents=True, exist_ok=True)
 
-    json_formatter = _EcsJsonFormatter(
-        fmt="%(asctime)s %(levelname)s %(name)s %(message)s",
-        rename_fields={"asctime": "@timestamp"},
-        datefmt="%Y-%m-%dT%H:%M:%S.%fZ",
-    )
+    json_formatter = _EcsJsonFormatter(fmt="%(levelname)s %(name)s %(message)s")
 
     file_handler = logging.FileHandler(log_file, encoding="utf-8")
     file_handler.setFormatter(json_formatter)

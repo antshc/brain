@@ -1,5 +1,7 @@
 """Cross-checks ARCHITECTURE.md's ADR/Concept index rows against the records they link to."""
 
+from __future__ import annotations
+
 import re
 from pathlib import Path
 
@@ -42,14 +44,21 @@ def find_architecture_index_violations(repo_root: Path) -> list[Violation]:
             row_title, link = match.group(1).strip(), match.group(2)
             record_path = (repo_root / link).resolve()
             if not record_path.is_file():
-                violations.append(Violation(rel, f"index row '{row_title}' links to missing file {link}"))
+                violations.append(
+                    Violation(
+                        rel, f"index row '{row_title}' links to missing file {link}"
+                    )
+                )
                 continue
 
             record_text = record_path.read_text(encoding="utf-8")
             heading_title = find_first_heading(record_text)
             if heading_title and heading_title != row_title:
                 violations.append(
-                    Violation(rel, f"index row title '{row_title}' doesn't match {link}'s heading '{heading_title}'")
+                    Violation(
+                        rel,
+                        f"index row title '{row_title}' doesn't match {link}'s heading '{heading_title}'",
+                    )
                 )
 
             frontmatter = parse_frontmatter(record_text)
@@ -58,7 +67,8 @@ def find_architecture_index_violations(repo_root: Path) -> list[Violation]:
                 if fm_title and fm_title != row_title:
                     violations.append(
                         Violation(
-                            rel, f"index row title '{row_title}' doesn't match {link}'s frontmatter title '{fm_title}'"
+                            rel,
+                            f"index row title '{row_title}' doesn't match {link}'s frontmatter title '{fm_title}'",
                         )
                     )
     return violations

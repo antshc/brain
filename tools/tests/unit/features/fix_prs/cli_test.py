@@ -6,6 +6,8 @@ every method name is the Scenario in snake_case.
 When a test or scenario changes, update both sides to stay in sync.
 """
 
+from __future__ import annotations
+
 import argparse
 from datetime import date
 from pathlib import Path
@@ -66,7 +68,7 @@ class TestFixPrsCli:
         captured_fix_prs_call = {}
 
         class FakeParser:
-            def parse_args(self):
+            def parse_args(self, *, namespace: argparse.Namespace) -> argparse.Namespace:
                 return args
 
         monkeypatch.setattr(fix_prs_cli, "_build_parser", lambda: FakeParser())
@@ -104,8 +106,8 @@ class TestFixPrsCli:
     def test_main_does_not_use_afk_debug_env_var(self, monkeypatch):
         # Scenario: Main does not inspect AFK_DEBUG (level is delegated to configure_logging)
         args = argparse.Namespace(
-            github_user=None,
-            github_repo=None,
+            github_user="alice",
+            github_repo="owner/repo",
             max_executions=fix_prs_cli.DEFAULT_MAX_EXECUTIONS,
             agent="yolo",
             prompt="/ralph:fix",
@@ -114,7 +116,7 @@ class TestFixPrsCli:
         configure_logging_calls = []
 
         class FakeParser:
-            def parse_args(self):
+            def parse_args(self, *, namespace: argparse.Namespace) -> argparse.Namespace:
                 return args
 
         monkeypatch.setattr(fix_prs_cli, "_build_parser", lambda: FakeParser())

@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
-import json
 import subprocess
+
+from ..shared.json_fields import (
+    JsonObject,
+    decode_json,
+    object_at,
+    require_object,
+    require_objects,
+)
 
 _ISSUE_COMMENTS_LIMIT = 20
 _REVIEW_THREADS_QUERY = """
@@ -27,109 +34,151 @@ _ISSUE_FIELDS = (
     "labels(first: 20) { nodes { name } } "
     f"comments(first: {_ISSUE_COMMENTS_LIMIT}) {{ nodes {{ id body createdAt }} }}"
 )
-_OPEN_ISSUES_QUERY = """
+_OPEN_ISSUES_QUERY = f"""
 query($owner: String!, $repo: String!, $endCursor: String) {{
   repository(owner: $owner, name: $repo) {{
     issues(first: 100, states: OPEN, after: $endCursor) {{
       pageInfo {{ hasNextPage endCursor }}
-      nodes {{ {fields} }}
+      nodes {{ {_ISSUE_FIELDS} }}
     }}
   }}
 }}
-""".format(fields=_ISSUE_FIELDS)
-_SPEC_ISSUES_QUERY = """
+"""
+_SPEC_ISSUES_QUERY = f"""
 query($owner: String!, $repo: String!, $endCursor: String) {{
   repository(owner: $owner, name: $repo) {{
     issues(first: 100, states: OPEN, labels: ["spec"], after: $endCursor) {{
       pageInfo {{ hasNextPage endCursor }}
-      nodes {{ {fields} }}
+      nodes {{ {_ISSUE_FIELDS} }}
     }}
   }}
 }}
-""".format(fields=_ISSUE_FIELDS)
-_SUB_ISSUES_QUERY = """
+"""
+_SUB_ISSUES_QUERY = f"""
 query($owner: String!, $repo: String!, $number: Int!, $endCursor: String) {{
   repository(owner: $owner, name: $repo) {{
     issue(number: $number) {{
       subIssues(first: 100, after: $endCursor) {{
         pageInfo {{ hasNextPage endCursor }}
-        nodes {{ {fields} }}
+        nodes {{ {_ISSUE_FIELDS} }}
       }}
     }}
   }}
 }}
-""".format(fields=_ISSUE_FIELDS)
+"""
 
 
 class GhCli:
     """Executes `gh` CLI commands and returns raw data."""
 
-    def pr_list(self, user: str, repo: str) -> list[dict]:
+    def pr_list(self, user: str, repo: str) -> list[JsonObject]:
         """Run `gh pr list` and return parsed JSON list of PR objects."""
         result = subprocess.run(
             [
-                "gh", "pr", "list",
-                "--repo", repo,
-                "--author", user,
-                "--state", "open",
-                "--json", "url,title",
+                "gh",
+                "pr",
+                "list",
+                "--repo",
+                repo,
+                "--author",
+                user,
+                "--state",
+                "open",
+                "--json",
+                "url,title",
             ],
-            capture_output=True, text=True, check=True,
+            capture_output=True,
+            text=True,
+            check=True,
         )
-        return json.loads(result.stdout)
+        return require_objects(decode_json(result.stdout), "pull requests")
 
-    def fetch_threads_raw(self, owner: str, repo: str, number: int) -> list[dict]:
+    def fetch_threads_raw(self, owner: str, repo: str, number: int) -> list[JsonObject]:
         """Run `gh api graphql` for review threads and return flattened nodes."""
         cmd = [
-            "gh", "api", "graphql",
-            "-f", f"query={_REVIEW_THREADS_QUERY}",
-            "-f", f"owner={owner}",
-            "-f", f"repo={repo}",
-            "-F", f"number={number}",
+            "gh",
+            "api",
+            "graphql",
+            "-f",
+            f"query={_REVIEW_THREADS_QUERY}",
+            "-f",
+            f"owner={owner}",
+            "-f",
+            f"repo={repo}",
+            "-F",
+            f"number={number}",
         ]
         result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-        data = json.loads(result.stdout)
-        nodes = data["data"]["repository"]["pullRequest"]["reviewThreads"]["nodes"]
+        data = require_object(decode_json(result.stdout), "review threads response")
+        connection = object_at(
+            data, "data", "repository", "pullRequest", "reviewThreads"
+        )
+        nodes = require_objects(connection["nodes"], "review thread nodes")
         for node in nodes:
-            node["comments"] = node["comments"]["nodes"]
+            node["comments"] = object_at(node, "comments")["nodes"]
         return nodes
 
-    def fetch_issues_raw(self, owner: str, repo: str, spec_number: int | None = None) -> list[dict]:
+    def fetch_issues_raw(
+        self, owner: str, repo: str, spec_number: int | None = None
+    ) -> list[JsonObject]:
         """Run `gh api graphql` for open issues — the open sub-issues of *spec_number* when given."""
         if spec_number is None:
             pages = self._graphql_pages(_OPEN_ISSUES_QUERY, owner, repo)
-            nodes = [node for page in pages for node in page["data"]["repository"]["issues"]["nodes"]]
+            nodes = self._issue_nodes(pages, "issues")
         else:
-            pages = self._graphql_pages(_SUB_ISSUES_QUERY, owner, repo, number=spec_number)
+            pages = self._graphql_pages(
+                _SUB_ISSUES_QUERY, owner, repo, number=spec_number
+            )
             nodes = [
-                node for page in pages
-                for node in page["data"]["repository"]["issue"]["subIssues"]["nodes"]
+                node
+                for node in self._issue_nodes(pages, "issue", "subIssues")
                 if node["state"] == "OPEN"
             ]
         return [self._flatten_issue(node) for node in nodes]
 
-    def list_specs_raw(self, owner: str, repo: str) -> list[dict]:
+    def list_specs_raw(self, owner: str, repo: str) -> list[JsonObject]:
         """Run `gh api graphql` for open issues labelled `spec` and return flattened nodes."""
         pages = self._graphql_pages(_SPEC_ISSUES_QUERY, owner, repo)
-        nodes = [node for page in pages for node in page["data"]["repository"]["issues"]["nodes"]]
-        return [self._flatten_issue(node) for node in nodes]
+        return [
+            self._flatten_issue(node) for node in self._issue_nodes(pages, "issues")
+        ]
 
-    def _graphql_pages(self, query: str, owner: str, repo: str, *, number: int | None = None) -> list[dict]:
+    def _graphql_pages(
+        self, query: str, owner: str, repo: str, *, number: int | None = None
+    ) -> list[JsonObject]:
         cmd = [
-            "gh", "api", "graphql", "--paginate", "--slurp",
-            "-f", f"query={query}",
-            "-f", f"owner={owner}",
-            "-f", f"repo={repo}",
+            "gh",
+            "api",
+            "graphql",
+            "--paginate",
+            "--slurp",
+            "-f",
+            f"query={query}",
+            "-f",
+            f"owner={owner}",
+            "-f",
+            f"repo={repo}",
         ]
         if number is not None:
             cmd += ["-F", f"number={number}"]
         result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-        return json.loads(result.stdout)
+        return require_objects(decode_json(result.stdout), "GraphQL pages")
 
     @staticmethod
-    def _flatten_issue(node: dict) -> dict:
-        node["labels"] = [label["name"] for label in node["labels"]["nodes"]]
-        node["comments"] = node["comments"]["nodes"]
+    def _issue_nodes(pages: list[JsonObject], *fields: str) -> list[JsonObject]:
+        return [
+            node
+            for page in pages
+            for node in require_objects(
+                object_at(page, "data", "repository", *fields)["nodes"], "issue nodes"
+            )
+        ]
+
+    @staticmethod
+    def _flatten_issue(node: JsonObject) -> JsonObject:
+        labels = require_objects(object_at(node, "labels")["nodes"], "labels")
+        node["labels"] = [label["name"] for label in labels]
+        node["comments"] = object_at(node, "comments")["nodes"]
         return node
 
     def pr_checkout(self, pr_url: str) -> None:

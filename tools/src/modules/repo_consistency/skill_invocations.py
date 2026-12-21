@@ -1,5 +1,7 @@
 """Resolve skill calls; enforce full-load invocation wording throughout WF Markdown."""
 
+from __future__ import annotations
+
 import re
 from pathlib import Path
 
@@ -37,39 +39,67 @@ def _wf_violations(doc: Path, root: Path, known: set[str]) -> list[Violation]:
     # Renderer instructions must bind both identity and purpose before emitting a call.
     dynamic = all(
         term in text.lower()
-        for term in ("resolve", "name", "description", "never emit placeholders literally")
+        for term in (
+            "resolve",
+            "name",
+            "description",
+            "never emit placeholders literally",
+        )
     )
     violations: list[Violation] = []
     for number, line in enumerate(text.splitlines(), 1):
         matches = [
-            match for match in _CALL.finditer(line)
-            if match["kind"] or (
+            match
+            for match in _CALL.finditer(line)
+            if match["kind"]
+            or (
                 match["name"] in known | declared
-                and not line[match.end():].startswith(" playbook")
+                and not line[match.end() :].startswith(" playbook")
             )
         ]
         spans = [(match.start(), match.end()) for match in matches]
         matches.extend(
-            match for match in _BARE_CALL.finditer(line)
+            match
+            for match in _BARE_CALL.finditer(line)
             if not any(start <= match.start() < end for start, end in spans)
         )
         ordered = sorted(matches, key=lambda item: item.start())
         for index, match in enumerate(ordered):
             name = match["name"].lstrip("/")
-            if _GUARD.search(line[:match.start()]) or line.lstrip().startswith(("description:", "name:")):
+            if _GUARD.search(line[: match.start()]) or line.lstrip().startswith(
+                ("description:", "name:")
+            ):
                 continue
             is_dynamic = name == "skill-name" or "{{" in name
-            if is_dynamic:
-                if not dynamic:
-                    violations.append(Violation(str(doc.relative_to(root)), f"line {number}: unresolved dynamic skill call `{name}`"))
+            if is_dynamic and not dynamic:
+                violations.append(
+                    Violation(
+                        str(doc.relative_to(root)),
+                        f"line {number}: unresolved dynamic skill call `{name}`",
+                    )
+                )
             end = ordered[index + 1].start() if index + 1 < len(ordered) else len(line)
-            remainder = line[match.start():end]
+            remainder = line[match.start() : end]
             remainder = re.sub(r"\*\*[^\n]*?\*\*", "", remainder)
-            closing = re.search(r"(?<!\*)\*(?!\*)", remainder[1:]) if remainder.startswith("*") else None
+            closing = (
+                re.search(r"(?<!\*)\*(?!\*)", remainder[1:])
+                if remainder.startswith("*")
+                else None
+            )
             if not _CANONICAL.match(remainder) or closing is None:
-                violations.append(Violation(str(doc.relative_to(root)), f"line {number}: use italic Use `{name}` skill: <task> or Load and follow the `{name}` skill to <task>"))
+                violations.append(
+                    Violation(
+                        str(doc.relative_to(root)),
+                        f"line {number}: use italic Use `{name}` skill: <task> or Load and follow the `{name}` skill to <task>",
+                    )
+                )
             if not is_dynamic and name not in known and name not in declared:
-                violations.append(Violation(str(doc.relative_to(root)), f"line {number}: unresolved skill invocation `{name}`"))
+                violations.append(
+                    Violation(
+                        str(doc.relative_to(root)),
+                        f"line {number}: unresolved skill invocation `{name}`",
+                    )
+                )
     return violations
 
 
@@ -78,10 +108,15 @@ def find_dangling_skill_invocations(repo_root: Path) -> list[Violation]:
     known_skills = find_skill_names(repo_root)
     violations: list[Violation] = []
     wf = repo_root / "plugins/wf"
-    wf_docs = sorted(
-        path for path in wf.rglob("*.md")
-        if not is_excluded(path.relative_to(repo_root))
-    ) if wf.is_dir() else []
+    wf_docs = (
+        sorted(
+            path
+            for path in wf.rglob("*.md")
+            if not is_excluded(path.relative_to(repo_root))
+        )
+        if wf.is_dir()
+        else []
+    )
     for doc in wf_docs:
         violations.extend(_wf_violations(doc, repo_root, known_skills))
     for doc in find_skill_and_agent_files(repo_root):

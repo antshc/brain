@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from dataclasses import dataclass
 
 from .comment import Comment
@@ -13,7 +15,9 @@ class ReviewThread:
 
     @property
     def actionable_comment(self) -> str:
-        labeled = next((c for c in reversed(self.comments) if c.get_label() is not None), None)
+        labeled = next(
+            (c for c in reversed(self.comments) if c.get_label() is not None), None
+        )
         return labeled.body if labeled else ""
 
     @property

@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
     "python-json-logger>=2.0",
+    "typing-extensions>=4.4",
 ]
 
 [project.optional-dependencies]
@@ -33,6 +34,7 @@ extend-select = ["ANN", "B", "N", "UP", "I", "SLF", "RUF", "SIM", "C4"]
 
 [tool.basedpyright]
 include = ["tools/src"]
+extraPaths = ["tools/src", "tools/src/modules"]
 typeCheckingMode = "strict"
 reportAny = "error"
 reportExplicitAny = "error"
@@ -44,7 +46,7 @@ lint = "ruff check tools/src"
 format = "ruff format --check tools/src"
 types = "basedpyright"
 architecture = "lint-imports"
-check = ["lint", "format", "types", "architecture"]
+check = { sequence = ["lint", "format", "types", "architecture"], ignore_fail = "return_non_zero" }
 
 [tool.importlinter]
 root_package = "modules"

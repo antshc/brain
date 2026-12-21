@@ -91,14 +91,20 @@ Install [python-quality](skills/engineering/python-quality/README.md) to configu
 gh skill install antshc/brain engineering/python-quality --agent github-copilot --scope user -f
 ```
 
-Run `/python-quality` from the target repository. For Brain itself, use its existing Python environment:
+Run `/python-quality` from the target repository. From the Brain root, reuse `.venv` or create it with Python 3.14 to match CI:
 
 ```sh
-python -m pip install -e ".[dev]"
+if [ ! -x .venv/bin/python ]; then
+  uv venv --python 3.14
+fi
+uv pip install --python .venv/bin/python -e '.[dev]'
+. .venv/bin/activate
 poe check
 ```
 
-Brain initially checks `tools/src` plus the GitHub domain dependency contract. CI reports the existing quality baseline as advisory; unit tests remain blocking. No repository-wide cleanup is performed during installation.
+If you use the [Conda environment](environment.yml), activate `brain-agent` and use `python3 -m pip install -e '.[dev]'` instead of the `uv` setup.
+
+Run `poe lint`, `poe format`, `poe types`, or `poe architecture` to check one area. Style, formatting, and typing cover `tools/src`. The import contract checks that the GitHub domain does not depend on infrastructure or features. `poe check` runs all four and exits nonzero if any fail. CI treats the gate as advisory until the existing violations are fixed. Unit tests remain blocking.
 
 ### Brain productivity skills
 

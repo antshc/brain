@@ -1,12 +1,14 @@
 """Address use case: lists open PRs and drives the Copilot agent to answer review discussions."""
 
+from __future__ import annotations
+
+import logging
 from pathlib import Path
 
-from afk.infrastructure.ai_agent import AIAgent
 from modules.github.infrastructure.vcs_client import VCSClient
 from modules.github.pr_discussion_state import build_state
-import logging
 
+from afk.infrastructure.ai_agent import AIAgent
 from afk.shared.execution_log import ExecutionLog
 
 _log = logging.getLogger(__name__)
@@ -44,10 +46,15 @@ def address_prs(
     pull_requests = vcs.list_prs(github_user, github_repo)
 
     if not pull_requests:
-        _log.info("No open PRs found for user", extra={"user": github_user, "repo": github_repo})
+        _log.info(
+            "No open PRs found for user",
+            extra={"user": github_user, "repo": github_repo},
+        )
         return
 
-    _log.info("Found open PRs", extra={"count": len(pull_requests), "user": github_user})
+    _log.info(
+        "Found open PRs", extra={"count": len(pull_requests), "user": github_user}
+    )
 
     for pr in pull_requests:
         _log.info("Processing PR", extra={"pr_url": pr.url})
@@ -61,24 +68,41 @@ def address_prs(
             _log.info("No actionable threads, skipping", extra={"pr_url": pr.url})
             if exec_count > 0:
                 exec_log.reset(pr.url)
-                _log.info("Reset execution count (all threads resolved)", extra={"pr_url": pr.url})
+                _log.info(
+                    "Reset execution count (all threads resolved)",
+                    extra={"pr_url": pr.url},
+                )
             continue
 
         if exec_count >= max_executions:
             _log.warning(
                 "PR exceeded max executions, skipping",
-                extra={"pr_url": pr.url, "count": exec_count, "max": max_executions, "unresolved_threads": len(thread_ids)},
+                extra={
+                    "pr_url": pr.url,
+                    "count": exec_count,
+                    "max": max_executions,
+                    "unresolved_threads": len(thread_ids),
+                },
             )
             continue
 
         _log.info(
             "Running copilot agent",
-            extra={"pr_url": pr.url, "threads": len(thread_ids), "attempt": exec_count + 1},
+            extra={
+                "pr_url": pr.url,
+                "threads": len(thread_ids),
+                "attempt": exec_count + 1,
+            },
         )
 
         (agent or AIAgent(alias=agent_name, prompt=prompt)).run()
 
-        exec_log.update(pr.url, thread_ids, pr.owner, pr.repo, "pull_request", pr.number, pr.title)
-        _log.info("Completed PR processing", extra={"pr_url": pr.url, "attempt": exec_count + 1})
+        exec_log.update(
+            pr.url, thread_ids, pr.owner, pr.repo, "pull_request", pr.number, pr.title
+        )
+        _log.info(
+            "Completed PR processing",
+            extra={"pr_url": pr.url, "attempt": exec_count + 1},
+        )
 
     _log.info("Service run completed")

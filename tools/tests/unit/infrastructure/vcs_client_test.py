@@ -6,6 +6,10 @@ every method name is the Scenario in snake_case.
 When a test or scenario changes, update both sides to stay in sync.
 """
 
+from __future__ import annotations
+
+import pytest
+
 from modules.github.infrastructure.tests.fake_gh_cli import FakeGhCli
 from modules.github.infrastructure.vcs_client import VCSClient
 
@@ -146,6 +150,15 @@ class TestVCSClientIssueMapping:
         assert len(result) == 1
         assert result[0].labels == []
         assert result[0].comments == []
+
+    def test_invalid_issue_number_fails_at_the_vcs_boundary(self) -> None:
+        # Scenario: Invalid issue number fails at the VCS boundary
+        client = VCSClient(
+            gh=FakeGhCli(issues_raw=[{"number": True, "url": "https://github.com/owner/repo/issues/1"}])
+        )
+
+        with pytest.raises(ValueError, match="issue number"):
+            client.fetch_issues("owner", "repo")
 
 
 class TestVCSClientSpecMapping:
