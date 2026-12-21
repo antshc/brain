@@ -8,25 +8,6 @@ description: >-
 
 Chart a GitHub discovery map and maintain one living document. Resolve uncertainty through human choices and evidence; implementation and publication require separate authorization. Wayfinder owns orchestration, tracker state and local integration.
 
-## Contents
-
-- Mode
-- Session and document
-- Artifact locations
-- Interview phases
-- Small effort
-- The Map
-- Topic selection
-- Work item approval
-- Tracker operations
-- Fog of war
-- Helper execution
-- Research routing
-- Prototype approval
-- Automatic runs
-- Work through the map
-- Output
-
 ## Mode
 
 `/wayfinder hld <idea>` or `/wayfinder research <question>` starts a map; otherwise ask for the mode. `/wayfinder <map URL or number> [topic number]` resumes the persisted mode. Recover legacy mode from verified document type/path; ambiguous or conflicting explicit mode → ask. Persist mode in session, ownership record and map. Both modes share discovery; HLD additionally supports Contract design. Read exactly one mode reference in full:

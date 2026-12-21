@@ -51,7 +51,6 @@ def test_wayfinder_gates_ticket_creation_and_runs_helpers_without_nesting():
     approval = wayfinder.split("## Work item approval", 1)[1].split("\n## ", 1)[0]
     execution = wayfinder.split("## Helper execution", 1)[1].split("\n## ", 1)[0]
 
-    assert "- Work item approval" in wayfinder
     assert "before creating the map or any map child or sub-issue and before dispatching Research" in approval
     assert "- **Create the map**: only after Work item approval." in wayfinder
     assert "- **Create a topic**: only after Work item approval." in wayfinder
