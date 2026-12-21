@@ -1,6 +1,6 @@
 # Python quality
 
-Installs repository-local CLI quality tools for developers, coding agents and CI. No IDE extensions or global linters required.
+Installs repository-local CLI quality tools for developers, coding agents and CI. Markdown checks run in Python; no Node.js, IDE extensions or global linters required.
 
 | Style | Enforcement |
 |---|---|
@@ -19,7 +19,7 @@ gh skill install antshc/brain engineering/python-quality --agent github-copilot 
 
 Open Copilot in the target repository and invoke `/python-quality`.
 
-The skill merges configuration into `pyproject.toml` or existing authoritative files, installs development dependencies, and configures existing CI. Architecture checks are installed only when a real boundary can be defined.
+The skill merges configuration into `pyproject.toml` or existing authoritative files, installs development dependencies, and configures existing CI. It adds architecture checks only when a real boundary can be defined. For tracked Markdown, it keeps equivalent checks already in use and installs any missing checks.
 
 ## Commands
 
@@ -29,8 +29,11 @@ The skill merges configuration into `pyproject.toml` or existing authoritative f
 | Formatting | `poe format` |
 | Types | `poe types` |
 | Architecture (optional) | `poe architecture` |
-| All configured static checks | `poe check` |
+| All configured Python static checks | `poe check` |
+| Markdown style and repository checks | `poe markdown` |
 
 For uv projects prefix commands with `uv run`; otherwise run within the project's virtual environment. Formatting checks do not modify files. Tests remain separate.
+
+PyMarkdown checks style. The repository checker verifies tracked Markdown's relative links and images, and requires compact table separator rows such as `|---|:---:|`. It ignores external URLs, fragments, code and runtime placeholders. If a target is generated, record the exact link and reason in `.github/scripts/markdown-link-exceptions.json`, keyed first by source file and then by link destination.
 
 Templates are merge inputs, not replacements for the project configuration. Static tools cannot prove domain invariants or enforce all OOP/DDD design decisions.

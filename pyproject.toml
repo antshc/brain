@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-xdist", "PyYAML", "ruff", "basedpyright", "import-linter", "poethepoet"]
+dev = ["pytest", "pytest-xdist", "PyYAML", "ruff", "basedpyright", "import-linter", "poethepoet", "markdown-it-py>=3,<5"]
 
 [project.scripts]
 afk_fix_prs = "afk.features.fix_prs.cli:main"
