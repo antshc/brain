@@ -12,6 +12,7 @@ Chart a GitHub discovery map and maintain one living document. Resolve uncertain
 
 - Mode
 - Session and document
+- Artifact locations
 - Interview phases
 - Small effort
 - The Map
@@ -41,7 +42,7 @@ Chart a GitHub discovery map and maintain one living document. Resolve uncertain
 
 Capture absolute harness root, repository, invocation worktree, dirty state, `@sessionBaseBranch` and starting SHA before interviews or worktree switches. Preserve the session base. Restore persisted identity and phase on resume; re-interview only changed scope/new human choices. Existing maps skip initial charting and Small effort.
 
-After Interview phases and Small effort confirm a mapped effort, resolve detached HEAD and **Prepare a document worktree** from the session base. Derive branch summary from destination. Persist branch, mode and ownership outside disposable worktrees. Seed the document through mode authoring and **Commit the document** before topic evidence dispatch.
+After mapped-effort selection and Work item approval, **Create the map**, resolve the initiative ID (explicit initiative ID; otherwise verified map issue number), then resolve detached HEAD and **Prepare a document worktree** from the session base. Persist initiative identity, directory, branch and ownership outside disposable worktrees and on the map. Seed the document through mode authoring and **Commit the document** before topic evidence dispatch. If setup fails after map creation, record the pending step and resume it without recreating the map.
 
 *Use `git` skill: create branches and manage owned worktrees.* Document branch: `wayfinder/<slug>`; risk verification: `prototype/<slug>`; topic prefixes come from Topic selection.
 
@@ -49,7 +50,23 @@ Use Git skill conventions for slug normalization, collision authorization and ve
 
 **Synchronize the document** after every integrated result, human answer/session/pause, prototype review, topic phase and resume. Before mapped setup, persist interview state instead. Read [Living document](references/living-document.md) in full and reconcile through mode authoring; **Commit the document** and record synchronized result/integrated/document SHAs and pending steps. Serialize integration/document writes, not evidence runs. Pending prototypes update progress/fog only.
 
-Resume from verified local refs, ancestry, artifacts and approval identities. Missing local state blocks affected recovery. Resume pending integration or synchronization rather than duplicating runs/merges. Preserve legacy PR history and verification records; adopt verified evidence locally and record the transition. Migrate legacy research-map Markdown through approved tracker transfer; retire only after verification. Keep candidate and reproduction state until approval, integration, synchronization and all consumers finish.
+Resume from verified local refs, ancestry, artifacts and approval identities. Existing maps retain verified paths and layout; no automatic migration. Missing local state blocks affected recovery. Resume pending integration or synchronization rather than duplicating runs/merges. Preserve legacy PR history and verification records; adopt verified evidence locally and record the transition. Migrate legacy research-map Markdown through approved tracker transfer; retire only after verification. Keep candidate and reproduction state until approval, integration, synchronization and all consumers finish.
+
+## Artifact locations
+
+For new maps, resolve `@initiativeDir` once as `docs/ongoing/<initiative-id>-<initiative-slug>/`. Use stable path-safe IDs and normalized slugs from confirmed titles; record their mapping without renaming on title changes. Topic ID = verified issue number.
+
+| Artifact | Relative to @initiativeDir |
+|---|---|
+| Living HLD | `hld-<initiative-id>-<initiative-slug>.md` |
+| Living research | `research-<initiative-id>-<initiative-slug>.md` |
+| Research report | `research-<topic-id>-<topic-slug>.md` |
+| Multipart research | `research-<topic-id>-<topic-slug>-<part-slug>.md` |
+| Experiment / Contract design | `prototype-<topic-id>-<topic-slug>/` |
+| Topic verification | `prototype-<topic-id>-<topic-slug>-verify/<run>/report.md` |
+| Root verification | `prototype-root-verify/<run>/report.md` |
+
+Resolve exact absolute paths in each assigned worktree. Retain reports, runnable artifacts, logs and patches under this directory; keep run-specific evidence distinct. Temporary source edits needed for execution remain isolated and become retained patches, not production edits. Custom destinations stay within the initiative directory. Operational ownership state stays outside disposable worktrees.
 
 ## Interview phases
 
@@ -57,7 +74,7 @@ Resume from verified local refs, ancestry, artifacts and approval identities. Mi
 
 1. **Destination:** Confirm subject, outcome, scope, exclusions, constraints and sufficient evidence with the user.
 2. **Frontier:** Separately cover major in-scope areas breadth-first (e.g. feasibility, reliability, scale, security, operations) before deeper threads. Map precise questions, criteria, blockers and coarse fog instead of resolving every downstream question. Hold questions awaiting lookups; ask independent ready questions. User confirms sufficient shared understanding; apply Grill closure.
-3. **Return:** Apply Small effort before infrastructure creation. For mapped efforts, prepare the document, then propose map and topics through Work item approval. Run Automatic runs after approved issues and blocker links are verified.
+3. **Return:** Apply Small effort before infrastructure creation. For mapped efforts, present the map and topics through Work item approval. Create the approved map and initialize the document per Session and document, then create approved topics and verify blocker links before Automatic runs.
 
 ## Small effort
 
@@ -78,12 +95,13 @@ One GitHub issue labelled `wayfinder:map`; topics are native sub-issues of the m
 
 ## Document and branches
 - Session base: <branch>; starting SHA: <sha>
+- Initiative: <id>; slug: <slug>; directory: <path or pending map identity>
 - Mode: <hld | research>
-- Document: <type>; <path>; integration branch: <branch>; HEAD: <sha>
-- Worktree: <absolute path>; ownership record: <path outside worktrees>
+- Document: <type>; <path or pending setup>; integration branch: <branch or pending>; HEAD: <sha or pending>
+- Worktree: <absolute path or pending>; ownership record: <path outside worktrees>
 - Last synchronized: <result commit>; integrated commit: <sha>; document commit: <sha>, or none
 - Pending synchronization: <result refs and missing steps or none>
-- Pending proposals: <draft paths/revisions and next action, or none>
+- Pending proposals: <keys, revisions, approval status, next action, or none>
 - Root-owned verification: <run/status/evidence/next action, or none>
 
 ## Decisions so far
@@ -137,18 +155,18 @@ Risk verification is supporting work on an existing owner/root, never its own to
 
 **MUST** get explicit approval before creating the map or any map child or sub-issue and before dispatching Research or other evidence work for it. Unchanged approved topics need no further dispatch approval; changed question/scope requires renewed approval. Root-owned verification is not a topic.
 
-- Save complete untracked Markdown drafts under `<document-worktree>/tmp/wayfinder/<initiative-slug>/proposals/<batch-id>/r<revision>/`: `map.md` and unique numbered topic files. Include `Draft — unapproved`, proposal key/revision, title, labels, parent, blockers and rendered body. Include type-specific fields from Topic types or the mode reference. Use proposal keys for unpublished links.
-- Use collision-safe batch IDs. Record paths/revisions in ownership record and Pending proposals. Present one bullet per draft, map first, title linked to verified file (ChatGPT: `[Title](sandbox:/absolute/path/file.md)`), with type/mode summary. Ask to approve all/selected titles or edit/add/drop/merge. Opening links, destination confirmation and silence are not approval.
-- Retain prior revisions; present changed drafts with fresh links. Keep partial approvals tied to their exact revisions. Publish only approved content, substituting verified parent/blocker links for proposal keys and recording the mapping. Create parents before children; wire blockers in a second pass.
-- Keep uncreated precise work in Pending proposals, including dropped proposals with unresolved questions unless explicitly excluded. Continue approved independent work. On resume verify retained draft identity; clean owned drafts only after verified publication/links or explicit discard.
+- Present the map and proposed topics inline, map first. Show title, type, question, rendered body, labels, parent, blockers, criteria and intended output path; use proposal keys and path placeholders for IDs not yet assigned. Mark unapproved batches and identify their revisions. No proposal files.
+- Ask to approve all/selected titles or edit/add/drop/merge. Destination confirmation and silence are not approval. Require approval of the root map before creating its children.
+- Record approval identity (proposal key, revision/content identity, actual user decision, parent/blocker keys, next action) and question/criteria summary in session ownership state; after map creation mirror pending status on the map. Keep complete proposal bodies in the conversation, not draft files. Reprint changed proposals; retain approvals for unchanged revisions. On resume, if exact reviewed content cannot be recovered, reprint and reapprove.
+- Create only approved content. Substitute verified issue IDs, parent/blocker links and resolved artifact/setup fields for placeholders, recording mappings. Create parents first; wire blockers in a second pass. Keep precise uncreated work pending unless explicitly excluded; continue approved independent work.
 
 ## Tracker operations
 
 *Use `github` skill: manage Wayfinder issues and local integration.* Apply its Wayfinder operations before tracker writes, worktree setup, commits and integration. GitHub is the sole backlog backend.
 
-- **Create the map**: only after Work item approval. Create issue with map body and label.
-- **Create a topic**: only after Work item approval. Create Wayfinder sub-issue with `parentIssueNumber` = map.
-- **Create a sub-issue**: only after Work item approval. Create Wayfinder sub-issue with `parentIssueNumber` = narrower parent topic.
+- **Create the map**: only after Work item approval. Create issue with map body and label; return verified issue identity for setup. Record unresolved document/setup fields as pending until initialized.
+- **Create a topic**: only after Work item approval. Create Wayfinder sub-issue with `parentIssueNumber` = map. Resolve pending ID-derived output paths before dispatch.
+- **Create a sub-issue**: only after Work item approval. Create Wayfinder sub-issue with `parentIssueNumber` = narrower parent topic. Resolve pending ID-derived output paths before dispatch.
 - **Claim / Release a topic**: assign before work; unassign when unresolved session ends or awaiting prototype approval or human input.
 - **Find the frontier**: recursively list open child topics; select unassigned topics whose Blocked by issues are confirmed closed. Body links are the dependency source of truth; require integrated prerequisites for execution.
 - **Resolve a topic**: Synchronize the document, comment verified answer, close issue; index linked title in Decisions so far. Partial evidence, unaccepted human choices and pending approval stay open.
@@ -196,22 +214,17 @@ Select scope per factual question:
 
 For How, select `Behavior` (one deployable), `Flow` (cross-deployable), `Data` (data boundary) or `focused` (isolated call/API). Infer depth from question; explicit inspection requests full coverage. Missing external checkout blocks system evidence; use Web if public docs suffice.
 
-Record one Research scope bullet per part: route, target, How axis, question if multipart, cloud provider/service/live-values need if applicable. Infer and persist legacy scope before dispatch. For every dispatch, explicitly request Human view and a saved report; read reports fully. Pass question, scope, framing and exact absolute save paths under the assigned checkout. Preserve explicit destinations; otherwise `docs/research/<initiative-slug>/<ticket-slug>.md` or `<ticket-slug>-<part-slug>.md` for multipart.
+Record one Research scope bullet per part: route, target, How axis, question if multipart, cloud provider/service/live-values need if applicable. Infer and persist legacy scope before dispatch. For every dispatch, explicitly request Human view and a saved report; read reports fully. Pass question, scope, framing and exact absolute save paths under the assigned checkout. Use Artifact locations for report paths; preserve verified legacy destinations.
 
 ## Prototype approval
 
-Candidate prototype payloads: generated → verified → awaiting approval → approved → integrated. Gate applies regardless of custom destination; Research and risk-verification reports/probes are automatic; candidate payloads still require approval.
-
-- Validate runnable result; retain reports, proof patches and reproduction state in owned worktree; restore production-source edits. Record exact payload inventory/content identity, pinned base, evidence/limits and review state.
-- Present result, limits and exact payload; release claim and keep issue Awaiting human. Pending payloads and conclusions stay outside integration/document; independent work may continue.
-- Require explicit approval of current payload. Passing checks, recommendation, silence, plan approval or partial feedback are insufficient. Unreviewed or materially revised payloads require fresh approval.
-- Before **Integrate a result**, verify approval, identity and integration drift. Synchronize document/tracker; resolve only with deciding evidence and required approval. Retain worktree on rejection, pause or conflict; recover same payload on resume, not regenerate. Missing state blocks affected recovery. Reproduce changed mechanisms and renew approval for material changes.
+For candidate payload generation, review, integration or resume, read [Prototype approval](references/prototype-approval.md) in full. Keep unapproved candidate worktrees and conclusions outside integration.
 
 ## Automatic runs
 
-Reconcile fog and children after each answer/result/resume. Reuse matching evidence (question/scope/revision/dependencies/environment); propose newly precise work through Work item approval. Claim eligible frontier topics or persist root-owned verification run identity. Skip pending approvals. Invoke helpers with exact paths from topic/mode reference or Research routing. Risk verification: `docs/prototype/<initiative-slug>/<owner-or-root-run>/verify/<run>/report.md`.
+Reconcile fog and children after each answer/result/resume. Reuse matching evidence (question/scope/revision/dependencies/environment); propose newly precise work through Work item approval. Claim eligible frontier topics or persist root-owned verification run identity. Skip pending approvals. Invoke helpers with exact paths from Artifact locations and applicable references.
 
-Preserve valid explicit destinations. Validate results; apply Prototype approval or **Integrate a result** and **Synchronize the document** automatically for eligible evidence. Update owner and fog, resolve sufficient factual results, retain partial risks with limits/next action. Do not repeat unchanged inconclusive runs; change prerequisites, method or evidence. Continue newly ready approved independent work until input, prerequisites or scope decisions are needed.
+Validate results; apply Prototype approval or **Integrate a result** and **Synchronize the document** automatically for eligible evidence. Update owner and fog, resolve sufficient factual results, retain partial risks with limits/next action. Do not repeat unchanged inconclusive runs; change prerequisites, method or evidence. Continue newly ready approved independent work until input, prerequisites or scope decisions are needed.
 
 ## Work through the map
 

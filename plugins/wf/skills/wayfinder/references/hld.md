@@ -1,6 +1,6 @@
 # HLD mode
 
-Document: `docs/ongoing/<initiative-slug>.md`.
+Document: living HLD path from Artifact locations.
 
 ## Authoring
 
@@ -16,7 +16,7 @@ Proposal: contract scope, option count, option root, owned worktree and Prototyp
 
 ### Options (AFK)
 
-*Use `prototype` skill: build 3+ radically different runnable interface options with comparison and recommendation, route `code`.* Pass grounding, owned worktree and `docs/prototype/<initiative-slug>/<ticket-slug>/code/`. Each option has its own Markdown rationale and runnable caller usage. *Use `doc-diagram` skill: create Mermaid class diagrams in delta mode* for each contract's type relationships.
+*Use `prototype` skill: build 3+ radically different runnable interface options with comparison and recommendation, route `code`.* Pass grounding, owned worktree and `code/` under the topic prototype directory from Artifact locations. Each option has its own Markdown rationale and runnable caller usage. *Use `doc-diagram` skill: create Mermaid class diagrams in delta mode* for each contract's type relationships.
 
 Validate packages; record paths/revision/worktree and option gists. Retain all candidates unmerged; release claim for Choice.
 

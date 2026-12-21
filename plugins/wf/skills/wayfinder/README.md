@@ -20,7 +20,7 @@ flowchart TD
     breadth["1a - Separate breadth-first interview; one question at a time"]
     small{"1b - Clear one-session effort with no coarse fog?"}
     handoff(["Ask continuation; wait before setup"])
-    mapped["1c - Set up document and approved issues"]
+    mapped["1c - Approve map inline; create map issue, document and approved topics"]
     grill[["2 - Human decisions through Grill"]]
     fog["3 - Update root Not yet specified fog"]
     helpers[["4 - Fog solving"]]
@@ -46,7 +46,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Destination confirmation is followed by a separate breadth-first interview. Clear one-session efforts may continue standalone, by user choice. Mapped efforts save proposed issue drafts and request explicit approval before issue creation or evidence dispatch.
+Destination confirmation is followed by a separate breadth-first interview. Clear one-session efforts may continue standalone, by user choice. Mapped efforts present proposals inline, request approval, create the map issue to resolve initiative identity, then initialize the document and approved topics. No proposal review files.
 
 ### Fog solving
 
@@ -122,9 +122,23 @@ Wayfinder invokes helpers in its own session; helpers own their worker dispatch.
 |---|---|
 | Root issue | Destination, document identity, coarse fog, decision index and pending state |
 | Child issues | Precise questions/risks, criteria, blockers, claims, results and resolution comments |
-| `docs/research/`, `docs/prototype/` | Local reports and runnable proof evidence |
-| `docs/ongoing/<initiative-slug>.md` | Living HLD; user Open Questions preserved |
-| `docs/ongoing/<initiative-slug>-research.md` | Living research report |
+| `docs/ongoing/<initiative-id>-<initiative-slug>/` | Living document and retained reports, runnable artifacts and verification evidence |
+| Session ownership record | Proposal revisions/approval identity, branch and pending steps |
+
+Example (create only applicable artifacts):
+
+```text
+docs/ongoing/142-journal-cache/
+├── hld-142-journal-cache.md
+├── research-142-journal-cache.md
+├── research-143-cache-behavior.md
+├── prototype-144-eviction/
+├── prototype-144-eviction-verify/
+├── prototype-145-cache-contract/
+└── prototype-root-verify/
+```
+
+Existing maps retain verified paths. Prototype candidates stay in owned worktrees until approved.
 
 Explicit `/design publish-hld` publishes only the HLD page; evidence remains local.
 

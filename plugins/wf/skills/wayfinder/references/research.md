@@ -1,6 +1,6 @@
 # Research mode
 
-Document: `docs/ongoing/<initiative-slug>-research.md`. Use shared topic types only.
+Document: living research path from Artifact locations. Use shared topic types only.
 
 ## Authoring
 

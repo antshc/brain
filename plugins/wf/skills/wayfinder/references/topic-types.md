@@ -11,7 +11,7 @@ Classify by what resolves the question:
 
 Apply additional types only from the selected mode reference. Result branch prefixes: Research `research/<slug>`, Experiment `prototype/<slug>`.
 
-Experiment: include claim, deciding criteria, report path, owned worktree and Prototype approval in proposal. Default output `docs/prototype/<initiative-slug>/<ticket-slug>/`.
+Experiment: include claim, deciding criteria, report path, owned worktree and Prototype approval in proposal. Use the topic prototype directory from Artifact locations.
 
 Narrower discoveries become approved sub-issues of their parent. Task: agent executes authorized prerequisite work; otherwise hand the user a precise checklist. Record resulting facts needed by dependent topics.
 

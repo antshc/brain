@@ -41,8 +41,7 @@ def test_modes_share_discovery_with_hld_only_contract_design():
     assert "## Contract design" in HLD and "## Contract selection" in HLD
     assert "## Contract design" not in RESEARCH + TOPICS
     assert "`principles` skill" not in ENTRY
-    assert "docs/ongoing/<initiative-slug>-research.md" in RESEARCH
-    assert "docs/ongoing/<initiative-slug>.md" in HLD
+    assert "Artifact locations" in RESEARCH and "Artifact locations" in HLD
     assert not list(ROOT.rglob("*.template.md"))
     assert "Code Sketch" not in ENTRY + TOPICS + HLD
 
@@ -97,3 +96,41 @@ def test_prototype_owns_runnable_risk_verification():
     assert "independently rerun" in verification
     assert "`challenge` skill" not in ENTRY + TOPICS + HLD + RESEARCH
     assert "Challenge" not in integration
+
+
+def test_inline_approval_precedes_map_creation_and_document_setup():
+    approval = ENTRY.split("## Work item approval", 1)[1].split("\n## ", 1)[0]
+    setup = ENTRY.split("## Session and document", 1)[1].split("\n## ", 1)[0]
+    tracker = (SKILLS / "github/references/wayfinder.md").read_text()
+    assert "Present the map and proposed topics inline" in approval
+    assert "No proposal files" in approval
+    assert "approval identity" in approval and "reapprove" in approval
+    assert "tmp/wayfinder" not in ENTRY and "sandbox:" not in approval
+    assert setup.index("Create the map") < setup.index("resolve the initiative ID") < setup.index("Prepare a document worktree")
+    assert "before topic evidence dispatch" in setup
+    assert "No proposal review files" in tracker
+
+
+def test_new_maps_use_one_flat_type_first_artifact_directory():
+    assert "docs/ongoing/<initiative-id>-<initiative-slug>/" in ENTRY
+    for name in (
+        "hld-<initiative-id>-<initiative-slug>.md",
+        "research-<initiative-id>-<initiative-slug>.md",
+        "research-<topic-id>-<topic-slug>.md",
+        "prototype-<topic-id>-<topic-slug>/",
+        "prototype-<topic-id>-<topic-slug>-verify/",
+        "prototype-root-verify/",
+    ):
+        assert name in ENTRY
+    assert "Existing maps retain verified paths" in ENTRY
+    for document in (ENTRY, HLD, RESEARCH, TOPICS):
+        assert "docs/research/<initiative-slug>" not in document
+        assert "docs/prototype/<initiative-slug>" not in document
+
+
+def test_candidate_prototype_approval_is_disclosed_on_demand():
+    approval = (ROOT / "references/prototype-approval.md").read_text()
+    assert "[Prototype approval](references/prototype-approval.md)" in ENTRY
+    assert "awaiting approval" in approval
+    assert "Require explicit approval of current payload" in approval
+    assert "Require explicit approval of current payload" not in ENTRY
