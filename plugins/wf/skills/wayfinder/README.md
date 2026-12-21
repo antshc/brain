@@ -75,7 +75,7 @@ flowchart TD
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Precise questions belong to topics or pending proposals; only unframeable concerns remain in root fog. Research and evidence-only prototype experiments integrate sufficient evidence automatically; Experiment and HLD Contract payloads wait for explicit approval of the reviewed revision. Risk verification stays on an existing owner/root, never its own topic.
+Precise questions belong to topics or pending proposals; only unframeable concerns remain in root fog. Research and evidence-only prototype experiments integrate sufficient evidence automatically; Prototype and HLD Contract payloads wait for explicit approval of the reviewed revision. Risk verification stays on an existing owner/root, never its own topic.
 
 ### Contract design (HLD only)
 

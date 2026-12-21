@@ -25,9 +25,9 @@
     "description": "Research-type decision ticket"
   },
   {
-    "name": "wayfinder:experiment",
+    "name": "wayfinder:prototype",
     "color": "5319e7",
-    "description": "Experiment-type decision ticket"
+    "description": "Prototype-type decision ticket"
   },
   {
     "name": "wayfinder:grilling",

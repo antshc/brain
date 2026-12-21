@@ -29,9 +29,9 @@ def test_modes_share_discovery_with_hld_only_contract_design():
         assert "## Interview" not in mode
         assert "## Additional topic types" not in mode
         assert "Small effort:" not in mode
-    for topic in ("Research", "Experiment", "Decision", "Task"):
+    for topic in ("Research", "Prototype", "Decision", "Task"):
         assert f"| {topic} |" in TOPICS
-    for label in ("research", "experiment", "grilling", "task"):
+    for label in ("research", "prototype", "grilling", "task"):
         assert f"`wayfinder:{label}`" in TOPICS
         assert f"`wayfinder:{label}`" not in ENTRY
     assert "`wayfinder:contract-design`" in HLD

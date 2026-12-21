@@ -62,7 +62,7 @@ For new maps, resolve `@initiativeDir` once as `docs/ongoing/<initiative-id>-<in
 | Living research | `research-<initiative-id>-<initiative-slug>.md` |
 | Research report | `research-<topic-id>-<topic-slug>.md` |
 | Multipart research | `research-<topic-id>-<topic-slug>-<part-slug>.md` |
-| Experiment / Contract design | `prototype-<topic-id>-<topic-slug>/` |
+| Prototype / Contract design | `prototype-<topic-id>-<topic-slug>/` |
 | Topic verification | `prototype-<topic-id>-<topic-slug>-verify/<run>/report.md` |
 | Root verification | `prototype-root-verify/<run>/report.md` |
 

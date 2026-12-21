@@ -33,7 +33,7 @@ def test_preserves_existing_labels_and_verifies_creates(capsys):
     assert main(args, gh=Gh(run)) == 0
     output = json.loads(capsys.readouterr().out)
     assert output["labels"] == [
-        "hitl", "spec", "bug", "wayfinder:map", "wayfinder:research", "wayfinder:experiment",
+        "hitl", "spec", "bug", "wayfinder:map", "wayfinder:research", "wayfinder:prototype",
         "wayfinder:grilling", "wayfinder:task", "wayfinder:contract-design",
     ]
     assert output["created"] == ["bug"]
