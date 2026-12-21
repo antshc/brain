@@ -10,7 +10,7 @@ One adversary per target tries to break it in its own worktree. A finding surviv
 
 ## Frame
 
-A target is what the caller names: a change (default: branch diff from merge base through the working tree), a design, or a claim. Split compound claims; give each an ID and confirm/refute criteria. *Use `sharpen` skill: restate each target's intent, using route `in your own words`.* Ask when intent is unclear. Record pinned revision, dirty inputs, optional caller method skills (skill, route, purpose), limits, optional baseline ref, `@outputPath`/`@outputBase` and retention. *Done when* every target has intent or criteria.
+A target is what the caller names: a change (default: branch diff from merge base through the working tree), a design, or a claim. Split compound claims; give each an ID and confirm/refute criteria. *Use `sharpen` skill: sharpen each target while retaining its intent.* Ask when intent is unclear. Record pinned revision, dirty inputs, optional caller method skills (skill, route, purpose), limits, optional baseline ref, `@outputPath`/`@outputBase` and retention. *Done when* every target has intent or criteria.
 
 ## Fan out
 

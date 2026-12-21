@@ -19,7 +19,7 @@ Select only on explicit request. `/wayfinder hld <idea>` or `/wayfinder research
 
 Read [Topic types](references/topic-types.md) and [Living document](references/living-document.md) in full before use. For material risks, read the Design skill's Risk verification reference (`design/references/risk-verification.md`, relative to the WF skills directory) in full (shared risk procedure only, not Design execution). The selected mode controls interviews, eligible topics, authoring, small-effort handoff and completion.
 
-*Use `sharpen` skill: restate intent, using route `in your own words`.* *Use `principles` skill: apply matching principles before each phase.*
+*Use `sharpen` skill: sharpen the supplied request while retaining its intent.* *Use `principles` skill: apply matching principles before each phase.*
 
 ## Contents
 

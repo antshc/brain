@@ -1,17 +1,26 @@
 ---
 name: sharpen
 description: >-
-  Restate a prompt in your own words or sharpen it by deepening the task without
+  Restate a prompt in the agent's own words, then deepen the task without
   expanding its scope. Use when the user says "in your own words" or "sharpen".
-  `polish` owns general prose editing.
-argument-hint: "in your own words|sharpen [prompt]"
+  Return only the rewritten prompt. `polish` owns general prose editing.
+argument-hint: "[prompt]"
 ---
 
 # Sharpen
 
-Route prompt work by the user's wording. Read the selected reference in full, then follow it. If the user asks for both, run `in your own words` before `sharpen`.
+Restate the user's goal and problem first, then sharpen the task. Do not print the restatement separately.
 
-| Route | Trigger | Read | Output |
-|---|---|---|---|
-| `in your own words` | The user says "in your own words" or asks to restate a prompt | [In your own words](references/in-your-own-words.md) | The restated goals and problem |
-| `sharpen` | The user says "sharpen" or asks to deepen a prompt | [Sharpen](references/sharpen.md) | The four answers, then the rewritten prompt |
+## Workflow
+
+1. Restate internally what you think the user's goals are and what problem they are trying to solve. Do not print this restatement.
+2. Make the task deeper, not bigger. Determine:
+   1. What a top professional in this field would do that the user is not asking for.
+   2. The rawest material they would start from instead of what has already been digested.
+   3. The specific methods and tools they would use.
+   4. What, other than you or the user, would show the result is right.
+3. Rewrite the prompt to ask for exactly that. Ask the agent to prototype choices an experiment can settle and recommend an option based on what it observes. Leave product or preference choices no experiment can settle for the user to make.
+
+## Output
+
+Return only the rewritten prompt.

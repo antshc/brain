@@ -41,7 +41,7 @@ def test_ground_sharpens_then_how_investigates_docs_and_code():
     skill = (ARCHITECT / "SKILL.md").read_text()
     ground = phase(skill, "## Phase A")
 
-    assert ground.index("`sharpen` skill: routes `in your own words` then `sharpen`") < ground.index("`research`")
+    assert ground.index("`sharpen` skill: sharpen the user request") < ground.index("`research`")
     assert "glossary" in ground and "ubiquitous language" in ground
     assert "`research` skill: route `how`" in ground and "`quick` depth" in ground
     assert "return cited findings inline" in ground
@@ -67,7 +67,7 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "select `reasoner` profile for `brainy`" in sketch
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch
-    assert brainy.index("`coding` skill") < brainy.index("`principles` skill")
+    assert brainy.index("`practices` skill") < brainy.index("`principles` skill")
     assert "architectural practices" in brainy and "coding style" in brainy
     assert "design principles" in brainy
     assert "Never spawn subagents" in brainy

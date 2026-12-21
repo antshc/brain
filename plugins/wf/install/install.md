@@ -72,15 +72,20 @@ gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent
 
 Already installed → skip; never overwrite (no `-f`). Tell the user to add a runtime facts file (`<repo>-runtime.md`) and `features/` maps beside it (start commands, safety rules, feature obligations), and to run `/sync-skill` for upstream improvements.
 
-## 7. Install coding
+## 7. Install practices
 
-Ask the user whether to install the `coding` skill at repo level; it holds the repo's code and test style rules and architectural practices, loaded on demand by `codey` and the `chorey` agent. Yes → run from the reporoot:
+Ask the user whether to install the `practices` skill at repo level; it holds the repo's code and test style rules and architectural practices. Yes → check the existing project installation first.
+
+- Existing `coding`, no `practices` → with user approval, rename its folder to `practices`; update skill name, heading, active invocations and upstream path references. Preserve local files and overrides.
+- Both installed → report collision and ask before merging; never overwrite either copy.
+- Already `practices` → skip; never overwrite (no `-f`).
+- Neither installed → run from the reporoot:
 
 ```bash
-gh skill install antshc/brain plugins/wf/install/assets/coding/SKILL.md --agent github-copilot --scope project
+gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
 ```
 
-Already installed → skip; never overwrite (no `-f`), the repo copy carries user edits. Then tell the user to put repo-specific differences (`.editorconfig` path, line-ending/encoding recipe, package architecture, deliberate deviations from the baseline) in `overrides/<style file name>.md` beside the matching `styles/` file, to drop `styles/` files for stacks the repo lacks, and to run `/sync-skill` to pull upstream improvements. Existing `.github/instructions/*.instructions.md` style files migrate to overrides plus a one-line pointer to the skill.
+Tell the user to keep repo-specific differences in `overrides/<style file name>.md` beside the matching style file, remove unused stack styles, and use `/sync-skill` for upstream updates. Existing `.github/instructions/*.instructions.md` style files migrate to overrides plus a one-line pointer to the skill.
 
 ## Completion criteria
 
@@ -90,6 +95,6 @@ Already installed → skip; never overwrite (no `-f`), the repo copy carries use
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
-- User asked about `coding`; if accepted, it is installed at project scope; it includes architectural practices.
+- User asked about `practices`; if accepted, it is installed at project scope; it includes architectural practices.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.

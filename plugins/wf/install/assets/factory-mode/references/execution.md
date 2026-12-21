@@ -4,7 +4,7 @@
 
 State the goal, problem, and smallest expected change up front and carry the goal into worker briefs, PR `## Why`, and the reply. Skip restatement for fully specified one-line edits. If evidence rules out the change, show why and stop.
 
-Vague or layered request within a route → *Use `sharpen` skill: clarify the task, using route `sharpen`.* Broken skill → report the blocker, continue independent work, and fix the skill separately.
+Vague or layered request within a route → *Use `sharpen` skill: clarify and deepen the task without expanding scope.* Broken skill → report the blocker, continue independent work, and fix the skill separately.
 
 ## Principles
 

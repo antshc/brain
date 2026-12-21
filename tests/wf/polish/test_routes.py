@@ -43,14 +43,19 @@ def test_resources_are_local_and_directly_disclosed():
     assert {path.stem for path in (ROOT / 'playbooks').glob('*.md')} == set(ARTIFACT_ROUTES)
 
 
-def test_sharpen_and_in_your_own_words_are_separate_routes():
+def test_sharpen_includes_restatement_before_rewriting():
     sharpen_root = SKILLS / 'sharpen'
-    sharpen = (sharpen_root / 'references/sharpen.md').read_text()
-    in_your_own_words = (sharpen_root / 'references/in-your-own-words.md').read_text()
-    assert 'Make the task deeper, not bigger.' in sharpen
-    assert 'prototype any choice an experiment can settle' in sharpen
-    assert '| **Restate** |' not in sharpen
-    assert 'Restate in your own words' in in_your_own_words
+    entry = (sharpen_root / 'SKILL.md').read_text()
+    assert '## Workflow' in entry
+    assert "Restate internally what you think the user's goals are" in entry
+    assert entry.index('Restate internally') < entry.index('Make the task deeper')
+    assert 'Make the task deeper, not bigger.' in entry
+    assert 'prototype choices an experiment can settle' in entry
+    assert 'Return only the rewritten prompt.' in entry
+    assert 'Do not print this restatement.' in entry
+    assert 'route' not in entry.split('---', 2)[1]
+    assert not (sharpen_root / 'references/sharpen.md').exists()
+    assert not (sharpen_root / 'references/in-your-own-words.md').exists()
     assert not (sharpen_root / 'references/rephrase.md').exists()
 
 
