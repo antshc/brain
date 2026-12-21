@@ -1,5 +1,6 @@
 # Migrate Callers Then Delete Legacy APIs
 
+- Migrate coordinated consumers and remove obsolete entry points. Preserve compatibility adapters when independently upgraded consumers require compatibility.
 - Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
 
 **When this applies:**

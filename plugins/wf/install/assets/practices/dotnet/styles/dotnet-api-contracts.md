@@ -4,6 +4,7 @@
 
 - MUST add new fields on `[JsonConstructor]` types as trailing constructor parameters with safe defaults (for example `= null`) and matching init/get-only properties.
 - MUST preserve backward deserialization for legacy serialized blobs that do not contain new fields.
+- Preserve shipped constructor signatures as overloads; explicitly select the deserialization constructor.
 
 ## REST API query parameters
 

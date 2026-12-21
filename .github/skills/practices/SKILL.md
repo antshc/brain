@@ -10,7 +10,7 @@ Indexed code and test style rules for this repository. **MUST** load and follow 
 
 ## Index
 
-Read the matching index through EOF, then load every matching style and architectural practice.
+Read the matching index through EOF, then load every matching style and architectural practice. Load matching conditional shared practices across all languages.
 
 | Language | Load when | Index |
 |---|---|---|
@@ -22,3 +22,14 @@ TypeScript and JavaScript have no style file; follow their lint config:
 |---|---|---|
 | TypeScript, JavaScript (frontend) | writing or reviewing `*.ts`, `*.tsx`, `*.js` | `package.json`, `tsconfig*.json`, Prettier and ESLint config |
 | JavaScript (`.mjs` runtime tools) | writing or reviewing `*.mjs` | `eslint.config.mjs` |
+
+## Conditional shared practices
+
+| Practice | Load when | File |
+|---|---|---|
+| Semantic refactoring | renaming, moving, extracting or consolidating symbols | [semantic-refactoring.md](semantic-refactoring.md) |
+| Contract compatibility | changing or refactoring integration boundaries, serialized models or independently consumed APIs | [contract-compatibility.md](contract-compatibility.md) |
+| Generated code ownership | modifying generated code or generator inputs | [generated-code-ownership.md](generated-code-ownership.md) |
+| Build variants | changing code with multiple supported runtimes, platforms or conditional configurations | [build-variants.md](build-variants.md) |
+
+Adapted from Microsoft's [breaking changes](https://github.com/dotnet/skills/tree/main/plugins/dotnet/skills/dotnet-breaking-changes) and [C# refactoring](https://github.com/dotnet/skills/tree/main/plugins/dotnet/skills/csharp-refactoring) skills.

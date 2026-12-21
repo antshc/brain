@@ -20,6 +20,12 @@ Always-load practices:
 | Anti-corruption layer | [../anti-corruption-layer.md](../anti-corruption-layer.md) |
 | Resource access encapsulation | [../resource-access-encapsulation.md](../resource-access-encapsulation.md) |
 
+Conditional .NET practices:
+
+| Practice | Load when | File |
+|---|---|---|
+| Binary compatibility | changing shipped or externally consumed symbols, public API baselines or friend assembly contracts | [binary-compatibility.md](binary-compatibility.md) |
+
 Architectural practices (anemic, data-behavior separation): favor them when multiple valid designs exist; load every row; `Load when` names where each applies. Explicit project constraints win.
 
 | Practice | Load when | File |
