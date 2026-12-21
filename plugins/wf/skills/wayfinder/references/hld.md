@@ -4,29 +4,39 @@ Document: `docs/ongoing/<initiative-slug>.md`. Eligible topics: Research, Experi
 
 ## Interview
 
-*Use `design` skill: resolve decisions and record glossary terms, assumptions and ADRs, using route `grill`.* Read the Grill playbook and required resources fully. Pass scoped question, phase boundaries, session state and caller-owned handoff. Apply Wayfinder's destination and frontier phase boundaries, one question at a time, then Grill's closing sweep at each confirmed phase boundary. Preserve Grill's ledger, coverage, inline records and real user answers. Return control here after each session/pause; never independently hand off or publish.
+*Use `design` skill: resolve decisions and record glossary terms, assumptions and ADRs, using route `grill`.* Pass scoped question, Wayfinder phase boundaries, session state and caller-owned handoff. Apply Grill's closing sweep at each confirmed phase boundary; retain ledger, coverage, inline records and real answers. Return to Wayfinder after sessions/pauses.
 
-Small effort: ask whether to continue standalone Grill, requested HLD/Spec, or the tracked map. No automatic handoff.
+Small effort: ask whether to continue standalone Grill, requested HLD/Spec or tracked map; wait for choice.
 
 ## Authoring
 
-*Use `design` skill: produce a high-level feature design, route `hld`.* Explicitly retain risk verification, dispatch and integration ownership; pass exact document worktree/path, `@evolvingDraft=true`, source identities, stable unknown/risk IDs, canonical owners, integrated evidence, explicit human decisions and presentation/diagram protections. Design invokes Polish HLD for draft or update. Wayfinder owns persistence, integration and synchronization. Preserve user Open Questions including blank answers, and existing diagram approval gates. Return authoring gaps to Wayfinder. In legacy HLDs migrate only unambiguously agent-owned discovery rows to their owner/fog before removing them; ask when ownership is ambiguous.
+*Use `design` skill: produce a high-level feature design, route `hld`.* Explicitly retain risk verification, dispatch and integration ownership. Pass exact document path/worktree, `@evolvingDraft=true`, source identities, unknown/risk IDs, owners, integrated evidence, human decisions and presentation/diagram protections. Design invokes Polish HLD.
 
-Completion: supported design covers destination obligations, with precise gaps and risks disclosed; no HLD evidence appendix. Explicit `design publish-hld` is a separate handoff.
+Preserve user Open Questions, including blank answers, and diagram approval gates. Migrate legacy agent-owned discovery rows to verified owners/fog; ask about ambiguous ownership. Return gaps to Wayfinder.
+
+**Done when:** supported design covers destination obligations with precise gaps/risks disclosed. No evidence appendix. Explicit `design publish-hld` is separate.
 
 ## Additional topic types
 
-**Contract test** — new contract, inheritance abstraction or significant contract change → Contract design, not Decision.
+- **Decision (HITL):** Grill resolves requirements, preferences and trade-offs. Narrower discoveries become approved sub-issues of the original topic.
+- **Task (AFK/HITL):** Resolve access/data/manual prerequisites, not destination implementation. Agent executes authorized work; otherwise hand user a precise checklist. Record resulting facts needed by dependent topics.
+- **Contract design (AFK → HITL):** New contract/interface, inheritance abstraction or significant contract change (signatures, invariants, errors, ordering, seams). Use instead of Decision. Keep Options and Choice on the same issue.
 
-- **Decision** (HITL): Conversation. The default case. Always use the Grill playbook to resolve the Wayfinder Decision topic through an interview. Resolving one may surface decisions narrower than the question itself — child-scoped to it rather than independent frontier items; record those as sub-issues of the Decision topic (see Tracker operations) via GitHub's native sub-issue relationship, not a fresh body-text field.
-- **Task** (HITL or AFK): Prerequisite manual work that must happen before a decision can be made — nothing to decide, prototype, or research, but the discussion is blocked until it's done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that does rather than decides — and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Tasks resolve when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later topics depend on.
-- **Contract design** (AFK → HITL): Choosing the shape of a contract from radically different designed options. Use instead of Decision when the question introduces a new contract or interface, an abstraction built on inheritance (base class, interface hierarchy, polymorphic substitution), or a significant change to an existing contract (breaking signature, invariants, error modes, ordering, or seam placement). Two phases, never collapsed into one:
-  1. **Options (AFK)** — per Helper execution, *Use `prototype` skill: build 3+ radically different runnable interface options with a comparison and recommendation, using route `code`*, passing caller grounding, owned result worktree and exact option root `docs/prototype/<initiative-slug>/<ticket-slug>/code/`. Each option is a package with its own Markdown rationale and runnable caller usage. For each option, *Use `doc-diagram` skill: create Mermaid class diagrams* in delta mode for contract type relationships. Validate every package; record candidate paths/revision/worktree and one-line option gists on the topic; release the claim. Retain owned worktree; **do not merge Options**. Done when the user can review all options and the same topic awaits Choice.
-  2. **Choice (HITL)** — present option packages, rationales, diagrams, run output and recommendation through Grill; user chooses an option or agreed hybrid. Run Contract selection before synchronization and closure. Done when only selected artifacts and considered-option notes are integrated and the user decision is recorded.
+### Options (AFK)
+
+*Use `prototype` skill: build 3+ radically different runnable interface options with comparison and recommendation, route `code`.* Pass grounding, owned worktree and `docs/prototype/<initiative-slug>/<ticket-slug>/code/`. Each option has its own Markdown rationale and runnable caller usage. *Use `doc-diagram` skill: create Mermaid class diagrams in delta mode* for each contract's type relationships.
+
+Validate packages; record paths/revision/worktree and option gists. Retain all candidates unmerged; release claim for Choice.
+
+### Choice (HITL)
+
+Present packages, rationales, diagrams, run output and recommendation through Grill. User selects option or agreed hybrid. Apply Contract selection before synchronization and closure.
 
 ## Contract selection
 
-1. Read the explicit user choice and retained candidate worktree/revision. An unanswered recommendation is not consent. Materialize a selected hybrid; ask only for unresolved substantive choices. Done when the final contract matches the user's selection.
-2. Prepare `code/selected/{rationale.md,src/}` with selected contract diagrams and `code/considered-options.md`. Notes summarize other interfaces/seams, trade-offs and actual rejection reasons, distinguishing user choice from agent recommendation. Keep candidate source trees outside the payload. Done when chosen shape and considered alternatives are reviewable.
-3. Apply Prototype approval to the final selected payload, reusing explicit Choice approval only when it covers that concrete revision. Use **Integrate a result** only after approval. If candidates were already committed, construct a clean selected-only result from the pinned integration base: *Use `git` skill: run verified Git mechanics for branch creation, commit and worktree lifecycle*; merging deletions would still bring rejected sources through ancestry. Preserve candidate worktree until verification. Revalidate integration drift; return materially changed choices to the user. Done when incoming diff/ancestry contains selected artifacts and notes only.
-4. Synchronize supported HLD conclusions, root fog/decision index and topic Result. Comment verified choice/evidence, close the issue, then clean owned candidate resources after consumers finish. Failure retains exact pending step and worktree. Done when choice, integration and tracker completion are separately confirmed.
+- Materialize the explicit choice. Ask about unresolved substantive hybrid choices.
+- Prepare `code/selected/{rationale.md,src/}` with diagrams and `code/considered-options.md`: alternative seams/interfaces, trade-offs, actual rejection reasons; distinguish human choice from recommendation. Exclude rejected source trees.
+- Follow Prototype approval; reuse Choice approval only for the concrete reviewed payload. If candidates were committed, *Use `git` skill: construct a clean selected-only result from pinned integration base.* Exclude rejected sources from incoming ancestry, not just final tree.
+- Verify integration drift, synchronize HLD/tracker and close the same issue after approved integration. Retain candidates until review and reproduction consumers finish.
+
+**Done when:** choice is recorded, integrated ancestry contains only selected artifacts and considered-option notes, and HLD/tracker are synchronized; otherwise retain exact pending step and worktree.
