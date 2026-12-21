@@ -1,7 +1,10 @@
 ---
 name: craft
 description: >-
-  Author or shrink skills, custom agents and agent-facing instructions. Use for 'define a skill', 'write a skill', 'create an agent', or 'shrink agent docs'.
+  Author or shrink skills, custom agents and agent-facing instructions.
+  Use for 'define a skill', 'write a skill', 'create an agent',
+  or 'shrink agent docs'.
+  Not for human-facing prose → `polish`.
 ---
 
 # Craft
