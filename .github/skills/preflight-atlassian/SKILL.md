@@ -55,7 +55,7 @@ Apply in every skill that runs Preflight:
 - **Markdown bodies through `<atl>`.** Full Jira descriptions and Confluence page bodies (`<details>`, panels, status, TOC, wide tables, inline-comment anchors, diagrams, attachments) default to Markdown. `<atl>` routes Markdown body commands to REST + ADF (`confluence content get|create|update`, `jira workitem get|create|update`). For the full workflow, *Load and follow the `atlassian` skill to fetch and publish Jira and Confluence content* using Fetch work, Publish work, Fetch page, or Publish page. **MUST NOT** add `--native` to a body command, except where a tactic's documented lossy fallback calls for it.
 - **Markdown, not HTML.** Never request or send `html`, except the `atlassian` Address page comments tactic's targeted edits.
 - JQL/CQL searches use resolved `maxResults`/`limit` as `--limit`, unless the caller bundles its own extraction script and declares a higher cap.
-- Large twg result → `-o json --output-file <file>.json`, `cd` there, extract with Python (`read_file` silently truncates lines at ~2000 chars). Unknown shape → `print(json.dumps(d, indent=2)[:2000])`.
+- Large twg result → `-o json --output-file <file>.json`, `cd` there, extract with Python (`read_file` silently truncates lines at ~2000 chars). Unknown shape → `value = json.dumps(d, indent=2); print(value[:2000])`.
 - `<atl>` exits `127` → report missing "twg CLI". Auth error → report `email`/`apiToken` in `.atlassian.json.user` as the prerequisite. **MUST NOT** run `<atl> login`, `setup`, or any interactive command.
 
 ## Gotchas

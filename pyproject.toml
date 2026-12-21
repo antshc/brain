@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-xdist", "PyYAML", "ruff", "basedpyright", "import-linter", "poethepoet", "markdown-it-py>=3,<5"]
+dev = ["pytest", "pytest-xdist", "PyYAML", "ruff", "basedpyright", "import-linter", "poethepoet", "pymarkdownlnt>=0.9.41,<0.10", "markdown-it-py>=3,<5"]
 
 [project.scripts]
 afk_fix_prs = "afk.features.fix_prs.cli:main"
@@ -41,12 +41,51 @@ reportExplicitAny = "error"
 reportMatchNotExhaustive = "error"
 reportImplicitOverride = "error"
 
+[tool.pymarkdown]
+extensions.front-matter.enabled = true
+extensions.markdown-tables.enabled = true
+plugins.MD004.style = "dash"
+plugins.MD007.indent = 2
+plugins.MD009.br_spaces = 0
+plugins.MD013.enabled = false
+plugins.MD024.siblings_only = true
+plugins.MD025.enabled = false
+plugins.MD026.enabled = false
+plugins.MD033.allowed_elements = "!--,![CDATA[,!DOCTYPE,summary,details,kbd,br"
+plugins.MD034.enabled = false
+plugins.MD041.enabled = false
+plugins.MD049.style = "asterisk"
+plugins.MD060.enabled = false
+
+[tool.pymarkdown.plugins.per-file-ignores]
+"plugins/wf/skills/doc-contracts/assets/gui-delta-example.md" = "MD001"
+"plugins/wf/skills/doc-contracts/templates/contract-delta-template.md" = "MD001"
+"plugins/wf/skills/doc-contracts/templates/gui-delta-template.md" = "MD001"
+"plugins/wf/skills/design/playbooks/tasks.md" = "MD033"
+"plugins/wf/install/copilot-instructions.template.md" = "MD033"
+"plugins/wf/install/install.md" = "MD033"
+"plugins/wf/skills/polish/templates/spec-template.md" = "MD033"
+"plugins/wf/skills/polish/templates/task-template.md" = "MD033"
+"plugins/wf/skills/polish/templates/toi-template.md" = "MD033"
+"plugins/wf/skills/review/playbooks/hitl.md" = "MD033"
+"plugins/wf/skills/swarm/references/decompose.md" = "MD033"
+"plugins/wf/skills/doc-diagram/templates/component-diagram-template.md" = "MD014"
+"plugins/wf/skills/doc-diagram/templates/container-diagram-template.md" = "MD014"
+"plugins/wf/skills/doc-diagram/templates/deployment-view-template.md" = "MD014"
+"plugins/wf/skills/doc-diagram/templates/system-context-template.md" = "MD014"
+"skills/management/arc42-long-term-evolution.md" = "MD036"
+"skills/management/flows.md" = "MD036"
+
 [tool.poe.tasks]
 lint = "ruff check tools/src"
 format = "ruff format --check tools/src"
 types = "basedpyright"
 architecture = "lint-imports"
 check = { sequence = ["lint", "format", "types", "architecture"], ignore_fail = "return_non_zero" }
+markdown-style = "pymarkdown --strict-config scan --recurse --respect-gitignore --exclude '**/_backup/**' --exclude '**/_in-progress/**' --exclude 'docs/kbs/**' --exclude '**/fixtures/**' --exclude 'tests/wf/atlassian/regression/panel-alternatives.md' --alternate-extensions .md,.markdown ."
+markdown-repo = "python .github/scripts/check-markdown.py"
+markdown = { sequence = ["markdown-style", "markdown-repo"], ignore_fail = "return_non_zero" }
+quality = { sequence = ["check", "markdown"], ignore_fail = "return_non_zero" }
 
 [tool.importlinter]
 root_package = "modules"

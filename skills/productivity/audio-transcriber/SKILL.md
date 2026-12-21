@@ -254,16 +254,16 @@ Use Python or bash with AI model (Claude/GPT) for intelligent summarization:
 ```python
 def generate_meeting_minutes(segments):
     """Extract topics, decisions, action items from transcription."""
-    
+
     # Group segments by topic (simple clustering by timestamps)
     topics = cluster_by_topic(segments)
-    
+
     # Identify action items (keywords: "should", "will", "need to", "action")
     action_items = extract_action_items(segments)
-    
+
     # Identify decisions (keywords: "decided", "agreed", "approved")
     decisions = extract_decisions(segments)
-    
+
     return {
         "topics": topics,
         "decisions": decisions,
@@ -272,21 +272,21 @@ def generate_meeting_minutes(segments):
 
 def generate_summary(segments, max_paragraphs=5):
     """Create executive summary using AI (Claude/GPT via API or local model)."""
-    
+
     full_text = " ".join([s["text"] for s in segments])
-    
+
     # Use Chain of Density approach (from prompt-engineer frameworks)
     summary_prompt = f"""
     Summarize the following transcription in {max_paragraphs} concise paragraphs.
     Focus on key topics, decisions, and action items.
-    
+
     Transcription:
     {full_text}
     """
-    
+
     # Call AI model (placeholder - user can integrate Claude API or use local model)
     summary = call_ai_model(summary_prompt)
-    
+
     return summary
 ```
 
@@ -373,7 +373,7 @@ def process_with_llm(transcript, prompt, cli_tool='claude'):
             description=f"🤖 Processing with {cli_tool}...",
             total=None
         )
-        
+
         if cli_tool == 'claude':
             result = subprocess.run(
                 ['claude', '-'],
@@ -389,7 +389,7 @@ def process_with_llm(transcript, prompt, cli_tool='claude'):
                 text=True,
                 timeout=300
             )
-    
+
     if result.returncode == 0:
         return result.stdout.strip()
     else:

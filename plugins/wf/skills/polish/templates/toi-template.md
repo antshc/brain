@@ -1,5 +1,4 @@
 <!-- Prompt XML and literal placeholders are intentional. -->
-<!-- markdownlint-disable MD033 -->
 
 # TOI: `<Feature / Topic Name>`
 

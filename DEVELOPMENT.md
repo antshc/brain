@@ -10,7 +10,7 @@ git config core.hooksPath .githooks
 
 ### pre-commit
 
-Runs [gitleaks](https://github.com/gitleaks/gitleaks) on staged changes and blocks commits containing secrets (AWS keys, GitHub/Copilot tokens, Atlassian tokens, private keys, etc.). Then runs `markdownlint-cli2 --fix` on staged Markdown, re-stages the fixes, and blocks the commit on remaining errors; files that also have unstaged edits are linted but not auto-fixed. Requires `npm ci --ignore-scripts` (Node via `PATH` or nvm). Install gitleaks once:
+Runs [gitleaks](https://github.com/gitleaks/gitleaks) on staged changes and blocks commits containing secrets (AWS keys, GitHub/Copilot tokens, Atlassian tokens, private keys, etc.). Then runs PyMarkdown fixes on staged Markdown, re-stages the fixes, and blocks the commit on remaining errors; files that also have unstaged edits are linted but not auto-fixed. Requires the repository `.venv` with development dependencies. Install gitleaks once:
 
 ```bash
 v=8.30.1; curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz" | tar -xz -C ~/.local/bin gitleaks
@@ -20,21 +20,21 @@ Rules live in `.gitleaks.toml` (default ruleset plus path allowlist). Suppress a
 
 ## Markdown and skill checks
 
-Use Node.js 24 and Python 3.10 or later:
+Use Python 3.10 or later:
 
 ```bash
-npm ci --ignore-scripts
-npm run lint:markdown
-npm run lint:links
-npm run test:markdown
 python3 -m pip install -e '.[dev]'
+poe markdown-style
+poe markdown-repo
+poe markdown
+poe quality
 python3 .github/scripts/lint_skill_descriptions.py
 python3 -m pytest .github/scripts/test_lint_skill_descriptions.py tools/tests/unit/repo_consistency -q
 ```
 
-Run `npm run lint:markdown:fix` to apply supported formatting fixes; review the diff before committing. The lockfile pins the formatter and parser versions used locally and in CI.
+Run `.venv/bin/pymarkdown --strict-config fix --recurse --respect-gitignore --exclude '**/_backup/**' --exclude '**/_in-progress/**' --exclude 'docs/kbs/**' --exclude '**/fixtures/**' --exclude 'tests/wf/atlassian/regression/panel-alternatives.md' --alternate-extensions .md,.markdown .` to apply supported formatting fixes; review the diff before committing.
 
-`.markdownlint.json` configures Markdown syntax and formatting. Table cells retain their existing padding; the custom `brain-table-separator` rule requires separator rows without spaces, such as `|---|---|`. MD060 is disabled because it also enforces cell padding. MD041 and MD025 are disabled globally: Markdown files may omit a title or contain multiple H1 headings. Existing headings are preserved; linting does not add titles. Use bold labels ending with a colon, such as `**Actions:**` or `**Optional:**`, for short blocks that do not need headings. Keep MD036 enabled instead of adding per-file suppression comments. `.markdownlint-cli2.jsonc` selects files and excludes archived folders, dependencies, and captured regression fixtures. Prompt XML, embedded fragments, and language alternatives use documented local rule exceptions. New standalone documents follow the root rules.
+`pyproject.toml` configures PyMarkdown syntax and formatting. Emphasis uses asterisks, such as `*Avoid*`; strong emphasis uses `**`. Table cells retain their existing padding; `.github/scripts/check-markdown.py` requires separator rows without spaces, such as `|---|---|`. MD060 is disabled because it also enforces cell padding. MD041 and MD025 are disabled globally: Markdown files may omit a title or contain multiple H1 headings. Existing headings are preserved; linting does not add titles. Use bold labels ending with a colon, such as `**Actions:**` or `**Optional:**`, for short blocks that do not need headings. Archived folders, dependencies, and captured regression fixtures are excluded. Template-only parser exceptions use `tool.pymarkdown.plugins.per-file-ignores` in `pyproject.toml`. New standalone documents follow the root rules.
 
 The local-link check parses Markdown links, images, and reference definitions, including route-to-playbook links. It skips code, URLs, anchors, absolute runtime paths, and templated destinations; it does not validate remote availability or cross-file heading fragments. Exact example and installation-time destinations are documented in `.github/scripts/markdown-link-exceptions.json`; add an exception only when the destination is intentionally unavailable in this checkout.
 

@@ -13,6 +13,7 @@ The catalogue has no `M04` id. The regression README's code-link capability was 
 Sources: [capabilities.py](../../../tests/wf/atlassian/regression/scripts/capabilities.py):191-230 (catalogue), [round-trip-page.md](../../../tests/wf/atlassian/regression/fixtures/round-trip-page.md) (fixture). "REST dep" means the check needs a REST operation beyond body conversion.
 
 <!-- adf:wide-table -->
+
 | ID | Area | Construct | Markdown dialect form | ADF form | Product | REST dep |
 |---|---|---|---|---|---|---|
 | P01 | Publish | Create page, title | `# Title` H1 | page title + body | Confluence | create page, returns `pageId` |
@@ -60,6 +61,7 @@ Sources: [capabilities.py](../../../tests/wf/atlassian/regression/scripts/capabi
 Sources: [map-markdown-adf tests](../../../tests/wf/atlassian/map-markdown-adf/), [map-markdown-adf.md](../../../plugins/wf/skills/atlassian/references/map-markdown-adf.md).
 
 <!-- adf:wide-table -->
+
 | ID | Behaviour | Markdown form | ADF form | Direction | Evidence |
 |---|---|---|---|---|---|
 | B-01 | Status edge cases | emoji before link, variation selector; unknown colour → `[STATUS:t\|c]` | `status` | both | `test_md_to_adf.py`, `test_adf_to_md.py` |

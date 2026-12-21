@@ -12,24 +12,29 @@ gitleaks git --staged --redact --no-banner --verbose
 mapfile -d '' staged < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.md' '*.markdown')
 [ ${#staged[@]} -eq 0 ] && exit 0
 
-if ! command -v node >/dev/null 2>&1 && [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
-  # shellcheck disable=SC1091
-  source "${NVM_DIR:-$HOME/.nvm}/nvm.sh" >/dev/null
-fi
-lint=node_modules/.bin/markdownlint-cli2
-if ! command -v node >/dev/null 2>&1 || [ ! -x "$lint" ]; then
-  echo "pre-commit: node or $lint missing; run 'npm ci --ignore-scripts' (see DEVELOPMENT.md) or bypass with --no-verify." >&2
+pymarkdown=.venv/bin/pymarkdown
+if [ ! -x "$pymarkdown" ]; then
+  echo "pre-commit: $pymarkdown missing; install '.[dev]' in .venv (see DEVELOPMENT.md) or bypass with --no-verify." >&2
   exit 1
 fi
 
+lintable=()
+for file in "${staged[@]}"; do
+  case "$file" in
+    _backup/*|*/_backup/*|_in-progress/*|*/_in-progress/*|docs/kbs/*|fixtures/*|*/fixtures/*|tests/wf/atlassian/regression/panel-alternatives.md) ;;
+    *) lintable+=("$file") ;;
+  esac
+done
+[ ${#lintable[@]} -eq 0 ] && exit 0
+
 # Fix only files without unstaged edits so re-staging never picks up unrelated hunks.
 fixable=()
-for file in "${staged[@]}"; do
+for file in "${lintable[@]}"; do
   git diff --quiet -- "$file" && fixable+=("$file")
 done
 if [ ${#fixable[@]} -gt 0 ]; then
-  "$lint" --no-globs --fix "${fixable[@]}" >/dev/null 2>&1 || true
+  "$pymarkdown" --strict-config fix --alternate-extensions .md,.markdown "${fixable[@]}" >/dev/null 2>&1 || true
   git add -- "${fixable[@]}"
 fi
 
-"$lint" --no-globs "${staged[@]}"
+"$pymarkdown" --strict-config scan --alternate-extensions .md,.markdown "${lintable[@]}"

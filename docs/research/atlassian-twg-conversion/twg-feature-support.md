@@ -30,6 +30,7 @@ Cell meanings:
 "Publish" means Markdown → twg write. "Fetch" means twg read → Markdown.
 
 <!-- adf:wide-table -->
+
 | Row | Construct | twg-html publish | twg-html fetch | twg-md publish | twg-md fetch | Jira publish (html/md) | Jira fetch |
 |---|---|---|---|---|---|---|---|
 | P01 | Create page/title | doc✔ (`create --title`) | n/a | doc✔ | n/a | doc✔ | n/a |

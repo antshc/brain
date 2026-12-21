@@ -14,15 +14,15 @@ Location: {{modulePath}}
 
 **{{term}}**:
 {{termDescription}} <!-- one or two sentence description of the term -->
-_Avoid_: {{synonymsToAvoid}}
+*Avoid*: {{synonymsToAvoid}}
 
 **Invoice**:
 A request for payment sent to a customer after delivery.
-_Avoid_: Bill, payment request
+*Avoid*: Bill, payment request
 
 **Customer**:
 A person or organization that places orders.
-_Avoid_: Client, buyer, account
+*Avoid*: Client, buyer, account
 
 # Relationships
 <!-- exists only if multiple contexts in the GLOSSARY.md -->
@@ -34,7 +34,7 @@ _Avoid_: Client, buyer, account
 
 ## Rules
 
-- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
+- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `*Avoid*`.
 - **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
 - **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
 - **Group under context.** Every term sits under a context heading — one heading for a single-context project, one per context otherwise, named after the project modules. When the current topic's context is unclear, ask. Add subheadings when natural clusters emerge; a flat list is fine when the terms form one cohesive area.

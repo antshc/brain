@@ -38,4 +38,6 @@ The skill merges configuration into `pyproject.toml` or existing authoritative f
 
 PyMarkdown checks style. The repository checker verifies tracked Markdown's relative links and images, and requires compact table separator rows such as `|---|:---:|`. It ignores external URLs, fragments, code and runtime placeholders. If a target is generated, record the exact link and reason in `.github/scripts/markdown-link-exceptions.json`, keyed first by source file and then by link destination.
 
+Emphasis uses asterisks (`*text*`), not underscores (`_text_`).
+
 Templates are merge inputs, not replacements for the project configuration. Static tools cannot prove domain invariants or enforce all OOP/DDD design decisions.

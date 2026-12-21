@@ -1,7 +1,7 @@
 <!-- Delta fragments use heading levels required by the containing document. -->
-<!-- markdownlint-disable MD001 -->
 
 ## {{contractType}} delta
+
 <!-- One copy per contract kind touched; delete unused copies. -->
 
 Legend: `+` add · `-` remove · `% old → new` rename · `~` modify (same name, `oldSpec → newSpec`; spec = type, constraint, validation, default, or required↔optional) · `{{tag}}` {{meaning}} · `{{tag}}` {{meaning}}.
