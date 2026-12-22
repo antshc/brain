@@ -14,13 +14,9 @@ flowchart TD
     start(["Architecture first"])
     sketchSkill[["1 - /sketch"]]
     spec[["2 - /design spec"]]
-    implement[["3 - /swarm"]]
-    finish(["Implementation and draft PR"])
 
     start --> sketchSkill
     sketchSkill -. "Checkpoint" .-> spec
-    spec -. "User requests implementation from spec URL" .-> implement
-    implement --> finish
 
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
@@ -37,24 +33,22 @@ flowchart TD
     spec[["3 - /design spec"]]
     ticketChoice{"4 - Create tasks first?"}
     tickets[["4a.1 - /design tasks"]]
-    implement[["5 - /swarm"]]
-    finish(["Implementation and draft PR"])
+    finish(["Design complete"])
 
     start --> grill
     grill -. "User chooses next route" .-> sketchChoice
     sketchChoice -. "Yes; user requests sketch" .-> sketch
     sketch -. "User requests spec from accepted sketch" .-> spec
-    spec -. "User chooses implementation handoff" .-> ticketChoice
+    spec -. "User chooses whether to publish tasks" .-> ticketChoice
     ticketChoice -. "Yes; user requests tasks" .-> tickets
-    tickets -. "User requests implementation" .-> implement
-    implement --> finish
+    tickets --> finish
     sketchChoice -. "No; user requests spec from decisions" .-> spec
-    ticketChoice -. "No; user requests implementation" .-> implement
+    ticketChoice -. "No" .-> finish
 
     classDef default fill:#242424,stroke:#8b949e,color:#c9d1d9,stroke-width:1px
 ```
 
-Sketch and Tasks are optional. Task publication follows approval of the breakdown. Implement (`/swarm`) receives the spec URL and breaks it down locally; published tasks are for human or tracker-driven work.
+Sketch and Tasks are optional. Task publication follows approval of the breakdown.
 
 ## Routes
 
