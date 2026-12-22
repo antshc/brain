@@ -56,3 +56,8 @@ def test_github_failures_stop_dependent_operations_and_preserve_state_offline():
     assert 'completed/pending links and drafts' in failures
     assert 'Offline task publishing' in failures
     assert 'retry once' in failures
+
+
+def test_design_does_not_depend_on_swarm():
+    for path in ROOT.rglob('*.md'):
+        assert 'swarm' not in path.read_text().lower(), path
