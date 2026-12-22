@@ -32,7 +32,7 @@ Issue tasks only. After SHA, pushed head, PR, evidence comment are verified: *Us
 
 ## Chore publication
 
-Keep task checkpoint entries and evidence SHAs unchanged. *Use `git` skill: create separate ordinary chore commits using the Commits tactic*; never amend task commits. Record each commit before pushing. Push as in *Task publication* step 2, read back, refresh the same draft via *Pull request* with cumulative changes and verification, task coverage unchanged; no new PR, task comments or closures. Verify same PR number, draft, base, final head, then checkpoint `published`. No changes: starting head = final head; verify the PR, checkpoint `published`, no push.
+Keep task checkpoint entries and evidence SHAs unchanged. Chore commits stay separate ordinary commits; never amend task commits. Record each integrated commit before pushing. Push as in *Task publication* step 2, read back, refresh the same draft via *Pull request* with cumulative changes and verification, task coverage unchanged; no new PR, task comments or closures. Verify same PR number, draft, base, final head, then checkpoint `published`. No changes: starting head = final head; verify the PR, checkpoint `published`, no push.
 
 ## Publication verification
 
