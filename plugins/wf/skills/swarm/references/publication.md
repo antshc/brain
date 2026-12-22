@@ -6,7 +6,7 @@ Orchestrator only. Publish each integrated task, then the chore, then hand off. 
 
 Orchestrator is sole writer of `checkpoint`, outside the integration worktree. *Use `github` skill: save the checkpoint atomically from a separate input file using the Specs and issues tactic* (**Hand to a tool**); remove only input files this run owns.
 
-- `run`: stable `id` (UUID or hyphen-separated alphanumerics), `specRef`, `sourceRepository`, `baseBranch`, `baseCommit`, `integrationBranch`, `worktreePath`. Save before the first launch; keep on resume.
+- `run`: stable `id` (UUID or hyphen-separated alphanumerics), `specRef`, `sourceRepository`, `baseBranch`, `baseCommit`, `integrationBranch`, `worktreePath`. Save before the first launch; keep on resume. Record execution mode `single | multi` in `executionMode`; single task uses the integration branch and worktree, not a second ownership record.
 - `tickets`: keyed by task `key` (local ID with `ref` = same ID; issue tasks: effective-graph `key` with qualified `ref`). Fields: reserved `branch`, `worktreePath`; as verified: `commit`, `verifiedAt`, `evidence` paths, `pushedHead`, `prNumber`, `prUrl`; issue tasks add `evidenceCommentId`, `closure`. Unknown fields null. Persist exact body file and inputs before each write. Preserved unfinished work records launch base, worktree, branch.
 - No-change: same key, null commit, exact checked SHA; no remote fields.
 - Optional `chore`: PR identity, starting head, worker scopes and ownership, evidence pointers, verified cleanup commits, final head, status `planned | verified | published | blocked`. Persist before writes and after each transition; keep prior attempts when the task tip changes.
@@ -32,7 +32,7 @@ Issue tasks only. After SHA, pushed head, PR, evidence comment are verified: *Us
 
 ## Chore publication
 
-Keep task checkpoint entries and evidence SHAs unchanged. Chore commits stay separate ordinary commits; never amend task commits. Record each integrated commit before pushing. Push as in *Task publication* step 2, read back, refresh the same draft via *Pull request* with cumulative changes and verification, task coverage unchanged; no new PR, task comments or closures. Verify same PR number, draft, base, final head, then checkpoint `published`. No changes: starting head = final head; verify the PR, checkpoint `published`, no push.
+Keep task checkpoint entries and evidence SHAs unchanged. Chore commits stay separate ordinary commits; never amend task commits. Record each integrated commit before pushing. Push as in *Task publication* step 2, read back, refresh the same draft via *Pull request* with cumulative changes and verification, task coverage unchanged; no new PR, task comments or closures. Verify same PR number, draft, base, final head, then checkpoint `published`. No changes (including orchestrator-verified no-cleanup): starting head = final head; record investigation and cumulative verification evidence, verify the PR, checkpoint `published`, no push.
 
 ## Final description
 
@@ -42,7 +42,7 @@ After *Chore publication*, also when chore changed nothing. *Use `git` skill: re
 
 1. Implementation and chore changes verified, committed, pushed, worktree clean; chore checkpoint `published` for the exact final head.
 2. *Use `github` skill: read the PR with the initiative ID and expected refs for the spec and every integrated issue task using the Pull requests tactic*; draft points to the pushed head and covers spec and implemented tasks.
-3. *Use `github` skill: refresh the graph read using the Specs and issues tactic.* Tracker changes invalidating completion → `blocked`. Keep open no-change issue tasks visible for the caller's closure gate.
+3. Spec mode only: *Use `github` skill: refresh the graph read using the Specs and issues tactic.* Tracker changes invalidating completion → `blocked`. Keep open no-change issue tasks visible for the caller's closure gate.
 4. Missing push, coverage, metadata or unreadable evidence → fix and read back, or `blocked` with the spec open.
 
 ## Implementation handoff

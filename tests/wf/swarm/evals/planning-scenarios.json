@@ -91,5 +91,16 @@
         "blockers": []
       }
     ]
+  },
+  {
+    "id": "prefactoring-and-resource-prerequisites",
+    "request": "Add import and export of invoices using a database and cloud object storage. Both capabilities share resource adapters. The duplicate parsing in current services should be extracted first if it simplifies the feature; adapters must be independently verified by integration tests.",
+    "files": {
+      "src/invoices/import.py": "# Existing parser duplicated with export; service has no repository or object store adapter.",
+      "src/invoices/export.py": "# Existing parser duplicated with import.",
+      "tests/integration/test_database.py": "# Real database fixture and repository contract checks; command: python3 -m pytest tests/integration/test_database.py",
+      "tests/integration/test_storage.py": "# Cloud storage emulator fixture and object access contract checks; command: python3 -m pytest tests/integration/test_storage.py"
+    },
+    "existingTickets": []
   }
 ]

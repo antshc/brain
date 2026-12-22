@@ -16,13 +16,15 @@ Orchestrator only. Worktree paths, scheduling, integration of task results. Neve
 2. *Use `git` skill: apply the Worktrees tactic to create* `WORKTREE_PATH` on `INTEGRATION_BRANCH` from `BASE_COMMIT`, with stable run ID, `HARNESS_ROOT`, `SOURCE_ROOT`, repository name.
 3. Save the returned record in `worktrees` under `integration` before any launch; match path and branch to preflight.
 
-`WORKTREE_PATH` is the sole location for integrated commits and publishing; one writer at a time; no merger subagents; implementers never write there.
+`WORKTREE_PATH` is the sole location for integrated commits and publishing; one writer at a time; no merger subagents; a single-task worker may write there only under exclusive assignment.
 
 ## Select tasks
 
-Exclude tasks with a `file` conflict against a reserved task; choose the largest remaining set with no pairwise file conflict. Tie-break: critical path, most direct dependants unblocked, longest wait. A ready task skipped in two rounds goes first next eligible round. Report each skipped ready task with its conflict (task, path).
+Schedule ready tasks with non-conflicting write scopes; prioritize critical dependencies and avoid starvation. Reserve footprints until settlement; soft conflicts are advisory, file conflicts never become blocker edges. Create separate task worktrees only for multi-task execution.
 
-Reserve each selected task's footprint; create its worktree (*Task worktrees*); return to the graph loop for dispatch.
+## Single work unit
+
+Single task means the entire in-scope graph has one task, not one ready task among several. Record `executionMode: single`, integration workspace ownership and starting SHA in the checkpoint before launch; preserve mode on resume. Use the integration worktree as the assigned task workspace; no other writer until the worker exits. Validate readiness, acceptance evidence, scope, branch, index and exactly one authorized commit above start (or verified no-change). Verify the affected final tree before publication; use ordinary task publication, without cherry-pick or task-worktree cleanup. Failed verification → rework only the authorized unpublished commit or preserve and block. Material scope expansion requiring additional tasks blocks direct execution pending replanning; preserve the unpublished work. Never amend a published commit. Resume reconciles the recorded starting SHA and result before reuse.
 
 ## Task worktrees
 

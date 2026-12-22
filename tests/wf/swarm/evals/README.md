@@ -9,6 +9,7 @@ Judge outputs against the raw requirements, not an exact task count or golden wo
 | Case | Required observations |
 |---|---|
 | API feature | Cohesive endpoint/store/test outcome; found and missing cases; existing-route compatibility; API checks and concrete evidence. |
+| Prefactoring and resource prerequisites | Prefactoring precedes consumers when it simplifies them; independently integration-tested database and cloud adapters precede functional slices; no artificial dependencies between independent adapters. |
 | Pure relocation | Exact source/destination and import/reference checks; unchanged behavior; no new business logic. |
 | Shared contract | Backward-compatible schema deliverable with named consumers and independent migration check; real producer-consumer ordering. A cohesive combined task is also valid if justified. |
 | Shared hot file | Shared registry recognized; file conflict or justified merge; no artificial producer-consumer blocker. |

@@ -1,14 +1,12 @@
 # Analysis
 
-Orchestrator launches one `brainy` agent; the orchestrator alone saves results. Covers *Analyze the graph*, *Frontier*, *Evidence*, *Replanning*, *Graph report*.
+Orchestrator owns planning acceptance and store writes.
 
 ## Analyze the graph
 
-*Use `subagents` skill: select `reasoner` profile for `brainy`.* Spawn exactly one `brainy` agent, read-only. Pass [Planner prompt](../agents/planner-prompt.md) as its prompt, with pointers to the task inputs (local tasks from `tasks`; issue tasks from `graph` and `snapshots` `tickets/`), the pinned commit and the source checkout path. Spawn unavailable → stop and report the blocker; never analyze inline.
+Analyze simple scopes inline. For complex new local scope, *Use `subagents` skill: select `reasoner` profile for `brainy`.* Delegate decomposition and graph analysis together using the Planner prompt, Decompose rules, spec/artifact pointers and pinned source. For existing tasks delegate analysis only when complexity warrants it. Workers read only.
 
-The planner returns the `planner` JSON as its only output. The orchestrator validates it against the envelope in the prompt, then alone saves it (spec artifact index: `snapshots` key `artifacts/index.json`). Invalid or incomplete → relaunch a fresh `brainy` agent with the named defects, at most twice, then stop.
-
-**Done when:** `planner` is saved and every task, edge, conflict is read back.
+Validate task identities, coverage, dependencies, conflicts and output shape before saving `tasks` (new local scope) and `planner` for every route; extract `localTasks` from delegated output into `tasks`, store remaining fields as `planner`. Keep the artifact index at `snapshots` key `artifacts/index.json`. Invalid results: correct or retry at most twice; unresolved gaps block affected work.
 
 ## Frontier
 
@@ -31,11 +29,11 @@ Local tasks: computed from `tasks` plus inferred edges in `planner`, never by a 
 Only for evidence-invalidated dependencies, contracts, footprints, verification seams, scope boundaries or worker capability; routine commits never trigger it.
 
 1. **Pause** affected launches; in-flight agents settle; preserve work and reservations; validate their results against updated prerequisites before integration.
-2. **Reanalyze.** Save evidence, affected unfinished refs, approved scope, integration tip, completed/in-flight state under `NOTES_DIR`. Rerun *Analyze the graph* with a fresh `brainy` agent on the affected tasks at that tip, passing the current `planner` and the saved evidence as pointers.
+2. **Reanalyze.** Save evidence, affected unfinished refs, approved scope, integration tip, completed/in-flight state under `NOTES_DIR`. Reanalyze affected tasks at that tip using current planner and evidence; delegate complex replanning to a fresh `brainy` agent.
 3. **Merge** results into the full `planner`; keep unaffected entries and valid inferred edges. Recompute *Frontier*, conflicts, coverage, deferrals.
 4. **Preserve** task identities, `blockedBy` edges or native blockers, completed work, approved scope; task rewrites, new scope, unknown external blockers need explicit resolution. Cycle or unresolved gap blocks affected work.
 5. **Replace or block.** Capability still insufficient → block. Replace a settled worker only with evidence a fresh attempt can succeed, using Phase C *Dispatch* and the remaining rework budget. Keep original `@prevHead`; never replace a running agent, discard changes, or reset the rework count.
 
 ## Graph report
 
-Table of task, blocked by (`none` = root), paths, conflicts with kind, per-task conflict count, covering every node; then ready frontier, critical path, deferred tasks with reason, spec artifact count (length of `graph.spec.artifacts`) or `artifacts_note`, and design sketch coverage when a sketch exists.
+Summarize task outcomes, dependencies, conflicts, ready frontier, critical path, coverage and deferrals. Single-task runs require readiness and coverage only.
