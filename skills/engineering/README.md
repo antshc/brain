@@ -37,6 +37,6 @@ To invoke explicitly: `Use the /<skill-name> skill to ...`
 
 [kickstart](kickstart/README.md) bootstraps or aligns Python projects, React TypeScript frontends and mixed monorepos with repository-local tooling and quality gates.
 
-## Sketch
+## Copilot
 
-[sketch](sketch/SKILL.md) sketches types, signatures, and module structure before implementation without delegation, with self-contained sharpening and a default human checkpoint.
+[copilot](copilot/SKILL.md) sketches types, signatures, and module structure before implementation without delegation, with self-contained sharpening and a default human checkpoint.
