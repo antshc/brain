@@ -2,7 +2,7 @@
 
 ## Bootstrap
 
-For new applications use a supported Node LTS release compatible with the selected packages and pnpm. Run `npx @tanstack/cli create --router-only` from the appropriate parent directory, selecting TypeScript, Vite and file-based routing. Use the existing Git repository rather than creating a nested one. Select compatible supported releases and commit the resulting lockfile when the caller commits project changes.
+For new applications use a supported Node LTS release compatible with the selected packages and pnpm. Run `npx @tanstack/cli create --router-only` from the appropriate parent directory, selecting TypeScript, Vite and file-based routing. Use the existing Git repository rather than creating a nested one. For alignment, retain existing compatible tooling and apply the reference structure without changing behavior or public contracts. Select compatible supported releases and retain the resulting lockfile. In a pnpm workspace use the root lockfile; do not create a nested workspace.
 
 | Area | Configure |
 |---|---|

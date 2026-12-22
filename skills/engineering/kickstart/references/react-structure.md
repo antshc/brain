@@ -46,7 +46,7 @@ frontend/
 └── .dependency-cruiser.cjs
 ```
 
-Use the toolchain's generated config filenames and TypeScript project references where applicable. Configure TanStack file-based routing to use `src/app/routes`; keep the generated route tree outside that directory. Locate unit and component tests next to their implementation; reserve `tests/support` for shared test utilities, fixtures and MSW setup. Create directories when files need them, not empty feature placeholders.
+In a pnpm workspace, keep the lockfile at the workspace root. Use the toolchain's generated config filenames and TypeScript project references where applicable. Configure TanStack file-based routing to use `src/app/routes`; keep the generated route tree outside that directory. Locate unit and component tests next to their implementation; reserve `tests/support` for shared test utilities, fixtures and MSW setup. Create directories when files need them, not empty feature placeholders.
 
 ## Responsibilities
 
