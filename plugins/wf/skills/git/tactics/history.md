@@ -15,6 +15,7 @@ Run against an explicit checkout; pin `<rev>` to a SHA when the answer depends o
 | Authorship before a known commit | `git -C <checkout> blame -L <start>,<end> <sha>^ -- <file>` |
 | One commit | `git -C <checkout> show --stat --format=fuller <sha>` then `git -C <checkout> show <sha> -- <file>` |
 | File changes in a range | `git -C <checkout> log -p <old>..<new> -- <file>` |
+| Net diff of a range | `git -C <checkout> diff <base>..<head> [-- <paths>]` |
 | Co-changed files | `git -C <checkout> show --name-only --format= <sha>` |
 | Commits naming a work item or PR | `git -C <checkout> log --grep='<KEY-123>' --format='%H %ad %an %s' --date=short` |
 
