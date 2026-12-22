@@ -84,17 +84,23 @@ gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent
 gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
 ```
 
-### Kickstart Python
+### Kickstart
 
-Install [kickstart-python](skills/engineering/kickstart-python/README.md) to configure repository-local Ruff (Pythonic style and formatting), BasedPyright (strict typing), optional Import Linter (DDD dependency boundaries), Poe the Poet (CLI quality gate), pytest-bdd for `.feature` specifications, and allure-pytest for Allure results. The [Python coding style](plugins/wf/install/assets/practices/python/styles/python.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
-
-The skill requires Python-native Markdown style and local-link checks. GitHub Actions integration is optional; Brain keeps its existing [Markdown workflow](.github/workflows/markdown.yml).
+Install [kickstart](skills/engineering/kickstart/README.md) to bootstrap or align Python projects, React TypeScript frontends, and mixed monorepos. Python uses Ruff, BasedPyright, Poe the Poet, optional Import Linter, pytest-bdd, Allure and Python-native Markdown checks. React uses Vite, TanStack, Oxlint, Oxfmt, Dependency Cruiser and frontend testing with Allure. The monorepo route configures workspace layout, independent deployables and root quality gates.
 
 ```sh
-gh skill install antshc/brain engineering/kickstart-python --agent github-copilot --scope user -f
+gh skill install antshc/brain engineering/kickstart --agent github-copilot --scope user -f
 ```
 
-Run `/kickstart-python` from the target repository. From the Brain root, reuse `.venv` or create it with Python 3.14 to match CI:
+Run `/kickstart python`, `/kickstart react` or `/kickstart monorepo` from the target repository. Specify the target project when necessary.
+
+The [Python coding style](plugins/wf/install/assets/practices/python/styles/python.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
+
+#### Brain Python checks
+
+Brain keeps its existing [Markdown workflow](.github/workflows/markdown.yml).
+
+From the Brain root, reuse `.venv` or create it with Python 3.14 to match CI:
 
 ```sh
 if [ ! -x .venv/bin/python ]; then
