@@ -67,6 +67,7 @@ copilot plugin install aws@brain
 
 ```sh
 gh skill install antshc/brain engineering/be-terse --agent github-copilot --scope user -f
+gh skill install antshc/brain engineering/sketch --agent github-copilot --scope user -f
 gh skill install antshc/brain plugins/wf/install/assets/testing/SKILL.md --agent github-copilot --scope user -f
 gh skill install antshc/brain engineering/render-mermaid-png --agent github-copilot --scope user -f
 gh skill install antshc/brain engineering/remove-zone-identifiers --agent github-copilot --scope user -f
@@ -219,6 +220,7 @@ AWS documentation and SDK reference skills.
 General-purpose skills not tied to a specific platform.
 
 - [be-terse](skills/engineering/be-terse/SKILL.md): rephrase or tighten a selection into terse, agent-optimized text.
+- [sketch](skills/engineering/sketch/SKILL.md): sketch types, signatures, and module structure before implementation without delegation, with embedded sharpening and a default human checkpoint.
 - [testing](plugins/wf/install/assets/testing/SKILL.md): select the minimal seam (unit, integration, component, e2e) and run it with evidence, including reproduce and regression runs.
 - [runtime](plugins/wf/install/assets/runtime/SKILL.md): repo-level skill to start and stop the repo's environments, navigate GUIs and APIs, arrange state, and prove outcomes through feature maps, including regression and exploratory modes. Discovers repo facts at run time; installed per repo by the WF installer.
 - [practices](plugins/wf/install/assets/practices/SKILL.md): repo-level indexed code and test styles and architectural practices (Python, .NET), with per-repo `overrides/`; agents load matching styles and indexed practices. Installed per repo by the WF installer.

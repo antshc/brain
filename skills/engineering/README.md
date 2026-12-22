@@ -36,3 +36,7 @@ To invoke explicitly: `Use the /<skill-name> skill to ...`
 ## Kickstart Python
 
 [kickstart-python](kickstart-python/README.md) bootstraps Python projects with CLI linting, formatting, strict typing, optional architecture checks and mandatory Markdown rules.
+
+## Sketch
+
+[sketch](sketch/SKILL.md) sketches types, signatures, and module structure before implementation without delegation, with self-contained sharpening and a default human checkpoint.
