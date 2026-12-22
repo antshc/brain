@@ -525,6 +525,10 @@ def test_chore_scope_and_publication_contract():
     assert 'never amend task commits' in PUBLICATION
     assert 'never repeat a verified cleanup' in (REFS / 'resume.md').read_text()
     assert 'same PR number' in PUBLICATION
+    assert '*Chore publication*, *Final description*, then *Publication verification*' in chore
+    final = PUBLICATION.split('## Final description\n', 1)[1].split('\n## ', 1)[0]
+    for value in ('also when chore changed nothing', 'History tactic', 'unsupported by the final diff'):
+        assert value in final
 
 
 def test_existing_sub_issues_are_used_as_tasks_without_local_decomposition():
