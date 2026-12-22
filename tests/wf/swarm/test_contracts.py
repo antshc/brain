@@ -531,6 +531,14 @@ def test_chore_scope_and_publication_contract():
         assert value in final
 
 
+def test_integration_worktree_is_removed_unless_caller_keeps_it():
+    cleanup = (REFS / 'integration.md').read_text().split('## Cleanup\n', 1)[1].split('\n## ', 1)[0]
+    for value in ('Default: remove `WORKTREE_PATH`', '`keep worktree`', '`blocked`', '`--recoverable`'):
+        assert value in cleanup
+    assert FINALIZE.index('Completeness sweep') < FINALIZE.index('**Clean up.**') < FINALIZE.index('write the *Implementation handoff*')
+    assert 'request `keep worktree`' in (FACTORY / 'playbooks/feature.md').read_text()
+
+
 def test_existing_sub_issues_are_used_as_tasks_without_local_decomposition():
     source = MAIN.split('- **Task source:**', 1)[1].split('\n', 1)[0]
     assert 'native sub-issues' in source and 'no local decomposition' in source

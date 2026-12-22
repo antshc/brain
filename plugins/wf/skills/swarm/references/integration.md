@@ -42,6 +42,10 @@ Reserve each selected task's footprint; create its worktree (*Task worktrees*); 
 - **Code fix:** after a failed integration check, the orchestrator explicitly authorizes the worker to amend that exact unpublished commit; validate the replacement SHA per *Before integration* before retrying.
 - Two-round cap applies. Never rewrite the integration branch or published commits.
 
+## Cleanup
+
+Default: remove `WORKTREE_PATH`. Keep it when the caller requests `keep worktree` or the outcome is `blocked`. Require every worker exited, outcome `ready` or `already-satisfied`, a clean worktree, and HEAD = the verified pushed head (`BASE_COMMIT` when already satisfied). From outside it, *Use `git` skill: apply the Worktrees tactic to remove* it with the `integration` record, expected HEAD and `--recoverable`. Any worktree this run removes: add `--discard-ignored` only for disposable run-owned artifacts with evidence saved outside it. Failed check or removal → preserve, report path and reason.
+
 ## Preserve
 
-Never treat chore commits as task commits or advance closure from chore evidence. After implementation keep `INTEGRATION_BRANCH`, PR, `WORKTREES_ROOT`, `WORKTREE_PATH`, store; caller owns later synchronization, review, worktree removal, spec closure.
+Never treat chore commits as task commits or advance closure from chore evidence. After implementation keep `INTEGRATION_BRANCH`, PR, `WORKTREES_ROOT`, store; `WORKTREE_PATH` follows *Cleanup*. Caller owns later synchronization, review, spec closure.
