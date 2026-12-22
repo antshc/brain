@@ -6,13 +6,14 @@ description: >-
 
 # Swarm
 
-Deliver verified task commits on one integration branch, a draft PR, and an implementation handoff. Swarm owns planning, execution and post-task chore. Caller owns app verification, code review and address, stacking, final cleanup, spec closure.
+Deliver verified task commits on one integration branch, a draft PR, and an implementation handoff. Swarm owns planning, execution, post-task chore and worktree cleanup. Caller owns app verification, code review and address, stacking, spec closure.
 
 Track phases as todos `phase-prepare`, `phase-breakdown`, `phase-execute`, `phase-chore`, `phase-handoff`; never tasks. Read each reference fully when its step is reached. Italic name = section of the linked file.
 
 ## Inputs and constraints
 
 - **Input:** GitHub spec issue URL (**spec mode**), or an inline request, plan file or sketch (**request mode**).
+- **Keep worktree:** only when the caller requests it; else *Cleanup* in [Integration](references/integration.md) removes the integration worktree.
 - **Request mode:** the request is the spec: save it verbatim as the `spec` snapshot; run key and spec-ref fields = `request:<slug>`. Source repository = the one the request names, else the current checkout; base = its current branch; `INITIATIVE_ID` from the request; unresolvable → ask. Skip spec preflight, graph read, tracker refs and closure; task source = local tasks. Rest of the workflow unchanged.
 - **Task source:** fixed at first graph read. Store holds `tasks` for this run → **local tasks** (resume). Else spec has native sub-issues → **issue tasks**: sub-issues loaded into the planner as the tasks; native blockers plus planner-inferred edges; no local decomposition. Else decompose into **local tasks**.
 - **Harness:** launch from `HARNESS_ROOT`, a Git checkout. Multi-repo: source checkout `HARNESS_ROOT/workspace/<REPO>`, remote `origin`, git-ignored `workspace/`. Single-repo: `SOURCE_ROOT` = `HARNESS_ROOT`. Other layouts → preflight rejects; stop.
@@ -68,8 +69,9 @@ Changes-complete path only.
 
 ## Phase E: Hand off
 
-1. On every exit with a resolved run directory, write the *Implementation handoff* (`ready`, `already-satisfied` or `blocked`) in [Publication](references/publication.md); preserve branch, worktree, draft PR, store. Preflight failed earlier → report the failure directly.
-2. **Completeness sweep.** Map spec requirements to code, tests, docs, configuration, failure and compatibility evidence; resolve gaps or record explicit deferrals.
+1. **Completeness sweep.** Map spec requirements to code, tests, docs, configuration, failure and compatibility evidence; resolve gaps or record explicit deferrals.
+2. **Clean up.** *Cleanup* in [Integration](references/integration.md).
+3. On every exit with a resolved run directory, write the *Implementation handoff* (`ready`, `already-satisfied` or `blocked`) in [Publication](references/publication.md); preserve branch, draft PR, store. Preflight failed earlier → report the failure directly.
 
 ## Output
 
@@ -78,4 +80,4 @@ Report:
 - Spec URL, tasks (store pointer or issue refs), PR URL/state, skipped infrastructure checks, handoff pointer and status.
 - Per task: implementer, observed model/effort, fallback or replacement reasons, attempts, validation, gotchas, commit and evidence, observed closure (issue tasks) or blocker; skipped HITL tasks and dependants.
 - Chore: worker scopes, observed models, changes, verification, cleanup commits, publication, blockers.
-- Preserved worktrees, exact failures or partial writes, unverified state.
+- Integration worktree removed or kept; preserved worktrees, exact failures or partial writes, unverified state.
