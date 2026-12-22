@@ -109,6 +109,16 @@ If you use the [Conda environment](environment.yml), activate `brain-agent` and 
 
 Run `poe lint`, `poe format`, `poe types`, or `poe architecture` to check one Python area. Style, formatting, and typing cover `tools/src`. The import contract checks that the GitHub domain does not depend on infrastructure or features. `poe check` runs all four, `poe markdown` runs PyMarkdown style and repository checks, and `poe quality` runs both gates. CI requires the quality gate and unit tests to pass.
 
+### Kickstart React
+
+Install [kickstart-react](skills/engineering/kickstart-react/README.md) to bootstrap or align a React TypeScript SPA using a feature-first structure adapted from Bulletproof React, Vite, TanStack, strict typing, Oxlint, Oxfmt, Dependency Cruiser, and frontend testing with Allure.
+
+```sh
+gh skill install antshc/brain engineering/kickstart-react --agent github-copilot --scope user -f
+```
+
+Run `/kickstart-react` from the target repository. Specify the frontend directory when the repository contains multiple applications.
+
 ### Brain productivity skills
 
 ```sh
