@@ -1,6 +1,6 @@
 # Python setup
 
-Configure repository-local Python quality tools. For an explicitly requested new project initialize its package metadata first; otherwise report missing Python metadata as a blocker. In monorepos apply steps 1–4 to selected Python members or centrally scoped configuration covering their real roots. Apply steps 5–6 once at the repository root.
+Configure repository-local Python quality tools. For an explicitly requested new project initialize its package metadata first; otherwise report missing Python metadata as a blocker. In monorepos apply steps 1–4 to the root Python project or selected Python members and their actual package roots. Scope Python checks to Python sources and centralized Python tests; exclude the frontend. Apply steps 5–6 once at the repository root.
 
 ## Quality gates
 

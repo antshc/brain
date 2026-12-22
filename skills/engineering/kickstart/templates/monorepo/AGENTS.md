@@ -2,15 +2,16 @@
 
 ## Boundaries
 
-- Organize independently deployable applications under `apps/` and Lambda functions under `functions/`. Keep runtime entry points, dependencies, tests and deployment artifacts with their owners.
-- Place reusable libraries in `packages/`; declare workspace dependencies explicitly. Do not import another deployable's internals. Integrate through API and event contracts owned under `contracts/`.
-- Place Terraform configuration in `infrastructure/`; keep cloud resource provisioning separate from application code.
-- Follow the nearest component-level agent instructions for language, framework and architecture conventions.
+- Keep deployables in `src/frontend/`, `src/api/`, `src/agent/` and `src/functions/`. Preserve independent runtime entry points and deployment artifacts.
+- Keep `src/shared/` Python-only. Python deployables may depend on shared code; shared code never depends on deployables. Keep all frontend code, dependencies and tooling in `src/frontend/`, including frontend-specific shared code.
+- Integrate deployables through APIs and event contracts under `contracts/`; do not import another deployable's internals.
+- Keep Terraform provisioning in `terraform/`. Follow the nearest component-level agent instructions.
 
 ## Workspace
 
-- Maintain root uv and pnpm workspace configuration and shared lockfiles where those workspaces apply. Keep member manifests and dependencies scoped to each component. Build and package deployables independently.
-- Keep component tests near their implementation or in component test directories. Put cross-component integration and end-to-end tests under root `tests/`.
+- Maintain root Python metadata and lockfile where compatible. Configure independent deployment packaging and declare dependencies explicitly.
+- Keep the single frontend's package manifest and lockfile in `src/frontend/`. Do not introduce a root pnpm workspace for a single frontend.
+- Place all tests in `tests/<application>/<kind>/`; use `tests/system/` for cross-deployable integration and end-to-end workflows.
 - Preserve external contracts and regenerate derived clients or models from their source specifications.
 
 ## Verification

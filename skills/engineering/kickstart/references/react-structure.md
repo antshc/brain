@@ -1,6 +1,6 @@
 # Project structure
 
-Use this layout for new frontends. For existing frontends, map existing files to these responsibilities and align within the requested scope. The frontend root may be the repository root or a subdirectory.
+Use this layout for new frontends. For existing frontends, map existing files to these responsibilities and align within the requested scope. The frontend root may be the repository root or a subdirectory. For the monorepo route, use the monorepo source and test paths instead of this standalone tree; retain these feature boundaries.
 
 ```text
 frontend/
@@ -46,7 +46,7 @@ frontend/
 └── .dependency-cruiser.cjs
 ```
 
-In a pnpm workspace, keep the lockfile at the workspace root. Use the toolchain's generated config filenames and TypeScript project references where applicable. Configure TanStack file-based routing to use `src/app/routes`; keep the generated route tree outside that directory. Locate unit and component tests next to their implementation; reserve `tests/support` for shared test utilities, fixtures and MSW setup. Create directories when files need them, not empty feature placeholders.
+In a pnpm workspace, keep the lockfile at the workspace root. Use the toolchain's generated config filenames and TypeScript project references where applicable. Configure TanStack file-based routing to use `src/app/routes`; keep the generated route tree outside that directory. For standalone projects, locate unit and component tests next to their implementation; reserve `tests/support` for shared test utilities, fixtures and MSW setup. Create directories when files need them, not empty feature placeholders.
 
 ## Responsibilities
 

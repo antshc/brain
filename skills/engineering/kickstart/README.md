@@ -86,7 +86,7 @@ Commands use the project's package manager. Test execution is separate from the 
 
 ## Monorepo
 
-Follow the [monorepo structure](references/monorepo.md) and merge the [workspace AGENTS.md](templates/monorepo/AGENTS.md). Use uv and pnpm workspaces when compatible, independently buildable deployables, shared API and event contracts, and a root quality entry point. Apply language-specific tools only to relevant components.
+Follow the [monorepo structure](references/monorepo.md) and merge the [workspace AGENTS.md](templates/monorepo/AGENTS.md). Keep deployables under `src/`, Python-only shared code under `src/shared/`, and tests under `tests/<application>/<kind>/`. The frontend owns its code, tooling and lockfile in `src/frontend/`. Use root Python metadata and a root quality entry point while preserving independent deployment packaging.
 
 ## Upstream references
 
@@ -95,7 +95,6 @@ Follow the [monorepo structure](references/monorepo.md) and merge the [workspace
 - [Original project structure](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md): feature organization and dependency direction.
 - [TanStack Router starter](https://tanstack.com/router/latest/docs/quick-start): scaffold for new applications.
 - [TanStack Router repository](https://github.com/TanStack/router): upstream starter and router implementation.
-
 - [uv workspaces](https://docs.astral.sh/uv/concepts/projects/workspaces/)
 - [pnpm workspaces](https://pnpm.io/workspaces)
 
