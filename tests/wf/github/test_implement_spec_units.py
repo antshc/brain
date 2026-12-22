@@ -389,6 +389,29 @@ def test_checkpoint_requires_distinct_worker_branches(run, tmp_path):
     assert "distinct" in save(run, tmp_path, checkpoint(tickets=same)).err
 
 
+def test_checkpoint_accepts_exclusive_integration_assignment(run, tmp_path):
+    key = Ref(REPO, 2).key
+    direct = checkpoint(tickets={key: {"ref": f"{REPO}#2", "branch": "feat/x", "worktreePath": "/w"}})
+    assert save(run, tmp_path, direct).code == 0
+    assert save(run, tmp_path, direct).code == 0
+    direct["tickets"][Ref(REPO, 3).key] = {"ref": f"{REPO}#3", "branch": "feat/x-3", "worktreePath": "/w-3"}
+    assert "sole integration assignment" in save(run, tmp_path, direct).err
+
+
+@pytest.mark.parametrize("branch, path", [("feat/x", "/other"), ("feat/x-2", "/w")])
+def test_checkpoint_rejects_mismatched_integration_assignment(run, tmp_path, branch, path):
+    key = Ref(REPO, 2).key
+    data = checkpoint(tickets={key: {"ref": f"{REPO}#2", "branch": branch, "worktreePath": path}})
+    assert "sole integration assignment" in save(run, tmp_path, data).err
+
+
+def test_checkpoint_accepts_inline_request_and_direct_workspace(run, tmp_path):
+    data = checkpoint(specRef="request:add-refund", tickets={
+        "refund": {"ref": "refund", "branch": "feat/x", "worktreePath": "/w"},
+    })
+    assert save(run, tmp_path, data).code == 0
+
+
 def test_checkpoint_is_append_only_for_recorded_worker_state(run, tmp_path):
     assert save(run, tmp_path, checkpoint()).code == 0
     grown = checkpoint()

@@ -4,11 +4,11 @@ One store per run holds every swarm artifact. `sql` tool available → **SQL sto
 
 | Kind | Key | JSON file in `RUN_DIR/store/` | Content |
 |---|---|---|---|
-| `tasks` | task ID | `tasks.json` (array) | [Task record](decompose.md#task-record); blocker edges = `blockedBy` |
+| `tasks` | task ID | `tasks.json` (array) | [Task record](planning.md#task-record); blocker edges = `blockedBy` |
 | `spec` | | `spec.json` | Spec snapshot: title, body, comments |
 | `graph` | | `graph.json` | Native graph read by the `github` skill (issue tasks) |
 | `snapshots` | relative path | `snapshots/` | Task, comment, spec-artifact files; spec artifact index `artifacts/index.json` |
-| `planner` | | `planner.json` | *Analyze the graph* envelope in [Analysis](analysis.md) |
+| `planner` | | `planner.json` | Planner envelope in [Planning](planning.md) |
 | `effective-graph` | | `effective-graph.json` | Graph plus planner edges (issue tasks) |
 | `checkpoint` | | `publication-checkpoint.json` | *Publication checkpoint* in [Publication](publication.md) |
 | `evidence` | task ID | `evidence.json` (object) | Exact evidence text |
@@ -20,7 +20,7 @@ One store per run holds every swarm artifact. `sql` tool available → **SQL sto
 
 - "Save `<kind>`" / "read `<kind>`" = the store's write / read below. Read back every write; mismatch → rewrite.
 - **Write tasks:** every record `status` `pending`; read-back records, edges, `coverage` match the slicing.
-- **Update a task:** `status` `pending | in_progress | done | blocked`; `done` only with *Evidence* in [Analysis](analysis.md). Record changes only through *Replanning*: rewrite whole, read back.
+- **Update a task:** `status` `pending | in_progress | done | blocked`; `done` only with *Evidence* in [Planning](planning.md). Record changes only through *Replanning*: rewrite whole, read back.
 - **Hand to a tool:** tools take files; import every tool output before use. Remove only scratch files this run owns.
 - **Resume:** tasks present → local tasks (resume); reload needed artifacts. Missing for a run whose checkpoint lists tasks → stop, report the missing store; never decompose again (slice IDs would differ from published commits).
 

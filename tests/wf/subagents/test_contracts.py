@@ -42,7 +42,7 @@ def test_subagents_owns_model_selection_and_profiles():
         "research/SKILL.md": "lookup",
         "challenge/SKILL.md": "reasoner",
         "sketch/SKILL.md": "reasoner",
-        "swarm/references/analysis.md": "reasoner",
+        "swarm/references/planning.md": "reasoner",
         "swarm/SKILL.md": "coder",
         "review/playbooks/code.md": "reasoner",
         "review/references/investigation.md": "lookup",
@@ -97,7 +97,7 @@ def test_architect_spawns_exactly_one_brainy_without_judge():
 
 
 def test_swarm_planner_uses_reasoner_profile():
-    analysis = (SKILLS / "swarm/references/analysis.md").read_text()
+    analysis = (SKILLS / "swarm/references/planning.md").read_text()
     assert "`brainy` agent" in analysis
     assert "select `reasoner` profile for `brainy`" in analysis
 

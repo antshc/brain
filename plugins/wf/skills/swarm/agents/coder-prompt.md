@@ -4,7 +4,7 @@ The one brief for every implementer.
 
 ## Inputs
 
-The caller passes pointers to the task snapshot with comments, the spec artifact index with relevant artifacts, qualified task ref and spec ref, absolute assigned workspace path (may be the integration worktree for a single task), pinned `BASE_COMMIT..historyTip` range, allowed write paths, mode, and the commit subject and body requirements; never inline bodies, comments or logs. Report any missing input.
+The caller passes pointers to the task snapshot with comments, the spec artifact index with relevant artifacts, qualified task ref and spec ref, absolute assigned workspace path, pinned `BASE_COMMIT..historyTip` range, allowed write paths, mode, and the commit subject and body requirements; never inline bodies, comments or logs. Report any missing input.
 
 Read task snapshot with comments first, required references in full from caller's reference root and artifact index for attachments. Missing required context → fail with path and error.
 

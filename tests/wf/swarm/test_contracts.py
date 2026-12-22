@@ -12,9 +12,9 @@ CODEY = REPO / 'plugins/wf/agents/codey.agent.md'
 
 
 REFS = ROOT / 'references'
-DECOMPOSE = (REFS / 'decompose.md').read_text()
-ANALYSIS_FILE = (REFS / 'analysis.md').read_text()
-BREAKDOWN = DECOMPOSE + '\n' + ANALYSIS_FILE
+BREAKDOWN = (REFS / 'planning.md').read_text()
+DECOMPOSE = BREAKDOWN
+ANALYSIS_FILE = BREAKDOWN
 PLANNER_PROMPT = (ROOT / 'agents/planner-prompt.md').read_text()
 ANALYSIS = ANALYSIS_FILE.split('## Analyze the graph\n', 1)[1].split('\n## ', 1)[0] + PLANNER_PROMPT
 PREPARE = MAIN.split('## Phase A: Prepare the run\n')[1].split('## Phase B: Break down\n')[0]
@@ -33,7 +33,7 @@ def test_exact_layout_and_local_links():
     assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts} == {
         'SKILL.md',
         *(f'references/{name}.md' for name in (
-            'decompose', 'store', 'analysis', 'integration', 'publication', 'resume')),
+            'planning', 'store', 'integration', 'publication', 'resume')),
         'agents/coder-prompt.md', 'agents/chore-prompt.md', 'agents/planner-prompt.md',
     }
     for path in ROOT.rglob('*.md'):
@@ -47,9 +47,9 @@ def test_input_detection_modes_and_read_only_existing_graph_analysis():
     assert 'inline request' in MAIN.split('---', 2)[1]
     assert 'request:<slug>' in MAIN and 'spec mode' in MAIN
     assert 'no local decomposition' in MAIN
-    assert 'preserve native identities and blockers' in MAIN
-    assert 'Analyze simple scopes inline' in MAIN
-    assert 'complex decomposition and dependency analysis in one pass' in MAIN
+    assert 'preserve identities and blockers' in MAIN
+    assert 'Analyze simple scopes inline' in ANALYSIS
+    assert 'decomposition and graph analysis together' in ANALYSIS
     assert '[Resume](references/resume.md)' in PREPARE
     assert 'spec create' not in MAIN + DECOMPOSE
 
@@ -300,7 +300,7 @@ def test_graph_analysis_runs_in_planner_subagent_without_publication_authority()
 def test_graph_only_outputs_and_scheduler_guards():
     assert 'compute the effective graph and ready frontier' in MAIN
     assert 'non-conflicting write scopes' in PARALLEL
-    assert 'Reserve footprints until settlement' in PARALLEL
+    assert 'reserve footprints until settlement' in PARALLEL
     assert 'file conflicts never become blocker edges' in PARALLEL
     assert 'Only verified evidence releases dependants' in GRAPH
     assert 'wait for a result' in GRAPH
@@ -506,20 +506,23 @@ def test_existing_sub_issues_are_used_as_tasks_without_local_decomposition():
     assert 'issue tasks add `evidenceCommentId`, `closure`' in PUBLICATION
 
 
-def test_single_work_unit_uses_exclusive_integration_workspace():
-    single = PARALLEL.split('## Single work unit\n', 1)[1].split('\n## ', 1)[0]
-    assert 'entire in-scope graph has one task' in single
-    assert 'no other writer until the worker exits' in single
-    assert 'exactly one authorized commit' in single
-    assert 'without cherry-pick or task-worktree cleanup' in single
-    assert 'never amend a published commit' in single.lower()
-    assert 'Single-task execution: reconcile' in (REFS / 'resume.md').read_text()
-    assert 'execution mode `single | multi`' in PUBLICATION
-    assert 'issue-task readiness, hitl' in GRAPH.lower()
+def test_workspace_assignment_is_owned_by_integration():
+    assignment = PARALLEL.split('## Assign workspaces\n', 1)[1].split('\n## ', 1)[0]
+    assert 'entire in-scope graph of one task' in assignment
+    assert 'no other writer until the worker exits' in assignment
+    assert 'record the assigned branch and absolute path' in assignment
+    assert 'Preserve the assignment through rework and resume' in assignment
+    assert 'No cherry-pick or separate workspace removal' in PARALLEL
+    assert 'Never amend a published commit' in PARALLEL
+    assert 'Release workspace' in GRAPH
+    resume = (REFS / 'resume.md').read_text()
+    assert 'Reconcile workspace assignments' in resume
+    for document in (GRAPH, PUBLICATION, IMPLEMENTER_FILE, resume):
+        assert 'executionMode' not in document and 'Single-task execution' not in document
 
 
 def test_inline_planning_preserves_handoff_and_optional_chore():
-    assert 'Save tasks and planner for either route' in MAIN
+    assert 'saving `tasks` (new local scope) and `planner` for every route' in ANALYSIS
     assert 'localTasks?(object[])' in PLANNER_PROMPT
     assert 'No cleanup needed' in CHORE
     assert 'record investigation and cumulative verification evidence' in PUBLICATION
