@@ -34,6 +34,10 @@ Issue tasks only. After SHA, pushed head, PR, evidence comment are verified: *Us
 
 Keep task checkpoint entries and evidence SHAs unchanged. Chore commits stay separate ordinary commits; never amend task commits. Record each integrated commit before pushing. Push as in *Task publication* step 2, read back, refresh the same draft via *Pull request* with cumulative changes and verification, task coverage unchanged; no new PR, task comments or closures. Verify same PR number, draft, base, final head, then checkpoint `published`. No changes: starting head = final head; verify the PR, checkpoint `published`, no push.
 
+## Final description
+
+After *Chore publication*, also when chore changed nothing. *Use `git` skill: read the net diff from the PR merge base to the final head using the History tactic.* *Use `github` skill: read the current PR body using the Pull requests tactic*. *Run `polish` skill: route `github`, write PR bullets, PR description, TL;DR* into a new changes file from that diff and the current bullets; drop bullets that are irrelevant or unsupported by the final diff. Republish via *Pull request* with the same head, evidence and refs, then read back. Text outside the managed block stays.
+
 ## Publication verification
 
 1. Implementation and chore changes verified, committed, pushed, worktree clean; chore checkpoint `published` for the exact final head.
