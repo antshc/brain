@@ -19,5 +19,5 @@ Select spawn settings; caller launches. Explicit caller settings win.
 - **Agent type:** Skill-capable `general-purpose` by default; harness default if unavailable.
 - **Context tier:** `long_context` by default; preserve on fallback.
 - **Agent name:** Concise, responsibility-based.
-- **Title:** Task-specific, 3–7 words, action verb first, no agent name or profile prefix.
+- **Title:** Task-specific, 3–7 words, action verb first, no agent name or profile prefix. Agent works one titled task, ticket or topic → use that title verbatim instead.
 - **Spawn:** Pass agent name, agent type, title, `model`, `reasoning_effort`, `context_tier` when set; use harness-specific parameter names.
