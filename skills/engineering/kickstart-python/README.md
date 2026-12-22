@@ -1,6 +1,6 @@
 # Kickstart Python
 
-Bootstraps Python projects with repository-local CLI quality tools for developers, coding agents and optional CI. Mandatory Markdown checks run in Python; no Node.js, IDE extensions or global linters required.
+Bootstraps Python projects with repository-local CLI quality tools for developers, coding agents and optional CI. Markdown checks run in Python; Node.js, npm, npx, IDE extensions and global linters are not used.
 
 | Style | Enforcement |
 |---|---|
@@ -20,7 +20,7 @@ gh skill install antshc/brain engineering/kickstart-python --agent github-copilo
 
 Open Copilot in the target repository and invoke `/kickstart-python`.
 
-The skill merges configuration into `pyproject.toml` or existing authoritative files and installs development dependencies. Development dependencies include `pytest`, `pytest-bdd`, and `allure-pytest`; the skill does not create test or `.feature` files. It adds architecture checks only when a real boundary can be defined. It keeps equivalent Markdown checks already in use and installs any missing checks. GitHub Actions integration is optional and requires an explicit request.
+The skill merges configuration into `pyproject.toml` or existing authoritative files and installs development dependencies. Development dependencies include `pytest`, `pytest-xdist`, `pytest-bdd`, and `allure-pytest`; the skill does not create test or `.feature` files. It adds architecture checks only when a real boundary can be defined. It keeps equivalent Markdown checks already in use and installs any missing Python checks. GitHub Actions integration is optional and requires an explicit request.
 
 ## Commands
 
@@ -34,7 +34,7 @@ The skill merges configuration into `pyproject.toml` or existing authoritative f
 | Markdown style and repository checks | `poe markdown` |
 | Python and Markdown quality gates | `poe quality` |
 
-`poe check` is the Python static quality gate. `poe markdown` is the separate mandatory Markdown gate. `poe quality` runs both and is the final project quality task. For uv projects prefix commands with `uv run`; otherwise run within the project's virtual environment. Formatting checks do not modify files. Tests remain separate.
+`poe check` is the Python static quality gate. `poe markdown` is the separate Markdown gate. `poe quality` runs both and is the final project quality task. Poe sequences continue through every configured check and return the combined failure state. For uv projects prefix commands with `uv run`; otherwise run within the project's virtual environment. Formatting checks do not modify files. Tests remain separate.
 
 PyMarkdown checks style. The repository checker verifies tracked Markdown's relative links and images, and requires compact table separator rows such as `|---|:---:|`. It ignores external URLs, fragments, code and runtime placeholders. If a target is generated, record the exact link and reason in `.github/scripts/markdown-link-exceptions.json`, keyed first by source file and then by link destination.
 
