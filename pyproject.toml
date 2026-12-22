@@ -68,7 +68,6 @@ plugins.MD060.enabled = false
 "plugins/wf/skills/polish/templates/task-template.md" = "MD033"
 "plugins/wf/skills/polish/templates/toi-template.md" = "MD033"
 "plugins/wf/skills/review/playbooks/hitl.md" = "MD033"
-"plugins/wf/skills/swarm/references/decompose.md" = "MD033"
 "plugins/wf/skills/doc-diagram/templates/component-diagram-template.md" = "MD014"
 "plugins/wf/skills/doc-diagram/templates/container-diagram-template.md" = "MD014"
 "plugins/wf/skills/doc-diagram/templates/deployment-view-template.md" = "MD014"

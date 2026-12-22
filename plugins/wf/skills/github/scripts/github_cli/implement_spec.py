@@ -217,7 +217,8 @@ def cmd_run_checkpoint(_gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
         raise UsageError("invalid checkpoint worker cap")
     if not re.fullmatch(RUN_ID_PATTERN, identity["id"]) or not re.fullmatch(r"[0-9a-f]{40}", identity["baseCommit"]):
         raise UsageError("invalid checkpoint run id or base SHA")
-    parse_ref(identity["specRef"])
+    if not re.fullmatch(r"request:[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", identity["specRef"]):
+        parse_ref(identity["specRef"])
     tickets = checkpoint.get("tickets")
     if not isinstance(tickets, dict):
         raise UsageError("checkpoint tickets must be keyed by ticket key")
@@ -228,8 +229,20 @@ def cmd_run_checkpoint(_gh: Gh, args: argparse.Namespace) -> dict[str, Any]:
     branches = [ticket["branch"] for ticket in tickets.values() if "branch" in ticket]
     if any(not isinstance(branch, str) or not branch for branch in branches):
         raise UsageError("invalid recorded worker branch")
-    if len(set(branches)) != len(branches) or identity["integrationBranch"] in branches:
+    if len(set(branches)) != len(branches):
         raise UsageError("checkpoint worker branches must be distinct")
+    paths = [ticket["worktreePath"] for ticket in tickets.values() if "worktreePath" in ticket]
+    if any(not isinstance(path, str) or not path for path in paths):
+        raise UsageError("invalid recorded worker worktree")
+    if len(set(paths)) != len(paths):
+        raise UsageError("checkpoint worker worktrees must be distinct")
+    for ticket in tickets.values():
+        uses_integration_branch = ticket.get("branch") == identity["integrationBranch"]
+        uses_integration_path = ticket.get("worktreePath") == identity["worktreePath"]
+        if (uses_integration_branch or uses_integration_path) and not (
+            uses_integration_branch and uses_integration_path and len(tickets) == 1
+        ):
+            raise UsageError("checkpoint worker branches/worktrees must be distinct or match the sole integration assignment")
 
     if path.exists():
         previous = json.loads(path.read_text(encoding="utf-8"))

@@ -59,7 +59,7 @@ Break the work into **tracer-bullet** tasks.
 
 Give each task its **blocking edges**: tasks that must complete before it starts; none → starts immediately. Build an acyclic **blocker graph** (edge from blocker to dependent) over stable slice IDs. Reject cycles and missing blocker nodes; include roots.
 
-Order the tasks as one **implementation sequence**: a topological order of the blocker graph, blockers before dependants; ties by prefactoring first, then spec requirement order. Swarm implements published tasks one at a time, lowest issue number first, so the sequence is the execution order.
+Order the tasks as one **implementation sequence**: a topological order of the blocker graph, blockers before dependants; ties by prefactoring first, then spec requirement order.
 
 **Wide refactors are the exception to vertical slicing.** One mechanical change (rename a column, retype a shared symbol) whose blast radius spans the codebase cannot land green as a slice. Sequence it as expand–contract: first add the new form beside the old; then migrate call sites in batches sized by blast radius, each a task blocked by the expand; finally delete the old form in a task blocked by every batch. When batches cannot stay green alone, let them share an integration branch that all block a final integrate-and-verify task.
 

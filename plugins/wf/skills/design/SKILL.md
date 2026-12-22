@@ -18,7 +18,7 @@ One entry point; route to one playbook. Do not load unrelated routes.
 | `review` | Assess a technical design's gaps, risks, and implementation readiness on explicit request. | [Review](playbooks/review.md) |
 
 1. Honor an explicit route from the user or caller. On replies to pending questions or checkpoints, continue the active route. Otherwise infer from clear intent. Ambiguous requests → ask which outcome the user wants and wait.
-2. Select `tasks` or `review` only on an explicit user request, including clear natural language relayed by a caller. Task publication requires explicit approval of the breakdown. Swarm decomposes its own work locally and does not use `tasks`. Publication requires an explicit `publish-hld` request; HLD synthesis never selects it automatically.
+2. Select `tasks` or `review` only on an explicit user request, including clear natural language relayed by a caller. Task publication requires explicit approval of the breakdown. Publication requires an explicit `publish-hld` request; HLD synthesis never selects it automatically.
 3. Code sketches belong to the `sketch` skill. Comparing interface options, deepening a module or placing a seam belongs to the `prototype` skill's `deep-module` route. Runnable prototypes belong to the `prototype` skill; risks, unknowns and adversarial review to Challenge.
 4. Select `hld` only for an explicit request to create or update a high-level design or feature design, including `/design hld`. A caller's explicit `hld` handoff also selects it. A spec or design supplied as input alone does not select it.
 5. Read the selected playbook fully before acting and required resources fully before use. For `hld`, the playbook prepares evidence and invokes `polish hld`; Polish owns template loading, rendering and merge checks. Continue standalone Grill to Spec only after a requested handoff and closing sweep.
@@ -40,7 +40,7 @@ In caller-owned HLD or Grill sessions, return results to the caller without inde
 
 ## Work item approval
 
-**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: `caller-auto` from a calling skill (`swarm` or `factory-mode feature`, including a passed orchestration handoff) authorizes Spec publication for that run without the approval stop; the playbooks name what still applies. A user-typed `auto` never grants it.
+**MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: `caller-auto` from a calling skill (`factory-mode feature`, including a passed orchestration handoff) authorizes Spec publication for that run without the approval stop; the playbooks name what still applies. A user-typed `auto` never grants it.
 
 ## Principles
 
