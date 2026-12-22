@@ -21,9 +21,9 @@ Orchestrator is sole writer of `checkpoint`, outside the integration worktree. *
 
 ## Pull request
 
-Only a verified commit ahead of base with a confirmed pushed head. First *Run `polish` skill: route `github`, write PR bullets, PR description, TL;DR* for the changes file. *Use `github` skill: draft PR metadata using the Pull requests tactic* from initiative ID, head/base, actual decisions, rationale, observed verification, plain references. Then *Use `github` skill: publish the managed draft PR using the Pull requests tactic* with source repository, base, head, title, initiative ID, changes file, evidence file, refs.
+Only a verified commit ahead of base with a confirmed pushed head. *Use `git` skill: read the net diff from the PR merge base to the current head using the History tactic.* *Use `polish` skill: route `github`, write PR description from the net diff and implementation evidence.* Save changes and verification files. *Use `github` skill: publish the managed draft PR using the Pull requests tactic* with source repository, base, head, title, initiative ID, changes file, evidence file and refs.
 
-- Changes file: *Run `polish` skill: route `github`, write PR bullets, PR description, TL;DR, decisions, non-obvious effects, outside-diff facts.* Never one bullet per task or file. Zero bullets is valid. Evidence file: critical verification bullets. Refs: the parent spec only (none for request mode). Track no-change-verified, deferred and skipped tasks separately from implemented coverage.
+- Refs: the parent spec only (none for request mode). Track no-change-verified, deferred and skipped tasks separately from implemented coverage.
 - **Read back:** *Use `github` skill: read the PR for source repository, head, initiative ID and expected refs using the Pull requests tactic*. Compare draft state, base, branch, pushed SHA, rationale, coverage. Checks `pending | failed | absent | passed`; required pending or failed checks block spec closure.
 
 ## Chore publication
@@ -32,7 +32,7 @@ Keep task checkpoint entries and evidence SHAs unchanged. Chore commits stay sep
 
 ## Final description
 
-After *Chore publication*, also when chore changed nothing. *Use `git` skill: read the net diff from the PR merge base to the final head using the History tactic.* *Use `github` skill: read the current PR body using the Pull requests tactic*. *Run `polish` skill: route `github`, write PR bullets, PR description, TL;DR* into a new changes file from that diff and the current bullets; drop bullets that are irrelevant or unsupported by the final diff. Republish via *Pull request* with the same head, evidence and refs, then read back. Text outside the managed block stays.
+After *Chore publication*, also when chore changed nothing. *Use `github` skill: read the current PR body using the Pull requests tactic*. Republish via *Pull request* using the final net diff and current bullets, dropping bullets that are irrelevant or unsupported by the final diff. Preserve the head, evidence, refs and text outside the managed block.
 
 ## Publication verification
 

@@ -486,7 +486,7 @@ def test_chore_scope_and_publication_contract():
     assert 'same PR number' in PUBLICATION
     assert '*Chore publication*, *Final description*, then *Publication verification*' in chore
     final = PUBLICATION.split('## Final description\n', 1)[1].split('\n## ', 1)[0]
-    for value in ('also when chore changed nothing', 'History tactic', 'unsupported by the final diff'):
+    for value in ('also when chore changed nothing', 'via *Pull request*', 'unsupported by the final diff'):
         assert value in final
 
 
@@ -531,3 +531,12 @@ def test_inline_planning_preserves_handoff_and_optional_chore():
     assert 'No cleanup needed' in CHORE
     assert 'record investigation and cumulative verification evidence' in PUBLICATION
     assert 'plannerFile' in HANDOFF
+
+
+def test_pr_writing_rules_belong_to_polish():
+    pull_request = PUBLICATION.split('## Pull request\n', 1)[1].split('\n## ', 1)[0]
+    assert pull_request.count('`polish` skill') == 1
+    assert 'write PR description from the net diff and implementation evidence' in pull_request
+    assert 'History tactic' in pull_request
+    assert 'Zero bullets is valid' not in pull_request
+    assert 'Never one bullet per task or file' not in pull_request
