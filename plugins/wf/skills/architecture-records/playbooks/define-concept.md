@@ -77,7 +77,7 @@ Resolve conflicting reports with targeted reads. Separate documented intent, obs
 
 ### Evidence sweep
 
-List every planned `Rules` bullet, scenario, and `Implementation Map` row, plus each default clause, condition, and exception. Map each to a citation or a user answer. Resolve each unmapped item to exactly one of: ask the user (return to item 5), drop it, or mark it `not verified`. Default clauses, conditions, and exceptions MUST be user-confirmed; `not verified` cannot substitute for settling them. Done when no item is unmapped.
+List every planned `Rules` bullet and scenario, plus each default clause, condition, and exception. Map each to a citation or a user answer. Resolve each unmapped item to exactly one of: ask the user (return to item 5), drop it, or mark it `not verified`. Default clauses, conditions, and exceptions MUST be user-confirmed; `not verified` cannot substitute for settling them. Done when no item is unmapped.
 
 ### Document and record
 

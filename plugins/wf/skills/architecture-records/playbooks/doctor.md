@@ -33,7 +33,7 @@ Read every inventoried record in full. Extract checkable claims with record sect
 | Artifact | Check |
 |---|---|
 | ADR | Decision/scope applicability, named components and rejected alternatives, documented reversals, implementation disagreement. An approved decision awaiting implementation remains valid; report its implementation state separately |
-| Concept | Rules/defaults, selection conditions, exceptions, examples, terminology, Implementation Map locators, overlapping or conflicting authority; keep observed behavior distinct from decided policy |
+| Concept | Rules/defaults, selection conditions, exceptions, examples, terminology, overlapping or conflicting authority; keep observed behavior distinct from decided policy |
 | Building block | Responsibility, ownership/location, dependencies/direction, interfaces, persisted data, configuration, folder structure, context/container/component/flow diagrams, nested indexes and external documentation |
 | Index prose/pointers | Architecture decomposition, block locations, system-context relationships, and deployment links/summaries agree with owned records and available source |
 
