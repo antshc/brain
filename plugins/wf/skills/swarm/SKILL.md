@@ -14,38 +14,38 @@ Track phases as todos `phase-prepare`, `phase-breakdown`, `phase-execute`, `phas
 
 - **Input:** GitHub spec issue URL (**spec mode**), or an inline request, plan file or sketch (**request mode**).
 - **Keep worktree:** only when the caller requests it; else *Cleanup* in [Integration](references/integration.md) removes the integration worktree.
-- **Request mode:** the request is the spec: save it verbatim as the `spec` snapshot; run key and spec-ref fields = `request:<slug>`. Source repository = the one the request names, else the current checkout; base = its current branch; `INITIATIVE_ID` from the request; unresolvable → ask. Skip spec preflight, graph read, tracker refs and closure; task source = local tasks. Rest of the workflow unchanged.
-- **Task source:** fixed at first graph read. Store holds `tasks` for this run → **local tasks** (resume). Else spec has native sub-issues → **issue tasks**: native sub-issues are tasks; preserve identities and blockers; no local decomposition. Else decompose into **local tasks**.
+- **Request mode:** the request is the spec: save it verbatim as the `spec` snapshot; run key and spec-ref fields = `request:<slug>`. Source repository = the one the request names, else the current checkout; base = its current branch; `INITIATIVE_ID` from the request; unresolvable → ask. Skip spec preflight and tracker reads. Rest of the workflow unchanged.
+- **Tasks:** Ignore spec sub-issues. Decompose the parent spec or request into local tasks; reuse stored tasks on resume.
 - **Harness:** launch from `HARNESS_ROOT`, a Git checkout. Multi-repo: source checkout `HARNESS_ROOT/workspace/<REPO>`, remote `origin`, git-ignored `workspace/`. Single-repo: `SOURCE_ROOT` = `HARNESS_ROOT`. Other layouts → preflight rejects; stop.
 - **Routing (spec mode):** tracker repository = the spec's. Source repository = exactly one `repo:target:` label; base = exactly one `repo:base:` label; `INITIATIVE_ID` = spec title prefix before first `:`. Missing or conflicting → resolve before writes; only a user-confirmed older unlabeled spec may supply source repository and base explicitly.
-- **GitHub:** only the orchestrator uses the `github` skill. Unusable tooling → stop; failed operation → report, stop dependent work. Qualify issues `OWNER/REPO#NUMBER`; bare refs inherit the containing issue's repo. Local tasks are IDs, never issues. Route Git, implementation, PR work to the source repository. Empty or 404 read = failure, never an empty spec or graph. Text relationships only when native sub-issues/blockers are confirmed unavailable; report that mode.
-- **Authority:** orchestrator alone launches agents, schedules, integrates, publishes, closes tasks. One fresh implementer per task; rework uses that agent, at most two rounds total including replacements. Keep the PR draft and the spec open.
+- **GitHub:** only the orchestrator uses the `github` skill. Unusable tooling → stop; failed operation → report, stop dependent work. Qualify the spec `OWNER/REPO#NUMBER`. Route Git, implementation and PR work to the source repository. Empty or 404 spec read = failure.
+- **Authority:** orchestrator alone launches agents, schedules, integrates, publishes, marks tasks done. One fresh implementer per task; rework uses that agent, at most two rounds total including replacements. Keep the PR draft and the spec open.
 - **Isolation:** all worktree creation, writes, removals per [Integration](references/integration.md); preserve existing work. Apply *Worker authority* in [Coder prompt](agents/coder-prompt.md) to every launch and rework.
-- **Run state:** every artifact (tasks, status, attempts, evidence, worktrees, checkpoint) lives in the [Store](references/store.md). Tracker state stays separate from Git evidence. Body files live outside the repository; remove only those this run created.
+- **Run state:** every artifact (tasks, status, attempts, evidence, worktrees, checkpoint) lives in the [Store](references/store.md). Body files live outside the repository; remove only those this run created.
 
 ## Phase A: Prepare the run
 
 1. **Validate** input, runtime delegation (including background execution) before writes. Ambiguous → ask. Choose the store per [Store](references/store.md).
 2. **Resume.** Explicit resume → follow [Resume](references/resume.md) before new writes or launches.
 3. **Preflight.** Request mode → check the source checkout and name the branch only. *Use `github` skill: run spec preflight for the spec using the Specs and issues tactic.* New unpinned run: *Use `git` skill: name the integration branch from the spec's intent using the Branches tactic*; check ref availability; rerun preflight pinning base and branch; match routing, spec title, checkout.
-4. **Read the graph.** Spec mode only: *Use `github` skill: read the graph into the run store using the Specs and issues tactic* (**Hand to a tool**). Resolve the task source.
+4. **Read the spec.** Spec mode only: *Use `github` skill: read the parent spec with comments using the Issues tactic; retrieve its artifacts using Issue artifacts* (**Hand to a tool**). Save the snapshot and artifacts in the store.
 
-**Done when:** routing, pinned base, store and task source resolved.
+**Done when:** routing, pinned base, store and spec snapshot resolved.
 
 ## Phase B: Break down
 
-Follow [Planning](references/planning.md): select scope, decompose new local tasks, analyze dependencies and save tasks and planner. Delegate complex planning with the [Planner prompt](agents/planner-prompt.md). Report the resulting plan.
+Follow [Planning](references/planning.md): select scope, decompose new scope into tasks, analyze dependencies and save tasks and planner. Delegate complex planning with the [Planner prompt](agents/planner-prompt.md). Report the resulting plan.
 
 ## Phase C: Execute the task graph
 
 Use [Integration](references/integration.md) for workspace assignment, result integration and release.
 
-1. **Refresh.** Spec mode: *Use `github` skill: refresh graph before selection and after verified results.* Recompute readiness per *Frontier* in [Planning](references/planning.md). Issue tasks: *Use `github` skill: compute the effective graph and ready frontier from `graph` and `planner` into `effective-graph` using the Specs and issues tactic*.
-2. **Select from the ready frontier.** Select eligible ready tasks, re-read issue labels, confirm acceptance, producer contracts and feasible verification (also for rework). Material gaps block dependent work; routine choices go to workers. Share notes via `NOTES_DIR`. Before the first launch: *Integration setup* in [Integration](references/integration.md) (or reuse the verified resume worktree) and the *Publication checkpoint* in [Publication](references/publication.md). Follow *Assign workspaces* in Integration.
+1. **Refresh.** Recompute readiness per *Frontier* in [Planning](references/planning.md).
+2. **Select from the ready frontier.** Select eligible ready tasks, confirm acceptance, producer contracts and feasible verification (also for rework). Material gaps block dependent work; routine choices go to workers. Share notes via `NOTES_DIR`. Before the first launch: *Integration setup* in [Integration](references/integration.md) (or reuse the verified resume worktree) and the *Publication checkpoint* in [Publication](references/publication.md). Follow *Assign workspaces* in Integration.
 3. **Dispatch.** Each selected task or rework:
    - **Select agent.** Resolve the registered `codey` agent. Fallback to default agent only when Codey is confirmed unavailable before launch. Reconcile uncertain launches; invalid results go through rework. For either agent, *Use `subagents` skill: select `coder` profile for `codey`.*
    - **Prepare.** Verify assigned absolute worktree and recorded starting state; set worker CWD there where supported. Record integration HEAD at launch (`historyTip`). *Use `git` skill: get the WF task subject and body requirements using the Commits tactic.*
-   - **Launch** with the [Coder prompt](agents/coder-prompt.md) brief, identical for both agents. Refresh spec and snapshots; pass file pointers via **Hand to a tool**, not inline bodies. Restore missing inputs before rework.
+   - **Launch** with the [Coder prompt](agents/coder-prompt.md) brief, identical for both agents. Refresh the parent spec snapshot and artifacts when needed; pass file pointers via **Hand to a tool**, not inline bodies. Restore missing inputs before rework.
 4. **Settle.** Settle against recorded workspace and start SHA. Serialize integration writes; reserve conflicts through settlement.
    - **Before integration.** Check actual branch, HEAD, index, diff, final-tree verification evidence. Commit mode → clean worktree, `result.commit` equals HEAD, exactly one commit above recorded base, expected subject, diff matching scope and `result.files`. A null commit requires the starting HEAD, clean worktree, *Evidence*. Edit-only → original HEAD, branch/rebase state, index intact. Record each attempt in `model-outcomes`: agent, observed model and effort, fallback/replacement reason, rework, validation outcome, `result.gotchas`.
    - **Integrate.** Refresh changed source evidence. Apply *Integrate a result* and publish, or record no-change *Evidence*. Only verified evidence releases dependants. Follow *Release workspace*.
@@ -76,4 +76,4 @@ Changes-complete path only.
 
 ## Output
 
-Report spec, tasks, PR, handoff status and pointers; material decisions, verification, commits, skipped checks and blockers; per-task model outcomes and issue closure; chore outcome and preserved worktrees. Distinguish incomplete or unverified results.
+Report spec, tasks, PR, handoff status and pointers; material decisions, verification, commits, skipped checks and blockers; per-task model outcomes; chore outcome and preserved worktrees. Distinguish incomplete or unverified results.

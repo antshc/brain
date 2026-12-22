@@ -43,11 +43,11 @@ def test_exact_layout_and_local_links():
             assert (path.parent / target.split('#')[0]).exists(), (path, target)
 
 
-def test_input_detection_modes_and_read_only_existing_graph_analysis():
+def test_input_detection_modes_and_local_task_analysis():
     assert 'inline request' in MAIN.split('---', 2)[1]
     assert 'request:<slug>' in MAIN and 'spec mode' in MAIN
-    assert 'no local decomposition' in MAIN
-    assert 'preserve identities and blockers' in MAIN
+    assert 'Ignore spec sub-issues' in MAIN
+    assert 'Decompose the parent spec or request into local tasks' in MAIN
     assert 'Analyze simple scopes inline' in ANALYSIS
     assert 'decomposition and graph analysis together' in ANALYSIS
     assert '[Resume](references/resume.md)' in PREPARE
@@ -145,7 +145,7 @@ def test_practices_skill_rename_keeps_indexed_styles_and_practices():
 def test_swarm_owns_delegated_task_and_failure_policy():
     agent = CODEY.read_text()
     assert '**Explore.**' not in agent
-    for requirement in ('task snapshot with comments first', 'producer contracts',
+    for requirement in ('parent spec snapshot with comments', 'producer contracts',
                         'planning invalidated:', 'three correction cycles',
                         'no diagnosis, reconfiguration or workarounds',
                         'same material risk'):
@@ -205,7 +205,7 @@ def test_worker_reads_pinned_ccode_history_locally_without_snapshot():
 
 def test_worker_brief_preserves_task_handoff_and_commit_modes():
     for value in ('assigned absolute worktree',
-                  'pointers to the task snapshot with comments', 'spec artifact index',
+                  'pointers to the task record and parent spec snapshot with comments', 'spec artifact index',
                   'No GitHub', 'or delegation', 'Pre-existing staged changes',
                   'Edit-only mode', 'only the named unpublished commit at HEAD',
                   'no empty commit'):
@@ -232,7 +232,7 @@ def test_breakdown_decomposes_the_spec_into_local_tasks():
     assert 'vertically by business capability or module boundary' in DECOMPOSE
     assert 'acyclic blocker graph' in DECOMPOSE
     store = (REFS / 'store.md').read_text()
-    for kind in ('tasks', 'spec', 'graph', 'snapshots', 'planner', 'effective-graph',
+    for kind in ('tasks', 'spec', 'snapshots', 'planner',
                  'checkpoint', 'evidence', 'worktrees', 'model-outcomes', 'handoff'):
         assert f'| `{kind}` |' in store
     assert '`sql` tool available' in store and 'JSON store' in store
@@ -290,7 +290,7 @@ def test_graph_analysis_runs_in_planner_subagent_without_publication_authority()
     assert 'decomposition and graph analysis together' in ANALYSIS
     assert 'Workers read only' in ANALYSIS
     assert 'no tracker writes, repository edits' in PLANNER_PROMPT
-    assert 'native blocker' in PLANNER_PROMPT
+    assert '`blockedBy` edge' in PLANNER_PROMPT
     assert 'remove an inferred edge only with specific invalidating evidence' in PLANNER_PROMPT
     assert 'initial ready frontier' in PLANNER_PROMPT
     assert 'critical path' in PLANNER_PROMPT
@@ -298,7 +298,7 @@ def test_graph_analysis_runs_in_planner_subagent_without_publication_authority()
 
 
 def test_graph_only_outputs_and_scheduler_guards():
-    assert 'compute the effective graph and ready frontier' in MAIN
+    assert 'Recompute readiness' in MAIN
     assert 'non-conflicting write scopes' in PARALLEL
     assert 'reserve footprints until settlement' in PARALLEL
     assert 'file conflicts never become blocker edges' in PARALLEL
@@ -446,11 +446,11 @@ def test_implementation_handoff_contains_routing_and_durable_data_pointers():
     shape = re.search(r'Save JSON only: `(\{.*\})`', HANDOFF)[1]
     for name in ('status("ready" | "already-satisfied" | "blocked")', 'blockers', 'specRef', 'trackerRepository', 'prUrl',
                  'store("sql" | "json")', 'harnessRoot', 'sourceRoot', 'worktreesRoot', 'worktreePath', 'runDir',
-                 'specFile', 'graphFile', 'tasksFile', 'plannerFile', 'modelOutcomesFile',
-                 'verifiedAt', 'evidence', 'evidenceCommentId', 'closure', 'publication'):
+                 'specFile', 'tasksFile', 'plannerFile', 'modelOutcomesFile',
+                 'verifiedAt', 'evidence', 'publication'):
         assert name in shape
     assert '```' not in HANDOFF
-    assert 'issue tasks only, `null` for local tasks' in HANDOFF
+    assert all(field not in shape for field in ('graphFile', 'evidenceCommentId', 'closure'))
     assert '**Blocked:**' in GRAPH
     assert 'On every exit with a resolved run directory' in FINALIZE and '`blocked`' in FINALIZE
     assert 'Keep the PR draft and the spec open' in MAIN
@@ -498,12 +498,16 @@ def test_integration_worktree_is_removed_unless_caller_keeps_it():
     assert 'request `keep worktree`' in (FACTORY / 'playbooks/feature.md').read_text()
 
 
-def test_existing_sub_issues_are_used_as_tasks_without_local_decomposition():
-    assert 'native sub-issues are tasks' in MAIN
-    assert 'no local decomposition' in MAIN
-    assert 'open `hitl` tasks receive no delegation' in ANALYSIS_FILE
-    assert 'close the task with the run ID and evidence comment' in PUBLICATION
-    assert 'issue tasks add `evidenceCommentId`, `closure`' in PUBLICATION
+def test_spec_sub_issues_are_ignored_and_only_local_tasks_are_published():
+    assert 'Ignore spec sub-issues' in MAIN
+    assert 'parent spec with comments using the Issues tactic' in PREPARE
+    assert 'Refs: the parent spec only' in PUBLICATION
+    assert 'Mark done in `tasks`' in PUBLICATION
+    for document in (MAIN, BREAKDOWN, PLANNER_PROMPT, PUBLICATION, (REFS / 'store.md').read_text()):
+        assert 'effective-graph' not in document
+        assert 'issue tasks' not in document
+        assert 'evidenceCommentId' not in document
+    assert '## Closure' not in PUBLICATION
 
 
 def test_workspace_assignment_is_owned_by_integration():
@@ -522,7 +526,7 @@ def test_workspace_assignment_is_owned_by_integration():
 
 
 def test_inline_planning_preserves_handoff_and_optional_chore():
-    assert 'saving `tasks` (new local scope) and `planner` for every route' in ANALYSIS
+    assert 'saving `tasks` (new scope) and `planner`' in ANALYSIS
     assert 'localTasks?(object[])' in PLANNER_PROMPT
     assert 'No cleanup needed' in CHORE
     assert 'record investigation and cumulative verification evidence' in PUBLICATION

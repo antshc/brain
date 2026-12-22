@@ -24,7 +24,7 @@ Prefer the integration worktree for an entire in-scope graph of one task; otherw
 
 - Integration assignment: no other writer until the worker exits. Do not assign the integration worktree to multiple tasks. Scope expansion → preserve and resolve current work before starting a new run.
 - Isolated assignment: *Use `git` skill: create the task worktree from the pinned integration HEAD* using the Worktrees tactic. Store ownership under the task key; chore workers always use isolated worktrees.
-- For either assignment, record the assigned branch and absolute path in the ticket checkpoint, backed by the matching ownership record in `worktrees` (integration or task key). Verify branch, HEAD and index; record original `@prevHead`, task base and starting HEAD/index. Preserve the assignment through rework and resume. Reconcile unsettled assignments against recorded ownership, start SHA, commits and evidence before reuse; ambiguous state blocks launches and publication.
+- For either assignment, record the assigned branch and absolute path in the task checkpoint, backed by the matching ownership record in `worktrees` (integration or task key). Verify branch, HEAD and index; record original `@prevHead`, task base and starting HEAD/index. Preserve the assignment through rework and resume. Reconcile unsettled assignments against recorded ownership, start SHA, commits and evidence before reuse; ambiguous state blocks launches and publication.
 
 ## Release workspace
 
@@ -37,9 +37,9 @@ After Phase C *Before integration* verifies the local commit against the recorde
 - **Integration workspace:** verified no-change or one authorized unpublished commit above the recorded start; verify the affected final tree. No cherry-pick or separate workspace removal. Failed verification → authorize rework of the unpublished commit or preserve and block. Never amend a published commit.
 - **Isolated workspace:** follow the steps below.
 
-1. Record the clean integration HEAD and *Use `git` skill: apply the Integration tactic to take the ticket commit into the clean integration worktree* as a tentative, uncommitted application. Several waiting → critical path first. Conflict → undo, *Integration rework*.
+1. Record the clean integration HEAD and *Use `git` skill: apply the Integration tactic to take the task commit into the clean integration worktree* as a tentative, uncommitted application. Several waiting → critical path first. Conflict → undo, *Integration rework*.
 2. Compare tentative paths and contracts with unfinished tasks' footprints and prerequisites. Material mismatch or unusable verification → undo, save path evidence, return to the graph loop for *Replanning* in [Planning](planning.md).
-3. Run the cheapest affected build/test. Success → commit the tentative application with the ticket commit's message and authorship (*Use `git` skill: Commits tactic*); verify one new commit and clean worktree. Failure → undo, *Integration rework*.
+3. Run the cheapest affected build/test. Success → commit the tentative application with the task commit's message and authorship (*Use `git` skill: Commits tactic*); verify one new commit and clean worktree. Failure → undo, *Integration rework*.
 
 ## Integration rework
 
@@ -54,4 +54,4 @@ Default: remove `WORKTREE_PATH`. Keep it when the caller requests `keep worktree
 
 ## Preserve
 
-Never treat chore commits as task commits or advance closure from chore evidence. After implementation keep `INTEGRATION_BRANCH`, PR, `WORKTREES_ROOT`, store; `WORKTREE_PATH` follows *Cleanup*. Caller owns later synchronization, review, spec closure.
+Never treat chore commits as task commits or mark tasks done from chore evidence. After implementation keep `INTEGRATION_BRANCH`, PR, `WORKTREES_ROOT`, store; `WORKTREE_PATH` follows *Cleanup*. Caller owns later synchronization, review, spec closure.

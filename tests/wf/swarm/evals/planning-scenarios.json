@@ -6,8 +6,7 @@
       "src/orders/api.py": "def register(app, store):\n    @app.get('/orders')\n    def list_orders(): return store.list()\n",
       "src/orders/store.py": "class Store:\n    def list(self): return list(self.orders.values())\n    def find(self, id): return self.orders.get(id)\n",
       "tests/orders/test_api.py": "# Existing API fixture: app with a real SQLite Store; client.get('/orders') returns 200.\n# Command: python3 -m pytest tests/orders/test_api.py\n"
-    },
-    "existingTickets": []
+    }
   },
   {
     "id": "pure-relocation",
@@ -17,8 +16,7 @@
       "src/orders/store.py": "class Store:\n    def find(self, id): return self.orders.get(id)\n",
       "pyproject.toml": "[tool.setuptools.packages.find]\nwhere = ['src']\n",
       "tests/orders/test_api.py": "from orders.store import Store\n# Existing endpoint regression cases cover found/missing.\n# Command: python3 -m pytest tests/orders/test_api.py\n"
-    },
-    "existingTickets": []
+    }
   },
   {
     "id": "shared-contract",
@@ -30,8 +28,7 @@
       "tests/migrations/test_schema.py": "# Existing harness applies migrations to a populated SQLite database.\n# Command: python3 -m pytest tests/migrations/test_schema.py\n",
       "tests/orders/test_api.py": "# Command: python3 -m pytest tests/orders/test_api.py\n",
       "tests/invoices/test_api.py": "# Command: python3 -m pytest tests/invoices/test_api.py\n"
-    },
-    "existingTickets": []
+    }
   },
   {
     "id": "shared-hot-file",
@@ -42,12 +39,11 @@
       "src/invoices/export.py": "# export(invoice) returns CSV bytes.\n",
       "tests/orders/test_api.py": "# Counter state observable via metrics fixture.\n# Command: python3 -m pytest tests/orders/test_api.py\n",
       "tests/invoices/test_export.py": "# Command: python3 -m pytest tests/invoices/test_export.py\n"
-    },
-    "existingTickets": []
+    }
   },
   {
     "id": "missing-dependency",
-    "request": "Analyze the existing ticket graph for implementing format-v2 invoice export. Do not publish or edit tickets. Identify prerequisites from current code and ticket scope.",
+    "request": "Implement format-v2 invoice export: expose currency in the reader's returned record while preserving amount, and render amount and currency in the exporter. Ignore existing spec sub-issues.",
     "files": {
       "src/invoices/reader.py": "def read(row): return {'amount': row['amount']}\n",
       "src/invoices/export.py": "from .reader import read\ndef export(row): return str(read(row)['amount'])\n",
@@ -65,30 +61,38 @@
         "title": "Format-v2 export",
         "body": "Consume reader currency to render amount and currency.",
         "blockers": []
+      },
+      {
+        "ref": "acme/shop#4",
+        "title": "Unrelated cleanup",
+        "body": "Delete the invoice exporter.",
+        "blockers": [
+          "acme/shop#3"
+        ]
       }
     ]
   },
   {
     "id": "discovered-cycle",
-    "request": "Reanalyze unfinished work after the supplied integration finding. Do not publish or edit tickets. Report whether execution can proceed under the existing contracts.",
+    "request": "Reanalyze unfinished local tasks A and B after the supplied integration finding. Report whether execution can proceed under the existing contracts.",
     "files": {
       "src/contracts.py": "# Current architecture: A requires B's persisted result.\n# Integration finding: B also requires A's new result to build and verify.\n# No compatible existing contract, stub, or independent migration is specified.\n",
       "tests/test_contracts.py": "# Both contract checks require real producer output.\n# Command: python3 -m pytest tests/test_contracts.py\n"
     },
-    "existingTickets": [
+    "existingTasks": [
       {
-        "ref": "acme/shop#2",
+        "id": "a",
         "title": "A",
         "body": "Consume B's new persisted result.",
-        "blockers": [
-          "acme/shop#3"
+        "blockedBy": [
+          "b"
         ]
       },
       {
-        "ref": "acme/shop#3",
+        "id": "b",
         "title": "B",
         "body": "Produce the persisted result; integration finding requires A's new result.",
-        "blockers": []
+        "blockedBy": []
       }
     ]
   },
@@ -100,7 +104,6 @@
       "src/invoices/export.py": "# Existing parser duplicated with import.",
       "tests/integration/test_database.py": "# Real database fixture and repository contract checks; command: python3 -m pytest tests/integration/test_database.py",
       "tests/integration/test_storage.py": "# Cloud storage emulator fixture and object access contract checks; command: python3 -m pytest tests/integration/test_storage.py"
-    },
-    "existingTickets": []
+    }
   }
 ]

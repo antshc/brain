@@ -4,9 +4,9 @@ The one brief for every implementer.
 
 ## Inputs
 
-The caller passes pointers to the task snapshot with comments, the spec artifact index with relevant artifacts, qualified task ref and spec ref, absolute assigned workspace path, pinned `BASE_COMMIT..historyTip` range, allowed write paths, mode, and the commit subject and body requirements; never inline bodies, comments or logs. Report any missing input.
+The caller passes pointers to the task record and parent spec snapshot with comments, the spec artifact index with relevant artifacts, task ID and spec ref, absolute assigned workspace path, pinned `BASE_COMMIT..historyTip` range, allowed write paths, mode, and the commit subject and body requirements; never inline bodies, comments or logs. Report any missing input.
 
-Read task snapshot with comments first, required references in full from caller's reference root and artifact index for attachments. Missing required context → fail with path and error.
+Read the task record and parent spec snapshot with comments first, required references in full from caller's reference root and artifact index for attachments. Missing required context → fail with path and error.
 
 Before edits, *Run `git` skill: tactic `Commits`, read commits whose subjects match `^ccode\([^)]*\):`.* Read SHA, subject and body, oldest first; match subjects only. Use pinned `BASE_COMMIT..historyTip` in the assigned workspace. Empty result valid; missing or unreadable range → fail with refs and error. Commit messages are context.
 
