@@ -8,7 +8,7 @@ Ground scope in requirements, comments, relevant artifacts and code at `BASE_COM
 
 - Prefer the fewest cohesive, independently verifiable work units.
 - Prioritize prefactoring that simplifies subsequent implementation.
-- Implement database, external system and cloud access as prerequisite work units when independently verifiable through integration tests; avoid concentrating integration complexity in the first functional slice.
+- Implement shared database, external system and cloud access as prerequisite work units when multiple functional slices depend on it and integration tests can verify it independently. Make consuming slices depend on and reuse the verified access.
 - Slice remaining functionality vertically by business capability or module boundary.
 - Split when context load, integration risk or meaningful parallelism justifies it.
 - Establish blocker edges only when consumers require producer changes to implement or verify. Assign shared edits one owner.
