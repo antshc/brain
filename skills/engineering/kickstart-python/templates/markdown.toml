@@ -15,7 +15,7 @@ plugins.MD049.style = "asterisk"
 plugins.MD060.enabled = false
 
 [tool.poe.tasks]
-markdown-style = "pymarkdown --strict-config scan --recurse --respect-gitignore --alternate-extensions .md,.markdown ."
+markdown-style = "pymarkdown --strict-config scan --recurse --respect-gitignore --exclude '**/_backup/**' --exclude '**/_in-progress/**' --exclude 'docs/kbs/**' --alternate-extensions .md,.markdown ."
 markdown-repo = "python .github/scripts/check-markdown.py"
 markdown = { sequence = ["markdown-style", "markdown-repo"], ignore_fail = "return_non_zero" }
 quality = { sequence = ["check", "markdown"], ignore_fail = "return_non_zero" }

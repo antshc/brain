@@ -2,6 +2,8 @@
 extend-select = ["ANN", "B", "N", "UP", "I", "SLF", "RUF", "SIM", "C4"]
 
 [tool.basedpyright]
+include = ["{{sourceRoot}}"]
+extraPaths = ["{{sourceRoot}}"]
 typeCheckingMode = "strict"
 reportAny = "error"
 reportExplicitAny = "error"
@@ -9,7 +11,7 @@ reportMatchNotExhaustive = "error"
 reportImplicitOverride = "error"
 
 [tool.poe.tasks]
-lint = "ruff check ."
-format = "ruff format --check ."
+lint = "ruff check {{sourceRoot}}"
+format = "ruff format --check {{sourceRoot}}"
 types = "basedpyright"
-check = ["lint", "format", "types"]
+check = { sequence = ["lint", "format", "types"], ignore_fail = "return_non_zero" }
