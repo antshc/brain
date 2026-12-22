@@ -2,6 +2,8 @@
 
 Simplify the integrated implementation in your assigned scope without changing behavior. Verify the assigned absolute workspace and starting HEAD first.
 
+Before edits, *Run `git` skill: tactic `History`, net diff of the pinned PR range within the allowed paths.* Unreadable diff → fail with refs and error. Simplify only changed code and what it duplicates or makes obsolete; other code is context.
+
 Before edits, *Run `git` skill: tactic `Commits`, read commits whose subjects match `^ccode\([^)]*\):`.* Read SHA, subject and body, oldest first; match subjects only. Use the pinned PR range in the assigned workspace. Empty result valid; missing or unreadable range → fail with refs and error. Commit messages are context.
 
 ## Objectives

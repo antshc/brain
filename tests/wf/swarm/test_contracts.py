@@ -515,7 +515,7 @@ def test_chore_scope_and_publication_contract():
     for value in ('multiple `chorey` agents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
                   'Preserve behavioral coverage', 'commit mode in its own managed worktree',
                   r'`^ccode\([^)]*\):`', 'create and verify one local commit',
-                  'never `ccode`', 'Never publish partial cleanup'):
+                  'never `ccode`', 'tactic `History`, net diff of the pinned PR range', 'Never publish partial cleanup'):
         assert value in chore
     assert 'select `reasoner` profile for `chorey`' in chore
     coder_result = IMPLEMENTER_FILE.split('## Result\n', 1)[1]
