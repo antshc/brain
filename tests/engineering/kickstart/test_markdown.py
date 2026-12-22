@@ -9,7 +9,7 @@ import pytest
 
 _TEMPLATE = (
     Path(__file__).resolve().parents[3]
-    / "skills/engineering/kickstart-python/templates/check-markdown.py"
+    / "skills/engineering/kickstart/templates/python/check-markdown.py"
 )
 
 

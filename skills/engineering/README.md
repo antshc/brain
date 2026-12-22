@@ -33,9 +33,9 @@ gh skill update --all
 Copilot picks the skill automatically based on your prompt and the skill's description.
 To invoke explicitly: `Use the /<skill-name> skill to ...`
 
-## Kickstart Python
+## Kickstart
 
-[kickstart-python](kickstart-python/README.md) bootstraps Python projects with CLI linting, formatting, strict typing, optional architecture checks and mandatory Markdown rules.
+[kickstart](kickstart/README.md) bootstraps or aligns Python projects, React TypeScript frontends and mixed monorepos with repository-local tooling and quality gates.
 
 ## Sketch
 
