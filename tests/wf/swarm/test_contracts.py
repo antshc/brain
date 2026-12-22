@@ -513,9 +513,15 @@ def test_no_change_handoff_bypasses_pr_and_keeps_no_change_visible_for_mixed_run
 def test_chore_scope_and_publication_contract():
     chore = CHORE
     for value in ('multiple `chorey` agents', 'disjoint write scopes', 'Theory, InlineData, MemberData',
-                  'Preserve behavioral coverage', 'edit-only mode', 'Never publish partial cleanup'):
+                  'Preserve behavioral coverage', 'commit mode in its own managed worktree',
+                  r'`^ccode\([^)]*\):`', 'create and verify one local commit',
+                  'never `ccode`', 'Never publish partial cleanup'):
         assert value in chore
     assert 'select `reasoner` profile for `chorey`' in chore
+    coder_result = IMPLEMENTER_FILE.split('## Result\n', 1)[1]
+    chore_result = chore.split('## Result\n', 1)[1]
+    schema = re.search(r'`\{ status.*?\}`', coder_result).group()
+    assert schema in chore_result
     assert 'never amend task commits' in PUBLICATION
     assert 'never repeat a verified cleanup' in (REFS / 'resume.md').read_text()
     assert 'same PR number' in PUBLICATION
