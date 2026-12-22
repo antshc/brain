@@ -1,13 +1,13 @@
 ---
-name: sketch
+name: copilot
 description: >-
   Sketch types, signatures, and module structure before code, then stay in the
-  loop while implementation fills in. Use for /sketch, 'sketch this',
+  loop while implementation fills in. Use for /copilot, 'sketch this',
   'design this', or non-trivial work where jumping to code would lock in the
   wrong shape.
 ---
 
-# Sketch
+# Copilot
 
 Sketch types, function signatures, class shapes, and module boundaries with
 `not implemented` bodies and pseudocode. Synthesize the evidence into one

@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-SKILL = REPO / "skills/engineering/sketch"
+SKILL = REPO / "skills/engineering/copilot"
 
 
 def section(text: str, heading: str) -> str:
@@ -22,7 +22,7 @@ def test_skill_contains_only_expected_local_contract_files() -> None:
         "sharpen.md",
         "sketch-prompt.md",
     ]
-    assert (SKILL / "SKILL.md").read_text().startswith("---\nname: sketch\n")
+    assert (SKILL / "SKILL.md").read_text().startswith("---\nname: copilot\n")
 
 
 def test_sharpen_instructions_are_embedded() -> None:
