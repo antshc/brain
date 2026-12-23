@@ -297,6 +297,20 @@ def test_graph_analysis_runs_in_planner_subagent_without_publication_authority()
     assert '## Frontier' in BREAKDOWN
 
 
+def test_planner_loads_skills_before_breakdown_and_remains_read_only():
+    grounding = PLANNER_PROMPT.split('## Analysis\n', 1)[1].split('1. **Plan scope.**', 1)[0]
+    for skill in ('research', 'principles', 'practices', 'testing'):
+        assert f'Use `{skill}` skill:' in grounding
+    assert 'How, Why and Web' in grounding
+    assert 'model-optimized inline output' in grounding
+    assert 'Design action' in grounding
+    assert 'Delegate only read-only investigation through `research`' in PLANNER_PROMPT
+    assert 'Never spawn subagents' not in PLANNER_PROMPT
+    assert 'Planner may delegate read-only investigation through `research`' in MAIN
+    assert 'except read-only lookups through Planner research' in MAIN
+    assert 'No implementation worker assignments' in PLANNER_PROMPT
+
+
 def test_graph_only_outputs_and_scheduler_guards():
     assert 'Recompute readiness' in MAIN
     assert 'non-conflicting write scopes' in PARALLEL
