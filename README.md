@@ -232,6 +232,7 @@ General-purpose skills not tied to a specific platform.
 - [practices](plugins/wf/install/assets/practices/SKILL.md): repo-level indexed code and test styles and architectural practices (Python, .NET), with per-repo `overrides/`; agents load matching styles and indexed practices. Installed per repo by the WF installer.
 - [render-mermaid-png](skills/engineering/render-mermaid-png/SKILL.md): render Mermaid diagrams as high-resolution PNGs.
 - [ask-dev](skills/engineering/ask-dev/SKILL.md): answer a manual tester's question about a codebase in black-box terms.
+- [to-spec](skills/engineering/to-spec/SKILL.md): turn the current conversation into a spec saved as Markdown in the session folder.
 - [sync-skill](skills/productivity/sync-skill/SKILL.md): merge upstream skill improvements into a customized local copy.
 - [remove-zone-identifiers](skills/engineering/remove-zone-identifiers/SKILL.md): delete Windows Zone.Identifier markers from the repo on any OS.
 - [architecture-drift](skills/engineering/architecture-drift/SKILL.md): audit the codebase against `ARCHITECTURE.md` and SSRs; log or resolve drift. Docs-only.
