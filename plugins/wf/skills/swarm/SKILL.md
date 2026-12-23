@@ -34,7 +34,9 @@ Track phases as todos `phase-prepare`, `phase-breakdown`, `phase-execute`, `phas
 
 ## Phase B: Break down
 
-Follow [Planning](references/planning.md): select scope, decompose new scope into tasks, analyze dependencies and save tasks and planner. Delegate complex planning with the [Planner prompt](agents/planner-prompt.md). Report the resulting plan.
+Follow [Planning](references/planning.md): select scope, decompose new scope into tasks, analyze dependencies and save tasks and planner. Delegate complex planning with the [Planner prompt](agents/planner-prompt.md).
+
+Before Phase C, print all tasks without pausing. Columns: `Task,Depends on` (titles from `blockedBy` and inferred `planner` edges; else `—`).
 
 ## Phase C: Execute the task graph
 
