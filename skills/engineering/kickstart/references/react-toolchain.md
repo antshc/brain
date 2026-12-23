@@ -21,7 +21,7 @@ Add React Hook Form and Zod for forms or runtime validation, Zustand for genuine
 
 ## Commands
 
-Merge scripts into `package.json` or existing task tooling. Use actual project paths and installed command variants. For the monorepo route, use the flat frontend source directories and centralized test roots instead of the standalone command paths below.
+Merge scripts into `package.json` or existing task tooling. Use actual project paths and installed command variants. For the monorepo route, run the commands below from `src/frontend/`.
 
 | Script | Example command |
 |---|---|

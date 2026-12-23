@@ -86,7 +86,7 @@ Commands use the project's package manager. Test execution is separate from the 
 
 ## Monorepo
 
-Follow the [monorepo structure](references/monorepo.md) and merge the [workspace AGENTS.md](templates/monorepo/AGENTS.md). Keep deployables under `src/`, Python-only shared code under `src/shared/`, and tests under `tests/<application>/<kind>/`. The frontend owns its code, tooling and lockfile in `src/frontend/`. Use root Python metadata and a root quality entry point while preserving independent deployment packaging.
+Follow the [monorepo structure](references/monorepo.md) and merge the [workspace AGENTS.md](templates/monorepo/AGENTS.md). Keep deployables under `src/`, Python-only shared code under `src/shared/`, and tests under `tests/<application>/<kind>/`. The frontend owns its code, tests, tooling and lockfile in `src/frontend/`, with app code in `src/frontend/src/` and tests in `src/frontend/tests/`. Use root Python metadata and a root quality entry point while preserving independent deployment packaging.
 
 ## Upstream references
 
