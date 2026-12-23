@@ -49,7 +49,7 @@
 
 ## Architecture Decision Records
 
-<!-- `Decision | Summary` index table, rows recorded through this skill's adr procedure — ADRs applying to this block only. Same row shape as ARCHITECTURE.md. A row may be unlinked (plain Decision title, no record) when its Summary carries the whole decision. -->
+<!-- `Decision | Summary` index table, rows recorded through this skill's adr procedure — ADRs applying to this block only. Same row shape as ARCHITECTURE.md. An unlinked row (plain Decision title, no record) carries context, decision and rationale in 1-3 sentences, including scope, optional considered options and references. Keep technical details in their owning architecture documents. -->
 
 <!-- rows: 0 -->
 

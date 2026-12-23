@@ -7,7 +7,7 @@ Define crosscutting Concepts, record settled architecture, maintain its indexes,
 | Request | Route | Result |
 |---|---|---|
 | `/architecture-records route: define-concept caching` | `define-concept` | Inspect candidates, settle decisions with the user, record and index one Concept |
-| `/architecture-records route: adr` | `adr` | A qualifying decision, alternatives, and its owning index row |
+| `/architecture-records route: adr` | `adr` | A qualifying decision, rationale, and its owning index row |
 | `/architecture-records route: building-block` | `building-block` | Deployable record/index and applicable context diagrams |
 | `/architecture-records route: deployment-view` | `deployment-view` | Runtime topology and architecture pointer |
 | `/architecture-records route: term` | `term` | One resolved glossary entry |

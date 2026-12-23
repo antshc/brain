@@ -69,14 +69,14 @@ References the `DEPLOYMENT.md` file that documents where the building blocks run
 
 An ADR records a point-in-time, localized decision — hard to reverse, surprising without context, and the result of a real trade-off. ADRs applying to exactly one Deployable are indexed in that block's record instead. Recording uses this skill's `adr` route.
 
-<!-- One row per ADR. {{slug}}: file identity. {{decisionTitle}}: identical to the ADR heading; plain, unlinked text when the decision has no `docs/adr/` record yet. {{summary}}: 1-4 human-readable sentences stating the decision and the design information the record holds, ≤ 600 characters visible; an unlinked row is the whole decision, ≤ 1000 (see Summary limits). Trailing comment is model-only: {{triggerCondition}} = concise, comma-separated domain phrases that would naturally arise while questioning the change; {{default}} = scoped choice or keyed conditional clauses for independently settled choices, preserving conditions, exceptions, and body anchors. -->
+<!-- One row per ADR. {{slug}}: file identity. {{decisionTitle}}: identical to the ADR heading; plain, unlinked text when the decision has no `docs/adr/` record yet. {{summary}}: linked ADR — 1-4 human-readable sentences stating the decision and what the record holds, ≤ 600 characters visible; unlinked ADR — {{1-3 sentences: what context required a decision, what was decided, and why.}} Include scope, optional considered options and references, ≤ 1000 characters total (see Summary limits). Keep ADRs non-technical; link to the owning architecture documentation for technical details. Trailing comment is model-only: {{triggerCondition}} = concise, comma-separated domain phrases that would naturally arise while questioning the change; {{default}} = scoped choice or keyed conditional clauses for independently settled choices, preserving conditions, exceptions, and body anchors. -->
 
 <!-- rows: {{rowCount}} -->
 
 | Decision | Summary |
 |----------|---------|
 | [{{decisionTitle}}](docs/adr/{{slug}}.md) | {{summary}} <!-- Trigger: {{triggerCondition}}. Default: {{default}} --> |
-| {{decisionTitle}} | {{summary}} <!-- Trigger: {{triggerCondition}}. Default: {{default}} --> |
+| {{decisionTitle}} | {{1-3 sentences: what context required a decision, what was decided, and why.}} <!-- Trigger: {{triggerCondition}}. Default: {{default}} --> |
 
 ## Crosscutting Concepts *(optional)*
 
@@ -108,7 +108,7 @@ Topics: Architecture Patterns, Design & Coding Patterns, Logging & Tracing, Auth
   | ADR | ≤ 600 | ≤ 1000 |
   | Concept | ≤ 300 | ≤ 1000 |
 
-  Unlinked rows suit a simple project; growing past ~1000, or needing options, consequences, scenarios, or diagrams, means creating the record.
+  Unlinked rows suit a simple project. Create a record when content outgrows its row. Inline ADRs may include considered options without requiring a separate file.
 - **Index table shape.** Every index table is exactly `{{Title}} | Summary`. Summary is for humans; Trigger condition and Default live only in the trailing `<!-- Trigger: …. Default: … -->` comment, read by the model. `Default:` is omitted for Deployables and Shared dependencies. The comment never contains `|` or `-->`; a row without it never matches.
 - **Index ADRs and Concepts.** Every record in `docs/adr/` and `docs/concepts/` appears in exactly one table — here or in its single building block's record — with a matching Trigger condition. The tables are the entry point an agent scans before designing; nothing is added or retired without updating them.
 - **Link, don't inline.** Once a record exists, its full content stays in `docs/adr/` or `docs/concepts/` and is *linked* from the index, so the map stays scannable.

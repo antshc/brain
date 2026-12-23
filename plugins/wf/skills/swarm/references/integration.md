@@ -28,7 +28,7 @@ Prefer the integration worktree for an entire in-scope graph of one task; otherw
 
 ## Release workspace
 
-After worker exit and verified publication or no-change, release reservations. Keep the integration workspace for handoff; for isolated assignments use the Worktrees tactic to remove the recorded workspace and verify its branch still points to the last verified worker HEAD before deleting only that branch. Blocked deletion → report, never force.
+After a task or chore worker exits and publication or no-change is verified, release reservations. Keep the integration workspace until *Cleanup*; remove isolated worker worktrees and their local branches using *Remove workspace*.
 
 ## Integrate a result
 
@@ -50,8 +50,12 @@ After Phase C *Before integration* verifies the local commit against the recorde
 
 ## Cleanup
 
-Default: remove `WORKTREE_PATH`. Keep it when the caller requests `keep worktree` or the outcome is `blocked`. Require every worker exited, outcome `ready` or `already-satisfied`, a clean worktree, and HEAD = the verified pushed head (`BASE_COMMIT` when already satisfied). From outside it, *Use `git` skill: apply the Worktrees tactic to remove* it with the `integration` record, expected HEAD and `--recoverable`. Any worktree this run removes: add `--discard-ignored` only for disposable run-owned artifacts with evidence saved outside it. Failed check or removal → preserve, report path and reason.
+Remove all remaining run-owned local task, chore and integration worktrees and branches when the outcome is `ready` or `already-satisfied`. Keep blocked work and, when the caller requests `keep worktree`, the integration worktree and its local branch. Verify every worker exited and the integration HEAD equals the verified pushed head (`BASE_COMMIT` when already satisfied). Apply *Remove workspace* to each remaining eligible workspace and recorded branch.
+
+### Remove workspace
+
+Verify recorded ownership, expected HEAD, cleanliness and recoverability from integrated or verified base changes. From outside the worktree, *Use `git` skill: remove the worktree using the Worktrees tactic* with its record, expected HEAD and `--recoverable`. Add `--discard-ignored` only for disposable run-owned artifacts with evidence saved outside it. Then *Use `git` skill: delete only its recorded local branch using the Branches tactic*, verifying its tip against the last verified HEAD and integrated-into SHA (the verified remote head or base for the integration branch). Confirm absence of both. Failed check or removal → preserve remaining state, report path, branch and reason. Never force or delete remote branches.
 
 ## Preserve
 
-Never treat chore commits as task commits or mark tasks done from chore evidence. After implementation keep `INTEGRATION_BRANCH`, PR, `WORKTREES_ROOT`, store; `WORKTREE_PATH` follows *Cleanup*. Caller owns later synchronization, review, spec closure.
+Never treat chore commits as task commits or mark tasks done from chore evidence. Preserve the remote integration branch (if published), draft PR, `WORKTREES_ROOT` and store. Caller owns later synchronization, review, spec closure.
