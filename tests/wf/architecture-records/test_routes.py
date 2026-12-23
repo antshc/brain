@@ -75,3 +75,29 @@ def test_concept_discovery_retains_its_own_questioning():
     assert 'user-confirmed' in concept
     assert 'no second permission prompt' in concept
     assert 'concept-body' in concept and 'concept-record' in concept
+
+
+def test_adr_template_defines_only_the_required_decision_body():
+    adr = (ROOT / 'playbooks/adr.md').read_text()
+    body = adr.split('## Body\n')[1].split('## Authoring the index row')[0]
+    template = body.split('```md\n')[1].split('```')[0].strip()
+    assert template == (
+        '# {{decisionTitle}}\n\n'
+        '{{1-3 sentences: what context required a decision, what was decided, and why.}}'
+    )
+    rules = body.split('### Rules')[1]
+    assert 'Considered Options' in rules and 'Consequences' in rules
+    assert 'optional' in rules.lower()
+    assert 'non-technical' in rules
+    assert 'Scope sentence is mandatory' in rules
+
+
+def test_inline_adr_keeps_context_rationale_and_optional_options():
+    adr = (ROOT / 'playbooks/adr.md').read_text()
+    architecture = (ROOT / 'templates/ARCHITECTURE-FORMAT.md').read_text()
+    building_block = (ROOT / 'templates/BUILDING-BLOCK-FORMAT.md').read_text()
+    for document in (adr, architecture):
+        assert '{{1-3 sentences: what context required a decision, what was decided, and why.}}' in document
+        assert 'optional considered options' in document.lower()
+    assert 'Same row shape as ARCHITECTURE.md' in building_block
+    assert 'needing options, consequences' not in architecture

@@ -22,7 +22,7 @@ Define a Concept, record settled knowledge, maintain architecture indexes, or di
 | Route | Select when | Procedure |
 |---|---|---|
 | `define-concept` | Discover, improve, or recommend a crosscutting Concept through evidence and questioning | [Define Concept](playbooks/define-concept.md) |
-| `adr` | Persist a hard-to-reverse choice, why it won, and rejected alternatives | [ADR](playbooks/adr.md) |
+| `adr` | Persist a hard-to-reverse choice and its rationale | [ADR](playbooks/adr.md) |
 | `building-block` | Record one Deployable's responsibility, interfaces, and structure | [Building block](playbooks/building-block.md) |
 | `deployment-view` | Record where production nodes and containers run | [Deployment view](playbooks/deployment-view.md) |
 | `term` | Capture one resolved domain term | [Term](playbooks/term.md) |
