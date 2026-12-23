@@ -297,6 +297,20 @@ def test_graph_analysis_runs_in_planner_subagent_without_publication_authority()
     assert '## Frontier' in BREAKDOWN
 
 
+def test_planner_loads_skills_before_breakdown_and_remains_read_only():
+    grounding = PLANNER_PROMPT.split('## Analysis\n', 1)[1].split('1. **Plan scope.**', 1)[0]
+    for skill in ('research', 'principles', 'practices', 'testing'):
+        assert f'Use `{skill}` skill:' in grounding
+    assert 'How, Why and Web' in grounding
+    assert 'model-optimized inline output' in grounding
+    assert 'Design action' in grounding
+    assert 'Delegate only read-only investigation through `research`' in PLANNER_PROMPT
+    assert 'Never spawn subagents' not in PLANNER_PROMPT
+    assert 'Planner may delegate read-only investigation through `research`' in MAIN
+    assert 'except read-only lookups through Planner research' in MAIN
+    assert 'No implementation worker assignments' in PLANNER_PROMPT
+
+
 def test_graph_only_outputs_and_scheduler_guards():
     assert 'Recompute readiness' in MAIN
     assert 'non-conflicting write scopes' in PARALLEL
@@ -490,9 +504,12 @@ def test_chore_scope_and_publication_contract():
         assert value in final
 
 
-def test_integration_worktree_is_removed_unless_caller_keeps_it():
+def test_run_owned_worktrees_and_branches_are_removed_unless_preserved():
     cleanup = (REFS / 'integration.md').read_text().split('## Cleanup\n', 1)[1].split('\n## ', 1)[0]
-    for value in ('Default: remove `WORKTREE_PATH`', '`keep worktree`', '`blocked`', '`--recoverable`'):
+    for value in ('run-owned local task, chore and integration worktrees and branches',
+                  '`ready` or `already-satisfied`', 'Keep blocked work', '`keep worktree`',
+                  'integration worktree and its local branch', '`--recoverable`',
+                  'delete only its recorded local branch', 'Never force or delete remote branches'):
         assert value in cleanup
     assert FINALIZE.index('Completeness sweep') < FINALIZE.index('**Clean up.**') < FINALIZE.index('write the *Implementation handoff*')
     assert 'request `keep worktree`' in (FACTORY / 'playbooks/feature.md').read_text()
