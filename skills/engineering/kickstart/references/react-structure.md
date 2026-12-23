@@ -1,6 +1,6 @@
 # Project structure
 
-Use this layout for new frontends. For existing frontends, map existing files to these responsibilities and align within the requested scope. The frontend root may be the repository root or a subdirectory. For the monorepo route, use the monorepo source and test paths instead of this standalone tree; retain these feature boundaries.
+Use this layout for new frontends. For existing frontends, map existing files to these responsibilities and align within the requested scope. The frontend root may be the repository root or a subdirectory. For the monorepo route, the frontend root is `src/frontend/`; keep this tree and these feature boundaries, but place unit and component tests under `tests/`.
 
 ```text
 frontend/

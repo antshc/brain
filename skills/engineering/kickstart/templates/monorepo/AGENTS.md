@@ -11,7 +11,7 @@
 
 - Maintain root Python metadata and lockfile where compatible. Configure independent deployment packaging and declare dependencies explicitly.
 - Keep the single frontend's package manifest and lockfile in `src/frontend/`. Do not introduce a root pnpm workspace for a single frontend.
-- Place all tests in `tests/<application>/<kind>/`; use `tests/system/` for cross-deployable integration and end-to-end workflows.
+- Keep frontend app code in `src/frontend/src/` and its tests in `src/frontend/tests/<kind>/`. Place other application tests in `tests/<application>/<kind>/`; use `tests/system/` for cross-deployable integration and end-to-end workflows.
 - Preserve external contracts and regenerate derived clients or models from their source specifications.
 
 ## Verification
