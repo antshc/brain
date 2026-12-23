@@ -40,3 +40,7 @@ To invoke explicitly: `Use the /<skill-name> skill to ...`
 ## Copilot
 
 [copilot](copilot/SKILL.md) sketches types, signatures, and module structure before implementation without delegation, with self-contained sharpening and a default human checkpoint.
+
+## To Spec
+
+[to-spec](to-spec/SKILL.md) turns the current conversation into a spec saved as Markdown in the session folder and replies with its path. Adapted from [mattpocock/skills `to-spec`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md).
