@@ -35,7 +35,7 @@ To invoke explicitly: `Use the /<skill-name> skill to ...`
 
 ## Kickstart
 
-[kickstart](kickstart/README.md) bootstraps or aligns Python projects, React TypeScript frontends and mixed monorepos with repository-local tooling and quality gates.
+[kickstart](kickstart/README.md) bootstraps or aligns Python projects, React TypeScript frontends and mixed monorepos with repository-local tooling and quality gates, and configures standalone Behave e2e suites.
 
 ## Copilot
 
