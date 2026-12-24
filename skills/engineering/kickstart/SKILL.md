@@ -1,7 +1,7 @@
 ---
 name: kickstart
 description: >-
-  Bootstrap or align Python projects, React TypeScript frontends and mixed monorepos with feature modules, workspace layout, strict typing, repository-local quality gates, tests and agent conventions.
+  Bootstrap or align Python projects, React TypeScript frontends, mixed monorepos and Behave e2e suites with feature modules, workspace layout, strict typing, repository-local quality gates, tests and agent conventions.
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,9 @@ Bootstrap or align a repository's structure, tooling and agent instructions. Kee
 | `python` | Python project or selected Python workspace member | [Python setup](references/python.md) |
 | `react` | React TypeScript frontend | [React structure](references/react-structure.md), [React toolchain](references/react-toolchain.md) |
 | `monorepo` | Multiple independently deployable applications in one repository | [Monorepo structure](references/monorepo.md), plus the matching language references above |
+| `e2e` | Behave end-to-end suite with API and GUI adapters, on its own or added to any project | [E2E suite](references/e2e.md) |
+
+The `e2e` route is independent: run only its steps, and select it only when a Behave or end-to-end suite is requested. Other routes do not add it.
 
 Honor the requested route; otherwise infer from the target and scope. Ask only when the target or route is ambiguous.
 
@@ -32,6 +35,7 @@ Honor the requested route; otherwise infer from the target and scope. Ask only w
 | Python | [Quality](templates/python/pyproject.toml), [architecture](templates/python/import-linter.toml) when boundaries are defined, [Markdown](templates/python/markdown.toml) and [checker](templates/python/check-markdown.py) |
 | React | [Dependency rules](templates/react/dependency-cruiser.cjs), [frontend agent instructions](templates/react/AGENTS.md) |
 | Monorepo | [Workspace agent instructions](templates/monorepo/AGENTS.md), matching language templates |
+| E2E | [Suite agent instructions](templates/e2e/AGENTS.md) |
 
 **Done when:** Structure, configurations, commands and documentation agree; configured checks run and violations or blockers are reported. Leave target changes uncommitted unless requested.
 

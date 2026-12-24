@@ -86,13 +86,13 @@ gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --age
 
 ### Kickstart
 
-Install [kickstart](skills/engineering/kickstart/README.md) to bootstrap or align Python projects, React TypeScript frontends, and mixed monorepos. Python uses Ruff, BasedPyright, Poe the Poet, optional Import Linter, pytest-bdd, Allure and Python-native Markdown checks. React uses Vite, TanStack, Oxlint, Oxfmt, Dependency Cruiser and frontend testing with Allure. The monorepo route configures workspace layout, independent deployables and root quality gates.
+Install [kickstart](skills/engineering/kickstart/README.md) to bootstrap or align Python projects, React TypeScript frontends, and mixed monorepos. Python uses Ruff, BasedPyright, Poe the Poet, optional Import Linter, pytest-bdd, Allure and Python-native Markdown checks. React uses Vite, TanStack, Oxlint, Oxfmt, Dependency Cruiser and frontend testing with Allure. The monorepo route configures workspace layout, independent deployables and root quality gates. The independent e2e route configures a Behave and Playwright suite with API and GUI adapters.
 
 ```sh
 gh skill install antshc/brain engineering/kickstart --agent github-copilot --scope user -f
 ```
 
-Run `/kickstart python`, `/kickstart react` or `/kickstart monorepo` from the target repository. Specify the target project when necessary.
+Run `/kickstart python`, `/kickstart react`, `/kickstart monorepo` or `/kickstart e2e` from the target repository. Specify the target project when necessary.
 
 The [Python coding style](plugins/wf/install/assets/practices/python/styles/python.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
 

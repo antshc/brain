@@ -1,6 +1,6 @@
 # Kickstart
 
-Bootstrap or align a Python project, a React TypeScript application, or a mixed monorepo. The skill preserves existing compatible tools and uses repository-local quality gates.
+Bootstrap or align a Python project, a React TypeScript application, a mixed monorepo, or a Behave end-to-end suite. The skill preserves existing compatible tools and uses repository-local quality gates.
 
 ## Installation
 
@@ -15,6 +15,7 @@ Open Copilot in the target repository and invoke `/kickstart` with an optional r
 | `/kickstart python` | Python project or workspace member |
 | `/kickstart react` | React TypeScript application |
 | `/kickstart monorepo` | Multiple deployables, shared packages and workspace configuration |
+| `/kickstart e2e` | Behave end-to-end suite, independent of the other routes |
 
 The routes can bootstrap new projects or align existing ones. CI integration is optional.
 
@@ -88,6 +89,18 @@ Commands use the project's package manager. Test execution is separate from the 
 
 Follow the [monorepo structure](references/monorepo.md) and merge the [workspace AGENTS.md](templates/monorepo/AGENTS.md). Keep deployables under `src/`, Python-only shared code under `src/shared/`, and tests under `tests/<application>/<kind>/`. The frontend owns its code, tests, tooling and lockfile in `src/frontend/`, with app code in `src/frontend/src/` and tests in `src/frontend/tests/`. Use root Python metadata and a root quality entry point while preserving independent deployment packaging.
 
+## E2E
+
+A separate Behave test type in `tests/e2e/`, or `tests/system/e2e/` in a monorepo. One scenario runs through an API or a GUI adapter. It does not replace pytest-bdd or the React Playwright tests.
+
+| Responsibility | Default |
+|---|---|
+| Runner and reporting | Behave, allure-behave |
+| GUI and API | Playwright for Python, requests |
+| Architecture | Features → steps → facade → adapters → page objects |
+
+Follow the [E2E suite setup](references/e2e.md), then merge the [suite AGENTS.md](templates/e2e/AGENTS.md) for naming, test data and locator style.
+
 ## Upstream references
 
 - [Bulletproof React repository](https://github.com/alan2207/bulletproof-react): architectural reference.
@@ -97,6 +110,9 @@ Follow the [monorepo structure](references/monorepo.md) and merge the [workspace
 - [TanStack Router repository](https://github.com/TanStack/router): upstream starter and router implementation.
 - [uv workspaces](https://docs.astral.sh/uv/concepts/projects/workspaces/)
 - [pnpm workspaces](https://pnpm.io/workspaces)
+- [Behave](https://behave.readthedocs.io/)
+- [Allure Behave](https://allurereport.org/docs/behave/)
+- [mhunkalo-pm/brain](https://github.com/mhunkalo-pm/brain): source of the E2E adapter architecture and writing rules.
 
 This skill adapts the React architecture rather than copying the example application's dependency versions, UI, authentication, or backend.
 

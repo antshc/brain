@@ -88,7 +88,7 @@ Python deployables may depend on `src/shared/`; shared code never depends on dep
 | Integration | Real infrastructure or external integration boundaries |
 | E2E | Complete user or business workflows |
 
-Place frontend tests in `src/frontend/tests/<kind>/` and other application tests in `tests/<application>/<kind>/`. Use `tests/system/` for workflows involving multiple deployables. Keep fixtures and support utilities under the relevant application or test kind. Configure test discovery, import resolution and lint paths for this layout.
+Place frontend tests in `src/frontend/tests/<kind>/` and other application tests in `tests/<application>/<kind>/`. Use `tests/system/` for workflows involving multiple deployables. A requested [Behave suite](e2e.md) lives in `tests/system/e2e/`; it is separate from `src/frontend/tests/e2e/`. Keep fixtures and support utilities under the relevant application or test kind. Configure test discovery, import resolution and lint paths for this layout.
 
 ## Tooling
 
