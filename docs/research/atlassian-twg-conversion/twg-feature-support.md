@@ -1,6 +1,6 @@
 # twg-html vs twg-md feature support — combined report
 
-Ticket: [Research: twg-html vs twg-md feature support against the current converter](https://github.com/antshc/brain/issues/397). Baseline: `main` @ `ed9e7ef1`, twg 1.4.2. Status: **partial**. The documentation matrix is complete. The authenticated `body-formats` references and live samples are blocked by a malformed preflight config.
+Ticket: [Research: twg-html vs twg-md feature support against the current converter](https://github.com/antshc/brain/issues/397). Baseline: `main` @ `d9ccc44d`, twg 1.4.2. Status: **partial**. The documentation matrix is complete. The authenticated `body-formats` references and live samples are blocked by a malformed preflight config.
 
 Parts:
 

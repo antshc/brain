@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
 SKILL = Path("plugins/wf/skills/polish")
 LEGACY_NAME = "co-author"
-BASELINE = "709e10d5101a447084a4a26f0357a4d486605cac"
+BASELINE = "f60f9f4c8834e9ce285272a74d9bd968a0fe2e2f"
 VARIANTS = ("baseline", "candidate")
 
 

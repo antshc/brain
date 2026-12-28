@@ -1,6 +1,6 @@
 # Baseline capability inventory — current ADF↔Markdown converter
 
-Part of [Research: twg-html vs twg-md feature support against the current converter](https://github.com/antshc/brain/issues/397). Route: How (focused, Concise). Revision: `main` @ `ed9e7ef1`. Status: complete.
+Part of [Research: twg-html vs twg-md feature support against the current converter](https://github.com/antshc/brain/issues/397). Route: How (focused, Concise). Revision: `main` @ `d9ccc44d`. Status: complete.
 
 ## Answer
 

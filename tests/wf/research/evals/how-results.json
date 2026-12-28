@@ -2,7 +2,7 @@
   "runs": [
     {
       "date": "2026-11-11",
-      "baseRevision": "429e5c2f4fcc3f0806b5ae093bae429160f94929",
+      "baseRevision": "415c5a927bc2fd8bab5137aeeee01c7e3e578728",
       "revisionContext": "working tree implementing How orchestration; Draft followed by behavior-preserving Shrink",
       "method": "fresh agent prompt checks with supplied evidence; no live service, Hunter runtime, Graphify, or package-cache evaluation",
       "cases": [
