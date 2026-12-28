@@ -18,6 +18,10 @@ v=8.30.1; curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v$v
 
 Rules live in `.gitleaks.toml` (default ruleset plus path allowlist). Suppress a confirmed false positive by adding its fingerprint to `.gitleaksignore` or a `gitleaks:allow` comment on the line. CI re-scans every push and pull request (`.github/workflows/gitleaks.yml`); GitHub push protection is also enabled.
 
+### commit-msg
+
+Blocks commits that use an HPE (`hpe.com`) email address as author or committer, in the commit message, or in a staged file. Set a different address for this repository with `git config user.email <address>`. Git does not run this hook for cherry-picks or rebased commits.
+
 ## Markdown and skill checks
 
 Use Python 3.10 or later:

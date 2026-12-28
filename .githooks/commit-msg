@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Forbid HPE email addresses in commit identity, message and staged files.
+set -euo pipefail
+
+pattern='@hpe\.com'
+failed=0
+
+reject() {
+  echo "commit-msg: HPE email address in $1" >&2
+  failed=1
+}
+
+for role in AUTHOR COMMITTER; do
+  ident=$(git var "GIT_${role}_IDENT")
+  if grep -qi "$pattern" <<<"$ident"; then reject "${role,,}: ${ident% * *}"; fi
+done
+
+message=$(sed '/^# -* >8 -*$/,$d' "$1" | git stripspace --strip-comments)
+if grep -qi "$pattern" <<<"$message"; then reject "commit message"; fi
+
+mapfile -d '' staged < <(git diff --cached --name-only -z --diff-filter=ACMR)
+if [ ${#staged[@]} -gt 0 ] && matches=$(git --literal-pathspecs grep --cached -InEi "$pattern" -- "${staged[@]}"); then
+  reject "staged files:"
+  echo "$matches" >&2
+fi
+
+exit "$failed"
