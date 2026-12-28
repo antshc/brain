@@ -9,7 +9,7 @@ argument-hint: '<code|explore|address|blast-radius|tests-gap|hitl> [target] [opt
 
 | Route | Select for | Playbook |
 |---|---|---|
-| `code` | Review a PR for new findings. Accept a PR URL; the orchestrator selects objectives and spawns reviewers per objective. | [Code review](playbooks/code.md) |
+| `code` | Review a PR for new findings. Accept a PR URL; the orchestrator selects objectives and spawns reviewers per objective group. | [Code review](playbooks/code.md) |
 | `explore` | Exploratory testing of changed behavior against requirements or derived expectations. Accept a PR URL or pinned change. | [Explore](playbooks/explore.md) |
 | `address` | Investigate and address existing PR review threads. Accept a PR URL. | [Address PR comments](playbooks/address.md) |
 | `blast-radius` | Assess downstream breakage or what a change could affect. | [Blast radius](playbooks/blast-radius.md) |

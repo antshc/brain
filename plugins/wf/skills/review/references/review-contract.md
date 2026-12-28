@@ -9,14 +9,16 @@
 Return JSON only:
 
 ```text
-ReviewResult (object) = { OBJECTIVE, COVERAGE(CoverageEntry[]), FINDINGS(Finding[]), STATUS?("failed"), REASON? }
-CoverageEntry (object) = { FILE_PATH, STATUS("reviewed" | "not applicable" | "blocked"), REASON? }
+ReviewResult (object) = { GROUP, COVERAGE(CoverageEntry[]), FINDINGS(Finding[]), NOTES(Note[]), STATUS?("failed"), REASON? }
+CoverageEntry (object) = { OBJECTIVE, FILE_PATH, STATUS("reviewed" | "not applicable" | "blocked"), REASON? }
+Note (object) = { OBJECTIVE, FILE_PATH, LINE_NUMBER(integer | null), SUMMARY }
 Finding (object) = { OBJECTIVE, FILE_PATH, LINE_NUMBER(integer | null), STATUS("verified" | "suspected" | "unverified" | "dismissed"), EVIDENCE, VERIFICATION_GAP(string | null), PROBE(Probe | null), REVIEW_COMMENT(string | null) }
 Probe (object) = { GOAL, STEPS, EXPECTED }
 ```
 
-- Include one `COVERAGE` entry per assigned manifest path. Require `REASON` for non-reviewed paths.
-- Include every net-new candidate in `FINDINGS`, including dismissed candidates. Classify each candidate:
+- Include one `COVERAGE` entry per assigned objective and manifest path. Require `REASON` for non-reviewed paths.
+- Apply the Ownership rules in the objectives file. `NOTES.OBJECTIVE` names the owner; `SUMMARY` is one line naming the symbol and defect; `NOTES` is `[]` if none.
+- Include every net-new owned candidate in `FINDINGS`, including dismissed candidates. Classify each candidate:
   - `verified`: static evidence or an executed check establishes the concern; actionable and eligible to post.
   - `suspected`: concrete evidence supports a plausible actionable risk, but confirmation is incomplete; state conditions, uncertainty and verification gap; eligible to post as a question or conditional concern.
   - `unverified`: evidence insufficient; report in summary only with verification gap.

@@ -434,20 +434,22 @@ def test_factory_proof_summary_precedes_human_review():
     assert 'explicitly requested' in shipping
 
 
-def test_review_code_selects_objectives_and_spawns_per_objective_partition():
+def test_review_code_selects_objectives_and_spawns_per_group_partition():
     code = (REPO / 'plugins/wf/skills/review/playbooks/code.md').read_text()
     inputs = code.split('## Inputs\n')[1].split('\n## ')[0]
     assert '--axes' not in code and 'axis' not in code.lower()
     assert 'orchestrator selects objectives' in inputs
     assert '4. Select objectives.' in code
-    assert 'one fresh read-only `reviewer` agent per selected objective and partition' in code
+    assert 'one fresh read-only `reviewer` agent per objective group' in code
     assert 'select `reasoner` profile for `reviewer`' in code
     assert not re.search(r'(?:claude|gpt)-[a-z0-9.-]+', code)
     assert '| Always |' not in code
     assert 'recorded reason for every omission' in code.split('## Completion criteria\n')[1]
     objectives = (REPO / 'plugins/wf/skills/review/references/objectives.md').read_text()
+    groups = objectives.split('## Groups\n')[1].split('\n## ')[0]
     for name in ('correctness', 'design', 'reliability', 'security', 'testing', 'requirements'):
         assert f'`{name}`' in objectives
+        assert len([row for row in groups.splitlines() if row.startswith('|') and f'`{name}`' in row.split('|')[2]]) == 1
     references = REPO / 'plugins/wf/skills/review/references'
     for retired in ('bug', 'quality', 'smells', 'initiative'):
         assert not (references / f'{retired}-review-guidance.md').exists()

@@ -13,9 +13,30 @@ Challenge implementation decisions and their assumptions. Existing patterns are 
 | `reliability` | Failure modes, concurrency, cancellation, resource ownership, retries/idempotency, timeouts, and demonstrated performance or work-amplification regressions. |
 | `security` | Trust boundaries, authentication/authorization, input validation, secrets and sensitive-data exposure. |
 | `testing` | Missing behavioral coverage and tests that give false confidence. |
-| `requirements` | Gap between the resolved initiative description and the change. Spawn only after the requirements gate passes. |
+| `requirements` | Gap between the resolved initiative description and the change. Select only after the requirements gate passes. |
 
-The orchestrator may define a change-specific objective (name, goal, focus) when the change carries a concern the catalog does not name. Each objective reviewer owns only its objective; defects found outside it are still recorded, then deduplicated by the parent.
+The orchestrator may define a change-specific objective (name, goal, focus) when the change carries a concern the catalog does not name, and assigns it to the closest group.
+
+## Groups
+
+One reviewer covers the selected objectives of one group; a group with none selected spawns no reviewer.
+
+| Group | Objectives |
+|---|---|
+| `behavior` | `correctness`, `reliability`, `requirements` |
+| `security` | `security` |
+| `quality` | `design`, `testing` |
+
+## Ownership
+
+One concern, one owner:
+
+- Exploitable defect → `security`.
+- Wrong runtime behavior, including a missing requirement → `behavior`.
+- Structure or coverage concern without a defect → `quality`.
+- Missing test for a defect → part of that defect, never a separate finding.
+
+Concern owned by an objective selected in another group → one-line `NOTES` entry only: no validation, probe or comment draft. Owner not selected → report it as a full finding under the closest assigned objective.
 
 ## Repository rules
 
