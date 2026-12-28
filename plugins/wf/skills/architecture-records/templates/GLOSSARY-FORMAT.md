@@ -12,24 +12,24 @@ Location: {{modulePath}}
 
 ## Language
 
-**{{term}}**:
+**{{term}}:**
 {{termDescription}} <!-- one or two sentence description of the term -->
 *Avoid*: {{synonymsToAvoid}}
 
-**Invoice**:
+**Invoice:**
 A request for payment sent to a customer after delivery.
 *Avoid*: Bill, payment request
 
-**Customer**:
+**Customer:**
 A person or organization that places orders.
 *Avoid*: Client, buyer, account
 
 # Relationships
 <!-- exists only if multiple contexts in the GLOSSARY.md -->
-- **{{producerContext}} → {{consumerContext}}**: {{producerContext}} emits `{{eventName}}` events; {{consumerContext}} consumes them to start picking/processing/etc.
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
+- **{{producerContext}} → {{consumerContext}}:** {{producerContext}} emits `{{eventName}}` events; {{consumerContext}} consumes them to start picking/processing/etc.
+- **Ordering → Fulfillment:** Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
+- **Fulfillment → Billing:** Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
+- **Ordering ↔ Billing:** Shared types for `CustomerId` and `Money`
 ```
 
 ## Rules

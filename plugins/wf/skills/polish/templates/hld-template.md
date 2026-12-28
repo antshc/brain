@@ -91,8 +91,8 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 
 </details>
 
-- **ElementName**: {{diagramElementResponsibility; 1-3 sentences}}
-- **ElementName**: {{diagramElementResponsibility; 1-3 sentences}}
+- **ElementName:** {{diagramElementResponsibility; 1-3 sentences}}
+- **ElementName:** {{diagramElementResponsibility; 1-3 sentences}}
 
 **{{flowTitle; Cross Deployable Flow}}**
 
@@ -108,7 +108,7 @@ Instantiate this template at `docs/ongoing/{{initiativeSlug}}.md`. Remove every 
 ## Use cases
 <!-- One bullet per actor goal, with relevant circumstances. -->
 
-- **{{Use case title}}**: {{Use case description}}
+- **{{Use case title}}:** {{Use case description}}
 
 ## {{functionalSliceTitle}}
 

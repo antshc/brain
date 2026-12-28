@@ -3,13 +3,13 @@
 Use this exact structure without wrapper prose:
 
 ```markdown
-**Impact**
+**Impact:**
 {{impact; prose, business language; PO impact: affected behavior/users, impact on users and the system, boundaries, definition of fixed. Exclude implementation/root cause unless impact-relevant}}
 
-**Preconditions**
+**Preconditions:**
 - {{Required state/setup}}
 
-**User Actions**
+**User Actions:**
 1. ...
 2. ...
 3. ...
@@ -24,7 +24,7 @@ Use this exact structure without wrapper prose:
 <details>
 <summary>Technical notes</summary>
 
-**Technical notes**
+**Technical notes:**
 {{Any useful technical context}}
 
 **Root cause (if known):**
