@@ -4,7 +4,6 @@ import json
 from unittest.mock import MagicMock
 
 import pytest
-
 from atl_cli.page_diagrams import pipeline
 from atl_cli.page_diagrams.cli import build_arg_parser
 
@@ -23,8 +22,8 @@ def publish_child(tmp_path, monkeypatch, *, page_id=None, actual_parent="100", a
             return {"id": "100", "spaceId": space}
         if path == "/api/v2/pages/101":
             return {"id": "101", "parentId": actual_parent, "version": {"number": 1}}
-        if path == "/rest/api/content/101/child/attachment":
-            return {"results": [{"title": "probe.txt", "extensions": {"fileId": "file-1"}}]}
+        if path == "/api/v2/pages/101/attachments":
+            return {"results": [{"title": "probe.txt", "fileId": "file-1"}]}
         raise AssertionError(path)
 
     client.get.side_effect = read

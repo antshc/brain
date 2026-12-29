@@ -26,17 +26,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import os
+import re
+import sys
 import tempfile
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
-import re
 
 from requests.exceptions import RequestException
 
 from ..config import load_credentials, require_supported_library, site_url
 from ..confluence_client import error_label, get_confluence
+from ..conversion_guard import GuardError, lint_markdown, validate_markdown
 from ..converter.adf_to_md import ConversionIssue
 from ..map_markdown import (
     DOC_NODE,
@@ -45,7 +46,6 @@ from ..map_markdown import (
     new_issue,
     report_conversion_issues,
 )
-from ..conversion_guard import GuardError, lint_markdown, validate_markdown
 from .comments import (
     CommentRetrievalError,
     comments_note,
@@ -147,6 +147,9 @@ def assemble(
 
     try:
         snapshot = fetch_attachment_snapshot(confluence, page_id, body)
+        if attachments == "required" and isinstance(snapshot.failures, dict) and snapshot.failures:
+            title, category = next(iter(snapshot.failures.items()))
+            raise AttachmentRetrievalError(f"{title}: {category}")
         publish_attachment_cache(snapshot, assets_dir)
     except AttachmentRetrievalError as exception:
         if attachments == "required":

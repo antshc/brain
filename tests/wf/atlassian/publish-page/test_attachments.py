@@ -1,7 +1,6 @@
 from unittest.mock import MagicMock
 
 import pytest
-
 from atl_cli.page_diagrams.attachments import attach_file, upload_diagrams, upload_files
 
 
@@ -49,8 +48,8 @@ def test_upload_diagrams_attaches_each_file_then_reads_back_file_ids(tmp_path):
     confluence = MagicMock()
     confluence.get.return_value = {
         "results": [
-            {"title": "00-a.png", "extensions": {"fileId": "file-1"}},
-            {"title": "01-b.png", "extensions": {"fileId": "file-2"}},
+            {"title": "00-a.png", "fileId": "file-1"},
+            {"title": "01-b.png", "fileId": "file-2"},
         ]
     }
 
@@ -61,8 +60,8 @@ def test_upload_diagrams_attaches_each_file_then_reads_back_file_ids(tmp_path):
         ("/rest/api/content/12345/child/attachment", "01-b.png"),
     ]
     confluence.get.assert_called_once_with(
-        "/rest/api/content/12345/child/attachment",
-        params={"expand": "extensions.fileId", "limit": 200},
+        "/api/v2/pages/12345/attachments",
+        params={"limit": 200},
     )
     assert result == {"00-a.png": "file-1", "01-b.png": "file-2"}
 
@@ -121,6 +120,23 @@ def test_upload_files_attaches_a_plain_list_of_local_files(tmp_path):
 
     assert _uploaded(confluence) == [("/rest/api/content/12345/child/attachment", "notes.pdf")]
     assert result == {"notes.pdf": "file-1"}
+
+
+def test_upload_files_uses_file_id_from_upload_response_without_reread(tmp_path):
+    confluence = MagicMock()
+    confluence.put.return_value = {
+        "title": "notes.pdf",
+        "extensions": {"fileId": "file-1"},
+    }
+
+    result = upload_files(
+        confluence,
+        "12345",
+        [{"path": _file(tmp_path, "notes.pdf"), "filename": "notes.pdf"}],
+    )
+
+    assert result == {"notes.pdf": "file-1"}
+    confluence.get.assert_not_called()
 
 
 def test_upload_files_with_an_empty_list_skips_the_round_trip():

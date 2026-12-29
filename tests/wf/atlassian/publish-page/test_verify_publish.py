@@ -4,7 +4,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-
 from atl_cli import verify_publish
 from atl_cli.verify_publish import FetchFailed, check_markdown
 
@@ -223,6 +222,76 @@ def test_server_added_macro_metadata_is_a_transport_alias_not_a_mismatch(tmp_pat
 
     assert code == 0
     assert "3/3 checks passed" in out
+
+
+def test_server_added_image_dimensions_and_link_metadata_are_transport_aliases(tmp_path, capsys):
+    sent = _doc_of(
+        {
+            "type": "paragraph",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Page",
+                    "marks": [{"type": "link", "attrs": {"href": "https://example.test/page"}}],
+                }
+            ],
+        },
+        {
+            "type": "mediaSingle",
+            "attrs": {"layout": "center"},
+            "content": [
+                {
+                    "type": "media",
+                    "attrs": {
+                        "id": "file-1",
+                        "type": "file",
+                        "collection": "contentId-123",
+                    },
+                }
+            ],
+        },
+    )
+    returned = _doc_of(
+        {
+            "type": "paragraph",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Page",
+                    "marks": [
+                        {
+                            "type": "link",
+                            "attrs": {
+                                "href": "https://example.test/page",
+                                "__confluenceMetadata": {"isRenamedTitle": True},
+                            },
+                        }
+                    ],
+                }
+            ],
+        },
+        {
+            "type": "mediaSingle",
+            "attrs": {"layout": "center"},
+            "content": [
+                {
+                    "type": "media",
+                    "attrs": {
+                        "id": "file-1",
+                        "type": "file",
+                        "collection": "contentId-123",
+                        "width": 1000,
+                        "height": 572,
+                    },
+                }
+            ],
+        },
+    )
+
+    code, out = _manifest_run(tmp_path, sent, returned, capsys)
+
+    assert code == 0
+    assert "PASS semantic-body" in out
 
 
 def test_a_changed_macro_parameter_is_still_a_mismatch(tmp_path, capsys):

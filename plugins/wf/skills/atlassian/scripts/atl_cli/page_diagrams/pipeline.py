@@ -7,18 +7,25 @@ import copy
 import json
 import subprocess
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 from atlassian.errors import ApiError
 from requests.exceptions import RequestException
 
-from . import comment_guard
-from .adf import attachment_node, drawio_node, media_node, substitute_drawio, substitute_markers
+from ..confluence_client import error_category, get_confluence
+from ..conversion_guard import guard_adf, lint_markdown, validate_markdown
+from ..map_markdown import ConversionError, md_to_adf
+from . import comment_guard, renderers
+from .adf import (
+    attachment_node,
+    drawio_node,
+    media_node,
+    substitute_drawio,
+    substitute_markers,
+)
 from .attachments import upload_diagrams, upload_files
 from .custom_content import upsert_diagram
-from ..confluence_client import error_category, get_confluence
-from ..map_markdown import ConversionError, md_to_adf
-from ..conversion_guard import guard_adf, lint_markdown, validate_markdown
 from .env import (
     load_credentials,
     load_drawio_extension_key,
@@ -30,10 +37,14 @@ from .local_media import extract_local_media
 from .mermaid import extract_mermaid, render_diagrams
 from .patterns import HEADING_RE, strip_ignored_sections
 from .rest_publish import (
-    adf_body_size, create_page_adf, get_page_snapshot, get_page_version, update_page_adf, verify_page_parent,
+    adf_body_size,
+    create_page_adf,
+    get_page_snapshot,
+    get_page_version,
+    update_page_adf,
+    verify_page_parent,
 )
 from .table_widths import has_tables, preserve_table_widths
-from . import renderers
 
 
 class CreatedPageError(RuntimeError):
@@ -109,6 +120,74 @@ def substitute_diagram_notes(
     return substitute_markers(adf, lambda index: _diagram_note_node(names_by_index[index]))
 
 
+def _upload_state_path(assets_dir: str) -> Path:
+    return Path(assets_dir) / "upload-state.json"
+
+
+def _read_upload_state(assets_dir: str) -> dict:
+    path = _upload_state_path(assets_dir)
+    if not path.is_file():
+        return {}
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
+def _reuse_unchanged_local_media(
+    local_media: list[dict],
+    upload_state: dict,
+    page_id: str,
+) -> tuple[dict[str, str], list[dict]]:
+    reused: dict[str, str] = {}
+    upload: list[dict] = []
+    state_files = (
+        upload_state.get("files", {})
+        if str(upload_state.get("pageId")) == page_id
+        else {}
+    )
+    for media in local_media:
+        media_id = media.get("media_id")
+        expected_hash = media.get("sha256")
+        actual_hash = sha256(Path(media["path"]).read_bytes()).hexdigest()
+        source_page_id = media.get("page_id")
+        state = state_files.get(media["filename"])
+        state_file_id = state.get("fileId") if isinstance(state, dict) else None
+        state_hash = state.get("sha256") if isinstance(state, dict) else None
+        if (
+            isinstance(media_id, str)
+            and source_page_id == page_id
+            and expected_hash == actual_hash
+        ):
+            reused[media["filename"]] = media_id
+        elif isinstance(state_file_id, str) and state_hash == actual_hash:
+            reused[media["filename"]] = state_file_id
+        else:
+            upload.append(media)
+    return reused, upload
+
+
+def _write_upload_state(
+    assets_dir: str,
+    page_id: str,
+    local_media: list[dict],
+    file_ids: dict[str, str],
+) -> None:
+    files = {
+        media["filename"]: {
+            "fileId": file_ids[media["filename"]],
+            "sha256": sha256(Path(media["path"]).read_bytes()).hexdigest(),
+        }
+        for media in local_media
+        if media["filename"] in file_ids
+    }
+    state = {"pageId": page_id, "files": files}
+    path = _upload_state_path(assets_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+
 def _drawio_nodes_by_index(
     confluence, page_id: str, diagrams: list[dict], extension_key: str, base_url: str
 ) -> dict[str, dict]:
@@ -177,13 +256,19 @@ def _publish_with_diagrams(
                 swimlane_drawio_enabled=swimlane_drawio_enabled,
             )
         filename_to_file_id = upload_diagrams(confluence, target_page_id, diagrams)
-        filename_to_file_id.update(
-            upload_files(
-                confluence,
-                target_page_id,
-                [{"path": m["path"], "filename": m["filename"]} for m in local_media],
-            )
+        reused_file_ids, media_to_upload = _reuse_unchanged_local_media(
+            local_media,
+            _read_upload_state(assets_dir),
+            target_page_id,
         )
+        uploaded_file_ids = upload_files(
+            confluence,
+            target_page_id,
+            [{"path": m["path"], "filename": m["filename"]} for m in media_to_upload],
+        )
+        filename_to_file_id.update(reused_file_ids)
+        filename_to_file_id.update(uploaded_file_ids)
+        _write_upload_state(assets_dir, target_page_id, local_media, filename_to_file_id)
 
         local_media_nodes = {
             str(m["index"]): (
@@ -228,7 +313,10 @@ def _publish_with_diagrams(
             "sizeBytes": adf_body_size(final_adf),
             "diagrams": len(diagrams),
             "attachments": len(filename_to_file_id),
-            "uploadedAttachments": len(filename_to_file_id),
+            "uploadedAttachments": len(uploaded_file_ids) + sum(
+                len(diagram.get("attachments", [])) for diagram in diagrams
+            ),
+            "reusedAttachments": len(reused_file_ids),
         }
         return result, final_adf
     except _POST_CREATE_ERRORS as exception:

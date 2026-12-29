@@ -68,7 +68,7 @@ Rows marked **ADF-only** have no Markdown equivalent on the Atlassian side — `
 | `<!-- adf:breakout mode="<wide\|full-width>" [width="<px>"] -->` on the line before `<details>` or a code fence | `breakout` mark on that `expand`/`codeBlock`; rejected before any other block — **ADF-only** |
 | `<!-- adf:children [<param>="<value>" ...] -->` | `extension` (child pages macro, params in `macroParams`) — **ADF-only** |
 | `<!-- adf:diagram drawio="<name>" -->` | `extension` (Draw.io macro) — **ADF-only, `adf-to-md` direction only** |
-| `<!-- adf:attachment media-id="<id>" alt="<alt>" [width="<w>" height="<h>"] [display-width="<n>[%]"] [layout="<layout>"] -->` | `mediaSingle`/`media`/`mediaGroup` (one placeholder per file) — **ADF-only, `adf-to-md` direction only** |
+| `<!-- adf:attachment media-id="<id>" alt="<alt>" [width="<w>" height="<h>"] [display-width="<n>[%]"] [layout="<layout>"] -->` | `mediaSingle`/`media`/`mediaGroup` (one placeholder per file) — **ADF-only, `adf-to-md` direction only**. Fetch page resolves regular files into local links plus a `media-size` metadata line carrying `media-id` and `sha256` for reuse. |
 | `<!-- adf:inline-card -->[<url>](<url>)<!-- /adf:inline-card -->` | `inlineCard` (Confluence smart link, including page links) — **ADF-only** |
 | `<!-- adf:error id="<id>" node="<type>" -->⚠️ **Conversion error <id>:** <reason>` | Any node Fetch page / Fetch work could not convert; `md-to-adf` rejects it — see [Conversion errors](conversion-guards.md#conversion-errors). The offline `adf-to-md` CLI stays strict and never writes it |
 

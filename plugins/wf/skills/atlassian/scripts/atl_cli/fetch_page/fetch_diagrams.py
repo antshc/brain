@@ -26,10 +26,11 @@ from __future__ import annotations
 
 import re
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from hashlib import sha256
 from pathlib import Path
-from urllib.parse import quote
 from typing import Any
+from urllib.parse import quote
 from uuid import uuid4
 
 from requests.exceptions import RequestException
@@ -43,8 +44,6 @@ _ATTACHMENT_PLACEHOLDER_RE = re.compile(
 )
 
 _ANY_PLACEHOLDER_RE = re.compile(r"<!-- adf:(diagram|attachment) ")
-
-SKIPPED_NOTE = "<!-- adf:diagram source unavailable: attachment retrieval skipped (--attachments skip) -->"
 
 _IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp")
 
@@ -64,9 +63,19 @@ class AttachmentSnapshot:
     attachments: list[dict]
     downloaded: dict[str, bytes]
     listed_count: int = 0
+    failures: dict[str, str] = field(default_factory=dict)
+    page_id: str | None = field(default=None, compare=False)
 
 
-def media_size_comment(width: str | None, height: str | None, display_width: str | None, layout: str | None) -> str:
+def media_size_comment(
+    width: str | None,
+    height: str | None,
+    display_width: str | None,
+    layout: str | None,
+    media_id: str | None = None,
+    content_sha256: str | None = None,
+    page_id: str | None = None,
+) -> str:
     """`<!-- media-size: ... -->` carrying every size/position fact the placeholder had, or "".
     `publish-page` reads it back so a republished image keeps its size and layout."""
     parts = []
@@ -76,6 +85,12 @@ def media_size_comment(width: str | None, height: str | None, display_width: str
         parts.append(f"display-width={display_width}")
     if layout:
         parts.append(f"layout={layout}")
+    if media_id:
+        parts.append(f"media-id={media_id}")
+    if content_sha256:
+        parts.append(f"sha256={content_sha256}")
+    if page_id:
+        parts.append(f"page-id={page_id}")
     return f"<!-- media-size: {' '.join(parts)} -->" if parts else ""
 
 
@@ -121,20 +136,47 @@ def _sidecar_title(diagram_filename: str) -> str:
 
 
 def list_attachments(confluence: Any, page_id: str) -> list[dict]:
-    resp = confluence.get(
-        f"/rest/api/content/{page_id}/child/attachment",
-        params={"limit": 200, "expand": "extensions.fileId"},
-    )
-    return resp.get("results", [])
+    try:
+        response = confluence.get(
+            f"/rest/api/content/{page_id}/child/attachment",
+            params={"limit": 200, "expand": "extensions.fileId"},
+        )
+    except RequestException as exception:
+        status = getattr(getattr(exception, "response", None), "status_code", None)
+        if status != 410:
+            raise
+        response = confluence.get(
+            f"/api/v2/pages/{page_id}/attachments",
+            params={"limit": 200},
+        )
+    return response.get("results", [])
+
+
+def _attachment_file_id(attachment: dict) -> str | None:
+    file_id = attachment.get("fileId")
+    extensions = attachment.get("extensions")
+    if not isinstance(file_id, str) and isinstance(extensions, dict):
+        file_id = extensions.get("fileId")
+    return file_id if isinstance(file_id, str) and file_id else None
 
 
 def _find_by_file_id(attachments: list[dict], file_id: str) -> dict | None:
-    return next((a for a in attachments if a.get("extensions", {}).get("fileId") == file_id), None)
+    return next((a for a in attachments if _attachment_file_id(a) == file_id), None)
 
 
 def download_attachment_bytes(confluence: Any, attachment: dict) -> bytes:
     """Always bytes, so binary attachments (`.png`, `.drawio`) aren't corrupted by a text decode."""
-    content = confluence.get(attachment["_links"]["download"], not_json_response=True)
+    try:
+        content = confluence.get(attachment["_links"]["download"], not_json_response=True)
+    except RequestException as exception:
+        status = getattr(getattr(exception, "response", None), "status_code", None)
+        attachment_id = attachment.get("id")
+        if status != 410 or not isinstance(attachment_id, str) or not attachment_id:
+            raise
+        content = confluence.get(
+            f"/rest/api/content/{attachment_id}/download",
+            not_json_response=True,
+        )
     return content if isinstance(content, bytes) else content.encode("utf-8")
 
 
@@ -159,7 +201,7 @@ def referenced_attachment_titles(attachments: list[dict], body: object) -> set[s
 
     titles = set(diagram_sidecars)
     for attachment in attachments:
-        if attachment.get("extensions", {}).get("fileId") in file_ids:
+        if _attachment_file_id(attachment) in file_ids:
             title = attachment["title"]
             titles.add(title)
             titles.add(_sidecar_title(title))
@@ -180,13 +222,25 @@ def fetch_attachment_snapshot(
             attachment["title"] for attachment in attachments
         }
         referenced = [attachment for attachment in attachments if attachment["title"] in titles]
-        downloaded = {
-            attachment["title"]: download_attachment_bytes(confluence, attachment)
-            for attachment in referenced
-        }
+        downloaded: dict[str, bytes] = {}
+        failures: dict[str, str] = {}
+        for attachment in referenced:
+            title = attachment["title"]
+            try:
+                downloaded[title] = download_attachment_bytes(confluence, attachment)
+            except RequestException as exception:
+                failures[title] = error_label(exception)
     except RequestException as exception:
         raise AttachmentRetrievalError(error_label(exception)) from None
-    return AttachmentSnapshot(attachments=referenced, downloaded=downloaded, listed_count=len(attachments))
+    if failures and body is None:
+        raise AttachmentRetrievalError(next(iter(failures.values())))
+    return AttachmentSnapshot(
+        attachments=referenced,
+        downloaded=downloaded,
+        listed_count=len(attachments),
+        failures=failures,
+        page_id=page_id,
+    )
 
 
 def _publish_staged_directory(staging_path: Path, target_path: Path) -> None:
@@ -213,12 +267,15 @@ def publish_attachment_cache(snapshot: AttachmentSnapshot, assets_dir: str) -> N
     it in place of `assets_dir` only once every file is written. On any failure the staging
     directory is removed and `assets_dir` (a prior complete cache, if any) is left untouched.
     """
-    if not snapshot.attachments:
+    if not snapshot.attachments or not snapshot.downloaded:
         return
     assets_path = Path(assets_dir)
     staging_path = assets_path.parent / f"{assets_path.name}.staging-{uuid4().hex}"
     try:
-        staging_path.mkdir(parents=True, exist_ok=True)
+        if snapshot.failures and assets_path.is_dir():
+            shutil.copytree(assets_path, staging_path)
+        else:
+            staging_path.mkdir(parents=True, exist_ok=True)
         for title, content in snapshot.downloaded.items():
             (staging_path / title).write_bytes(content)
         _publish_staged_directory(staging_path, assets_path)
@@ -244,14 +301,16 @@ def _fence(source: str) -> str:
     return f"```mermaid\n{source.rstrip(chr(10))}\n```"
 
 
-def _failure_note(category: str) -> str:
-    return f"<!-- adf:diagram source unavailable: attachment retrieval failed ({category}) -->"
+def _kind_for_name(name: str) -> str:
+    return "image" if _looks_like_image(name) else "file"
 
 
-def _replace_all_placeholders(markdown: str, note: str) -> str:
-    markdown = _DRAWIO_PLACEHOLDER_RE.sub(note, markdown)
-    markdown = _ATTACHMENT_PLACEHOLDER_RE.sub(note, markdown)
-    return markdown
+def _unavailable_note(kind: str, reason: str) -> str:
+    return f"<!-- adf:{kind} source unavailable: {reason} -->"
+
+
+def _failure_note(kind: str, category: str) -> str:
+    return _unavailable_note(kind, f"attachment retrieval failed ({category})")
 
 
 def restore_diagrams(markdown: str, snapshot: AttachmentSnapshot, assets_dir_name: str) -> str:
@@ -280,20 +339,42 @@ def restore_diagrams(markdown: str, snapshot: AttachmentSnapshot, assets_dir_nam
 
     def _replace_attachment(match: re.Match) -> str:
         media_id, alt = match.group(1), match.group(2)
-        size = media_size_comment(*match.group(3, 4, 5, 6))
         attachment = _find_by_file_id(attachments, media_id)
         if attachment is None:
-            return f'<!-- adf:diagram source unavailable: attachment for media-id="{media_id}" not found -->'
+            kind = _kind_for_name(alt)
+            return _unavailable_note(kind, f'attachment for media-id="{media_id}" not found')
         filename = attachment["title"]
+        kind = _kind_for_name(filename or alt)
         sidecar_title = _sidecar_title(filename)
         text = _sidecar_text(sidecar_title)
         if text is not None:
             return _fence(text)
+        if filename not in downloaded:
+            category = snapshot.failures.get(filename, "download unavailable")
+            return _failure_note(kind, category)
+        content = downloaded[filename]
+        if kind == "image":
+            metadata = media_size_comment(
+                *match.group(3, 4, 5, 6),
+                media_id=media_id,
+                content_sha256=sha256(content).hexdigest(),
+                page_id=snapshot.page_id,
+            )
+        else:
+            metadata = media_size_comment(
+                None,
+                None,
+                None,
+                None,
+                media_id=media_id,
+                content_sha256=sha256(content).hexdigest(),
+                page_id=snapshot.page_id,
+            )
         link = _relative_link(assets_dir_name, filename)
         if _looks_like_image(filename) or _looks_like_image(alt):
             image_line = f"![{alt or filename}]({link})"
-            return f"{image_line}\n{size}" if size else image_line
-        return f"[{filename}]({link})"
+            return f"{image_line}\n{metadata}" if metadata else image_line
+        return f"[{filename}]({link})\n{metadata}" if metadata else f"[{filename}]({link})"
 
     markdown = _DRAWIO_PLACEHOLDER_RE.sub(_replace_drawio, markdown)
     markdown = _ATTACHMENT_PLACEHOLDER_RE.sub(_replace_attachment, markdown)
@@ -302,9 +383,23 @@ def restore_diagrams(markdown: str, snapshot: AttachmentSnapshot, assets_dir_nam
 
 def restore_diagrams_skipped(markdown: str) -> str:
     """`--attachments skip`: retrieval was never attempted, so every placeholder says so."""
-    return _replace_all_placeholders(markdown, SKIPPED_NOTE)
+    markdown = _DRAWIO_PLACEHOLDER_RE.sub(
+        _unavailable_note("diagram", "attachment retrieval skipped (--attachments skip)"),
+        markdown,
+    )
+    return _ATTACHMENT_PLACEHOLDER_RE.sub(
+        lambda match: _unavailable_note(
+            _kind_for_name(match.group(2)),
+            "attachment retrieval skipped (--attachments skip)",
+        ),
+        markdown,
+    )
 
 
 def restore_diagrams_failed(markdown: str, category: str) -> str:
     """`--attachments auto` after a failed retrieval: every placeholder names the safe category."""
-    return _replace_all_placeholders(markdown, _failure_note(category))
+    markdown = _DRAWIO_PLACEHOLDER_RE.sub(_failure_note("diagram", category), markdown)
+    return _ATTACHMENT_PLACEHOLDER_RE.sub(
+        lambda match: _failure_note(_kind_for_name(match.group(2)), category),
+        markdown,
+    )

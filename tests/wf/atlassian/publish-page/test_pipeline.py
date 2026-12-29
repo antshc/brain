@@ -1,13 +1,8 @@
 import copy
 import json
-import subprocess
 from unittest.mock import MagicMock, patch
 
 import pytest
-from atlassian.errors import ApiError
-from requests import HTTPError, Response
-from requests.exceptions import ConnectionError as RequestsConnectionError
-
 from atl_cli.converter.adf_to_md import adf_to_markdown
 from atl_cli.page_diagrams.pipeline import (
     convert_markdown_to_adf,
@@ -16,6 +11,9 @@ from atl_cli.page_diagrams.pipeline import (
     strip_title_heading,
     substitute_diagram_notes,
 )
+from atlassian.errors import ApiError
+from requests import HTTPError, Response
+from requests.exceptions import ConnectionError as RequestsConnectionError
 
 
 def write_config(tmp_path, data: dict):
@@ -655,6 +653,98 @@ def test_attachment_publish_does_not_retry_a_snapshot_conflict(tmp_path):
     version.assert_not_called()
 
 
+def test_attachment_publish_reuses_unchanged_fetched_image_without_upload(tmp_path):
+    from hashlib import sha256
+
+    image = tmp_path / "screenshot.png"
+    image.write_bytes(b"png-bytes")
+    md_path = _table_config(
+        tmp_path,
+        (
+            "# Title\n\n![screenshot](screenshot.png)\n"
+            f"<!-- media-size: media-id=existing-file-id sha256={sha256(image.read_bytes()).hexdigest()} page-id=123 -->\n"
+        ),
+    )
+
+    with patch("atl_cli.page_diagrams.pipeline.get_confluence", return_value=MagicMock()), patch(
+        "atl_cli.page_diagrams.pipeline.get_page_version", return_value=1
+    ), patch("atl_cli.page_diagrams.pipeline.upload_files", return_value={}) as upload, patch(
+        "atl_cli.page_diagrams.pipeline.update_page_adf"
+    ) as update:
+        result = _publish(md_path, tmp_path)
+
+    upload.assert_called_once()
+    assert upload.call_args.args[1:] == ("123", [])
+    final = update.call_args.args[3]
+    media = next(node for node in final["content"] if node["type"] == "mediaSingle")["content"][0]
+    assert media["attrs"]["id"] == "existing-file-id"
+    assert result["reusedAttachments"] == 1
+    assert result["uploadedAttachments"] == 0
+
+
+def test_attachment_publish_resumes_from_upload_state_without_duplicate_upload(tmp_path):
+    from hashlib import sha256
+
+    image = tmp_path / "screenshot.png"
+    image.write_bytes(b"png-bytes")
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    (assets / "upload-state.json").write_text(
+        json.dumps(
+            {
+                "pageId": "123",
+                "files": {
+                    "screenshot.png": {
+                        "fileId": "uploaded-file-id",
+                        "sha256": sha256(image.read_bytes()).hexdigest(),
+                    }
+                },
+            }
+        )
+    )
+    md_path = _table_config(tmp_path, "# Title\n\n![screenshot](screenshot.png)\n")
+
+    with patch("atl_cli.page_diagrams.pipeline.get_confluence", return_value=MagicMock()), patch(
+        "atl_cli.page_diagrams.pipeline.get_page_version", return_value=1
+    ), patch("atl_cli.page_diagrams.pipeline.upload_files", return_value={}) as upload, patch(
+        "atl_cli.page_diagrams.pipeline.update_page_adf"
+    ) as update:
+        result = _publish(md_path, tmp_path)
+
+    assert upload.call_args.args[2] == []
+    media = next(node for node in update.call_args.args[3]["content"] if node["type"] == "mediaSingle")["content"][0]
+    assert media["attrs"]["id"] == "uploaded-file-id"
+    assert result["reusedAttachments"] == 1
+
+
+def test_attachment_publish_does_not_reuse_source_file_id_from_another_page(tmp_path):
+    from hashlib import sha256
+
+    image = tmp_path / "screenshot.png"
+    image.write_bytes(b"png-bytes")
+    md_path = _table_config(
+        tmp_path,
+        (
+            "# Title\n\n![screenshot](screenshot.png)\n"
+            f"<!-- media-size: media-id=source-file-id sha256={sha256(image.read_bytes()).hexdigest()} page-id=999 -->\n"
+        ),
+    )
+
+    with patch("atl_cli.page_diagrams.pipeline.get_confluence", return_value=MagicMock()), patch(
+        "atl_cli.page_diagrams.pipeline.get_page_version", return_value=1
+    ), patch(
+        "atl_cli.page_diagrams.pipeline.upload_files",
+        return_value={"screenshot.png": "new-file-id"},
+    ) as upload, patch("atl_cli.page_diagrams.pipeline.update_page_adf") as update:
+        result = _publish(md_path, tmp_path)
+
+    assert upload.call_args.args[2]
+    media = next(node for node in update.call_args.args[3]["content"] if node["type"] == "mediaSingle")["content"][0]
+    assert media["attrs"]["id"] == "new-file-id"
+    assert result["uploadedAttachments"] == 1
+    assert result["reusedAttachments"] == 0
+
+
 def test_publish_png_branch_passes_the_selected_renderer_through(tmp_path):
     md_path = _write_page(tmp_path)
     base_adf = {"type": "doc", "content": [_marker_paragraph(0)]}
@@ -882,9 +972,8 @@ def _publish_local_media(tmp_path, md_path, page_id):
 
 
 def test_a_failure_after_create_carries_the_new_page_id(tmp_path):
-    from requests.exceptions import HTTPError
-
     from atl_cli.page_diagrams.pipeline import CreatedPageError
+    from requests.exceptions import HTTPError
 
     md_path = _local_media_page(tmp_path)
     with patch("atl_cli.page_diagrams.pipeline.get_confluence", return_value=MagicMock()), patch(
@@ -910,9 +999,8 @@ def test_a_failure_on_update_keeps_its_original_exception(tmp_path):
 
 
 def test_run_prints_the_created_page_id_as_json_on_a_post_create_failure(tmp_path, capsys):
-    from requests.exceptions import HTTPError
-
     from atl_cli.page_diagrams import cli
+    from requests.exceptions import HTTPError
 
     md_path = _local_media_page(tmp_path)
     with patch("atl_cli.page_diagrams.pipeline.get_confluence", return_value=MagicMock()), patch(

@@ -55,6 +55,16 @@ def test_round_trip_preserves_wording(md_to_adf, adf_to_md):
     assert _words(round_tripped) == _words(_ORIGINAL_MD)
 
 
+def test_numbered_heading_reaches_a_stable_fixed_point(md_to_adf, adf_to_md):
+    from atl_cli.conversion_guard import check_round_trip
+
+    source = "## 1. Run ZIC locally"
+    doc = md_to_adf(source)
+
+    assert adf_to_md(doc) == source
+    assert check_round_trip(doc) == []
+
+
 def test_linked_code_from_adf_comes_back_as_a_plain_link_with_a_warning(run_cli):
     marks = [{"type": "code"}, {"type": "link", "attrs": {"href": "https://example.com"}}]
     doc = {"type": "doc", "version": 1, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Foo.Bar", "marks": marks}]}]}

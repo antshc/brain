@@ -6,7 +6,6 @@ from __future__ import annotations
 import json
 
 import pytest
-
 from atl_cli.converter.adf_to_md import adf_to_markdown
 from atl_cli.map_markdown import adf_to_md_tolerant, append_conversion_issues
 
@@ -52,6 +51,18 @@ def test_code_strike_and_link(adf_to_md):
 def test_heading(adf_to_md):
     doc = _doc({"type": "heading", "attrs": {"level": 2}, "content": [_t("Title")]})
     assert adf_to_md(doc) == "## Title"
+
+
+def test_numbered_heading_is_stable_markdown(adf_to_md):
+    doc = _doc(
+        {
+            "type": "heading",
+            "attrs": {"level": 2},
+            "content": [_t("1. Run ZIC locally")],
+        }
+    )
+
+    assert adf_to_md(doc) == "## 1. Run ZIC locally"
 
 
 def test_bullet_list(adf_to_md):

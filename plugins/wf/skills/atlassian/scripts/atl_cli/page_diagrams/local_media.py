@@ -29,13 +29,12 @@ _REFERENCE_RE = re.compile(
     r"(\n[ \t]*<!--[ \t]*media-size:([^>]*?)-->[ \t]*$)?",
     re.MULTILINE,
 )
-_SIZE_PAIR_RE = re.compile(r"([a-z-]+)=(\S+)")
+_SIZE_PAIR_RE = re.compile(r"([a-z0-9-]+)=(\S+)")
 _DISPLAY_WIDTH_RE = re.compile(r"\A(\d+(?:\.\d+)?)(%?)\Z")
 
 
 def parse_media_size(text: str) -> dict:
-    """`width`/`height` (ints, only as a pair), `display_width` (`(number, "pixel"|"percentage")`),
-    `layout` (str) — each only when present and well-formed."""
+    """Parse display geometry and origin identity from a fetched attachment marker."""
     pairs = dict(_SIZE_PAIR_RE.findall(text))
     size: dict = {}
     if pairs.get("width", "").isdigit() and pairs.get("height", "").isdigit():
@@ -46,6 +45,12 @@ def parse_media_size(text: str) -> dict:
         size["display_width"] = (int(number) if number.is_integer() else number, "percentage" if display.group(2) else "pixel")
     if pairs.get("layout"):
         size["layout"] = pairs["layout"]
+    if pairs.get("media-id"):
+        size["media_id"] = pairs["media-id"]
+    if pairs.get("sha256"):
+        size["sha256"] = pairs["sha256"]
+    if pairs.get("page-id"):
+        size["page_id"] = pairs["page-id"]
     return size
 
 _IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp")
@@ -98,8 +103,18 @@ def extract_local_media(md_text: str, md_dir: Path, start_index: int = 0) -> tup
             "filename": resolved.name,
             "is_image": is_image,
         }
-        if is_image and match.group(4) is not None:
-            item.update(parse_media_size(match.group(5)))
+        if match.group(4) is not None:
+            metadata = parse_media_size(match.group(5))
+            if is_image:
+                item.update(metadata)
+            else:
+                item.update(
+                    {
+                        key: metadata[key]
+                        for key in ("media_id", "sha256", "page_id")
+                        if key in metadata
+                    }
+                )
 
         media_items.append(item)
         marker = media_marker(index)

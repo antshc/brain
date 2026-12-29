@@ -4,7 +4,7 @@ from atl_cli.page_diagrams.local_media import extract_local_media
 def test_extract_local_media_replaces_a_standalone_image_reference_with_a_marker(tmp_path):
     image = tmp_path / "screenshot.png"
     image.write_bytes(b"png-bytes")
-    md = f"# Title\n\n![screenshot.png](screenshot.png)\n\nMore text.\n"
+    md = "# Title\n\n![screenshot.png](screenshot.png)\n\nMore text.\n"
 
     processed, items = extract_local_media(md, tmp_path)
 
@@ -49,6 +49,21 @@ def test_extract_local_media_drops_the_size_comment_even_when_unused_by_a_non_im
 
     assert processed == "\x00MEDIA:0\x00\n"
     assert items == [{"index": 0, "path": str(doc), "filename": "notes.pdf", "is_image": False}]
+
+
+def test_extract_local_media_keeps_origin_identity_for_a_non_image_file(tmp_path):
+    doc = tmp_path / "notes.pdf"
+    doc.write_bytes(b"pdf")
+    digest = "b" * 64
+
+    _, items = extract_local_media(
+        f"[notes.pdf](notes.pdf)\n<!-- media-size: media-id=file-2 sha256={digest} page-id=456 -->\n",
+        tmp_path,
+    )
+
+    assert items[0]["media_id"] == "file-2"
+    assert items[0]["sha256"] == digest
+    assert items[0]["page_id"] == "456"
 
 
 def test_extract_local_media_replaces_a_standalone_file_link_with_a_marker(tmp_path):
@@ -151,3 +166,17 @@ def test_extract_local_media_reads_a_percentage_display_width_without_natural_si
     assert processed == "\x00MEDIA:0\x00\n"
     assert items[0]["display_width"] == (50, "percentage")
     assert "width" not in items[0]
+
+
+def test_extract_local_media_reads_reusable_attachment_identity(tmp_path):
+    (tmp_path / "a.png").write_bytes(b"png")
+    digest = "a" * 64
+
+    _, items = extract_local_media(
+        f"![a.png](a.png)\n<!-- media-size: media-id=file-1 sha256={digest} page-id=123 -->\n",
+        tmp_path,
+    )
+
+    assert items[0]["media_id"] == "file-1"
+    assert items[0]["sha256"] == digest
+    assert items[0]["page_id"] == "123"

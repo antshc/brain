@@ -142,7 +142,9 @@ def _render_block_body(node: dict) -> str:
         return render_inline(node.get("content", []))
     if node_type == "heading":
         level = node.get("attrs", {}).get("level", 1)
-        return f"{'#' * level} {render_inline(node.get('content', []))}"
+        text = render_inline(node.get("content", []))
+        text = re.sub(r"^(\d+)\\\.(?=\s)", r"\1.", text)
+        return f"{'#' * level} {text}"
     if node_type == "bulletList":
         return render_list(node, ordered=False)
     if node_type == "orderedList":

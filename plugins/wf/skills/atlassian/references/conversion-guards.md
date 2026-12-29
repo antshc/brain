@@ -33,7 +33,7 @@ Validate only. Do not run generic autofix, trim code or hard-break whitespace, r
 
 ## Fidelity and degradation
 
-Compare exact text, code, hard breaks, list structure/order, marks/link targets, table structure/cells and widths, status values, expands, comment IDs/spans, and layout metadata. Canonical render/parse must reach a fixed point after one cycle. Normalize only named defaults, numeric representation, mark order, adjacent equal-mark text segments, generated `localId`, and the `shell`/`bash` and `text`/`plaintext` code-language aliases; any other language difference stays a mismatch.
+Compare exact text, code, hard breaks, list structure/order, marks/link targets, table structure/cells and widths, status values, expands, comment IDs/spans, and layout metadata. Canonical render/parse must reach a fixed point after one cycle. Normalize only named defaults, numeric representation, mark order, adjacent equal-mark text segments, generated `localId`, server-added link metadata, `media` natural width/height, and the `shell`/`bash` and `text`/`plaintext` code-language aliases. Keep `media` file identity plus `mediaSingle` display width/layout semantic.
 
 Smart cards use a paired `adf:inline-card` marker around a visible URL link and round-trip to `inlineCard`. Heading bookmarks/page-creation buttons and non-comment annotations have no reverse mapping. Supported header-first, unmerged tables retain cell widths through [table markers](map-markdown-adf.md#table-widths). Headerless tables and merged cells cannot round-trip through this Markdown dialect. Offline export warns about unsupported loss; Fetch page records each warning as a document-level conversion error (see below).
 
@@ -48,7 +48,7 @@ Fetch page and Fetch work never drop the whole file for content they cannot conv
 - **Publishing:** Publish page, Publish work, and offline `md-to-adf` reject any file that still has an `adf:error` tag (`line <n>: unresolved conversion error <id> (adf:error)`), before any remote call. Restore the content in supported Markdown, or accept its loss explicitly, then delete the tag line. **MUST NOT** delete a tag just to make publishing pass without telling the user what was lost.
 - REST, auth, and `--attachments required` failures are not conversion errors; they still exit non-zero with no file.
 
-Media/Draw.io use typed metadata and existing attachment extraction/substitution, since pure placeholders have no complete reverse conversion. Unresolved attachment/diagram placeholders block publishing. Final ADF is checked again before update. Failures after uploads or placeholder creation retain existing partial-create reporting; they are not rolled back automatically.
+Media/Draw.io use typed metadata and existing attachment extraction/substitution, since pure placeholders have no complete reverse conversion. Unresolved attachment placeholders block publishing. Fetch distinguishes regular images/files from diagrams and may degrade one failed attachment while preserving successful references. Final ADF is checked again before update. Upload state is retained for resume; failures after uploads do not automatically delete remote attachments.
 
 Literal Markdown in ADF is escaped; code spans/fences use safe delimiters; hard breaks and escaped table-cell pipes survive both directions.
 

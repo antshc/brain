@@ -48,7 +48,8 @@ Use `--body-file`, so relative image paths resolve and the manifest survives for
 
 Pipeline: strip `<!-- adf:ignore:start/end -->` spans; replace ```` ```mermaid ```` fences and standalone local image/file refs (as Fetch page writes them) with markers; convert Markdown to ADF; then:
 
-- Diagrams/local attachments → ensure page (placeholder when creating), render, upload, substitute markers at any depth (image → `mediaSingle`, filename as `alt`, `media-size`: `width`/`height` on the media node, `display-width` and `layout` on the `mediaSingle`; other file → `mediaGroup`), publish.
+- Diagrams/local attachments → ensure page (placeholder when creating), render, reuse unchanged fetched uploads by `fileId` + content hash, upload changed/new files, substitute markers at any depth (image → `mediaSingle`; other file → `mediaGroup`), publish.
+- Local uploads persist `{pageId, files:{filename:{fileId,sha256}}}` under `<assetsDir>/upload-state.json`. A retry on the same page reuses matching bytes instead of adding another version.
 - Neither → publish the converted ADF directly.
 
 Exits non-zero naming the cause on: missing `cloudId`/`email`/`apiToken`; unresolved `adf:error` tag from a fetch (see [Conversion errors](conversion-guards.md#conversion-errors)); missing `mmdc` (diagram path) or `drawio` (`drawio` mode); unsupported/unusable `diagramRenderer`; missing `drawioExtensionKey`; duplicate `%% diagram-id`; leftover marker after substitution. All but the last fail before any page is touched. Fix and re-run; do not work around. A create that fails after the placeholder page exists names the new page id in the error → re-run with `--page-id <id>`, never a second create.
@@ -57,7 +58,7 @@ Outputs default to `<mdPath>.tmp/` (e.g. `docs/design.md.tmp/final-adf.json`); o
 
 Stdout JSON:
 
-- `{"method":"rest","pageId":...,"title":...,"sizeBytes":...,"diagrams":N,"attachments":N,"uploadedAttachments":N,"renderer":...,"adfPath":...}` → published. `attachments` and `uploadedAttachments` count only files uploaded in this operation, not unrelated files already on the page.
+- `{"method":"rest","pageId":...,"title":...,"sizeBytes":...,"diagrams":N,"attachments":N,"uploadedAttachments":N,"reusedAttachments":N,"renderer":...,"adfPath":...}` → published. `attachments` counts referenced files; `uploadedAttachments` and `reusedAttachments` distinguish new uploads from reused file IDs.
 - `tableWidthWarnings` (when present): the same width-preservation warnings printed on stderr. Report them; they can mean default widths or normalized sparse widths.
 - Update only, comment guard keys (see Inline comments): `orphanedComments` `[{id,markerRef,selection}]`, `orphanNoticeCommentId`, `unknownCommentIds`, `partialCommentRemovals` `[{id,before,after}]`, `commentGuard` (`failed (<category>)`, `notice failed (<category>)`).
 
@@ -73,7 +74,7 @@ Re-fetch into a separate dir and assert:
 
 `<n>` = expected `adf:comment id` span count in the published Markdown; `--present`/`--absent` = one phrase per line (edited / removed phrases). Prints each check `PASS|FAIL <name>`; exit 1 = failed check, 2 = re-fetch failed. Deletes nothing.
 
-**4 — Report** page URL; with diagrams, confirm the page and attachment list show every image. Report `orphanedComments` (selection + id), `unknownCommentIds`, `partialCommentRemovals` when present.
+**4 — Report** page URL; for regular images, verify the expected `media` file ID is embedded at the intended location; for diagrams, verify the expected renderer shape and attachment set. Report uploaded/reused attachment counts plus `orphanedComments`, `unknownCommentIds`, and `partialCommentRemovals`.
 
 ## Edit a fetched page
 
@@ -148,6 +149,7 @@ Ordinary edits of an existing page without thread replies. Review-thread replies
 
 - No Atlassian config or no token → nothing published; report missing `cloudId`/`email`/`apiToken`.
 - Step 2 failure may leave uploads or a created placeholder; if the outcome is uncertain, read the page and attachments before retrying. `diagramRenderer=mermaid` → switch to `png` or `drawio` to publish now.
+- Before retrying a media publish, keep the same assets directory and identical bytes; persisted upload state reuses matching `fileId` values.
 
 ## Other subcommands
 
@@ -156,5 +158,6 @@ Ordinary edits of an existing page without thread replies. Review-thread replies
 ## Completion criteria
 
 - Live: REST v2 `GET <site>/wiki/api/v2/pages/<pageId>?body-format=atlas_doc_format`. `png` → `"type": "media"` count = diagram count; 2 attachments per diagram (`.png`, `.source.mmd`). `drawio` → `"type": "extension"` with `static/drawio`; 3 attachments per diagram.
+- Regular image → embedded `media` node with the expected file ID, display width, layout, and intended parent block. Confluence-added natural width/height is transport metadata, not semantic display size.
 - `publish-page verify` exits 0: anchor count, every edited phrase present, every removed phrase absent.
 - Raw REST probes **MUST** use `<site>/wiki/...` (else 404 `No endpoint POST /rest/api/content`).

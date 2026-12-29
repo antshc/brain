@@ -9,10 +9,8 @@ import tempfile
 from pathlib import Path
 
 from .converter.adf_to_md import adf_to_markdown, render_block
-from .converter.md_to_adf import markdown_to_adf
 from .converter.blocks import CODE_LANG_ALLOWLIST
-from .converter.syntax import syntax_lines
-from .converter.table_widths import parse_width_marker
+from .converter.md_to_adf import markdown_to_adf
 from .converter.patterns import (
     ERROR_MARKER_RE,
     INLINE_CARD_CLOSE_RE,
@@ -21,6 +19,8 @@ from .converter.patterns import (
     children_marker_params,
     table_marker_attrs,
 )
+from .converter.syntax import syntax_lines
+from .converter.table_widths import parse_width_marker
 
 _PROFILE = Path(__file__).resolve().parent.parent / "config" / "confluence-markdown.json"
 _WORKER = Path(__file__).with_name("lint_worker.py")
@@ -269,6 +269,12 @@ def semantic_document(doc: dict, *, transport: bool = False) -> dict:
             if kind == "media":
                 # Uploaded IDs remain stable on read-back of this exact publication.
                 attrs.pop("collection", None)
+                # Confluence stamps the source image dimensions after upload. Display size and
+                # layout live on mediaSingle and remain part of the semantic comparison.
+                attrs.pop("width", None)
+                attrs.pop("height", None)
+            if kind == "link":
+                attrs.pop("__confluenceMetadata", None)
         if attrs:
             node["attrs"] = attrs
         else:

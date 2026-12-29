@@ -45,16 +45,21 @@ Non-zero exit → report stderr; **MUST NOT** run `wc`/`cat` on the missing `pag
 **Placeholder resolution:**
 
 1. `{stem}.source.mmd` sidecar attached → verbatim ```` ```mermaid ```` fence only, no image (Publish page re-renders).
-2. Image, no sidecar → `![<alt or filename>](page.md.assets/<file>)`; if the placeholder has `width`/`height`, `display-width`, or `layout`, add `<!-- media-size: [width=<w> height=<h>] [display-width=<n>[%]] [layout=<layout>] -->` on the next line (Publish page restores display size and position from it).
+2. Image, no sidecar → `![<alt or filename>](page.md.assets/<file>)`.
 3. Other file → `[<filename>](page.md.assets/<file>)`.
+4. Rules 2 and 3 append `<!-- media-size: [width=<w> height=<h>] [display-width=<n>[%]] [layout=<layout>] media-id=<fileId> sha256=<digest> page-id=<pageId> -->`. Publish page reuses an unchanged attachment only on the same page.
 
-Links percent-encoded, relative to `page.md`'s dir. Publish page re-uploads rule 2/3 references on republish.
+Links percent-encoded, relative to `page.md`'s dir. Publish page reuses rule 2/3 references when local bytes still match the digest; changed bytes are uploaded.
+
+Classify each placeholder independently as Draw.io diagram, generated diagram, image, or file. Never label a regular image or file as a diagram. Resolve successful references even when another download fails.
+
+If the legacy attachment list returns 410, retry through `GET /api/v2/pages/<pageId>/attachments`. If a legacy attachment download link returns 410, retry once by attachment ID through `/rest/api/content/<attachmentId>/download`. Do not retry other statuses unless the owning failure policy says so.
 
 ## Attachment modes
 
-- **`auto`** (default) — retrieve. Listing/download/publish failure (TLS, timeout, HTTP, disk) → keep title/body; note with safe category only, e.g. `attachment retrieval failed (SSLError)` or `(HTTPError 403: check email/apiToken)`. **MUST NOT** include exception text (may hold a signed URL or token).
+- **`auto`** (default) — retrieve. A listing/cache failure degrades every unresolved placeholder. A download failure degrades only that attachment with a type-specific `adf:diagram`, `adf:image`, or `adf:file` note; successful references still resolve. Notes carry a safe error category only, never exception text or signed URLs.
 - **`skip`** — no attachment REST call; note `attachment retrieval skipped (--attachments skip)`.
-- **`required`** — failure or unresolvable placeholder → non-zero exit, `Attachment retrieval failed: <reason>` on stderr, no `page.md`.
+- **`required`** — any download/list/cache failure or unresolved placeholder → non-zero exit, `Attachment retrieval failed: <filename>: <category>` on stderr, no `page.md`.
 
 ## Comments
 

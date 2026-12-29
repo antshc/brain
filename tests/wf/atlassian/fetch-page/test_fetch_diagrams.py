@@ -1,8 +1,7 @@
+from hashlib import sha256
 from unittest.mock import MagicMock
 
 import pytest
-from requests.exceptions import ConnectTimeout, SSLError
-
 from atl_cli.fetch_page.fetch_diagrams import (
     AttachmentRetrievalError,
     AttachmentSnapshot,
@@ -17,6 +16,8 @@ from atl_cli.fetch_page.fetch_diagrams import (
     restore_diagrams_failed,
     restore_diagrams_skipped,
 )
+from requests import HTTPError, Response
+from requests.exceptions import ConnectTimeout, SSLError
 
 
 def _confluence(attachments, downloads):
@@ -134,6 +135,48 @@ def test_download_attachment_bytes_returns_bytes_unchanged():
     assert download_attachment_bytes(confluence, attachment) == b"\x89PNG"
 
 
+def test_download_attachment_bytes_retries_410_by_attachment_id():
+    confluence = MagicMock()
+    response = Response()
+    response.status_code = 410
+    confluence.get.side_effect = [
+        HTTPError("gone", response=response),
+        b"png-bytes",
+    ]
+    attachment = {
+        "id": "att-123",
+        "_links": {"download": "/download/attachments/123/shot.png"},
+    }
+
+    assert download_attachment_bytes(confluence, attachment) == b"png-bytes"
+    assert confluence.get.call_args_list[1].args[0] == "/rest/api/content/att-123/download"
+
+
+def test_fetch_attachment_snapshot_retries_410_attachment_list_with_api_v2():
+    response = Response()
+    response.status_code = 410
+    attachments = [
+        {
+            "id": "att-123",
+            "title": "shot.png",
+            "fileId": "file-123",
+            "_links": {"download": "/download/shot"},
+        }
+    ]
+    confluence = MagicMock()
+    confluence.get.side_effect = [
+        HTTPError("gone", response=response),
+        {"results": attachments},
+        b"png-bytes",
+    ]
+    body = {"type": "doc", "content": [{"type": "media", "attrs": {"id": "file-123", "type": "file"}}]}
+
+    snapshot = fetch_attachment_snapshot(confluence, "123", body)
+
+    assert snapshot.downloaded == {"shot.png": b"png-bytes"}
+    assert confluence.get.call_args_list[1].args[0] == "/api/v2/pages/123/attachments"
+
+
 def test_fetch_attachment_snapshot_lists_and_downloads_once():
     attachments = [
         {"title": "a.png", "_links": {"download": "/download/a.png"}},
@@ -185,6 +228,47 @@ def test_fetch_attachment_snapshot_downloads_only_referenced_media_and_sidecars(
     assert {attachment["title"] for attachment in snapshot.attachments} == {"shot.png", "shot.source.mmd"}
     assert set(snapshot.downloaded) == {"shot.png", "shot.source.mmd"}
     assert "/unused" not in [call.args[0] for call in confluence.get.call_args_list]
+
+
+def test_fetch_attachment_snapshot_keeps_successes_when_one_download_returns_410():
+    response = Response()
+    response.status_code = 410
+    attachments = [
+        {
+            "id": "att-good",
+            "title": "good.png",
+            "_links": {"download": "/good"},
+            "extensions": {"fileId": "good-id"},
+        },
+        {
+            "id": "att-bad",
+            "title": "bad.png",
+            "_links": {"download": "/bad"},
+            "extensions": {"fileId": "bad-id"},
+        },
+    ]
+    confluence = MagicMock()
+
+    def fake_get(link, **kwargs):
+        if link.endswith("/child/attachment"):
+            return {"results": attachments}
+        if link == "/good":
+            return b"good"
+        raise HTTPError("gone", response=response)
+
+    confluence.get.side_effect = fake_get
+    body = {
+        "type": "doc",
+        "content": [
+            {"type": "media", "attrs": {"id": "good-id", "type": "file"}},
+            {"type": "media", "attrs": {"id": "bad-id", "type": "file"}},
+        ],
+    }
+
+    snapshot = fetch_attachment_snapshot(confluence, "123", body)
+
+    assert snapshot.downloaded == {"good.png": b"good"}
+    assert snapshot.failures == {"bad.png": "HTTPError 410"}
 
 
 def test_fetch_attachment_snapshot_wraps_a_list_failure_with_only_a_safe_category():
@@ -350,7 +434,11 @@ def test_restore_diagrams_resolves_image_attachment_without_sidecar_to_markdown_
     md = '<!-- adf:attachment media-id="image-1" alt="Screenshot.png" -->'
     result = restore_diagrams(md, snapshot, "page.md.tmp")
 
-    assert result == "![Screenshot.png](page.md.tmp/Screenshot.png)"
+    digest = sha256(b"png-bytes").hexdigest()
+    assert result == (
+        "![Screenshot.png](page.md.tmp/Screenshot.png)\n"
+        f"<!-- media-size: media-id=image-1 sha256={digest} -->"
+    )
 
 
 def test_restore_diagrams_resolves_generic_file_attachment_without_sidecar_to_markdown_link():
@@ -362,7 +450,11 @@ def test_restore_diagrams_resolves_generic_file_attachment_without_sidecar_to_ma
     md = '<!-- adf:attachment media-id="file-1" alt="" -->'
     result = restore_diagrams(md, snapshot, "page.md.tmp")
 
-    assert result == "[notes.pdf](page.md.tmp/notes.pdf)"
+    digest = sha256(b"pdf-bytes").hexdigest()
+    assert result == (
+        "[notes.pdf](page.md.tmp/notes.pdf)\n"
+        f"<!-- media-size: media-id=file-1 sha256={digest} -->"
+    )
 def test_restore_diagrams_percent_encodes_spaces_in_the_relative_link():
     snapshot = AttachmentSnapshot(
         attachments=[{"title": "Screenshot 2026-02-10 113535.png", "extensions": {"fileId": "image-1"}}],
@@ -373,7 +465,8 @@ def test_restore_diagrams_percent_encodes_spaces_in_the_relative_link():
     result = restore_diagrams(md, snapshot, "page.md.tmp")
 
     assert result == (
-        "![Screenshot 2026-02-10 113535.png](page.md.tmp/Screenshot%202026-02-10%20113535.png)"
+        "![Screenshot 2026-02-10 113535.png](page.md.tmp/Screenshot%202026-02-10%20113535.png)\n"
+        f"<!-- media-size: media-id=image-1 sha256={sha256(b'png-bytes').hexdigest()} -->"
     )
 
 
@@ -436,7 +529,7 @@ def test_restore_diagrams_resolves_image_attachment_with_size_to_an_image_plus_m
 
     assert result == (
         "![Screenshot 2026-02-10 113535.png](page.md.tmp/Screenshot%202026-02-10%20113535.png)\n"
-        "<!-- media-size: width=611 height=793 -->"
+        f"<!-- media-size: width=611 height=793 media-id=image-1 sha256={sha256(b'png-bytes').hexdigest()} -->"
     )
 
 
@@ -449,7 +542,11 @@ def test_restore_diagrams_resolves_generic_file_attachment_without_a_size_commen
     md = '<!-- adf:attachment media-id="file-1" alt="" width="611" height="793" -->'
     result = restore_diagrams(md, snapshot, "page.md.tmp")
 
-    assert result == "[notes.pdf](page.md.tmp/notes.pdf)"
+    digest = sha256(b"pdf-bytes").hexdigest()
+    assert result == (
+        "[notes.pdf](page.md.tmp/notes.pdf)\n"
+        f"<!-- media-size: media-id=file-1 sha256={digest} -->"
+    )
 
 
 def test_restore_diagrams_carries_display_width_and_layout_into_the_media_size_comment():
@@ -460,4 +557,28 @@ def test_restore_diagrams_carries_display_width_and_layout_into_the_media_size_c
 
     result = restore_diagrams(md, snapshot, "page.md.assets")
 
-    assert result == "![a.png](page.md.assets/a.png)\n<!-- media-size: width=1804 height=454 display-width=768 layout=wide -->"
+    assert result == (
+        "![a.png](page.md.assets/a.png)\n"
+        f"<!-- media-size: width=1804 height=454 display-width=768 layout=wide "
+        f"media-id=image-1 sha256={sha256(b'png').hexdigest()} -->"
+    )
+
+
+def test_restore_diagrams_keeps_successful_image_and_marks_only_failed_image():
+    snapshot = AttachmentSnapshot(
+        attachments=[
+            {"title": "good.png", "extensions": {"fileId": "good-id"}},
+            {"title": "bad.png", "extensions": {"fileId": "bad-id"}},
+        ],
+        downloaded={"good.png": b"good"},
+        failures={"bad.png": "HTTPError 410"},
+    )
+    markdown = (
+        '<!-- adf:attachment media-id="good-id" alt="good.png" -->\n\n'
+        '<!-- adf:attachment media-id="bad-id" alt="bad.png" -->'
+    )
+
+    result = restore_diagrams(markdown, snapshot, "page.md.assets")
+
+    assert "![good.png](page.md.assets/good.png)" in result
+    assert '<!-- adf:image source unavailable: attachment retrieval failed (HTTPError 410) -->' in result
