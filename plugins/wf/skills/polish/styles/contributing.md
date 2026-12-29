@@ -18,9 +18,11 @@ This file owns PR format and GitHub prose. Other caller formats own structure, s
 - Title: `[initiative ID] <conventional commit subject>`.
 - Body: `TL;DR: [initiative ID]`.
 - Initiative ID: canonical, matching title/body; omit if unavailable; required for managed initiatives.
-- Write bullets only for what the diff does not show: hard-to-reverse decisions with the reason, non-obvious effects, backward-compatibility breaks, and facts outside the diff (missing dependencies, unwired code, global side effects, unverified assumptions).
-- Omit scope, requirements, task lists, "add X" summaries, routine changes, behavior the code states plainly, "unchanged" claims, and obvious explanations. Zero bullets is valid.
-- Keep a bullet only if it states a decision, effect, break, or outside-diff fact, and gives a reason or consequence.
+- Start with zero bullets, a valid result. Add one only for a fact that a reviewer who has read the whole diff still would not know: non-obvious effects, backward-compatibility breaks, facts outside the diff (missing dependencies, unwired code, global side effects, unverified assumptions), or a decision's rejected option or constraint.
+- Omit scope, requirements, task lists, "add X" summaries, routine changes, behavior the code states plainly, "unchanged" claims, and obvious explanations. A reason does not save a restated change.
+- Before publishing, name each bullet's source beyond the diff: caller, config, base branch, runtime, rollout or ticket. No source → delete the bullet.
+- Open each bullet with who or what is affected (client, operator, data, rollout) and give the consequence. Do not open with a change verb such as Add, Register, Keep or Replace.
+- In bullets, link only files outside the diff.
 - Check every bullet against the diff. Check every write path before claiming "only X changes", and name global side effects.
 - Check the base branch for anything the change references but the diff lacks, and say where it lands.
 - Verification: 3–7 critical feature-scoped results when available; test kind, scenario, observed result. Report failures/gaps; no invented results. Evidence labels: last 1–2 path elements.
@@ -30,8 +32,9 @@ Example:
 ```md
 TL;DR: [PAY-42]
 
-- Persist payment idempotency keys, because retries must survive restarts. ([PaymentStore.cs](src/PaymentStore.cs), [RetryHandler.cs](src/RetryHandler.cs))
-- Reject duplicate requests, causing older clients to receive HTTP 409. ([PaymentApi.cs](src/PaymentApi.cs))
+- Older mobile clients report HTTP 409 as a failed payment, so release the client fix first.
+- A rollback leaves the idempotency key column in the database. Drop it by hand.
+- The production chart does not set `PAYMENT_KEY_TTL_HOURS`, so keys expire after the 24-hour default. ([values.yaml](deploy/values.yaml))
 
 <details>
 <summary>Verification</summary>
@@ -42,6 +45,8 @@ TL;DR: [PAY-42]
 
 </details>
 ```
+
+No bullet for the new key store, the duplicate check or the added tests: the diff shows them.
 
 Preserve user-authored text on managed updates. The caller verifies the head and base and owns publication and tracker state.
 
