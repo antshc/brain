@@ -1,6 +1,6 @@
-# TEST matrix template: scenarios
+# TEST matrix plan template: scenarios
 
-Use for one observable workflow per row. Copy one block per feature.
+Plan only. Use for one observable workflow per row. Copy one block per feature.
 
 ## Run
 
@@ -13,7 +13,8 @@ Use for one observable workflow per row. Copy one block per feature.
 | User story / Epic IDs | `{{storyOrEpicIds}}` |
 | Target / environment | `{{systemOrService}} / {{targetUrlOrEndpoint}} / {{environment}} / {{deployedVersion}}` |
 | Surface / deployable | `{{surface}} / {{componentOrDeployable}}` |
-| Run / evidence | `{{runId}} / {{evidencePath}}` |
+| Planned evidence root | `{{evidencePath}}` |
+| Default report path | `{{matrixStem}}-run-{{runId}}.md` |
 
 </details>
 
@@ -44,26 +45,24 @@ Stop if a prerequisite lacks a source, owner, value, or cleanup path.
 
 ## Cases
 
-| ID | User story / AC IDs | Scenario | Driver | Act | Expected | Result / Observed |
-|---|---|---|---|---|---|---|
-| T01 | `{{userStory}} / AC01` | `{{oneLineProseScenario}}` | `{{driver}}` | `{{oneAction}}` | `{{observableResult}}` | `NOT RUN / {{observationFromRun}}` |
+| ID | User story / AC IDs | Scenario | Driver | Act | Expected |
+|---|---|---|---|---|---|
+| T01 | `{{userStory}} / AC01` | `{{oneLineProseScenario}}` | `{{driver}}` | `{{oneAction}}` | `{{observableResult}}` |
 
 Allowed `{{driver}}` values: `API`, `GUI`, or `Rollout`.
 
-Use one workflow per row. Keep requirement, state, data, and config in one concise prose Scenario. List every covered criterion in `User story / AC IDs`. Exclude environment readiness, sign-in, and generic navigation unless the feature covers them.
-
-Fill `Result / Observed` from the run. Use `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, or `N/A` plus the observed status, response, state, or UI result. Record every row independently. Cleanup failure changes the run to `FAIL`.
+Use one workflow per row. Keep requirement, state, data, and config in one concise prose Scenario. List every covered criterion in `User story / AC IDs`. Exclude environment readiness, sign-in, and generic navigation unless the feature covers them. Do not add execution results to this plan.
 
 ## Close
 
 <details>
 <summary>Expand</summary>
 
-| Check | Result |
+| Check | Required run outcome |
 |---|---|
-| Required proofs captured | `{{yesNoAndGap}}` |
-| Original configuration restored | `{{yesNo}}` |
-| Owned test state removed | `{{yesNo}}` |
+| Required proofs captured | `{{proofIdsAndVerification}}` |
+| Original configuration restored | `{{expectedRestoredState}}` |
+| Owned test state removed | `{{ownedItemsAndVerification}}` |
 | Residual risk | `{{noneOrGap}}` |
 
 </details>

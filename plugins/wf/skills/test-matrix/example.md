@@ -1,6 +1,6 @@
-# TEST matrix example: e-commerce checkout
+# TEST matrix plan example: e-commerce checkout
 
-Use for one observable checkout flow per row.
+Plan only. Use for one observable checkout flow per row.
 
 ## Run
 
@@ -13,7 +13,8 @@ Use for one observable checkout flow per row.
 | User story / Epic IDs | `SHOP-1042` |
 | Target / environment | `Checkout service / https://staging.shop.example / staging / 2026.12.18.1` |
 | Surface / deployable | `GUI + API / storefront, checkout API, payment adapter` |
-| Run / evidence | `checkout-001 / .artifacts/test-runs/checkout-001/` |
+| Planned evidence root | `.artifacts/test-runs/<run-id>/` |
+| Default report path | `ecommerce-checkout-matrix-run-checkout-001.md` |
 
 </details>
 
@@ -45,25 +46,23 @@ Use for one observable checkout flow per row.
 
 ## Cases
 
-| ID | User story / AC IDs | Scenario | Driver | Act | Expected | Result / Observed |
-|---|---|---|---|---|---|---|
-| T01 | `SHOP-1042 / AC01, AC02` | The signed-in buyer has one in-stock SKU, a valid address, and a sandbox payment token. | `GUI` | Complete checkout with coupon `SAVE10` | Confirmation shows one order and the successful discounted payment | `NOT RUN / pending run` |
-| T02 | `SHOP-1042 / AC03` | The cart contains out-of-stock SKU `SKU-00`. | `API` | Submit checkout | `409`; no order, reservation, or payment is created | `NOT RUN / pending run` |
-| T03 | `SHOP-1042 / AC03` | The cart is valid and the sandbox provider returns a declined payment. | `API` | Submit checkout | `402`; no order or successful payment is created | `NOT RUN / pending run` |
-| T04 | `SHOP-1042 / AC04` | The same valid checkout was submitted once with one order key. | `API` | Submit the same request again | The original order is returned; no duplicate order or payment is created | `NOT RUN / pending run` |
-
-Fill `Result / Observed` from the run.
+| ID | User story / AC IDs | Scenario | Driver | Act | Expected |
+|---|---|---|---|---|---|
+| T01 | `SHOP-1042 / AC01, AC02` | The signed-in buyer has one in-stock SKU, a valid address, and a sandbox payment token. | `GUI` | Complete checkout with coupon `SAVE10` | Confirmation shows one order and the successful discounted payment |
+| T02 | `SHOP-1042 / AC03` | The cart contains out-of-stock SKU `SKU-00`. | `API` | Submit checkout | `409`; no order, reservation, or payment is created |
+| T03 | `SHOP-1042 / AC03` | The cart is valid and the sandbox provider returns a declined payment. | `API` | Submit checkout | `402`; no order or successful payment is created |
+| T04 | `SHOP-1042 / AC04` | The same valid checkout was submitted once with one order key. | `API` | Submit the same request again | The original order is returned; no duplicate order or payment is created |
 
 ## Close
 
 <details>
 <summary>Expand</summary>
 
-| Check | Result |
+| Check | Required run outcome |
 |---|---|
-| Required proofs captured | `<yes/no; gap>` |
-| Original configuration restored | `<yes/no>` |
-| Run-owned orders, payments, carts, and reservations removed | `<yes/no>` |
+| Required proofs captured | Checkout response, order, payment and duplicate-request proof for each planned case |
+| Original configuration restored | `feature.checkout-v2=false` |
+| Run-owned orders, payments, carts, and reservations removed | All exact owned IDs absent |
 | Residual risk | `<none or exact gap>` |
 
 </details>
