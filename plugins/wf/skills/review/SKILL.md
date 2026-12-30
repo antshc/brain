@@ -1,3 +1,4 @@
+---
 name: review
 description: >-
   Review code changes, PR comments, downstream risks, and regression coverage. Use for 'review this PR', 'address PR comments', 'blast radius', or 'test gaps'. Not for design review → `design`; exploratory testing → `exploratory-testing`.

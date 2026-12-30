@@ -1,7 +1,7 @@
 ---
 name: testing
 description: >-
-  Discover test levels and seams, design/write tests and run them with evidence. Use for 'write tests', 'add a regression test', 'test design', 'which test seam', 'run the tests', 'test my change', 'verify my change', or 'regression run'. Failure diagnosis → `diagnosing-bugs`; exploratory testing → `exploratory-testing`.
+  Discover test seams, design, write and run tests with evidence. Use for 'write tests', 'test design', 'which test seam', 'run the tests', 'verify my change', or 'regression run'. Failure diagnosis → `diagnosing-bugs`; exploratory testing → `exploratory-testing`.
 ---
 
 # testing

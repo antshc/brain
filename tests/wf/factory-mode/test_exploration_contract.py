@@ -15,7 +15,7 @@ def read(path: Path) -> str:
 def test_exploratory_testing_owns_orchestration_and_charter_execution():
     skill = read(EXPLORATORY / "SKILL.md")
     assert skill.startswith("---\nname: exploratory-testing\n")
-    for required in ("feature or system", "feature maps", "`derived`",
+    for required in ("Feature/system scope", "feature maps", "`derived`",
                      "tmp/exploratory-testing/", "`challenge` skill",
                      "route `charter`", "FIX REQUIRED", "NO VERIFIED DEFECTS",
                      "INCOMPLETE", "relative links"):
