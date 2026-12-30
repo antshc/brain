@@ -19,19 +19,19 @@ Honor explicit routes. Infer `plan` from authoring requests and `run` from execu
 
 - Story or Epic IDs and title.
 - Acceptance criteria or change scope.
-- Target system, environment, URL or endpoint, and deployed version.
+- Target system or service and stable deployable identity.
 - Project-defined feature and sub-feature inventory, when available.
 - Plan destination or existing matrix path.
-- `run`: authorized target access, evidence path convention and cleanup owner.
+- `run`: environment, host or URL, deployed version or build, authorized target access, evidence path convention and cleanup owner.
 
 Read repository instructions and relevant product, architecture, configuration, runtime, and source documents. Discover the project's evidence-path convention. Never assume a runtime feature map, CLI, deployable, target access, or evidence directory.
 
 ## Plan
 
-1. Resolve requirements, terms, boundaries, target, version and evidence convention from caller inputs and project docs. Block on missing IDs, criteria, target version, or cleanup ownership.
+1. Resolve requirements, terms, boundaries, stable target system, and evidence convention from caller inputs and project docs. Block on missing IDs, criteria, or cleanup ownership.
 2. Select only the sub-features that prove the requested behavior. Reuse the project's inventory and exact IDs. If no inventory exists, state the inferred sub-feature names.
-3. Preserve selected sub-feature order. Put IDs in `Feature / version` parentheses and list them after `Close`.
-4. Fill `Run` with story or Epic IDs, target/environment/version, deployable or component, planned evidence root and default report path.
+3. Preserve selected sub-feature order. Put IDs in `Feature / scope` parentheses and list them after `Close`.
+4. Fill `Run` with story or Epic IDs, stable deployable or component, planned evidence root and a report path based on the matrix and run ID. Exclude environment-specific hosts, URLs, IP addresses, versions, and builds.
 5. Fill `Prerequisites` with only `Configuration` and `Test data`. Record key values, original state, restore method, identities, fixtures, IDs, and cleanup ownership.
 6. Add `Acceptance criteria` immediately after `Prerequisites`. Copy supplied criteria verbatim. For multiple stories, group rows by `User story` and keep the same grouping in `Cases`. Omit only when no criteria were supplied.
 7. Add one `User story / AC IDs` field to every case. Add one row per observable workflow. Use prose only in `Scenario`; omit sub-feature IDs and keep state, data and config in the sentence.
@@ -44,7 +44,7 @@ Read repository instructions and relevant product, architecture, configuration, 
 
 ## Run
 
-1. Read the matrix fully. Block on unresolved placeholders, missing target/version, incomplete prerequisites, missing evidence convention, or cleanup without an owner.
+1. Read the matrix fully. Block on unresolved placeholders, incomplete prerequisites, missing evidence convention, or cleanup without an owner. Also block when run inputs omit the target identity, environment, host or URL, deployed version or build, or access.
 2. Verify target identity and plan revision. Capture target metadata and original configuration before mutation.
 3. Save raw evidence for every executed action under the planned evidence root. Use stable case IDs and attempt suffixes; never overwrite an earlier failed or invalid attempt.
 4. Execute cases in plan order. Judge only against `Expected` and its acceptance criteria. Record `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, or `N/A` per case after comparing observation with expectation.
@@ -62,9 +62,10 @@ Read repository instructions and relevant product, architecture, configuration, 
 - **MUST NOT** overwrite the plan or earlier evidence during a run.
 - Judge application errors by the supplied criterion; never treat a status code as a universal pass or fail.
 - Keep test data and credentials distinct. Never write secrets, tokens, licenses, or passwords into plans, reports, or evidence.
+- Keep plans environment- and build-neutral. Record actual host, URL or IP, environment, version, and build only in the run report.
 
 ## Output
 
 - `plan`: save one Markdown matrix; keep `Run`, `Prerequisites`, `Acceptance criteria`, `Close`, and `Sub-features` collapsed with `<details>` blocks; return its absolute path and blockers or assumptions.
 - `run`: save one Markdown report; return the plan and report absolute paths, overall result, evidence root, unresolved blockers and concise coverage counts.
-- Report `blocked` when required plan inputs, target identity, access, evidence convention, or cleanup ownership remain unresolved. Never emit a success-shaped placeholder.
+- Report `blocked` when required plan inputs, evidence convention, or cleanup ownership remain unresolved. On `run`, also report `blocked` for unresolved target identity, environment, host or URL, deployed version or build, or access. Never emit a success-shaped placeholder.

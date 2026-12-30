@@ -11,8 +11,10 @@ Overall result: `{{overallResult}}`.
 | Plan | `{{planPath}}` |
 | Run | `{{runId}}` |
 | Executed | `{{dateOrTimestamp}}` |
-| Target / environment | `{{targetIdentity}} / {{environment}} / {{deployedVersion}}` |
-| Revision | `{{deployedRevisionOrBuild}}` |
+| Target identity | `{{targetIdentity}}` |
+| Host / URL / IP | `{{hostUrlOrIp}}` |
+| Environment | `{{environment}}` |
+| Version / build | `{{deployedVersionOrBuild}}` |
 | Evidence root | `{{evidencePath}}` |
 
 ## Coverage

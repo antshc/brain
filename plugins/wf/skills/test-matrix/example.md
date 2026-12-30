@@ -9,12 +9,13 @@ Plan only. Use for one observable checkout flow per row.
 
 | Field | Value |
 |---|---|
-| Feature / version | `SHOP-1042: Complete checkout (cart-validation, payment, order-create)` |
+| Feature / scope | `SHOP-1042: Complete checkout (cart-validation, payment, order-create)` |
 | User story / Epic IDs | `SHOP-1042` |
-| Target / environment | `Checkout service / https://staging.shop.example / staging / 2026.12.18.1` |
 | Surface / deployable | `GUI + API / storefront, checkout API, payment adapter` |
 | Planned evidence root | `.artifacts/test-runs/<run-id>/` |
 | Default report path | `ecommerce-checkout-matrix-run-checkout-001.md` |
+
+Keep this plan reusable across environments and builds. Record the actual host, URL or IP, environment, version, and build in the run report.
 
 </details>
 
@@ -25,7 +26,7 @@ Plan only. Use for one observable checkout flow per row.
 
 | Category | Required state |
 |---|---|
-| Configuration | `feature.checkout-v2=true` in staging; original `false`; feature service restores the original value after the run. Payment provider stays in sandbox mode. |
+| Configuration | `feature.checkout-v2=true`; original `false`; feature service restores the original value after the run. Payment provider stays in sandbox mode. |
 | Test data | User `buyer-1042`; cart with one in-stock SKU `SKU-42`; address; sandbox payment token; coupon `SAVE10`; out-of-stock SKU `SKU-00`; unique order key. All state is run-owned and deletable. |
 
 </details>

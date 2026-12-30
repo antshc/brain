@@ -9,12 +9,13 @@ Plan only. Use for one observable workflow per row. Copy one block per feature.
 
 | Field | Value |
 |---|---|
-| Feature / version | `{{storyOrEpicId}}: {{title}} ({{orderedSubFeatures}})` |
+| Feature / scope | `{{storyOrEpicId}}: {{title}} ({{orderedSubFeatures}})` |
 | User story / Epic IDs | `{{storyOrEpicIds}}` |
-| Target / environment | `{{systemOrService}} / {{targetUrlOrEndpoint}} / {{environment}} / {{deployedVersion}}` |
 | Surface / deployable | `{{surface}} / {{componentOrDeployable}}` |
 | Planned evidence root | `{{evidencePath}}` |
 | Default report path | `{{matrixStem}}-run-{{runId}}.md` |
+
+Keep this plan reusable across environments and builds. Record the actual host, URL or IP, environment, version, and build in the run report.
 
 </details>
 
