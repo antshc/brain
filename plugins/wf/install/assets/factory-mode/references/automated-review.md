@@ -20,12 +20,12 @@ Resolve PR URL, existing source checkout, and caller limits. Use the caller's ex
    - Edited body or new discussion → reassess. Unreadable/truncated context blocks writes. Keep local report links in caller output and follow Review's repository Markdown and task link rules. Preserve comments. Publish no duplicate findings, approval, or review submission. Run no Address here.
 6. **Reconcile.** Save dispositions and show the Proof summary. Reconcile all objectives, published/unposted findings, claims, revisions, replies, resolutions, and cleanup. Resolve omissions or report blockers. Preserve evidence and clean up only owned resources.
 
-## Explore changed behavior
+## Exploratory testing handoff
 
-*Use `review` skill: explore changed behavior, using route `explore`.* Pass PR URL, source checkout, pinned head/base, `REQUIREMENTS`, `PR_CLAIMS`, findings and unverified candidates as suspicions, destination `<destination>/explore`, and caller limits. It runs its own `challenge` batch; never merge charters into the claim-proof batch. Retain `explore.md`, deviations, exercised scenarios, blocked scope. Read every returned report path in full.
+*Use `exploratory-testing` skill: explore changed behavior for reproducible defects.* Pass PR URL, checkout, pinned head/base, `REQUIREMENTS`, `PR_CLAIMS`, findings, prior proof and limits; destination `<destination>/explore`. Retain its report, verified defects and blocked scope.
 
-- **Review route:** keep deviations local; they enter the Proof summary and human handoff.
-- **Feature route:** *Use `github` skill: draft and post review comments, using Draft or finalize review comment* for each deviation contradicting a requirement, claim or documented contract, on the reviewed head: kind `finding`, ownership `agent`, repro as evidence. Anchor to the changed path; anchorless or `derived`-only deviations stay in `explore.md` and the summary. Dedupe against existing threads. Address handles them next.
+- Review route: keep findings local for Proof summary and human handoff.
+- Feature route: *Use `github` skill: draft and post review comments.* Publish only `FIX REQUIRED` defects with a changed-path anchor at the reviewed head, kind `finding`, ownership `agent`, repro evidence; dedupe against existing threads. Address handles them next.
 
 ## Outcomes
 
