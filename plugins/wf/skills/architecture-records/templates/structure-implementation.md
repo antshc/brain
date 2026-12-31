@@ -29,10 +29,6 @@ Answer each in the design, with code evidence, before coding.
 ## Traps
 
 - {{trap; where the Seed or its neighbours mislead}}
-
-## Done when
-
-- {{doneCheck; observable}}
 ```
 
 Keep the headings and the two fixed instructions verbatim. Omit `Forks`, `Blind spots` or `Traps` when empty. No Seed code yet → replace the Seed paragraph with `No seed yet: {{seedRole}}.`
