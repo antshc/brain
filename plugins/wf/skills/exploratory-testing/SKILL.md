@@ -20,14 +20,15 @@ Ground expectations in requirements, contracts, feature maps, claims and tests. 
 
 ## Execution
 
-*Use `challenge` skill: run isolated adversarial charters.* One target per charter; method = `exploratory-testing` route `charter`. Pass revision, checkout, discovery, limits, prior evidence and shared resources. Separate from claim proof. Set `@outputPath` and `@outputBase` to `<destination>/charters/`.
+*Use `challenge` skill: run isolated adversarial charters.* One target per charter; method = `exploratory-testing` route `charter`. Pass revision, checkout, discovery, limits, prior evidence and shared resources. Separate from claim proof. Return inline; omit `@outputPath`. Set `@outputBase` to `<destination>/evidence/`.
 
 ## Output
 
-Destination: supplied or `<repo-root>/tmp/exploratory-testing/<task-slug>-<run-id>/` (UTC timestamp + random suffix). Outside worktrees.
+Orchestrator alone writes `<destination>/explore.md`; consolidate independent results by charter ID, deduplicate defects. Destination: supplied or `<repo-root>/tmp/exploratory-testing/<task-slug>-<run-id>/` (UTC timestamp + random suffix). Outside worktrees.
 
-- `discovery.md`: scope/revision, oracle, feature/obligation IDs, seams, dependencies, gaps.
-- `charters/`: Challenge coverage and replay evidence.
-- `explore.md`: `SKIPPED` (reason), `FIX REQUIRED` or `NO VERIFIED DEFECTS`; `INCOMPLETE` for unexercised scope. `FIX REQUIRED`: reproduced contradiction of requirement, claim, contract, map proof or existing test; derived-only deviations → observations. Include IDs, expected/actual, replay, anchors, coverage, verdicts, blockers, cleanup and relative links to evidence. Blocked/inconclusive → unexercised.
+- Title: Exploratory testing; scope, revision and environment.
+- Per charter: `## X-<n> — <title>`; oracle/source, feature IDs, seam/dependency modes. Columns: `Case,Expected,Actual,Verdict` (`Pass`, `Fail`, `Observed`, `INCOMPLETE`, `SKIPPED`). Blocked/inconclusive → `INCOMPLETE` with reason.
+- Per verified defect: `FIX REQUIRED`, expected/actual, replay, anchor and relative links to evidence. Reproduced contradiction of requirement, claim, contract, map proof or existing test; derived-only deviations → observations.
+- Summary: charter/case counts, unique verified defects, unexercised scope, blockers and cleanup. No global pass/fail verdict. Excluded/non-runtime scope → `SKIPPED` with reason.
 
 Return report path, defects and blockers first.

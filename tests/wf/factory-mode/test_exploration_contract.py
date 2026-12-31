@@ -17,7 +17,7 @@ def test_exploratory_testing_owns_orchestration_and_charter_execution():
     assert skill.startswith("---\nname: exploratory-testing\n")
     for required in ("user request", "user story", "feature maps", "`derived`",
                      "tmp/exploratory-testing/", "`challenge` skill",
-                     "route `charter`", "FIX REQUIRED", "NO VERIFIED DEFECTS",
+                     "route `charter`", "FIX REQUIRED",
                      "INCOMPLETE", "relative links"):
         assert required in skill
     charter = read(EXPLORATORY / "references/charter.md")
@@ -26,6 +26,20 @@ def test_exploratory_testing_owns_orchestration_and_charter_execution():
                      "stop rule", "replay commands"):
         assert required in charter
     assert "/exploratory-testing" in read(EXPLORATORY / "README.md")
+
+
+def test_exploratory_testing_consolidates_parallel_charters_into_one_report():
+    skill = read(EXPLORATORY / "SKILL.md")
+    assert "Orchestrator alone writes `<destination>/explore.md`" in skill
+    assert "omit `@outputPath`" in skill
+    assert "`<destination>/evidence/`" in skill
+    assert "Case,Expected,Actual,Verdict" in skill
+    assert "No global pass/fail verdict" in skill
+    assert "discovery.md" not in skill
+    assert "<destination>/charters/" not in skill
+    readme = read(EXPLORATORY / "README.md")
+    assert "| Case | Expected | Actual | Verdict |" in readme
+    assert "## X-1" in readme and "## X-2" in readme
 
 
 def test_review_and_testing_no_longer_own_exploration_routes():

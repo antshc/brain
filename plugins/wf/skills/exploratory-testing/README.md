@@ -21,10 +21,37 @@ Optional inputs: requirements, suspected defects, environment, time/variation bu
 
 ## Results
 
-By default, results are saved to `tmp/exploratory-testing/<task-slug>-<run-id>/`:
+The orchestrator consolidates parallel charters into one report at `tmp/exploratory-testing/<task-slug>-<run-id>/explore.md`. Optional replay scripts, logs and other evidence stay in isolated folders under `evidence/`.
 
-- `discovery.md` — discovered features, maps, suites, seams and gaps.
-- `charters/` — scenario evidence, replay commands, throwaway checks and coverage.
-- `explore.md` — bottom line (`FIX REQUIRED`, `NO VERIFIED DEFECTS` or `SKIPPED`), observations, incomplete scope and evidence links.
+Example report:
+
+```markdown
+# Exploratory testing
+
+Scope: Checkout. Revision: abc123. Environment: local API.
+
+## X-1 — Payment processing
+
+| Case | Expected | Actual | Verdict |
+|---|---|---|---|
+| Duplicate payment | Rejected | Charged twice | Fail |
+| Payment timeout | Retry | Retried | Pass |
+
+**FIX REQUIRED — Duplicate charge.** Reproduce: `python evidence/X-1/duplicate-payment.py`. [Response evidence](evidence/X-1/responses.json).
+
+## X-2 — Order cancellation
+
+| Case | Expected | Actual | Verdict |
+|---|---|---|---|
+| Cancel pending order | Cancelled | Cancelled | Pass |
+| Cancel shipped order | Rejected | Rejected | Pass |
+
+## Summary
+
+- Charters: 2
+- Cases: 4
+- Verified defects: 1
+- Blockers: None
+```
 
 Factory Mode invokes the skill automatically during PR verification. Direct invocations work without a PR, and findings remain local.
