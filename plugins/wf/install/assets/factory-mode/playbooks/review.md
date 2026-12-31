@@ -21,10 +21,9 @@ Triage one PR, prove review and blast-radius claims, and hand off to the user. R
    - `only` or `after` → *Use `review` skill: assess downstream breakage, using route `blast-radius`.* Pass PR URL, pinned head/base, findings as known risks, and runnable **Caller claims** from `claims.md` for one `challenge` batch. Copy or link the local report as `REVIEW_RUN_DIR/blast-radius.md`. Keep blast-radius findings local.
    - `none` → use Automated review **Frame and prove published claims** for one runnable batch without deferral.
    - Resume **Classify proof** for code-review claims. Write only their thread dispositions.
-6. Run Automated review **Exploratory testing handoff**; pass blast-radius-only scope as an exclusion.
-7. **Prove gap sweep.** Map published comments, unposted findings, and blast-radius claims to reports, blockers, or non-runnable reasons. Batch runnable gaps and stale reports into one `challenge` batch as in Automated review **Frame and prove published claims**. Save under `REVIEW_RUN_DIR/proof`. Reuse current reports.
-8. **Show artifacts.** Show clickable `triage.md`, break-it report and blast-radius report links or skip reasons, and the proof summary with all claims, reviewed revision, and blockers. Publish no approval or review submission.
-9. **Handoff.** Run Human review handoff until the user ends it or setup is blocked.
+6. **Prove gap sweep.** Map published comments, unposted findings, and blast-radius claims to reports, blockers, or non-runnable reasons. Batch runnable gaps and stale reports into one `challenge` batch as in Automated review **Frame and prove published claims**. Save under `REVIEW_RUN_DIR/proof`. Reuse current reports.
+7. **Show artifacts.** Show clickable `triage.md` and blast-radius report links or skip reasons, and the proof summary with all claims, reviewed revision, and blockers. Publish no approval or review submission.
+8. **Handoff.** Run Human review handoff until the user ends it or setup is blocked.
 
 ## Human review handoff
 

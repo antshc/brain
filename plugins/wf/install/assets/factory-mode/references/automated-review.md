@@ -20,13 +20,6 @@ Resolve PR URL, existing source checkout, and caller limits. Use the caller's ex
    - Edited body or new discussion → reassess. Unreadable/truncated context blocks writes. Keep local report links in caller output and follow Review's repository Markdown and task link rules. Preserve comments. Publish no duplicate findings, approval, or review submission. Run no Address here.
 6. **Reconcile.** Save dispositions and show the Proof summary. Reconcile all objectives, published/unposted findings, claims, revisions, replies, resolutions, and cleanup. Resolve omissions or report blockers. Preserve evidence and clean up only owned resources.
 
-## Exploratory testing handoff
-
-*Use `break-it` skill: explore changed behavior for reproducible defects.* Pass PR URL, checkout, pinned head/base, `REQUIREMENTS`, `PR_CLAIMS`, findings, prior proof and limits; destination `<destination>/explore`. Retain its report, verified defects and blocked scope.
-
-- Review route: keep findings local for Proof summary and human handoff.
-- Feature route: *Use `github` skill: draft and post review comments.* Publish only `FIX REQUIRED` defects with a changed-path anchor at the reviewed head, kind `finding`, ownership `agent`, repro evidence; dedupe against existing threads. Address handles them next.
-
 ## Outcomes
 
 Map `challenge` verdicts: `confirmed` → Proved, `refuted` → Refuted, `blocked` → Blocked, `inconclusive` → Inconclusive.

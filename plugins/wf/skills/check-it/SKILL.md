@@ -2,6 +2,7 @@
 name: check-it
 description: >-
   Create and execute minimal acceptance test plans (TEST matrices). Select the fastest sufficient existing tests or runtime feature-map scenarios; execute and report evidence. Use for 'create test matrix', 'run this matrix', 'test report', 'feature test plan', or 'testing matrix'.
+disable-model-invocation: true
 ---
 
 # Check it

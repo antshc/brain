@@ -3,6 +3,7 @@ name: break-it
 description: >-
   Autonomously explore features, systems and PR changes for reproducible runtime defects. Use for 'exploratory testing', 'explore this PR', 'explore this feature', 'edge cases in the running app'. Static review → `review`; regression suites → `testing`.
 argument-hint: '[request | previous report + selected IDs] [limits]'
+disable-model-invocation: true
 ---
 
 # Break it
