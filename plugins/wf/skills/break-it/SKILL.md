@@ -1,11 +1,11 @@
 ---
-name: exploratory-testing
+name: break-it
 description: >-
   Autonomously explore features, systems and PR changes for reproducible runtime defects. Use for 'exploratory testing', 'explore this PR', 'explore this feature', 'edge cases in the running app'. Static review → `review`; regression suites → `testing`.
 argument-hint: '[request | previous report + selected IDs] [limits]'
 ---
 
-# Exploratory testing
+# Break it
 
 Risk-based, adaptive exploration. Run in caller session. Report defects; no fixes, commits or publication. Assigned worker (route `charter`) → [Exercise charter](references/charter.md) only.
 
@@ -24,11 +24,11 @@ First iteration: broad, shallow exploration; surface risks and anomalies rather 
 
 ## Execution
 
-*Use `challenge` skill: run isolated adversarial charters.* One target per charter; method = `exploratory-testing` route `charter`. Pass iteration/depth, revision, checkout, discovery, limits, selected risks/anomalies, prior evidence and shared resources. Separate from claim proof. Return inline; omit `@outputPath`. Set `@outputBase` to `<destination>/evidence/iteration-<n>/`.
+*Use `challenge` skill: run isolated adversarial charters.* One target per charter; method = `break-it` route `charter`. Pass iteration/depth, revision, checkout, discovery, limits, selected risks/anomalies, prior evidence and shared resources. Separate from claim proof. Return inline; omit `@outputPath`. Set `@outputBase` to `<destination>/evidence/iteration-<n>/`.
 
 ## Output
 
-Orchestrator alone writes `<destination>/explore.md`; consolidate independent results by charter ID, retain earlier iterations and deduplicate defects. Destination: supplied or `<repo-root>/tmp/exploratory-testing/<task-slug>-<run-id>/` (UTC timestamp + random suffix). Outside worktrees.
+Orchestrator alone writes `<destination>/explore.md`; consolidate independent results by charter ID, retain earlier iterations and deduplicate defects. Destination: supplied or `<repo-root>/tmp/break-it/<task-slug>-<run-id>/` (UTC timestamp + random suffix). Outside worktrees.
 
 - Title: Exploratory testing; scope, revision and environment.
 - Per charter: `## X-<n> — <title>`; iteration, selected IDs, oracle/source, feature IDs, seam/dependency modes. Columns: `Case,Expected,Actual,Verdict` (`Pass`, `Fail`, `Observed`, `INCOMPLETE`, `SKIPPED`). Blocked/inconclusive → `INCOMPLETE` with reason.

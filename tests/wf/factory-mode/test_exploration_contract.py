@@ -5,7 +5,7 @@ REPO = Path(__file__).resolve().parents[3]
 FACTORY = REPO / "plugins/wf/install/assets/factory-mode"
 TESTING = REPO / "plugins/wf/install/assets/testing/SKILL.md"
 SKILLS = REPO / "plugins/wf/skills"
-EXPLORATORY = SKILLS / "exploratory-testing"
+BREAK_IT = SKILLS / "break-it"
 
 
 def read(path: Path) -> str:
@@ -13,23 +13,23 @@ def read(path: Path) -> str:
 
 
 def test_exploratory_testing_owns_orchestration_and_charter_execution():
-    skill = read(EXPLORATORY / "SKILL.md")
-    assert skill.startswith("---\nname: exploratory-testing\n")
+    skill = read(BREAK_IT / "SKILL.md")
+    assert skill.startswith("---\nname: break-it\n")
     for required in ("user request", "user story", "feature maps", "`derived`",
-                     "tmp/exploratory-testing/", "`challenge` skill",
+                     "tmp/break-it/", "`challenge` skill",
                      "route `charter`", "FIX REQUIRED",
                      "INCOMPLETE", "relative links"):
         assert required in skill
-    charter = read(EXPLORATORY / "references/charter.md")
+    charter = read(BREAK_IT / "references/charter.md")
     for required in ("GUI for UI-only", "`testing` skill", "`runtime` skill",
                      "Cloud Safety", "No production edits or commits",
                      "stop rule", "replay commands"):
         assert required in charter
-    assert "/exploratory-testing" in read(EXPLORATORY / "README.md")
+    assert "/break-it" in read(BREAK_IT / "README.md")
 
 
 def test_exploratory_testing_consolidates_parallel_charters_into_one_report():
-    skill = read(EXPLORATORY / "SKILL.md")
+    skill = read(BREAK_IT / "SKILL.md")
     assert "Orchestrator alone writes `<destination>/explore.md`" in skill
     assert "omit `@outputPath`" in skill
     assert "`<destination>/evidence/iteration-<n>/`" in skill
@@ -37,13 +37,13 @@ def test_exploratory_testing_consolidates_parallel_charters_into_one_report():
     assert "No global pass/fail verdict" in skill
     assert "discovery.md" not in skill
     assert "<destination>/charters/" not in skill
-    readme = read(EXPLORATORY / "README.md")
+    readme = read(BREAK_IT / "README.md")
     assert "| Case | Expected | Actual | Verdict |" in readme
     assert "## X-1" in readme and "## X-2" in readme
 
 
 def test_exploratory_testing_supports_iterative_risk_followup():
-    skill = read(EXPLORATORY / "SKILL.md")
+    skill = read(BREAK_IT / "SKILL.md")
     assert "First iteration: broad, shallow exploration" in skill
     assert "read the previous report" in skill
     assert "selected risk/anomaly IDs" in skill
@@ -51,8 +51,8 @@ def test_exploratory_testing_supports_iterative_risk_followup():
     assert "Reuse report and stable IDs" in skill
     assert "Risks and anomalies" in skill
     assert "`R-<n>`" in skill and "`A-<n>`" in skill
-    assert "observed anomalies, unexercised risks" in read(EXPLORATORY / "references/charter.md")
-    assert "investigate A-1 and R-2" in read(EXPLORATORY / "README.md")
+    assert "observed anomalies, unexercised risks" in read(BREAK_IT / "references/charter.md")
+    assert "investigate A-1 and R-2" in read(BREAK_IT / "README.md")
 
 
 def test_review_and_testing_no_longer_own_exploration_routes():
@@ -65,7 +65,7 @@ def test_review_and_testing_no_longer_own_exploration_routes():
 
 def test_factory_mode_delegates_to_exploratory_testing_in_both_routes():
     auto = read(FACTORY / "references/automated-review.md")
-    assert "Use `exploratory-testing` skill" in auto
+    assert "Use `break-it` skill" in auto
     assert "Charters" not in auto
     review = read(FACTORY / "playbooks/review.md")
     handoff = "**Exploratory testing handoff**"
@@ -93,4 +93,4 @@ def test_runtime_is_installable_and_repo_agnostic():
     for repo_specific in ("zic", "keycloak", "zappliance", "aws-mock"):
         assert repo_specific not in text.lower()
     assert "assets/runtime/SKILL.md" in read(REPO / "plugins/wf/install/install.md")
-    assert "Mode: Exploratory" in read(EXPLORATORY / "references/charter.md")
+    assert "Mode: Exploratory" in read(BREAK_IT / "references/charter.md")

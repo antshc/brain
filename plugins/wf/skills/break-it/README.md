@@ -1,4 +1,4 @@
-# Exploratory testing
+# Break it
 
 Run autonomous, risk-driven testing from a natural-language request, a user story, a feature, a whole system or a PR. The skill discovers test seams and feature maps, creates charters, exercises variations and saves reproducible evidence. It does not fix code or publish findings.
 
@@ -8,14 +8,14 @@ Run from an existing checkout with the WF plugin installed. Install the reposito
 
 | Goal | Example |
 |---|---|
-| Explore a feature | `/exploratory-testing Explore checkout and payment failure paths` |
-| Explore a system | `/exploratory-testing Explore the API locally; 30-minute budget` |
-| Explore a user story | `/exploratory-testing https://github.com/owner/repo/issues/42` |
-| Explore a PR | `/exploratory-testing https://github.com/owner/repo/pull/42` |
-| Use feature maps | `/exploratory-testing Explore authentication using the feature maps; local only` |
-| Scope to a known map | `/exploratory-testing Explore feature-map obligation AUTH-01 and adjacent state transitions` |
-| Continue by risk | `/exploratory-testing Continue from <report-path>` |
-| Deepen selected anomalies | `/exploratory-testing Continue from <report-path>; investigate A-1 and R-2` |
+| Explore a feature | `/break-it Explore checkout and payment failure paths` |
+| Explore a system | `/break-it Explore the API locally; 30-minute budget` |
+| Explore a user story | `/break-it https://github.com/owner/repo/issues/42` |
+| Explore a PR | `/break-it https://github.com/owner/repo/pull/42` |
+| Use feature maps | `/break-it Explore authentication using the feature maps; local only` |
+| Scope to a known map | `/break-it Explore feature-map obligation AUTH-01 and adjacent state transitions` |
+| Continue by risk | `/break-it Continue from <report-path>` |
+| Deepen selected anomalies | `/break-it Continue from <report-path>; investigate A-1 and R-2` |
 
 Feature maps are optional. Supply paths or obligation IDs when known; otherwise the skill discovers maps from the repository. Maps explain user outcomes, prerequisites, UI/API operations and expected proofs. Exploratory charters go beyond their scripted steps to probe unexpected behavior.
 
@@ -27,7 +27,7 @@ Initial exploration is broad and shallow. The report lists risks and anomalies w
 
 ## Results
 
-The orchestrator consolidates parallel charters into one report at `tmp/exploratory-testing/<task-slug>-<run-id>/explore.md`. Optional replay scripts, logs and other evidence stay in isolated folders under `evidence/iteration-<n>/`.
+The orchestrator consolidates parallel charters into one report at `tmp/break-it/<task-slug>-<run-id>/explore.md`. Optional replay scripts, logs and other evidence stay in isolated folders under `evidence/iteration-<n>/`.
 
 Example report:
 

@@ -22,7 +22,7 @@ Resolve PR URL, existing source checkout, and caller limits. Use the caller's ex
 
 ## Exploratory testing handoff
 
-*Use `exploratory-testing` skill: explore changed behavior for reproducible defects.* Pass PR URL, checkout, pinned head/base, `REQUIREMENTS`, `PR_CLAIMS`, findings, prior proof and limits; destination `<destination>/explore`. Retain its report, verified defects and blocked scope.
+*Use `break-it` skill: explore changed behavior for reproducible defects.* Pass PR URL, checkout, pinned head/base, `REQUIREMENTS`, `PR_CLAIMS`, findings, prior proof and limits; destination `<destination>/explore`. Retain its report, verified defects and blocked scope.
 
 - Review route: keep findings local for Proof summary and human handoff.
 - Feature route: *Use `github` skill: draft and post review comments.* Publish only `FIX REQUIRED` defects with a changed-path anchor at the reviewed head, kind `finding`, ownership `agent`, repro evidence; dedupe against existing threads. Address handles them next.

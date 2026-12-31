@@ -1,7 +1,7 @@
 ---
 name: runtime
 description: >-
-  Operate environments, navigate GUIs and APIs, arrange state and prove outcomes using feature maps. Use for 'start the stack', 'smoke', 'verify', 'arrange state', 'navigate to', or 'regression run on the app'. Automated suites → `testing`; exploratory testing → `exploratory-testing`.
+  Operate environments, navigate GUIs and APIs, arrange state and prove outcomes using feature maps. Use for 'start the stack', 'smoke', 'verify', 'arrange state', 'navigate to', or 'regression run on the app'. Automated suites → `testing`; exploratory testing → `break-it`.
 ---
 
 # runtime
