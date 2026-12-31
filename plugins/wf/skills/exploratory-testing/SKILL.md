@@ -2,7 +2,7 @@
 name: exploratory-testing
 description: >-
   Autonomously explore features, systems and PR changes for reproducible runtime defects. Use for 'exploratory testing', 'explore this PR', 'explore this feature', 'edge cases in the running app'. Static review → `review`; regression suites → `testing`.
-argument-hint: '[PR URL | change | feature | feature map | system] [limits]'
+argument-hint: '[request] [limits]'
 ---
 
 # Exploratory testing
@@ -11,8 +11,10 @@ Risk-based, adaptive exploration. Run in caller session. Report defects; no fixe
 
 ## Exploration
 
-- **Scope:** existing checkout, pinned revision, caller limits. PR → *Use `github` skill: read pinned PR diff and claims.* Retain head/base. Feature/system scope needs no diff. Skip non-runtime or excluded changes. No clone fallback; ask only for unresolved scope, checkout or authority.
-- **Oracle:** requirements, contracts, feature maps, claims, tests. Missing PR requirements → *Use `github` skill: read PR initiative.* Exact tracker ID and nonempty description; comments supplementary. Inferences → `derived`; findings → suspicions. Prior proof: matching revision, environment, conditions.
+Derive scope and oracle from the user request (prose, PR, user story, feature map) and referenced artifacts using applicable skills. Pinned revision (PR head/base), existing checkout, caller limits. Skip non-runtime or excluded changes. No clone fallback; ask only for unresolved scope, checkout or authority.
+
+Ground expectations in requirements, contracts, feature maps, claims and tests. Inferences → `derived`; findings → suspicions. Prior proof: matching revision, environment, conditions.
+
 - **Coverage:** *Use `testing` skill: discover test seams.* If available, *Use `runtime` skill: discover feature maps and environments.* Map gaps → docs, interfaces, tests.
 - **Charters:** risk, hypothesis, oracle, feature IDs, seam, budget, stop rule. ID `X-<n>`. Adapt to discoveries.
 

@@ -1,6 +1,6 @@
 # Exploratory testing
 
-Run autonomous, risk-driven testing against a feature, a whole system or a PR. The skill discovers test seams and feature maps, creates charters, exercises variations and saves reproducible evidence. It does not fix code or publish findings.
+Run autonomous, risk-driven testing from a natural-language request, a user story, a feature, a whole system or a PR. The skill discovers test seams and feature maps, creates charters, exercises variations and saves reproducible evidence. It does not fix code or publish findings.
 
 ## Usage
 
@@ -10,6 +10,7 @@ Run from an existing checkout with the WF plugin installed. Install the reposito
 |---|---|
 | Explore a feature | `/exploratory-testing Explore checkout and payment failure paths` |
 | Explore a system | `/exploratory-testing Explore the API locally; 30-minute budget` |
+| Explore a user story | `/exploratory-testing https://github.com/owner/repo/issues/42` |
 | Explore a PR | `/exploratory-testing https://github.com/owner/repo/pull/42` |
 | Use feature maps | `/exploratory-testing Explore authentication using the feature maps; local only` |
 | Scope to a known map | `/exploratory-testing Explore feature-map obligation AUTH-01 and adjacent state transitions` |
