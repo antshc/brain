@@ -34,7 +34,7 @@ Approval checkpoint only on explicit request. Rules-only or findings-only reques
 
 Rewrite freely; preserve intended behavior, non-obvious constraints, metadata, literals, paths, commands and failure policies.
 
-Remove model-inferable knowledge, redundant meaning, filler, rules evident from examples and overprotective instructions. Replace procedural detail with outcomes, decision criteria, constraints and leading terms. Collapse unnecessary sections and abstractions; preserve resource contracts and progressive disclosure.
+Remove model-inferable knowledge, redundant meaning, filler, rules evident from examples, inferable completion checks and overprotective instructions. Replace procedural detail with outcomes, decision criteria, constraints and leading terms. Collapse unnecessary sections and abstractions; preserve resource contracts and progressive disclosure.
 
 Retain ordered procedures only where sequence affects correctness. Rule first; rationale only when it changes behavior. Verify preservation and repository checks; report uncertain preservation.
 

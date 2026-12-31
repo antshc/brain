@@ -5,7 +5,7 @@
 - Progressive disclosure: shared rules inline; branch-only material conditional. Link bundled resources directly from SKILL.md; read fully before use; no loading chains. Paths relative to skill root. Invoke other skills instead of reading their files. SKILL.md body under 300 lines.
 - Non-obvious rules inline when generally applicable; minimal supporting examples when they convey otherwise unclear behavior.
 - Flexible structure: intent, decision criteria, constraints, independent rules and conditional guidance. Number steps only when sequence affects correctness.
-- Completion checks: use the bold label `**Done when:**`, never a Markdown heading. Attach it to the phase, step or whole-result contract it proves; state one observable condition, or bullets when multiple result conditions are required. No test commands, test paths or test-only dependencies.
+- Completion checks: omit by default. Use `**Done when:**` only for material, observable completion criteria the model is likely to miss or cannot infer. No automatic checks per step or phase; no test commands or paths.
 - **Completeness sweep** only for independently missable obligations: final obligation-to-evidence coverage, gaps or explicit deferrals. No duplicated checks.
 - Subagent briefs: task, scope, inputs, constraints, output; absolute bundled paths; skill-capable worker for skill calls. Use wf how for codebase lookup; never wrap worker-spawning skills; batch prove claims.
 
@@ -46,8 +46,8 @@ Follow any other user-specified style directly.
 
 ## Workflow
 
-1. Read changes since the last release. **Done when:** the release range is known.
-2. Group user-visible changes by type. **Done when:** every relevant change is covered.
+1. Read changes since the last release.
+2. Group user-visible changes by type.
 
 ## Output
 
@@ -56,7 +56,7 @@ Return grouped bullets; report missing release history.
 
 ### Multi-phase variant
 
-Label phases `## Phase A: <verb phrase>`, restart step numbering in each phase, and end each phase with one observable `**Done when:**` check. Nest supporting actions as bullets under numbered steps. Copy the format, not Swarm's orchestration.
+Label phases `## Phase A: <verb phrase>`, restart step numbering in each phase. Nest supporting actions as bullets under numbered steps. Copy the format, not Swarm's orchestration.
 
 ```markdown
 ## Phase A: Draft changelog
@@ -64,8 +64,6 @@ Label phases `## Phase A: <verb phrase>`, restart step numbering in each phase, 
 1. **Collect and group changes.**
    - Read changes since the last release.
    - Group by user-visible impact.
-
-**Done when:** every relevant change appears once.
 ```
 
 ### Routed and conditional sections
