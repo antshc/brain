@@ -1,46 +1,38 @@
 # Structure implementation — body template
 
 ```md
-# <Concept Name>
-**Type:** Architecture Pattern | Technical Approach | Code Pattern
+# {{conceptTitle; verb + thing the reader is about to build or change}}
 
-## Purpose
-<The problem this concept solves in this system, and why we use it.>
+**Use when:** {{triggerWords}}
+**At stake:** {{silentFailure; what still compiles and passes tests when done wrong}}
 
-## Concept
-<One sentence naming the general pattern (≤1 external link); then this system's structural decisions — bound, trigger, state store, signal, naming scheme, owner.>
+## Seed
+
+`{{seedType}}`: {{seedRole; lets a reader find a substitute after a rename}}. Search every reference to it and its sibling types, and where each is registered. Each hit is a slot: fill it or say why not.
+
+## Forks
+
+Answer each in the design, with code evidence, before coding.
+
+| Question | Yes | No |
+|---|---|---|
+| {{forkQuestion; only the task can answer it}} | {{yesConsequence}} | {{noConsequence}} |
 
 ## Rules
 
-- MUST <mandatory rule>
-- SHOULD <recommended rule>
-- MUST NOT <forbidden practice>
+- {{rule; MUST or NEVER about the new code, not only the existing code it calls}}
 
-<!-- @: repeat per variant in use; omit when only one approach -->
-### Variant: <name>
-**Selected when:** <condition>
+## Blind spots
 
-- MUST <variant rule>
+- {{missedSlot; what the Seed trace cannot reach}}; search `{{searchToken}}`
 
----
+## Traps
 
-## Optional: Example
-<Diagram (*Use `doc-diagram` skill: create a Mermaid class diagram of type relationships, responsibilities, interfaces, and dependencies*), flow (*Use `doc-diagram` skill: create Mermaid flowchart, swimlane, or sequence diagrams*, preferring a **Sequence Diagram** for call order, cross-boundary calls, and decision paths), code example (real implementation trimmed to rule-relevant lines; an invented one is labelled `Sketch — not the implementation`; MAY pair with the sequence diagram, showing the code behind its key steps), configuration, or package structure.>
+- {{trap; where the Seed or its neighbours mislead}}
 
-## Optional: Benefits and Trade-offs
-**Benefits**
+## Done when
 
--
-**Trade-offs**
-
--
-
-## Optional: Validation
-<How compliance is checked, e.g. tests, code review, linting, architecture rules.>
-
-## Optional: References
-
--
+- {{doneCheck; observable}}
 ```
 
-Include only applicable optional sections. Keep each `Rules` bullet atomic and checkable.
+Keep the headings and the two fixed instructions verbatim. Omit `Forks`, `Blind spots` or `Traps` when empty. No Seed code yet → replace the Seed paragraph with `No seed yet: {{seedRole}}.`

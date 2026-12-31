@@ -1,17 +1,5 @@
 # Record ADR
 
-## Contents
-
-- Where it belongs
-- ADR gate
-- Scope
-- Extend or create
-- Lazy creation
-- Record name
-- Body
-- Authoring the index row
-- Approval gate
-
 Record **one point-in-time, localized architectural decision** — what was decided and why — as a standalone ADR or an inline index row. For a compact decision inside a design or decision list, return control to the router for **Decision bullet** instead.
 
 ## Where it belongs
