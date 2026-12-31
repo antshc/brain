@@ -7,25 +7,31 @@ argument-hint: '[PR URL | change | feature | feature map | system] [limits]'
 
 # Exploratory testing
 
-Find defects through execution. Run in the caller session; report, never fix, commit or publish. Assigned charter worker (route `charter`) → [Exercise charter](references/charter.md) only.
+Explore real behavior, guided by risk and observations. Run in caller session; report defects without fixing, committing or publishing. Assigned worker (route `charter`) → [Exercise charter](references/charter.md) only.
 
-## Workflow
+## Exploration model
 
-1. **Ground.** Resolve existing checkout, target revision and scope. PR → *Use `github` skill: read pinned PR diff and claims.* Retain head/base. Accept requirements, findings, prior proof, environment, budget and safety limits. Ask only for unresolved target, checkout or authority. No clone fallback.
-2. **Destination.** Use supplied directory or `<repo-root>/tmp/exploratory-testing/<task-slug>-<run-id>/` (UTC timestamp + random suffix); keep evidence outside worktrees. Change-only scope without runtime impact (docs, tests, comments, mechanical edits) or excluded by caller → report `SKIPPED` with reason. Feature/system scope needs no diff.
-3. **Expectations.** Requirements first; absent on a PR → *Use `github` skill: read PR initiative.* Resolve exact linked tracker ID and nonempty description; comments only supplement. Missing/ambiguous/inaccessible → record gap. Use contracts, feature-map proofs, claims and existing tests; label inferences `derived`. Findings/comments are suspicions. Reuse deciding prior proof only for matching revision, environment and conditions.
-4. **Discover.** *Use `testing` skill: select test seams and discover suites.* If installed, *Use `runtime` skill: discover environments, feature maps and API/GUI operations.* Map requested or changed scope to reachable user outcomes, preconditions, operations and proofs. No map → use docs, interfaces and tests; record gap. Nearest map supports setup/navigation, not proof of uncovered behavior. Save sources, feature/obligation IDs, seams, dependency modes, preflight and blockers in `discovery.md`.
-5. **Charter.** Prioritize risky behavior and interactions, state transitions, authorization, boundaries and failures. Merge shared mechanisms; max 8 charters per batch. Per charter: ID `X-<n>`, suspicion/source, expectation/source, feature IDs, seam/dependency modes, variations, stop rule and limits. Adapt to discoveries within budget; report unexercised scope.
-6. **Execute.** *Use `challenge` skill: run isolated adversarial charters with rerun evidence.* One target per charter; criteria = expected vs suspicion; method skill `exploratory-testing`, route `charter`. Pass revision, checkout, discovery, limits and prior evidence. Set `@outputPath` and `@outputBase` to `<destination>/charters/`. Allow throwaway checks in assigned worktree only. Serialize shared mutable resources; separate charter batches from claim proof.
-7. **Reconcile.** Read reports and coverage; confirmed/refuted requires deciding execution. Blocked/inconclusive → unexercised scope. Pursue new high-risk observations within budget. Preserve caller state; report unclean checkout or resource cleanup blockers.
+- **Scope:** pinned revision in existing checkout, intended behavior, caller limits. PR → *Use `github` skill: read pinned PR diff and claims.* Retain head/base. Feature/system scope needs no diff. Skip changes without runtime impact or caller-excluded scope. Ask only for unresolved target, checkout or authority; no clone fallback.
+- **Oracle:** expectations from requirements, contracts, feature-map proofs, claims and existing tests. PR without supplied requirements → *Use `github` skill: read PR initiative.* Exact linked tracker ID and nonempty description; comments only supplement. Record unavailable or ambiguous sources. Inferences → `derived`; findings/comments → suspicions. Prior proof applies only to matching revision, environment and conditions.
+- **Coverage:** reachable user outcomes, interactions and failure paths, beyond scripted scenarios. *Use `testing` skill: discover test seams and suites.* If available, *Use `runtime` skill: discover environments, feature maps and API/GUI operations.* Maps inform scope, preconditions, operations and proofs; otherwise use docs, interfaces and tests. Record map gaps; setup/navigation ≠ proof of uncovered behavior.
+- **Charters:** group related risks; favor state transitions, authorization, boundaries, concurrency and failures. Shape: ID `X-<n>`, question/suspicion and expected behavior with sources, feature IDs, seam/dependency modes, variants, stop rule and limits. Let discoveries guide variants, new charters, depth and batch size within risk, budget and isolation limits.
+
+## Execution
+
+*Use `challenge` skill: run isolated adversarial charters with rerun evidence.* One target per charter, criteria = expected vs suspicion, method = `exploratory-testing` route `charter`. Pass pinned revision, checkout, discovery, limits and prior evidence. Set `@outputPath` and `@outputBase` to `<destination>/charters/`.
+
+Separate charter batches from claim proof. Preserve caller state; identify shared mutable resources for isolation.
 
 ## Output
 
-Save `<destination>/explore.md` with relative links to retained evidence. Return path, required fixes and blockers first.
+Use supplied destination or `<repo-root>/tmp/exploratory-testing/<task-slug>-<run-id>/` (UTC timestamp + random suffix); keep evidence outside worktrees.
 
-- Bottom line: `SKIPPED` (reason), `FIX REQUIRED` (verified defect IDs/titles) or `NO VERIFIED DEFECTS`. Add `INCOMPLETE` for unexercised scope. No defects ≠ approval.
-- Context: revision/head/base, scope, oracle sources, discovery/map gaps.
-- Each `FIX REQUIRED`: reproduced contradiction of requirement, claim, contract, map proof or existing test; expected/actual, replay command, evidence and changed-path anchor when known. Derived-only deviations → observations.
-- Charter verdicts, exercised scenarios/variations and dependency modes (including passes), refuted suspicions, observations, exclusions, blockers and cleanup. Retain Challenge coverage and repros after cleanup.
+- `discovery.md`: scope/revision, oracle sources, feature/obligation IDs, seams, dependency modes, preflight and gaps.
+- `charters/`: Challenge coverage, findings, replay commands and evidence.
+- `explore.md`: bottom line `SKIPPED` (reason), `FIX REQUIRED` (verified defect IDs/titles) or `NO VERIFIED DEFECTS`. Add `INCOMPLETE` for unexercised scope. No defects ≠ approval.
+- Each `FIX REQUIRED`: reproduced contradiction of requirement, claim, contract, map proof or existing test; expected/actual, replay, evidence and changed-path anchor when known. Derived-only deviations → observations.
+- Charter verdicts and exercised scenarios (including passes), variants, dependency modes, refuted suspicions, observations, exclusions and blockers. Confirmed/refuted requires deciding execution; blocked/inconclusive is unexercised.
+
+Return report path, required fixes and blockers first. Use relative links to retained evidence in reports; include cleanup blockers.
 
 **Done when:** scope accounted for, fixes reproducible, links resolve and owned changes/resources removed or explicitly reported.
