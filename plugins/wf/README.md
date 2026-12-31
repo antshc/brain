@@ -16,7 +16,7 @@ Its interview asks one ready question at a time, with a recommendation phrased f
 
 The [HLD route](skills/design/SKILL.md) renders slice decision bullets from its bundled decision reference, without invoking the recording skill.
 
-[github](skills/github/SKILL.md) provides Git conventions and one CLI for Git and GitHub operations. [Review](skills/review/SKILL.md) routes PR code review, exploratory testing, comment follow-up, blast radius, test gaps, and human-led review through one skill. Use `/design review` to review a technical design for gaps and implementation readiness.
+[github](skills/github/SKILL.md) provides Git conventions and one CLI for Git and GitHub operations. [Review](skills/review/SKILL.md) routes PR code review, comment follow-up, blast radius, test gaps, and human-led review through one skill. [break-it](skills/break-it/README.md) independently explores features, systems and PRs using feature maps and evidence. Use `/design review` to review a technical design for gaps and implementation readiness.
 
 ## Skill flow
 
@@ -196,6 +196,7 @@ swimlane-beta TB
 | Initialize docs | `/architecture-records route: initialize` |
 | Story, bug report, or TOI | `/polish story`, `/polish bug`, `/polish toi` |
 | Lovable frontend design and React bootstrap | `/lovable` |
+| Autonomous exploratory testing | `/break-it <feature, system or PR>` |
 | High-level feature design | `/design hld` |
 | Split one PR into draft layers | [GitHub: Stack a PR](skills/github/SKILL.md) |
 | Jira work items, Confluence pages, and Atlassian setup | [`/atlassian`](skills/atlassian/SKILL.md) and `/atlassian install` |

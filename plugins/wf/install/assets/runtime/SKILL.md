@@ -1,7 +1,7 @@
 ---
 name: runtime
 description: >-
-  Operate running environments, navigate GUIs and APIs, arrange state, and prove outcomes through feature maps. Use for 'start the stack', 'smoke', 'verify', 'arrange state', 'navigate to', 'explore the running app', or 'regression run on the app'. Use testing for automated test suites.
+  Operate environments, navigate GUIs and APIs, arrange state and prove outcomes using feature maps. Use for 'start the stack', 'smoke', 'verify', 'arrange state', 'navigate to', or 'regression run on the app'. Automated suites → `testing`; exploratory testing → `break-it`.
 ---
 
 # runtime
@@ -20,7 +20,7 @@ Run the product the repo ships and prove outcomes on it. Installed per repo: dis
 | Verify | verify, smoke or prove a running-product outcome | Discover → select feature-map obligations → Map-driven loop |
 | Scenario | given/arrange/try/expect prose | Discover → Scenario |
 | Regression | previously passed, ensure no regression | Scenario with Mode: Regression |
-| Exploratory | explore, edge cases, discover behavior | Scenario with Mode: Exploratory |
+| Exploratory | assigned exploratory charter | Scenario with Mode: Exploratory |
 
 Choose by requested outcome; several intents run in table order.
 
@@ -82,7 +82,7 @@ A feature map is the repo's source of truth for one user outcome and its proofs.
 3. **Act.** Execute the map's semantic step in the required mode (GUI or API) as the arranged identity.
 4. **Assert.** Evaluate only named proofs and the stated expectation. A response without the declared proof cannot become PASS; keep exact status, error and IDs.
 5. **Mode: Regression.** Treat expected behavior from the map, prior PASS evidence or a supplied baseline as immutable. Run the smallest steps covering the affected obligation, then the nearest changed variant. A behavior change is PASS only when the new expectation is explicit.
-6. **Mode: Exploratory.** Start from the nearest map for navigation and setup; bound one question, its variants and a stop rule before mutating. Capture each observation without inventing PASS; report `OBSERVED`, unexpected behavior, reproducible evidence, map gap.
+6. **Mode: Exploratory.** Start from the nearest map for navigation and setup; use the supplied charter question, variants and stop rule. Capture each observation without inventing PASS; report `OBSERVED`, unexpected behavior, reproducible evidence, map gap.
 7. **Contain and tear down.** An Act that creates resources adds their exact IDs to ownership immediately. Tear down with the arrange teardown or exact fallback cleanup; confirm absence.
 8. **Report.** Per obligation PASS, FAIL or INCOMPLETE; exploratory runs add observations. Include baseline and observed, evidence, exact IDs, cleanup state.
 
