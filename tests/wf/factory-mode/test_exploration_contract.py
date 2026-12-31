@@ -32,7 +32,7 @@ def test_exploratory_testing_consolidates_parallel_charters_into_one_report():
     skill = read(EXPLORATORY / "SKILL.md")
     assert "Orchestrator alone writes `<destination>/explore.md`" in skill
     assert "omit `@outputPath`" in skill
-    assert "`<destination>/evidence/`" in skill
+    assert "`<destination>/evidence/iteration-<n>/`" in skill
     assert "Case,Expected,Actual,Verdict" in skill
     assert "No global pass/fail verdict" in skill
     assert "discovery.md" not in skill
@@ -40,6 +40,19 @@ def test_exploratory_testing_consolidates_parallel_charters_into_one_report():
     readme = read(EXPLORATORY / "README.md")
     assert "| Case | Expected | Actual | Verdict |" in readme
     assert "## X-1" in readme and "## X-2" in readme
+
+
+def test_exploratory_testing_supports_iterative_risk_followup():
+    skill = read(EXPLORATORY / "SKILL.md")
+    assert "First iteration: broad, shallow exploration" in skill
+    assert "read the previous report" in skill
+    assert "selected risk/anomaly IDs" in skill
+    assert "One iteration per invocation" in skill
+    assert "Reuse report and stable IDs" in skill
+    assert "Risks and anomalies" in skill
+    assert "`R-<n>`" in skill and "`A-<n>`" in skill
+    assert "observed anomalies, unexercised risks" in read(EXPLORATORY / "references/charter.md")
+    assert "investigate A-1 and R-2" in read(EXPLORATORY / "README.md")
 
 
 def test_review_and_testing_no_longer_own_exploration_routes():
