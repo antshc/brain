@@ -1,10 +1,10 @@
 ---
-name: test-matrix
+name: check-it
 description: >-
-  Create and run TEST matrices from acceptance criteria. Select the fastest sufficient existing tests or runtime feature-map scenarios; execute the matrix and report evidence. Use for 'create test matrix', 'run this matrix', 'test report', 'feature test plan', or 'testing matrix'.
+  Create and execute minimal acceptance test plans (TEST matrices). Select the fastest sufficient existing tests or runtime feature-map scenarios; execute and report evidence. Use for 'create test matrix', 'run this matrix', 'test report', 'feature test plan', or 'testing matrix'.
 ---
 
-# Test matrix
+# Check it
 
 Plan observable behavior or execute an existing matrix. Select the fastest sufficient checks; keep the plan in plain English and execution references in a separate run report.
 
