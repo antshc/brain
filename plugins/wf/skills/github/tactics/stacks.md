@@ -14,7 +14,7 @@ Stacked PRs are a linear chain: the bottom PR targets the trunk, and each next P
 - A forked chain (two open PRs on one head) or a bottom PR not targeting the trunk exits 2.
 - Layer pushes and merges stay with the caller and the `git` skill. Use `gh-stack` for cascading rebases; do not manually rebase every subsequent branch.
 
-### Other useful commands
+## Other useful commands
 
 Run these in the stack checkout.
 
