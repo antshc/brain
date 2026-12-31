@@ -26,7 +26,7 @@ Read [Syntax](references/syntax.md) for all work; [Skills](references/skills.md)
 
 Ground instructions in the brief, repository conventions, existing behavior, callers and reusable capabilities. Resolve material assumptions; ask only blocking questions.
 
-Shape the smallest instruction set that achieves the intended behavior. Use flexible structure by default; use style templates and examples only when the user explicitly requests a specific style.
+Shape the smallest instruction set that achieves the intended behavior. Use flexible structure by default. Explicit request for a built-in style (structured, simple, multi-phase, routed, probes, agent workflow) → read [Style templates and examples](references/styles.md). Other requested styles → follow directly.
 
 Approval checkpoint only on explicit request. Rules-only or findings-only requests → return requested rules or findings without edits. Preserve unrelated behavior, update affected callers and register new plugins like siblings. Apply Shrink.
 
