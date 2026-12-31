@@ -1,6 +1,6 @@
 # TEST matrix plan template: scenarios
 
-Plan only. Use for one observable workflow per row. Copy one block per feature.
+Plan only. Use one observable behavior per row. Copy one block per feature.
 
 ## Run
 
@@ -15,7 +15,7 @@ Plan only. Use for one observable workflow per row. Copy one block per feature.
 | Planned evidence root | `{{evidencePath}}` |
 | Default report path | `{{matrixStem}}-run-{{runId}}.md` |
 
-Keep this plan reusable across environments and builds. Record the actual host, URL or IP, environment, version, and build in the run report.
+Keep this plan reusable across environments and builds. Record the actual target revision, environment, and applicable deployment metadata in the run report.
 
 </details>
 
@@ -48,11 +48,11 @@ Stop if a prerequisite lacks a source, owner, value, or cleanup path.
 
 | ID | User story / AC IDs | Scenario | Driver | Act | Expected |
 |---|---|---|---|---|---|
-| T01 | `{{userStory}} / AC01` | `{{oneLineProseScenario}}` | `{{driver}}` | `{{oneAction}}` | `{{observableResult}}` |
+| T01 | `{{userStory}} / AC01` | {{plainEnglishScenarioWithInlineData}} | `{{driver}}` | {{oneAction}} | {{observableResult}} |
 
-Allowed `{{driver}}` values: `API`, `GUI`, or `Rollout`.
+Allowed `{{driver}}` values: `Unit`, `API integration`, `API E2E`, `GUI E2E`, or `Rollout`.
 
-Use one workflow per row. Keep requirement, state, data, and config in one concise prose Scenario. List every covered criterion in `User story / AC IDs`. Exclude environment readiness, sign-in, and generic navigation unless the feature covers them. Do not add execution results to this plan.
+Rephrase the selected test or feature-map scenario in plain English, with relevant inline or parameterized data, state and config. Derive Act and Expected from its actual behavior and proof. List every covered criterion in `User story / AC IDs`. Do not include source anchors, method names, map obligation IDs, commands or execution results in cases. Record uncovered criteria in Close.
 
 ## Close
 
@@ -61,7 +61,7 @@ Use one workflow per row. Keep requirement, state, data, and config in one conci
 
 | Check | Required run outcome |
 |---|---|
-| Required proofs captured | `{{proofIdsAndVerification}}` |
+| Required proofs captured | `{{observableProofsAndVerification}}` |
 | Original configuration restored | `{{expectedRestoredState}}` |
 | Owned test state removed | `{{ownedItemsAndVerification}}` |
 | Residual risk | `{{noneOrGap}}` |
