@@ -1,10 +1,10 @@
 ---
-name: test-matrix
+name: check-it
 description: >-
-  Create and run TEST matrices from stories, Epics and requirements. Plan ordered API, GUI or Rollout cases, then execute an existing matrix and produce an evidence-referencing run report. Use for 'create test matrix', 'run this matrix', 'test report', 'feature test plan', or 'testing matrix'.
+  Create and execute minimal acceptance test plans (TEST matrices) from stories, Epics and requirements. Plan API, GUI or Rollout cases and report execution evidence. Use for 'create test matrix', 'run this matrix', 'test report', 'feature test plan', or 'testing matrix'.
 ---
 
-# Test matrix
+# Check it
 
 Plan observable behavior in one matrix, or execute an existing matrix and save a separate evidence-referencing run report. Preserve the plan during execution.
 
