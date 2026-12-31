@@ -24,14 +24,19 @@ Read [Syntax](references/syntax.md) for all work; [Skills](references/skills.md)
 
 ## Author
 
-1. **Ground.** Read the brief, repository instructions, target and neighbouring files. Inventory existing behavior, callers, reusable capabilities and constraints. Resolve name, platform and placement. Ask only blocking questions; record remaining assumptions. When invoked only for authoring rules, return applicable rules to the caller without independent edits. Findings-only requests return findings without edits. **Done when:** scope and constraints are known.
-2. **Sketch.** Draft the smallest structure, metadata, triggers, workflow, constraints, outputs and file map. For skills choose Simple, Routed or Probes from Skills (Examples). For agents apply Agents. **Checkpoint:** only on explicit request, present sketch and wait for approval; corrections revise the sketch. Otherwise continue. **Done when:** sketch covers requirements and material assumptions.
-3. **Craft.** Render the sketch directly in the caller; preserve untouched behavior, update affected callers and register new plugins like siblings. **Done when:** sketch and files agree.
-4. **Shrink.** Run the procedure below on changed documents. **Done when:** checks pass or blockers are reported.
+Ground instructions in the brief, repository conventions, existing behavior, callers and reusable capabilities. Resolve material assumptions; ask only blocking questions.
+
+Shape the smallest instruction set that achieves the intended behavior. Use flexible structure by default. Explicit request for a built-in style (structured, simple, multi-phase, routed, probes, agent workflow) → read [Style templates and examples](references/styles.md). Other requested styles → follow directly.
+
+Approval checkpoint only on explicit request. Rules-only or findings-only requests → return requested rules or findings without edits. Preserve unrelated behavior, update affected callers and register new plugins like siblings. Apply Shrink.
 
 ## Shrink
 
-Inventory behavior; consolidate equivalent instructions. Remove filler, rules evident from minimal examples, engineering practices models reliably follow by default, and overly defensive rules; retain constraints justified by risk or explicit requirements. Replace prescriptive steps with outcome-oriented guidance unless the procedure is essential. Preserve essential meaning, literals, paths, commands, metadata and failure policies. Prefer the actual rule first; add rationale only when it changes behavior. Run applicable checks; flag uncertain preservation rather than silently deleting it.
+Rewrite freely; preserve intended behavior, non-obvious constraints, metadata, literals, paths, commands and failure policies.
+
+Remove model-inferable knowledge, redundant meaning, filler, rules evident from examples, inferable completion checks and overprotective instructions. Replace procedural detail with outcomes, decision criteria, constraints and leading terms. Collapse unnecessary sections and abstractions; preserve resource contracts and progressive disclosure.
+
+Retain ordered procedures only where sequence affects correctness. Rule first; rationale only when it changes behavior. Verify preservation and repository checks; report uncertain preservation.
 
 ## Output
 
