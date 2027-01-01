@@ -90,8 +90,8 @@ Use judgment. A few edge cases don't condemn an architecture. Some problems are 
 When you scrap:
 
 1. Trace what's been built; rerun `how` as in Phase A with the friction evidence.
-2. Redesign as if the new constraints had been day-one assumptions, per **Incremental evolution**.
-3. Subtract before adding, per **Incremental evolution**. The new sketch should be smaller than the old one before it grows.
+2. Redesign as if the new constraints had been day-one assumptions.
+3. Subtract before adding. The new sketch should be smaller than the old one before it grows.
 4. Return to Phase B with a fresh `brainy`.
 
 ## Outputs
