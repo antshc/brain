@@ -12,7 +12,7 @@ Output a design package under `synthesis/`: `sketch/` with real source files (ty
 
 Read How findings and linked governing documents through EOF. Follow docs over drifting code; use cited implementations as evidence. Honor Concepts and ADRs in Docs basis.
 
-*Use `practices` skill: guide the code sketch; `Module design`, `Domain modeling`, `Incremental evolution`, `Reuse before reinventing`.*
+*Use `practices` skill: guide the code sketch; emphasize `Module design`, `Domain modeling`, `Incremental evolution` and `Reuse before reinventing`.*
 
 Ground choices in repository conventions and linked evidence. Cite material principles and tradeoffs in Synthesis.
 
