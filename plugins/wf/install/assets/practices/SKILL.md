@@ -25,7 +25,7 @@ For a new or changed boundary, **MUST** specify operations, inputs, outputs, sem
 Applies to every language. An explicit task request overrides it.
 
 - **MUST** change only what the requirement or a failing build or test needs.
-- **MUST** refactor only when the change cannot be made correctly or tested without it; when committing, commit it separately.
+- **MUST** refactor only when the change cannot be made correctly or tested without it, or would otherwise copy a business rule or case logic; when committing, commit it separately.
 - **MUST NOT** reformat, rename, move, reorder or simplify existing code on the way. Preserve BOM, line endings, final newline and blank lines.
 - **MUST** keep existing tests' names, order, setup and mocking style; edit only what the new behavior breaks.
 - **MUST** remove what the change made unused; leave and report other dead code.

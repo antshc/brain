@@ -12,4 +12,6 @@ Verify semantic compatibility. Avoid duplicating functionality, introducing unne
 
 Reuse behavior too: handle a concern the way existing code does, including edge cases it leaves alone, unless a requirement demands more.
 
+Business rules and case logic (conditions, mappings, fallbacks) have one owner, even where existing code copies them. Change would copy them → extract the smallest shared member, move every copy to it and keep each caller's behavior. Move touches security or a public contract → offer it to the human. **MUST NOT** accept a copy silently.
+
 Preserve canonical ownership and dependency direction when consolidating implementations.
