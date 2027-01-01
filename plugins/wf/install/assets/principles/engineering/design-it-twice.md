@@ -1,6 +1,6 @@
 # Design it twice
 
-Your first design is rarely the best (Ousterhout). Before committing to an interface, state model or UI shape, build several **radically different** options and compare them when the workflow permits alternatives. Adapted from mattpocock/skills `codebase-design` (MIT).
+Your first design is rarely the best (Ousterhout). Before committing to an interface, state model or UI shape, build several **radically different** options and compare them when the workflow permits alternatives.
 
 - Make options differ in structure, not detail: different entry points, information hierarchy, state owner or seam placement. Two options that differ only in names or colours count as one.
 - Force divergence with one distinct constraint per option, e.g. minimal interface (1–3 entry points), maximal flexibility, trivial common case, ports & adapters around cross-seam dependencies.
