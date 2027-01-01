@@ -10,7 +10,7 @@ Engineering guidance adapted in part from [cursor/plugins pstack](https://github
 
 ## Load
 
-Read this index and selected references through EOF. Select named or matching engineering principles, architecture profiles and language conventions for the affected component and task. Resolve paths from this installed skill; reassess on scope, phase or language changes.
+Read this index and selected references through EOF. Select named or matching engineering principles, architecture profiles, test and language conventions for the affected component and task. Resolve paths from this installed skill; reassess on scope, phase or language changes.
 
 Precedence: direct user instructions → repository instructions and Concepts, configured architecture and local conventions → generic principles. **MUST** apply styles to the code a change adds; statements it edits keep their naming and layout. Report missing material guidance and block only dependent decisions.
 
@@ -43,6 +43,10 @@ Configure repository-relative scopes during installation. A component without an
 | Incremental evolution | implementation, refactoring, multi-step work, migration or design evolution | [incremental-evolution.md](engineering/incremental-evolution.md) |
 | Experience first | product, UX, scope or consumer/maintainer experience tradeoffs | [experience-first.md](engineering/experience-first.md) |
 
+## Test conventions
+
+Load [Test conventions](testing/conventions.md) when writing or reviewing tests, fakes or test data, regardless of language.
+
 ## Language index
 
 Apply the repository's formatter, linter and compiler configuration. For TypeScript/JavaScript use the existing tsconfig, package and lint/formatter configuration.
@@ -58,4 +62,4 @@ Apply the repository's formatter, linter and compiler configuration. For TypeScr
 | Python | writing, reviewing or simplifying Python | [code.md](languages/python/code.md) |
 | Python DDD | configured component, domain design or business workflows | [ddd.md](languages/python/ddd.md) |
 
-Apply corresponding repository overrides from `overrides/<file name>.md`, if present, after the selected language or architecture guidance.
+Apply corresponding repository overrides from `overrides/<file name>.md`, if present, after the selected guidance.
