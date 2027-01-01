@@ -72,9 +72,10 @@ def test_skill_runs_grounding_and_sketching_in_the_caller() -> None:
     )
     assert "Produce the one design package for the caller's task" in prompt
     assert "Use `practices` skill" not in prompt
+    assert "Use `principles` skill" in section(skill, "## Phase B")
     assert "Use `principles` skill" not in prompt
-    assert "Exhaust the design space" in prompt
-    assert "Contract-first design" in prompt
+    assert "Caller's usage first" in prompt
+    assert "Generate exactly one complete whole-shape design" in prompt
 
 
 def test_skill_has_one_full_flow() -> None:
@@ -106,19 +107,33 @@ def test_skill_does_not_use_explore_or_brainy_agents() -> None:
     assert not (SKILL / "subagents.md").exists()
 
 
-def test_skill_keeps_named_guidance_without_skill_calls() -> None:
+def test_skill_invokes_principles_with_contextual_triggers() -> None:
+    skill = (SKILL / "SKILL.md").read_text()
+    prompt = (SKILL / "sketch-prompt.md").read_text()
     combined = "\n".join(path.read_text() for path in SKILL.rglob("*.md"))
+    sketch = section(skill, "## Phase B")
+    implement = section(skill, "## Phase D")
+    scrap = section(skill, "## Phase E")
 
-    assert "Use `practices` skill" not in combined
-    assert "Use `principles` skill" not in combined
+    assert combined.count("Use `principles` skill:") == 1
     assert "`practices` skill" not in combined
-    assert "`principles` skill" not in combined
-    for term in (
-        "Foundational thinking",
-        "Outcome-oriented execution",
-        "Test behavior, not implementation",
+    assert "all applicable engineering principles, architecture profiles and language conventions" in sketch
+    assert "shape data, types, module ownership, interfaces, contracts, reuse and concurrent state" in sketch
+    assert "Reassess when scope or phase changes" in sketch
+    assert sketch.index("Use `principles` skill:") < sketch.index("Follow the [Sketch prompt]")
+    assert "Apply principles and component conventions to implementation, refactoring, regression diagnosis and behavioral verification" in implement
+    assert "Apply principles to reassess failed assumptions, domain ownership and architectural complexity" in scrap
+    assert "Use `principles` skill:" not in prompt
+    for name in (
+        "Domain modeling",
+        "Module design",
+        "Boundary discipline",
+        "Type system discipline",
+        "Reuse before reinventing",
+        "State management",
+        "Structural guards",
+        "Incremental evolution",
+        "Behavioral verification",
         "Fix root causes",
-        "Redesign from first principles",
-        "Subtract before you add",
     ):
-        assert term in combined
+        assert f"**{name}" not in combined

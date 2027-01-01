@@ -4,7 +4,7 @@
 
 Follow this file only on explicit request in Copilot CLI. Resolve the target with `git rev-parse --show-toplevel` and assets from this file's absolute path. Stop if the target is outside a Git repository.
 
-Sets up the environment for wf's domain-modeling skills: **single repo** (docs + codebase together) or **wrapping/harness repo** (multi-root workspace; reporoot tracks docs/decisions, codebase in a separate git-ignored `workspace/` repo).
+Sets up the environment for wf's engineering workflows: **single repo** (docs + codebase together) or **wrapping/harness repo** (multi-root workspace; reporoot tracks docs/decisions, codebase in a separate git-ignored `workspace/` repo).
 
 **Labels-only mode:** follow **4. Set up GitHub labels** in the tracker repository; skip plugin installation and every other setup step, then report the label check results.
 
@@ -53,7 +53,7 @@ Follow [github.md](./github.md) **Setup labels**. Done when all nine baseline la
 
 ## 5. Install factory-mode
 
-Ask the user whether to install the `factory-mode` skill at repo level; it holds the repo-level engineering instructions (principles, design preferences, playbooks). Yes → run from the reporoot:
+Ask the user whether to install the `factory-mode` skill at repo level; it holds the repo-level workflow instructions and playbooks. Yes → run from the reporoot:
 
 ```bash
 gh skill install antshc/brain plugins/wf/install/assets/factory-mode/SKILL.md --agent github-copilot --scope project
@@ -71,20 +71,19 @@ gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent
 
 Already installed → skip; never overwrite (no `-f`). Tell the user to add a runtime facts file (`<repo>-runtime.md`) and `features/` maps beside it (start commands, safety rules, feature obligations), and to run `/sync-skill` for upstream improvements.
 
-## 7. Install practices
+## 7. Install principles
 
-Ask the user whether to install the `practices` skill at repo level; it holds the repo's code and test style rules and architectural practices. Yes → check the existing project installation first.
+Install the project-scoped `principles` skill; WF design, implementation, review and verification callers depend on it. If the user declines, report that dependent workflows will be unavailable.
 
-- Existing `coding`, no `practices` → with user approval, rename its folder to `practices`; update skill name, heading, active invocations and upstream path references. Preserve local files and overrides.
-- Both installed → report collision and ask before merging; never overwrite either copy.
-- Already `practices` → skip; never overwrite (no `-f`).
-- Neither installed → run from the reporoot:
+- Already installed → preserve local files and overrides; do not overwrite (no `-f`). Configure missing component scopes.
+- Existing project `practices` or `coding` → propose a migration to `principles`, retaining intentional architecture, styles and overrides. Obtain approval before replacing the old skill or merging with an existing `principles` copy. Update local invocations and upstream paths, then remove the superseded skill only after checking the new copy.
+- Otherwise run from the reporoot:
 
 ```bash
-gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
+gh skill install antshc/brain plugins/wf/install/assets/principles/SKILL.md --agent github-copilot --scope project
 ```
 
-Tell the user to keep repo-specific differences in `overrides/<style file name>.md` beside the matching style file, remove unused stack styles, and use `/sync-skill` for upstream updates. Existing `.github/instructions/*.instructions.md` style files migrate to overrides plus a one-line pointer to the skill.
+Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign/anemic or Python DDD only where appropriate. Remove unused language/profile files and their index rows; keep engineering principles. Preserve repository-specific differences in `overrides/` beside the skill, and migrate existing style instructions into overrides with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
 
 ## Completion criteria
 
@@ -94,6 +93,6 @@ Tell the user to keep repo-specific differences in `overrides/<style file name>.
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
-- User asked about `practices`; if accepted, it is installed at project scope; it includes architectural practices.
+- Project-scoped `principles` installed and configured, or the user's decline and resulting workflow blockers reported.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.

@@ -81,7 +81,7 @@ Repo-level (run from the target repo; the WF installer offers it), then edit the
 ```sh
 gh skill install antshc/brain plugins/wf/install/assets/factory-mode/SKILL.md --agent github-copilot --scope project
 gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent github-copilot --scope project
-gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
+gh skill install antshc/brain plugins/wf/install/assets/principles/SKILL.md --agent github-copilot --scope project
 ```
 
 ### Kickstart
@@ -94,7 +94,7 @@ gh skill install antshc/brain engineering/kickstart --agent github-copilot --sco
 
 Run `/kickstart python`, `/kickstart react`, `/kickstart monorepo` or `/kickstart e2e` from the target repository. Specify the target project when necessary.
 
-The [Python coding style](plugins/wf/install/assets/practices/python/styles/python.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
+The [Python coding style](plugins/wf/install/assets/principles/languages/python/code.md) supplies OOP, domain modeling and type-safety instructions; it does not install tooling.
 
 #### Brain Python checks
 
@@ -192,7 +192,7 @@ Common everyday workflow automation skills. Expected to be useful to all develop
 - [architecture-records](plugins/wf/skills/architecture-records/SKILL.md): define Concepts through evidence and questioning; diagnose documentation drift with `doctor`; record settled ADRs, Concepts, Deployables, topology, and glossary terms; render bodies or bullets without saving; initialize missing docs and load, match, or sync architecture indexes. Select a route; index requests also select an action.
 - [review](plugins/wf/skills/review/SKILL.md): use `code` for PR findings (the orchestrator selects review objectives and runs parallel subagents per objective), `address` for existing threads, `blast-radius` for downstream risk, `tests-gap` for regression coverage, or `hitl` for human-led PR review.
 - [break-it](plugins/wf/skills/break-it/README.md): autonomously explore a system, feature or PR using risk-driven charters, feature maps and reproducible evidence.
-- [WF installer](plugins/wf/install/install.md): one-time repo setup for GitHub issue labels and doc layout, and offers repo-level `factory-mode`, `runtime` and `practices` installs; labels-only mode repairs missing labels. Backlog skills bundle their own GitHub guidance; research and docs initialization remain local, and other skills retain their Jira workflows.
+- [WF installer](plugins/wf/install/install.md): one-time repo setup for GitHub issue labels and doc layout, and offers repo-level `factory-mode` and `runtime` installs, plus project-scoped `principles`; labels-only mode repairs missing labels. Backlog skills bundle their own GitHub guidance; research and docs initialization remain local, and other skills retain their Jira workflows.
 
 #### Atlassian
 
@@ -230,7 +230,7 @@ General-purpose skills not tied to a specific platform.
 - [copilot](skills/engineering/copilot/SKILL.md): sketch types, signatures, and module structure before implementation without delegation, with embedded sharpening and a default human checkpoint.
 - [testing](plugins/wf/install/assets/testing/SKILL.md): select the minimal seam (unit, integration, component, e2e) and run it with evidence, including reproduce and regression runs.
 - [runtime](plugins/wf/install/assets/runtime/SKILL.md): repo-level skill to start and stop the repo's environments, navigate GUIs and APIs, arrange state, and prove outcomes through feature maps, including regression and exploratory modes. Discovers repo facts at run time; installed per repo by the WF installer.
-- [practices](plugins/wf/install/assets/practices/SKILL.md): repo-level indexed code and test styles and architectural practices (Python, .NET), with per-repo `overrides/`; agents load matching styles and indexed practices. Installed per repo by the WF installer.
+- [principles](plugins/wf/install/assets/principles/SKILL.md): project-scoped engineering principles, architecture profiles and language conventions; configured per component by the WF installer.
 - [render-mermaid-png](skills/engineering/render-mermaid-png/SKILL.md): render Mermaid diagrams as high-resolution PNGs.
 - [ask-dev](skills/engineering/ask-dev/SKILL.md): answer a manual tester's question about a codebase in black-box terms.
 - [to-spec](skills/engineering/to-spec/SKILL.md): turn the current conversation into a spec saved as Markdown in the session folder.
