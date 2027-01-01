@@ -6,7 +6,7 @@ description: >-
 
 # Subagents
 
-Select spawn settings; caller launches. Explicit caller settings win.
+Select spawn settings; caller launches. Explicit caller settings win. Profile settings are the user's explicit requirement: pass them without asking.
 
 | Profile | Agent names | Model | Fallback |
 |---|---|---|---|

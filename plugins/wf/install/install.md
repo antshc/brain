@@ -38,10 +38,10 @@ Check that `architecture-records` and `github` are available before writing targ
 
 ## 2. Seed the copilot instructions
 
-Seed content: [copilot-instructions.template.md](./copilot-instructions.template.md) — same section structure as a working harness example (topology, safety/targeting, authoritative sources, code navigation, external repos, build/validation, doc conventions, skills).
+Seed content: [copilot-instructions.template.md](./copilot-instructions.template.md) (safety/targeting, navigation, subagents).
 
 - Create `.github/copilot-instructions.md` if missing. If present, append only missing sections — no duplicate headings, no overwriting unrelated content.
-- Resolve every `{{placeholder}}` (e.g. `{{boardRepoName}}`, `{{codeRepoName}}`, `{{codeRepoSlug}}`) before writing — never leave a raw `{{...}}`. Drop sections 4/5/8/9 rows if no matching tooling/dependencies/skills exist beyond `gh`. For a single repo, drop/adjust `workspace/`-specific wording (sections 1, 2, 6).
+- Resolve every `{{placeholder}}` (e.g. `{{boardRepoName}}`, `{{codeRepoName}}`, `{{codeRepoSlug}}`) before writing — never leave a raw `{{...}}`. For a single repo, replace section 1's `workspace/` bullets and table with the repo's name and origin; keep the search scope, build artifact and origin check rules.
 
 ## 3. Bootstrap the docs
 
