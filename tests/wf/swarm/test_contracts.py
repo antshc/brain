@@ -96,7 +96,7 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     launch = IMPLEMENTER
     analysis = ANALYSIS
     chore = CHORE
-    assert re.search(r'\*Use `principles` skill: [^*]*matching indexed principles for implementation\.\*', agent)
+    assert 'Apply principles to implementation and reuse.' in agent
     reuse = (ROOT.parent.parent / 'install/assets/principles/engineering/reuse-before-reinventing.md').read_text()
     assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
@@ -108,11 +108,15 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
 
 def test_codey_loads_contextual_principles_index():
     agent = CODEY.read_text()
-    for phase in ('Prepare', 'Implement', 'Verify'):
-        step = agent.split(f'**{phase}.**', 1)[1].split('\n', 1)[0]
-        call = re.search(r'\*Use `principles` skill: ([^*]+)\*', step)[1]
-        assert call.strip()
-    loading = agent.split('## Grounding and Reassessment', 1)[1].split('## Workflow', 1)[0]
+    assert agent.count('Use `principles` skill:') == 1
+    prepare = agent.split('**Prepare.**', 1)[1].split('\n', 1)[0]
+    assert prepare.index('Use `principles` skill:') < prepare.index('already satisfied')
+    implement = agent.split('**Implement.**', 1)[1].split('\n', 1)[0]
+    assert 'Apply principles to implementation and reuse.' in implement
+    assert 'apply principles to regression diagnosis' in implement
+    verify = agent.split('**Verify.**', 1)[1].split('\n', 1)[0]
+    assert 'Apply principles to behavioral verification.' in verify
+    loading = agent.split('## Guidance', 1)[1].split('## Workflow', 1)[0]
     for rule in ('through EOF', 'every applicable repository instruction and index entry',
                  'Never substitute summaries or memory'):
         assert rule in loading

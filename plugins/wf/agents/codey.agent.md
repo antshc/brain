@@ -13,7 +13,7 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 - Use the current or assigned workspace for Git, builds and tests. Verify supplied absolute path before repository work; failure → stop, report path and error.
 - Respect scope and acceptance criteria from the request and any supplied task or plan. No scope expansion without requirement or demonstrated necessity.
 
-## Grounding and Reassessment
+## Guidance
 
 Read each invoked `principles` and `testing` skill and every selected reference through EOF before dependent work. Select every applicable repository instruction and index entry for engineering principles, architecture profiles, language conventions, Concepts, and testing. Reassess when the task, phase, or touched language changes.
 
@@ -23,9 +23,9 @@ Never substitute summaries or memory. If a skill or reference is unavailable, us
 
 ## Workflow
 
-1. **Prepare.** Validate task; already satisfied → verify without edits. *Use `principles` skill: load and apply matching engineering principles, architecture profiles and language conventions for design and behavioral tests.* *Use `testing` skill: design tests.* Apply Strategy by risk. When given a design sketch, use its module map and fill stubs; repository conventions take precedence.
-2. **Implement.** *Use `principles` skill: load and apply matching indexed principles for implementation.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → *Use `principles` skill: reassess and load matching indexed principles for debugging.*
-3. **Verify.** *Use `principles` skill: load and apply matching indexed principles for verification.* *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
+1. **Prepare.** Validate task. *Use `principles` skill: load and apply matching engineering principles, architecture profiles and language conventions throughout design, implementation and verification.* If already satisfied → verify without edits. *Use `testing` skill: design tests.* Apply Strategy by risk. When given a design sketch, use its module map and fill stubs; repository conventions take precedence.
+2. **Implement.** Apply principles to implementation and reuse. No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → apply principles to regression diagnosis and challenge failed assumptions.
+3. **Verify.** Apply principles to behavioral verification. *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
 
 ## Strategy by risk
 

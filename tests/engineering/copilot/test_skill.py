@@ -115,14 +115,14 @@ def test_skill_invokes_principles_with_contextual_triggers() -> None:
     implement = section(skill, "## Phase D")
     scrap = section(skill, "## Phase E")
 
-    assert combined.count("Use `principles` skill:") == 3
+    assert combined.count("Use `principles` skill:") == 1
     assert "`practices` skill" not in combined
     assert "all applicable engineering principles, architecture profiles and language conventions" in sketch
     assert "shape data, types, module ownership, interfaces, contracts, reuse and concurrent state" in sketch
     assert "Reassess when scope or phase changes" in sketch
     assert sketch.index("Use `principles` skill:") < sketch.index("Follow the [Sketch prompt]")
-    assert "implementation, refactoring, regression diagnosis and behavioral verification" in implement
-    assert "failed assumptions, domain ownership and architectural complexity" in scrap
+    assert "Apply principles and component conventions to implementation, refactoring, regression diagnosis and behavioral verification" in implement
+    assert "Apply principles to reassess failed assumptions, domain ownership and architectural complexity" in scrap
     assert "Use `principles` skill:" not in prompt
     for name in (
         "Domain modeling",

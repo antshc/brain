@@ -92,7 +92,7 @@ or return without this.
 Implement in the target checkout's current branch. **MUST NOT** create or switch
 branches or worktrees unless the user asks.
 
-*Use `principles` skill: apply matching engineering principles and component conventions for implementation, refactoring, regression diagnosis and behavioral verification.*
+Apply principles and component conventions to implementation, refactoring, regression diagnosis and behavioral verification.
 
 Replace `not implemented` bodies with code, and pseudocode with logic. The sketch is the
 contract. Deviations from it are signal to surface, not friction to absorb
@@ -106,7 +106,7 @@ and tests pass.
 If implementation keeps producing friction the sketch can't absorb, throw the
 sketch out. Don't bolt fixes onto a wrong design.
 
-*Use `principles` skill: reassess failed assumptions, domain ownership and architectural complexity before redesigning.*
+Apply principles to reassess failed assumptions, domain ownership and architectural complexity before redesigning.
 
 The signal is a *pattern*, not a single instance. Tells:
 
