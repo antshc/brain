@@ -4,7 +4,9 @@
 
 A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.
 
-Select the unit boundary and dependency substitutions using the component’s unit testing profile.
+Cover business rules at their owning boundary; cover interactions and workflows where they are composed. Prefer real collaborators when their interaction matters; substitute independent capabilities to focus the test.
+
+Use component tests for representative workflows, meaningful interactions, critical failures and production composition. Use integration tests for real resource and protocol contracts. Reuse existing tests; add scenarios for distinct failure mechanisms and material risks.
 
 Judge each test against four criteria:
 
@@ -13,7 +15,7 @@ Judge each test against four criteria:
 - **Equivalence partitioning.** Test representative inputs from each behavioral equivalence class. Avoid redundant combinations.
 - **Test pyramid.** Test at the lowest effective test level supported by the project.
 
-Keep a test that catches broken behavior and survives internal changes. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type callers branch on; assert exact wording only when the message is itself a public contract. Contract invariants, including compile-time checks, are behavior too.
+Keep a test that catches broken behavior and survives internal changes. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type callers branch on; assert exact wording only when the message is itself a public contract. Assert effect multiplicity when contractual. Contract invariants, including compile-time checks, are behavior too.
 
 ## Prove it works
 

@@ -59,7 +59,7 @@ Use the project's discovered test levels and ordering. The table is a reference 
 
 | # | Type | Seam | Proves | Cannot prove | Typical form |
 |---|---|---|---|---|---|
-| 0 | unit | configured unit testing profile; in-process collaborators and doubles | logic, branching, mapping | any real dependency behavior | `*.UnitTests` / `test_*.py` / `*.spec.ts`, filtered to exclude integration categories |
+| 0 | unit | one class or collaborating classes; in-process collaborators and doubles | logic, branching, mapping | real external dependency behavior | `*.UnitTests` / `test_*.py` / `*.spec.ts`, filtered to exclude integration categories |
 | 1 | integration — db | one accessor/repository vs local DB emulator or container | queries, persistence, serialization | provider behavior the emulator lacks | `*.IntegrationTests` vs DB emulator or Testcontainers |
 | 2 | integration — cloud | one SDK/proxy adapter vs dev/test cloud account | IAM, quota, SDK errors, eventual consistency | cross-service flow | cloud proxy/client tests with dev-account settings |
 | 3 | component — in-process | whole service via its public API; test project hosts it in-process with mocked dependencies or fake config | end-to-end flow inside the service | wire format, real dependency behavior | `WebApplicationFactory`-style host, mock platform selected by env var |
@@ -79,7 +79,7 @@ Use the project's discovered test levels and ordering. The table is a reference 
 
 Apply when selecting, adding or updating tests. Honor explicit caller scope and the project's supported test levels.
 
-- **Test Seams:** Apply Behavioral verification and the configured unit testing profile when selecting entry and substitution seams.
+- **Test Seams:** Apply Behavioral verification to select test levels, entry points, collaborators and scenarios.
 - **FIRST:** Keep tests fast, independent, repeatable, self-validating and timely.
 
 **Done when:** entry seam and dependency modes are justified by the claim.

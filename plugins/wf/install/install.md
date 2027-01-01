@@ -75,7 +75,7 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to add a ru
 
 Install the project-scoped `principles` skill; WF design, implementation, review and verification callers depend on it. If the user declines, report that dependent workflows will be unavailable.
 
-- Already installed → preserve local files and overrides; do not overwrite (no `-f`). For older installations, reconcile the unit testing profiles, index and language test rules with upstream before configuring missing selections; preserve intentional local conventions. Configure missing component scopes and unit testing selections.
+- Already installed → preserve local files and overrides; do not overwrite (no `-f`). Configure missing component scopes.
 - Existing project `practices` or `coding` → propose a migration to `principles`, retaining intentional architecture, styles and overrides. Obtain approval before replacing the old skill or merging with an existing `principles` copy. Update local invocations and upstream paths, then remove the superseded skill only after checking the new copy.
 - Otherwise run from the reporoot:
 
@@ -83,7 +83,7 @@ Install the project-scoped `principles` skill; WF design, implementation, review
 gh skill install antshc/brain plugins/wf/install/assets/principles/SKILL.md --agent github-copilot --scope project
 ```
 
-Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign/anemic or Python DDD only where appropriate. Ask the user to select Solitary or Sociable unit testing per component, recording selections in the Components table. Preserve existing selections. Remove unused language and architecture profile files and their index rows; keep engineering principles and unit testing profiles. Preserve repository-specific differences in `overrides/` beside the skill, and migrate existing style instructions into overrides with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
+Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign/anemic or Python DDD only where appropriate. Remove unused language and architecture profile files and their index rows; keep engineering principles. Preserve repository-specific differences in `overrides/` beside the skill, and migrate existing style instructions into overrides with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
 
 ## Completion criteria
 
