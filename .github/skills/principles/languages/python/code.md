@@ -42,10 +42,6 @@ Follow neighboring conventions for unspecified style.
 - MUST print user-facing errors to `sys.stderr`.
 - SHOULD reuse the module's existing `logging` pattern for diagnostic detail when one already exists.
 
-## Tests
-
-- MUST NOT add boolean parameters to test functions, parametrized cases or test helpers when an enum, a domain value, a collection or a separately named helper can express the case. Allowed: the boolean is the input of the contract under test.
-
 ## Scope discipline
 
 - MUST NOT add docstrings/comments that restate the next line.

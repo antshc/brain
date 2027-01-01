@@ -177,14 +177,37 @@ def test_behavioral_verification_selects_minimal_effective_coverage():
     assert 'representative workflows, meaningful interactions, critical failures and production composition' in verification
     assert 'add scenarios for distinct failure mechanisms and material risks.' in verification
     dotnet = (upstream / 'languages/dotnet/tests.md').read_text()
-    assert 'apply Behavioral verification when constructing the SUT and selecting collaborators' in dotnet
+    assert 'Assert effect multiplicity when contractual.' in verification
     assert 'strict mocks for substituted behavioral interfaces' in dotnet
-    assert 'verify command multiplicity when it forms part of the behavioral contract' in dotnet
+    assert 'explicit `Verify` counts for contractual multiplicity' in dotnet
     assert 'MUST NOT use `Times.Exactly(N)`' not in dotnet
     installer = (REPO / 'plugins/wf/install/install.md').read_text()
     assert 'unit testing profile' not in installer
     testing = (REPO / 'plugins/wf/install/assets/testing/SKILL.md').read_text()
     assert 'Apply Behavioral verification to select test levels, entry points, collaborators and scenarios.' in testing
+
+
+def test_shared_test_conventions_are_language_independent():
+    upstream = REPO / 'plugins/wf/install/assets/principles'
+    local = REPO / '.github/skills/principles'
+    shared = (upstream / 'test-conventions.md').read_text()
+    assert shared == (local / 'test-conventions.md').read_text()
+    assert 'parameterize two or more distinct cases of the same behavior' in shared
+    assert 'Use boolean parameters when the boolean is an input of the contract under test.' in shared
+    assert 'select collaborators according to Behavioral verification' in shared
+    for root in (upstream, local):
+        index = (root / 'SKILL.md').read_text()
+        assert 'Load [Test conventions](test-conventions.md) when writing or reviewing tests' in index
+        python = (root / 'languages/python/code.md').read_text()
+        assert 'MUST NOT add boolean parameters to test functions' not in python
+    dotnet = (upstream / 'languages/dotnet/tests.md').read_text()
+    assert 'MUST NOT add boolean parameters to test methods' not in dotnet
+    assert '[Fact]' in dotnet and '[Theory]' in dotnet and '[InlineData]' in dotnet
+    assert 'NullLogger<T>.Instance' in dotnet and 'It.IsAny' in dotnet
+    assert 'strict mocks for substituted behavioral interfaces' in dotnet
+    assert '[Fact]' not in shared and '[Theory]' not in shared and 'It.IsAny' not in shared
+    installer = (REPO / 'plugins/wf/install/install.md').read_text()
+    assert 'keep engineering principles and shared test conventions' in installer
 
 
 def test_swarm_owns_delegated_task_and_failure_policy():
