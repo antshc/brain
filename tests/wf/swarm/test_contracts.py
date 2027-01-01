@@ -190,14 +190,14 @@ def test_behavioral_verification_selects_minimal_effective_coverage():
 def test_shared_test_conventions_are_language_independent():
     upstream = REPO / 'plugins/wf/install/assets/principles'
     local = REPO / '.github/skills/principles'
-    shared = (upstream / 'testing/conventions.md').read_text()
-    assert shared == (local / 'testing/conventions.md').read_text()
+    shared = (upstream / 'test-conventions.md').read_text()
+    assert shared == (local / 'test-conventions.md').read_text()
     assert 'parameterize two or more distinct cases of the same behavior' in shared
     assert 'Use boolean parameters when the boolean is an input of the contract under test.' in shared
     assert 'select collaborators according to Behavioral verification' in shared
     for root in (upstream, local):
         index = (root / 'SKILL.md').read_text()
-        assert 'Load [Test conventions](testing/conventions.md) when writing or reviewing tests' in index
+        assert 'Load [Test conventions](test-conventions.md) when writing or reviewing tests' in index
         python = (root / 'languages/python/code.md').read_text()
         assert 'MUST NOT add boolean parameters to test functions' not in python
     dotnet = (upstream / 'languages/dotnet/tests.md').read_text()
