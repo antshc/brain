@@ -136,7 +136,11 @@ def test_project_principles_preserve_indexed_languages_and_architecture():
         assert 'name: principles' in index.split('---', 2)[1]
         assert len(list((root / 'engineering').glob('*.md'))) == 14
         assert 'Python DDD' in index
-        assert 'never infer DDD or IDesign from language alone' in index
+        assert 'A component without an architecture profile uses repository conventions.' in index
+        assert index.count('through EOF') == 1
+        assert 'Read this index and selected references through EOF.' in index
+        assert 'do not recursively load them' not in index
+        assert 'Do not substitute memory or load unrelated profiles' not in index
         for target in re.findall(r'\]\(([^)]+\.md)\)', index):
             assert (root / target).is_file()
         assert not root.with_name('practices').exists()
