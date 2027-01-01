@@ -12,7 +12,7 @@ Output a design package under `synthesis/`: `sketch/` with real source files (ty
 
 Read How findings and linked governing documents through EOF. Follow docs over drifting code; use cited implementations as evidence. Honor Concepts and ADRs in Docs basis.
 
-*Use `practices` skill: shape classes, methods, types, interfaces and module boundaries with matching architecture profiles and language conventions; `Module design`, `Domain modeling`, `Incremental evolution`, `Reuse before reinventing`.*
+*Use `practices` skill: guide the code sketch; `Module design`, `Domain modeling`, `Incremental evolution`, `Reuse before reinventing`.*
 
 Ground choices in repository conventions and linked evidence. Cite material principles and tradeoffs in Synthesis.
 
@@ -22,7 +22,7 @@ Missing skill or reference → use repository instructions and documented equiva
 
 - Caller's usage first. Write the README-style usage and two or three real call sites before the types, then derive the type sketch from them. The two must agree, so reconcile the sketch to the usage, not the reverse.
 - Generate exactly one complete whole-shape design. Refine it with the loaded practices before writing the Synthesis decision. Record why the shape fits and leave unresolved gaps under `Open questions and risks`.
-- Make boundaries visible. `not implemented` errors for bodies, `// TODO` pseudocode for tricky logic, doc comments stating intent and invariants. A reader should trace data from input to output by reading types and signatures alone.
+- Make module boundaries visible. `not implemented` errors for bodies, `// TODO` pseudocode for tricky logic, doc comments stating intent and invariants. A reader should trace data from input to output by reading types and signatures alone.
 - For each new helper, abstraction or dependency, name the closest existing one and why it does not fit.
 - An edge case left unhandled gets one line under `Tradeoffs accepted`, no code.
 

@@ -69,7 +69,7 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "at most twice" in sketch
     assert brainy.count("`practices` skill") == 1
     assert "`principles` skill" not in brainy
-    assert "architecture profiles and language conventions" in brainy
+    assert "Use `practices` skill: guide the code sketch" in brainy
     assert "`Incremental evolution`" in brainy
     assert "Never spawn subagents" in brainy
     for requirement in (
