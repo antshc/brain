@@ -5,7 +5,7 @@
 ## Unit tests
 
 - MUST test through public API (verify what, not how).
-- MUST apply Behavioral verification when constructing the SUT and selecting collaborators. Reuse existing fixture setup where sufficient. Data types and existing fakes stay real.
+- MUST apply Behavioral verification when constructing the SUT and selecting collaborators. Preserve existing fixture setup when extending a test class where sufficient. Data types and existing fakes stay real.
 - MUST use strict mocks for substituted behavioral interfaces.
 - MUST give the SUT `NullLogger<T>.Instance` (or a test-output logger when test output needs the logs); MUST NOT mock or capture loggers, or assert log messages.
 - MUST stub relevant contract responses explicitly.
@@ -15,8 +15,9 @@
 - MUST NOT call `.Should()` after `?.`: a null value skips the assertion.
 - MUST create the SUT in the test constructor via `new`.
 - MUST pass exact argument values to `Setup` and `Verify`. Use `It.IsAny` only for a value the test cannot construct or reach.
-- MUST verify only calls that are the outcome (commands), each with its own `Verify`. MUST verify command multiplicity when it forms part of the behavioral contract; strict mocks permit repeated expected calls and do not detect missing calls. MUST NOT verify reads: the asserted result proves them, and `VerifyAll()` checks every setup, reads included.
-- MUST NOT duplicate checks for unexpected calls or wrong arguments already rejected by strict mocks. Verify contractual forbidden commands when a strict mock alone cannot prove their absence. Exception: a SUT that catches exceptions can swallow strict-mock failures; there, `VerifyAll()` the expected calls and assert the observable outcome, `Times.Never` included.
+- MUST verify only calls that are the outcome (commands), each with its own `Verify`; a strict mock does not fail on a missing call. MUST NOT verify reads: the asserted result proves them, and `VerifyAll()` checks every setup, reads included.
+- MUST NOT add `Verify` for what a strict mock already fails on: an unexpected call or a wrong argument. Exception: a SUT that catches exceptions swallows strict-mock failures; there, `VerifyAll()` the expected calls and assert the observable outcome, `Times.Never` included.
+- MUST verify command multiplicity when it forms part of the behavioral contract; a strict mock does not fail on repeated expected calls. Verify forbidden commands when a strict mock alone cannot prove their absence.
 - MUST NOT test private methods directly.
 - MUST use behavior-oriented test names `MethodOrBehavior_Condition_ExpectedResult` (for example `Read_WhenNoData_ReturnsEmpty`), plain English, expected result last.
 - MUST write a single-case test as a `[Fact]`; use `[Theory]`/`[InlineData]` only for two or more distinct cases.

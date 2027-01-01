@@ -167,11 +167,11 @@ def test_behavioral_verification_selects_minimal_effective_coverage():
         assert not (root / 'testing/sociable.md').exists()
     verification = (upstream / 'engineering/behavioral-verification.md').read_text()
     assert verification == (local / 'engineering/behavioral-verification.md').read_text()
-    assert 'Cover business rules at their owning boundary.' in verification
-    assert 'Choose the lowest effective test level.' in verification
+    assert 'Cover business rules at their owning boundary;' in verification
+    assert 'Test at the lowest effective test level supported by the project.' in verification
     assert 'Prefer real collaborators when their interaction matters; substitute independent capabilities' in verification
     assert 'representative workflows, meaningful interactions, critical failures and production composition' in verification
-    assert 'Add scenarios for distinct failure mechanisms and material risks.' in verification
+    assert 'add scenarios for distinct failure mechanisms and material risks.' in verification
     dotnet = (upstream / 'languages/dotnet/tests.md').read_text()
     assert 'apply Behavioral verification when constructing the SUT and selecting collaborators' in dotnet
     assert 'strict mocks for substituted behavioral interfaces' in dotnet

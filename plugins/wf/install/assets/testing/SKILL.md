@@ -59,7 +59,7 @@ Use the project's discovered test levels and ordering. The table is a reference 
 
 | # | Type | Seam | Proves | Cannot prove | Typical form |
 |---|---|---|---|---|---|
-| 0 | unit | one class or collaborating classes; in-process collaborators and doubles | logic, branching, mapping | any real dependency behavior | `*.UnitTests` / `test_*.py` / `*.spec.ts`, filtered to exclude integration categories |
+| 0 | unit | one class or collaborating classes; in-process collaborators and doubles | logic, branching, mapping | real external dependency behavior | `*.UnitTests` / `test_*.py` / `*.spec.ts`, filtered to exclude integration categories |
 | 1 | integration — db | one accessor/repository vs local DB emulator or container | queries, persistence, serialization | provider behavior the emulator lacks | `*.IntegrationTests` vs DB emulator or Testcontainers |
 | 2 | integration — cloud | one SDK/proxy adapter vs dev/test cloud account | IAM, quota, SDK errors, eventual consistency | cross-service flow | cloud proxy/client tests with dev-account settings |
 | 3 | component — in-process | whole service via its public API; test project hosts it in-process with mocked dependencies or fake config | end-to-end flow inside the service | wire format, real dependency behavior | `WebApplicationFactory`-style host, mock platform selected by env var |
@@ -86,7 +86,7 @@ Apply when selecting, adding or updating tests. Honor explicit caller scope and 
 
 ## Design tests
 
-Before writing tests, map each behavior to a discovered test level, entry seam, substitution seams and existing suite or fixture. Apply Testing strategy. Identify remaining coverage gaps.
+Before writing tests, map each behavior to a discovered test level, entry seam, substitution seams and existing suite or fixture. Apply Testing strategy. Identify gaps not covered by existing tests; avoid duplicating equivalent evidence across levels.
 
 Return a concise mapping: behavior → level/suite → entry seam → dependency modes → scenarios and expected outcomes. Report missing seams or unsupported levels explicitly. Design stops here without edits or execution.
 
