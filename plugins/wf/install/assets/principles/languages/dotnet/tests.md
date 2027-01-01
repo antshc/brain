@@ -5,9 +5,10 @@
 ## Unit tests
 
 - MUST test through public API (verify what, not how).
-- MUST isolate the SUT in a new test class: give every injected behaviour interface a strict mock, internal ones too; never build the SUT with a real collaborator. An existing class keeps its setup, but a dependency you add to it is a strict mock too. Data types and existing fakes stay real.
+- MUST construct the SUT according to the configured unit testing profile. Preserve existing fixture setup when extending a test class; apply the profile to new collaborators. Data types and existing fakes stay real.
+- MUST use strict mocks for substituted behavioral interfaces.
 - MUST give the SUT `NullLogger<T>.Instance` (or a test-output logger when test output needs the logs); MUST NOT mock or capture loggers, or assert log messages.
-- MUST test a collaborator's rules in its own tests; the consumer's tests stub each answer the SUT branches on, without re-implementing the rule in `Setup`.
+- MUST stub relevant contract responses explicitly.
 - MUST use dependency injection for external dependencies.
 - MUST use `// Arrange`, `// Act`, `// Assert` sections; in an existing class, follow its layout.
 - MUST keep one logical assertion per test. Read each checked value into a named `actual...` local and assert it in its own statement; never pack values into an array, tuple, anonymous object or chained collection assertion.
