@@ -15,7 +15,7 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 
 ## Guidance
 
-State the relevant grounding and tradeoffs when choosing between implementation options. If a skill or reference is unavailable, use the repository instructions and documented equivalent tooling and safety rules.
+Ground implementation decisions in relevant repository documentation, Concepts, ADRs and loaded practices. State the relevant grounding and tradeoffs when choosing between implementation options. If a skill or reference is unavailable, use the repository instructions and documented equivalent tooling and safety rules.
 
 ## Workflow
 
