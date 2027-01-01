@@ -68,14 +68,13 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch
     assert brainy.index("`practices` skill") < brainy.index("`principles` skill")
-    assert "full architecture and coding-style set" in brainy
+    assert "architecture and coding style" in brainy
     assert "each sketched language's index" in brainy
-    assert "`principles` skill: select `Exhaust the design space`, `Screen design red flags`" in brainy
+    assert "plus every other matching principle; `Subtract before you add`" in brainy
     assert "Never spawn subagents" in brainy
     combined = "\n".join((skill, brainy, rationale))
     assert "Generate exactly one complete whole-shape design" in skill
     assert "Generate exactly one complete whole-shape design" in brainy
-    assert "Exhaust the design space" in brainy
     for removed in (
         "at least two",
         "Design it twice",
@@ -90,7 +89,7 @@ def test_sketch_screens_one_candidate_before_synthesis_without_execution():
     brainy = (ARCHITECT / "agents/sketch.md").read_text()
     sketch = phase(skill, "## Phase B")
 
-    for principle in ("Exhaust the design space", "Screen design red flags"):
+    for principle in ("Subtract before you add", "Reuse before reinventing", "Screen design red flags"):
         assert f"`{principle}`" in sketch and f"`{principle}`" in brainy
     assert "`principles` skill" in sketch
     assert "before writing the Synthesis decision" in brainy
@@ -110,8 +109,9 @@ def test_open_questions_resolved_without_ask_user_tool():
     assert "Run identically in both modes, before any human answer" in resolve
     assert "Never call the ask-user tool" in resolve
     assert "mark the best one `(recommended)`" in resolve
-    assert "Checkpoint mode: print the open questions and risks" in resolve
-    assert "Autonomous mode: take each `(recommended)` option" in resolve
+    assert "Take each `(recommended)` option" in resolve
+    assert "Hard-to-reverse choices" in resolve
+    assert "Autonomous mode: no such choice → proceed" in resolve
     assert "[Resolve open questions](resolve-open-questions.md)" in phase(skill, "## Phase C")
 
 

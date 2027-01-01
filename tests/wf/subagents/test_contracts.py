@@ -90,7 +90,7 @@ def test_architect_spawns_exactly_one_brainy_without_judge():
     assert "exactly one `brainy` agent" in playbook
     assert "judge" not in playbook.lower()
     assert "Deep modules" not in playbook
-    for name in ("Exhaust the design space", "Model the domain", "Type system discipline"):
+    for name in ("Subtract before you add", "Reuse before reinventing", "Screen design red flags"):
         assert f"`{name}`" in brainy, name
     assert "Generate exactly one complete whole-shape design" in brainy
     assert "Do not draft, compare, or retain alternatives" not in brainy

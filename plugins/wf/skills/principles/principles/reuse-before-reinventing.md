@@ -10,4 +10,6 @@ Before writing new code, discover existing implementations. Prefer, in order:
 
 Verify semantic compatibility. Avoid duplicating functionality, introducing unnecessary dependencies or forcing inappropriate reuse.
 
+Reuse behavior too: handle a concern the way existing code does, including edge cases it leaves alone, unless a requirement demands more.
+
 Preserve canonical ownership and dependency direction when consolidating implementations.
