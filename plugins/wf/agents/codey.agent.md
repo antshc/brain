@@ -15,15 +15,15 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 
 ## Grounding and Reassessment
 
-Read each invoked `principles`, `practices`, `testing` skill and every selected reference through EOF before dependent work. Select every applicable repository instruction and index entry for principles, practices, concepts, code style, and testing. Reassess when the task, phase, or touched language changes.
+Read each invoked `principles` and `testing` skill and every selected reference through EOF before dependent work. Select every applicable repository instruction and index entry for engineering principles, architecture profiles, language conventions, Concepts, and testing. Reassess when the task, phase, or touched language changes.
 
-Ground implementation decisions in the loaded principles, practices, concepts, code style, and testing guidance. State the relevant grounding and tradeoffs when choosing between implementation options.
+Ground implementation decisions in the loaded principles, Concepts and testing guidance. State the relevant grounding and tradeoffs when choosing between implementation options.
 
 Never substitute summaries or memory. If a skill or reference is unavailable, use the repository instructions and documented equivalent tooling and safety rules.
 
 ## Workflow
 
-1. **Prepare.** Validate task; already satisfied → verify without edits. *Use `principles` skill: load and apply matching indexed principles for design and behavioral tests.* *Use `practices` skill: load and apply matching repository styles and architectural practices.* *Use `testing` skill: design tests.* Apply Strategy by risk.
+1. **Prepare.** Validate task; already satisfied → verify without edits. *Use `principles` skill: load and apply matching engineering principles, architecture profiles and language conventions for design and behavioral tests.* *Use `testing` skill: design tests.* Apply Strategy by risk. When given a design sketch, use its module map and fill stubs; repository conventions take precedence.
 2. **Implement.** *Use `principles` skill: load and apply matching indexed principles for implementation.* No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → *Use `principles` skill: reassess and load matching indexed principles for debugging.*
 3. **Verify.** *Use `principles` skill: load and apply matching indexed principles for verification.* *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
 

@@ -75,9 +75,7 @@ paths, open questions, and risks; then wait for the human before Phase D. Skip
 the checkpoint only when the caller explicitly requests autonomous mode. In
 autonomous mode, take each recommended option and record why.
 
-The sketch can ship as its own commit either way, as the "scaffold first" mode
-of **Foundational thinking**. Planned and scoped breakage during fill-in is
-fine, per **Outcome-oriented execution**.
+The sketch can ship as its own verifiable scaffold commit. Planned and scoped breakage during fill-in is fine, per **Incremental evolution**.
 
 If the human pushes back on the shape, treat that as Phase A evidence. Re-ground
 and re-run Phase B before writing more code.
@@ -92,9 +90,7 @@ or return without this.
 Implement in the target checkout's current branch. **MUST NOT** create or switch
 branches or worktrees unless the user asks.
 
-Apply all architectural practices and matching style rules for each touched
-language. Apply **Foundational thinking**, **Outcome-oriented execution**,
-**Test behavior, not implementation**, and **Fix root causes**. Replace
+Apply configured architecture and language conventions for affected components. Apply **Domain modeling**, **Incremental evolution**, **Behavioral verification**, and **Fix root causes**. Replace
 `not implemented` bodies with code, and pseudocode with logic. The sketch is the
 contract. Deviations from it are signal to surface, not friction to absorb
 silently. If a function needs a parameter the sketch didn't anticipate, ask
@@ -105,8 +101,7 @@ and tests pass.
 ## Phase E: Scrap when the architecture is wrong
 
 If implementation keeps producing friction the sketch can't absorb, throw the
-sketch out. Don't bolt fixes onto a wrong design, per **Redesign from first
-principles** and **Fix root causes**.
+sketch out. Don't bolt fixes onto a wrong design, per **Incremental evolution** and **Fix root causes**.
 
 The signal is a *pattern*, not a single instance. Tells:
 
@@ -127,8 +122,8 @@ When you scrap:
 1. Trace what's been built; repeat the Phase A grounding with the friction
    evidence.
 2. Redesign as if the new constraints had been day-one assumptions, per
-   **Redesign from first principles**.
-3. Subtract before adding, per **Subtract before you add**. The new sketch
+   **Incremental evolution**.
+3. Subtract before adding, per **Incremental evolution**. The new sketch
    should be smaller than the old one before it grows.
 4. Return to Phase B and create a revised sketch.
 

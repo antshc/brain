@@ -73,8 +73,8 @@ def test_skill_runs_grounding_and_sketching_in_the_caller() -> None:
     assert "Produce the one design package for the caller's task" in prompt
     assert "Use `practices` skill" not in prompt
     assert "Use `principles` skill" not in prompt
-    assert "Exhaust the design space" in prompt
-    assert "Contract-first design" in prompt
+    assert "Module design" in prompt
+    assert "Define contracts before implementation" in prompt
 
 
 def test_skill_has_one_full_flow() -> None:
@@ -114,11 +114,10 @@ def test_skill_keeps_named_guidance_without_skill_calls() -> None:
     assert "`practices` skill" not in combined
     assert "`principles` skill" not in combined
     for term in (
-        "Foundational thinking",
-        "Outcome-oriented execution",
-        "Test behavior, not implementation",
+        "Domain modeling",
+        "Incremental evolution",
+        "Behavioral verification",
         "Fix root causes",
-        "Redesign from first principles",
-        "Subtract before you add",
+        "Module design",
     ):
         assert term in combined

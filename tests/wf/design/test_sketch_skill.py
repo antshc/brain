@@ -67,10 +67,10 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "select `reasoner` profile for `brainy`" in sketch
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch
-    assert brainy.index("`practices` skill") < brainy.index("`principles` skill")
-    assert "architecture and coding style" in brainy
-    assert "each sketched language's index" in brainy
-    assert "plus every other matching principle; `Subtract before you add`" in brainy
+    assert brainy.count("`principles` skill") == 1
+    assert "`practices` skill" not in brainy
+    assert "architecture profiles and language conventions" in brainy
+    assert "`Incremental evolution`" in brainy
     assert "Never spawn subagents" in brainy
     combined = "\n".join((skill, brainy, rationale))
     assert "Generate exactly one complete whole-shape design" in skill
@@ -89,7 +89,7 @@ def test_sketch_screens_one_candidate_before_synthesis_without_execution():
     brainy = (ARCHITECT / "agents/sketch.md").read_text()
     sketch = phase(skill, "## Phase B")
 
-    for principle in ("Subtract before you add", "Reuse before reinventing", "Screen design red flags"):
+    for principle in ("Incremental evolution", "Reuse before reinventing", "Module design"):
         assert f"`{principle}`" in sketch and f"`{principle}`" in brainy
     assert "`principles` skill" in sketch
     assert "before writing the Synthesis decision" in brainy
@@ -127,7 +127,7 @@ def test_agree_is_opt_in():
     assert "`design` skill" not in skill
     assert "design-only" not in skill
     implement = phase(skill, "## Phase D")
-    assert "architectural practices" in implement and "`principles` skill" in implement
+    assert "architecture profiles and language conventions" in implement and "`principles` skill" in implement
 
 
 def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():

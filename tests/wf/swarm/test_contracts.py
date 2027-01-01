@@ -97,7 +97,7 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     analysis = ANALYSIS
     chore = CHORE
     assert re.search(r'\*Use `principles` skill: [^*]*matching indexed principles for implementation\.\*', agent)
-    reuse = (ROOT.parent / 'principles/principles/reuse-before-reinventing.md').read_text()
+    reuse = (ROOT.parent.parent / 'install/assets/principles/engineering/reuse-before-reinventing.md').read_text()
     assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
     assert 'semantically compatible candidate' not in launch
@@ -106,7 +106,7 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     assert '`Reuse before reinventing`' in chore
 
 
-def test_codey_loads_contextual_principles_and_practices_indexes():
+def test_codey_loads_contextual_principles_index():
     agent = CODEY.read_text()
     for phase in ('Prepare', 'Implement', 'Verify'):
         step = agent.split(f'**{phase}.**', 1)[1].split('\n', 1)[0]
@@ -116,30 +116,36 @@ def test_codey_loads_contextual_principles_and_practices_indexes():
     for rule in ('through EOF', 'every applicable repository instruction and index entry',
                  'Never substitute summaries or memory'):
         assert rule in loading
-    practices_call = re.search(r'\*Use `practices` skill: ([^*]+)\*', agent)[1]
-    assert 'matching repository styles and architectural practices' in practices_call
+    assert '`practices` skill' not in agent
+    assert 'matching engineering principles, architecture profiles and language conventions' in agent
     assert '`coding` skill' not in agent
     assert 'Design sketch' not in agent
-    fix_root_causes = (ROOT.parent / 'principles/principles/fix-root-causes.md').read_text()
+    fix_root_causes = (ROOT.parent.parent / 'install/assets/principles/engineering/fix-root-causes.md').read_text()
     assert 'Do not bypass quality gates to hide defects.' in fix_root_causes
 
 
-def test_practices_skill_rename_keeps_indexed_styles_and_practices():
-    upstream = REPO / 'plugins/wf/install/assets/practices'
-    local = REPO / '.github/skills/practices'
+def test_project_principles_preserve_indexed_languages_and_architecture():
+    upstream = REPO / 'plugins/wf/install/assets/principles'
+    local = REPO / '.github/skills/principles'
     for root in (upstream, local):
-        assert 'name: practices' in (root / 'SKILL.md').read_text().split('---', 2)[1]
-        assert not root.with_name('coding').exists()
-    for language in ('python', 'dotnet'):
-        index = upstream / language / 'index.md'
-        for target in re.findall(r'\]\(([^)]+\.md)\)', index.read_text()):
-            assert (index.parent / target).is_file()
-    local_python_index = local / 'python/index.md'
-    for target in re.findall(r'\]\(([^)]+\.md)\)', local_python_index.read_text()):
-        assert (local_python_index.parent / target).is_file()
+        index = (root / 'SKILL.md').read_text()
+        assert 'name: principles' in index.split('---', 2)[1]
+        assert len(list((root / 'engineering').glob('*.md'))) == 14
+        assert 'Python DDD' in index
+        assert 'never infer DDD or IDesign from language alone' in index
+        for target in re.findall(r'\]\(([^)]+\.md)\)', index):
+            assert (root / target).is_file()
+        assert not root.with_name('practices').exists()
+    assert not (REPO / 'plugins/wf/skills/principles').exists()
+    assert (upstream / 'languages/dotnet/architecture.md').is_file()
+    assert (upstream / 'languages/python/ddd.md').is_file()
+    assert not (local / 'languages/dotnet').exists()
+    assert 'IDesign / anemic' in (upstream / 'SKILL.md').read_text()
+    assert 'IDesign / anemic' not in (local / 'SKILL.md').read_text()
     installer = (REPO / 'plugins/wf/install/install.md').read_text()
-    assert 'assets/practices/SKILL.md' in installer
-    assert 'Preserve local files and overrides' in installer
+    assert 'assets/principles/SKILL.md' in installer
+    assert 'Preserve repository-specific differences' in installer
+    assert '--scope project' in installer
 
 
 def test_swarm_owns_delegated_task_and_failure_policy():
@@ -299,7 +305,7 @@ def test_graph_analysis_runs_in_planner_subagent_without_publication_authority()
 
 def test_planner_loads_skills_before_breakdown_and_remains_read_only():
     grounding = PLANNER_PROMPT.split('## Analysis\n', 1)[1].split('1. **Plan scope.**', 1)[0]
-    for skill in ('research', 'principles', 'practices', 'testing'):
+    for skill in ('research', 'principles', 'testing'):
         assert f'Use `{skill}` skill:' in grounding
     assert 'How, Why and Web' in grounding
     assert 'model-optimized inline output' in grounding

@@ -6,7 +6,7 @@ Before nontrivial work, record four todos and update at phase changes. Use `n/a:
 
 - **Blockers** → list gates before dispatch.
 - **Parallel work** → dispatch disjoint artifacts at parent level.
-- **Shared state** → split first (**Separate before serializing shared state**). Serialize where invariants require it.
+- **Shared state** → split first (**State management**). Serialize where invariants require it.
 - **Decomposition** → give tightly coupled work to one owner after gates clear. If one worker suffices, say why.
 
 ## Dispatch workers

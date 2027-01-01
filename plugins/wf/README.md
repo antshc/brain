@@ -184,7 +184,7 @@ swimlane-beta TB
 
 ## Skills
 
-[Practices](install/assets/practices/SKILL.md) is installed at project scope and loads code style rules and architectural practices on demand.
+[Principles](install/assets/principles/SKILL.md) is installed at project scope and loads matching engineering principles, architecture profiles and language conventions.
 
 [Lovable](skills/lovable/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
 
@@ -209,7 +209,7 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 | Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge`, `research` (route roles `how`, `why`, `web`) |
 | Design and backlog | `sketch`; `design` (`grill`, `hld`, `publish-hld`, `spec`, `tasks`, `review`); `wayfinder` (`hld`, `research`); `factory-mode` Stories playbook (repo-level) |
 | Documentation and drafting | `doc-contracts`, `doc-diagram`, `polish`, `sharpen`, `architecture-records`, `suggest` |
-| Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `principles`, `show-me-your-work`, `subagents` |
+| Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `show-me-your-work`, `subagents` |
 
 ## Artifact authoring
 

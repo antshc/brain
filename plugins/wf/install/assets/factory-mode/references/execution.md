@@ -8,11 +8,11 @@ Vague or layered request within a route → *Use `sharpen` skill: clarify and de
 
 ## Principles
 
-*Use `principles` skill: apply the playbook's named principles and matching index entries.* Reassess at phase changes. Fresh workers load applicable principles. Missing dependency → report and block the dependent decision.
+*Use `principles` skill: apply the playbook's named principles and matching architecture profiles and language conventions.* Reassess at phase changes. Fresh workers load applicable principles. Missing dependency → report and block the dependent decision.
 
 ## Design preferences
 
-Use the smallest change. Apply YAGNI, reuse suitable models and utilities, and follow repo iDesign layering, implementation patterns, and local overrides. Name the data shape and its organizing structure before coding.
+Follow the project's configured architecture, implementation patterns and local overrides.
 
 - Function boundary → *Use `sketch` skill: ground, sketch and screen types, signatures and module boundaries.*
 - Interface, seam, or testability choice → *Use `prototype` skill: compare radically different runnable interfaces and recommend one, using route `deep-module`.*

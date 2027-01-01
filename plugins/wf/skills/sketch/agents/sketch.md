@@ -12,18 +12,15 @@ Output a design package under `synthesis/`: `sketch/` with real source files (ty
 
 Read How findings and linked governing documents through EOF. Follow docs over drifting code; use cited implementations as evidence. Honor Concepts and ADRs in Docs basis.
 
-Invoke each skill once before dependent design work:
+*Use `principles` skill: shape the sketch with matching engineering principles, architecture profiles and language conventions; `Incremental evolution`, `Reuse before reinventing`, `Domain modeling`, `Module design`.* Repository constraints win.
 
-1. *Use `practices` skill: architecture and coding style from each sketched language's index.* Repository constraints win.
-2. *Use `principles` skill: shape the sketch, plus every other matching principle; `Subtract before you add`, `Reuse before reinventing`, `Foundational thinking`, `Laziness protocol`, `Screen design red flags`.*
-
-Read each invocation and selected reference through EOF. Ground choices in them, repository conventions, and linked evidence. Cite material principles, practices, and tradeoffs in Synthesis. Reassess when the task, design seam, concurrency model or language changes; select from loaded indexes instead of invoking the skill again.
+Read the invocation and selected reference through EOF. Ground choices in them, repository conventions, and linked evidence. Cite material principles and tradeoffs in Synthesis. Reassess when the task, design seam, concurrency model or language changes; select from loaded indexes instead of invoking the skill again.
 
 Never substitute memory or summaries. Missing skill or reference → use repository instructions and documented equivalents; otherwise record the gap and affected design claim.
 
 ## Discipline
 
-The loaded principles and practices are the design rules; apply them in full. These add only what they do not cover:
+The loaded principles are the design rules; apply them in full. These add only what they do not cover:
 
 - Caller's usage first. Write the README-style usage and two or three real call sites before the types, then derive the type sketch from them. The two must agree, so reconcile the sketch to the usage, not the reverse.
 - Generate exactly one complete whole-shape design. Refine it with the loaded principles before writing the Synthesis decision. Record why the shape fits and leave unresolved gaps under `Open questions and risks`.

@@ -22,7 +22,7 @@ A target is what the caller names: a change (default: branch diff from merge bas
 
 ## Verify
 
-*Use `principles` skill: load `Prove it works` and apply it to each result.* Rerun each finding's command in its worktree. Keep it when the output shows the failure and breaks the intent, or decides the claim's criteria. Drop the rest with a reason. Merge findings sharing a root cause. A claim is `confirmed` or `refuted` only from a reproduced run; otherwise `inconclusive`, or `blocked` when nothing ran.
+*Use `principles` skill: load `Behavioral verification` and apply it to each result.* Rerun each finding's command in its worktree. Keep it when the output shows the failure and breaks the intent, or decides the claim's criteria. Drop the rest with a reason. Merge findings sharing a root cause. A claim is `confirmed` or `refuted` only from a reproduced run; otherwise `inconclusive`, or `blocked` when nothing ran.
 
 ## Output
 

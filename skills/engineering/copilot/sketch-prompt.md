@@ -20,17 +20,10 @@ Read grounding findings and linked governing documents through EOF. Follow docs
 over drifting code; use cited implementations as evidence. Honor Concepts and
 ADRs in Docs basis.
 
-Apply the full architecture and coding-style practices for each sketched
-language. Repository constraints win. Apply **Exhaust the design space**,
-**Screen design red flags**, **Model the domain**, **Type system discipline**,
-**Foundational thinking**, **Boundary discipline**, **Laziness protocol**,
-**Minimize reader load**, **Encode lessons in structure**, and **Reuse before
-reinventing**. Add **Separate before serializing shared state** for concurrent
-writers and **Make operations idempotent** for retries, restarts, or lifecycle
-loops.
+Apply the repository's configured architecture and language conventions. Repository constraints win. Apply **Module design**, **Domain modeling**, **Type system discipline**, **Boundary discipline**, **Incremental evolution**, **Structural guards**, and **Reuse before reinventing**. Apply **State management** for concurrency, retries and lifecycle operations.
 
 Ground choices in repository conventions and linked evidence. Cite material
-principles, practices, and tradeoffs in Synthesis. Reassess when the task,
+principles and tradeoffs in Synthesis. Reassess when the task,
 design seam, concurrency model, or language changes.
 
 Never substitute memory or summaries. Missing repository instruction or
@@ -44,43 +37,39 @@ and affected design claim.
   sites before the types, then derive the type sketch from them. The usage is
   the spec. The two must agree, so reconcile the sketch to the usage, not the
   reverse.
-- Generate exactly one complete whole-shape design. Apply **Exhaust the design
-  space** and **Screen design red flags** to refine it before writing the
+- Generate exactly one complete whole-shape design. Apply **Module design** to refine it before writing the
   Synthesis decision. Record why the shape fits and leave unresolved gaps under
   `Open questions and risks`.
-- Data structures first, per **Foundational thinking**. Get the core types
+- Data structures first, per **Domain modeling**. Get the core types
   right and the code becomes obvious. Trace each dominant access pattern
   through the proposed structure. If the answer is "we'll add a map / index /
   cache later," the structure is wrong.
 - Interface depth. Judge the capability hidden behind the public surface
   relative to the size of that surface. Prefer a simple interface that pulls
   complexity into the callee, even when the implementation becomes less simple,
-  per **Screen design red flags**. Do not put transport or wire types on the
+  per **Module design**. Do not put transport or wire types on the
   public API. Parse into domain types behind the interface, per
-  **Anti-corruption layer**.
+  **Boundary discipline**.
 - Shared state: if two actors might both write, ask "what happens?" If the
   answer isn't "nothing," default to per-actor state with a merge at the read
-  boundary, per **Separate before serializing shared state**.
+  boundary, per **State management**.
 - Make boundaries visible. `not implemented` errors for bodies, `// TODO`
   pseudocode for tricky logic, doc comments stating intent and invariants. A
   reader should trace data from input to output by reading types and signatures
   alone.
 - Encode invariants in domain models: hard-to-misuse types > runtime checks >
-  prose comments, per **Model the domain**, **Type system discipline**, and
-  **Encode lessons in structure**.
-- Define contracts before implementation, per **Contract-first design**. Include
+  prose comments, per **Domain modeling**, **Type system discipline**, and
+  **Structural guards**.
+- Define contracts before implementation, per **Boundary discipline**. Include
   operations, typed inputs and outputs, semantics, and failure behavior.
-- Validate at boundaries, trust types inside, per **Boundary discipline**. Keep
-  business logic pure and the shell thin, per **Application orchestration**.
-- Own infrastructure behind operations and typed models, per **Resource access
-  encapsulation**.
+- Validate at boundaries, trust types inside, per **Boundary discipline**. Keep business behavior infrastructure-independent and the shell thin.
+- Own infrastructure behind operations and typed models, per **Boundary discipline**.
 - Compose cohesive collaborators; add inheritance only for a real substitution
-  contract, per **Composition over inheritance**.
+  contract, per **Module design**.
 - Keep one source of truth per invariant. Derive instead of sync.
-- Make state transitions idempotent where applicable, per **Make operations
-  idempotent**. Ask what happens if the operation runs twice or crashes halfway.
+- Make state transitions idempotent where applicable, per **State management**. Ask what happens if the operation runs twice or crashes halfway.
 - Short call chains. If tracing the flow needs more than three files, flatten
-  the hierarchy, per **Laziness protocol** and **Minimize reader load**.
+  the hierarchy, per **Module design**.
 - Place every module where the docs place it. Compare each proposed helper,
   abstraction, or dependency with an existing one, per **Reuse before
   reinventing**; name the closest and why it does not fit.

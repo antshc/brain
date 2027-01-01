@@ -3,7 +3,7 @@ from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[3] / "plugins/wf/skills"
 DESIGN = SKILLS / "design"
-PRINCIPLES = SKILLS / "principles"
+PRINCIPLES = SKILLS.parent / "install/assets/principles"
 
 
 def test_design_has_no_sketch_playbook():
@@ -16,10 +16,10 @@ def test_design_has_no_sketch_playbook():
 
 
 def test_red_flags_are_reusable_principles_without_workflow_copy():
-    principle = PRINCIPLES.joinpath("principles/screen-design-red-flags.md").read_text()
+    principle = PRINCIPLES.joinpath("engineering/module-design.md").read_text()
     index = (PRINCIPLES / "SKILL.md").read_text()
 
-    assert principle.startswith("# Screen design red flags\n\n"
+    assert principle.startswith("# Module design\n\n"
                                 "Screen designs and code sketches for these red flags.\n")
     for check in (
         "Shallow module",
@@ -34,5 +34,5 @@ def test_red_flags_are_reusable_principles_without_workflow_copy():
         assert f"## {check}" in principle
     for workflow_word in ("Architect", "Candidate", "rationale.md", "sketch/"):
         assert workflow_word not in principle
-    assert "| Screen design red flags | creating or reviewing code shape, module boundaries" in index
+    assert "| Module design | modules, interfaces, classes, ownership" in index
     assert not DESIGN.joinpath("references/red-flags.md").exists()

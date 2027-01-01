@@ -33,7 +33,7 @@ Only Research spawns route workers; callers invoke Research in their own session
 
 Include this boundary in each brief: read-only investigation; no nested workers or Research/Challenge invocation. Follow-ups receive original brief, prior evidence and exact gap. Spawn unavailable → blocked with consequence; continue independent work.
 
-Large fan-out → *Use `principles` skill: bound evidence context; `Guard the context window`.* Material measurement → *Use `principles` skill: substantiate measurement; `Explain the number`.*
+Large fan-out → size evidence phases, cap files and turn budgets, and account for tool and context costs. Material measurement → *Use `principles` skill: substantiate measurement; `Behavioral verification`.*
 
 ## Delivery
 
