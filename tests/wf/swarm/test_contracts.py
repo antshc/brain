@@ -156,30 +156,31 @@ def test_project_principles_preserve_indexed_languages_and_architecture():
     assert '--scope project' in installer
 
 
-def test_unit_testing_profiles_are_configurable_and_shared():
+def test_behavioral_verification_selects_minimal_effective_coverage():
     upstream = REPO / 'plugins/wf/install/assets/principles'
     local = REPO / '.github/skills/principles'
     for root in (upstream, local):
         index = (root / 'SKILL.md').read_text()
-        assert '| Scope | Architecture | Language | Unit testing |' in index
-        assert 'load the unit testing profile configured for the component that owns the tested behavior' in index
-        assert 'Unconfigured unit testing profiles follow repository conventions.' in index
-        assert {path.name for path in (root / 'testing').glob('*.md')} == {'solitary.md', 'sociable.md'}
-        for name in ('solitary', 'sociable'):
-            assert f'| {name.title()} | [{name}.md](testing/{name}.md) |' in index
-            assert (root / 'testing' / f'{name}.md').read_text() == (upstream / 'testing' / f'{name}.md').read_text()
-    assert 'individual class' in (upstream / 'testing/solitary.md').read_text()
-    assert 'cohesive business responsibility' in (upstream / 'testing/sociable.md').read_text()
+        assert '| Scope | Architecture | Language |' in index
+        assert 'Unit testing profiles' not in index
+        assert not (root / 'testing/solitary.md').exists()
+        assert not (root / 'testing/sociable.md').exists()
+    verification = (upstream / 'engineering/behavioral-verification.md').read_text()
+    assert verification == (local / 'engineering/behavioral-verification.md').read_text()
+    assert 'Cover business rules at their owning boundary.' in verification
+    assert 'Choose the lowest effective test level.' in verification
+    assert 'Prefer real collaborators when their interaction matters; substitute independent capabilities' in verification
+    assert 'representative workflows, meaningful interactions, critical failures and production composition' in verification
+    assert 'Add scenarios for distinct failure mechanisms and material risks.' in verification
     dotnet = (upstream / 'languages/dotnet/tests.md').read_text()
-    assert 'according to the configured unit testing profile' in dotnet
+    assert 'apply Behavioral verification when constructing the SUT and selecting collaborators' in dotnet
     assert 'strict mocks for substituted behavioral interfaces' in dotnet
-    assert 'never build the SUT with a real collaborator' not in dotnet
+    assert 'verify command multiplicity when it forms part of the behavioral contract' in dotnet
+    assert 'MUST NOT use `Times.Exactly(N)`' not in dotnet
     installer = (REPO / 'plugins/wf/install/install.md').read_text()
-    assert 'select Solitary or Sociable unit testing per component' in installer
-    assert 'Preserve existing selections.' in installer
+    assert 'unit testing profile' not in installer
     testing = (REPO / 'plugins/wf/install/assets/testing/SKILL.md').read_text()
-    assert 'Apply Behavioral verification and the configured unit testing profile' in testing
-    assert 'Keep internal collaborators real' not in testing
+    assert 'Apply Behavioral verification to select test levels, entry points, collaborators and scenarios.' in testing
 
 
 def test_swarm_owns_delegated_task_and_failure_policy():

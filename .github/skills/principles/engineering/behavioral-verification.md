@@ -2,18 +2,15 @@
 
 ## Test behavior, not implementation
 
-A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.
+Test observable behavior through public interfaces: returned values, errors, readable state, external effects and contract invariants (including compile-time checks). Derive expected outcomes from requirements.
 
-Select the unit boundary and dependency substitutions using the component’s unit testing profile.
+- **Test ownership.** Cover business rules at their owning boundary. Cover interactions and workflows where they are composed.
+- **Test seams.** Choose the lowest effective test level. Prefer real collaborators when their interaction matters; substitute independent capabilities to focus the test.
+- **Component tests.** Cover representative workflows, meaningful interactions, critical failures and production composition. Use integration tests for real resource and protocol contracts.
+- **Minimal coverage.** Reuse existing tests, select representative equivalence classes and cover meaningful boundaries. Add scenarios for distinct failure mechanisms and material risks.
+- **Test effectiveness.** Keep tests that fail when behavior breaks and survive behavior-preserving refactoring. Rewrite or delete ineffective and redundant tests.
 
-Judge each test against four criteria:
-
-- **Break the behavior** (a wrong value, a skipped or doubled effect). If the test still passes, it proves nothing. The usual causes are a loose assertion, an expected value computed by the code under test, and an assertion on data the test built itself.
-- **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.
-- **Equivalence partitioning.** Test representative inputs from each behavioral equivalence class. Avoid redundant combinations.
-- **Test pyramid.** Test at the lowest effective test level supported by the project.
-
-Keep a test that catches broken behavior and survives internal changes. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type callers branch on; assert exact wording only when the message is itself a public contract. Contract invariants, including compile-time checks, are behavior too.
+Assert the error type callers branch on, message wording and effect multiplicity when contractual. Pair prohibited behavior with a scenario where it is permitted.
 
 ## Prove it works
 
