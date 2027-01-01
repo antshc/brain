@@ -26,14 +26,6 @@ Ground choices in the loaded principles, repository conventions and linked evide
 
 - Caller's usage first. Write README-style usage and two or three real call sites before deriving types. Reconcile the sketch to the usage.
 - Generate exactly one complete whole-shape design. Record why it fits and leave unresolved gaps under `Open questions and risks`.
-- **Domain modeling:** Data structures first; trace dominant access patterns.
-- **Module design:** Deep interfaces, cohesive ownership, short call chains.
-- **Boundary discipline:** Contracts first; encapsulate infrastructure.
-- **Type system discipline:** Make invalid states unrepresentable.
-- **Reuse before reinventing:** Discover existing implementations; name the closest candidate and why it does not fit.
-- **State management:** Isolate shared state; design idempotent operations.
-- **Structural guards:** Encode invariants into structure.
-- **Incremental evolution:** Subtract before adding; avoid speculative design.
 - Make boundaries visible with real type signatures, `not implemented` bodies, `// TODO` pseudocode for tricky logic and comments stating non-obvious intent and invariants. Place modules according to governing docs.
 
 Produce the best single design you can make. Design so a change that looks right from one file is right for the whole repository.

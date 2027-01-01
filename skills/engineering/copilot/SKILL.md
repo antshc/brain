@@ -46,7 +46,7 @@ The sharpened task and grounding findings go straight into Phase B.
 
 ## Phase B: Sketch
 
-*Use `principles` skill: load and apply all applicable engineering principles, architecture profiles and language conventions throughout design, implementation and verification.* Reassess when scope or phase changes.
+*Use `principles` skill: load and apply all applicable engineering principles, architecture profiles and language conventions; shape data, types, module ownership, interfaces, contracts, reuse and concurrent state.* Reassess when scope or phase changes.
 
 Follow the [Sketch prompt](sketch-prompt.md) with the sharpened task, grounding
 findings and evidence links (including
@@ -77,7 +77,7 @@ paths, open questions, and risks; then wait for the human before Phase D. Skip
 the checkpoint only when the caller explicitly requests autonomous mode. In
 autonomous mode, take each recommended option and record why.
 
-**Incremental evolution:** The sketch may ship as a verifiable scaffold commit; planned, scoped breakage during fill-in is acceptable.
+The sketch may ship as a verifiable scaffold commit; planned, scoped breakage during fill-in is acceptable.
 
 If the human pushes back on the shape, treat that as Phase A evidence. Re-ground
 and re-run Phase B before writing more code.
@@ -92,9 +92,7 @@ or return without this.
 Implement in the target checkout's current branch. **MUST NOT** create or switch
 branches or worktrees unless the user asks.
 
-- **Incremental evolution:** Implement against the sketch in verifiable units.
-- **Behavioral verification:** Verify observable outcomes.
-- **Fix root causes:** Diagnose repeated deviations; do not patch symptoms.
+*Use `principles` skill: apply matching engineering principles and component conventions for implementation, refactoring, regression diagnosis and behavioral verification.*
 
 Replace `not implemented` bodies with code, and pseudocode with logic. The sketch is the
 contract. Deviations from it are signal to surface, not friction to absorb
@@ -106,7 +104,9 @@ and tests pass.
 ## Phase E: Scrap when the architecture is wrong
 
 If implementation keeps producing friction the sketch can't absorb, throw the
-sketch out. Don't bolt fixes onto a wrong design, per **Incremental evolution** and **Fix root causes**.
+sketch out. Don't bolt fixes onto a wrong design.
+
+*Use `principles` skill: reassess failed assumptions, domain ownership and architectural complexity before redesigning.*
 
 The signal is a *pattern*, not a single instance. Tells:
 
@@ -126,7 +126,7 @@ When you scrap:
 
 1. Trace what's been built; repeat the Phase A grounding with the friction
    evidence.
-2. **Incremental evolution:** Redesign from first principles; subtract before adding. Make the revised sketch smaller before it grows.
+2. Redesign as if the new constraints had been foundational. Make the revised sketch smaller before it grows.
 3. Return to Phase B and create a revised sketch.
 
 ## Outputs

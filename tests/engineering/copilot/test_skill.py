@@ -74,8 +74,8 @@ def test_skill_runs_grounding_and_sketching_in_the_caller() -> None:
     assert "Use `practices` skill" not in prompt
     assert "Use `principles` skill" in section(skill, "## Phase B")
     assert "Use `principles` skill" not in prompt
-    assert "**Module design:**" in prompt
-    assert "**Boundary discipline:** Contracts first" in prompt
+    assert "Caller's usage first" in prompt
+    assert "Generate exactly one complete whole-shape design" in prompt
 
 
 def test_skill_has_one_full_flow() -> None:
@@ -107,7 +107,7 @@ def test_skill_does_not_use_explore_or_brainy_agents() -> None:
     assert not (SKILL / "subagents.md").exists()
 
 
-def test_skill_loads_principles_once_and_emphasizes_phase_specific_guidance() -> None:
+def test_skill_invokes_principles_with_contextual_triggers() -> None:
     skill = (SKILL / "SKILL.md").read_text()
     prompt = (SKILL / "sketch-prompt.md").read_text()
     combined = "\n".join(path.read_text() for path in SKILL.rglob("*.md"))
@@ -115,11 +115,15 @@ def test_skill_loads_principles_once_and_emphasizes_phase_specific_guidance() ->
     implement = section(skill, "## Phase D")
     scrap = section(skill, "## Phase E")
 
-    assert combined.count("Use `principles` skill:") == 1
+    assert combined.count("Use `principles` skill:") == 3
     assert "`practices` skill" not in combined
     assert "all applicable engineering principles, architecture profiles and language conventions" in sketch
+    assert "shape data, types, module ownership, interfaces, contracts, reuse and concurrent state" in sketch
     assert "Reassess when scope or phase changes" in sketch
     assert sketch.index("Use `principles` skill:") < sketch.index("Follow the [Sketch prompt]")
+    assert "implementation, refactoring, regression diagnosis and behavioral verification" in implement
+    assert "failed assumptions, domain ownership and architectural complexity" in scrap
+    assert "Use `principles` skill:" not in prompt
     for name in (
         "Domain modeling",
         "Module design",
@@ -128,8 +132,8 @@ def test_skill_loads_principles_once_and_emphasizes_phase_specific_guidance() ->
         "Reuse before reinventing",
         "State management",
         "Structural guards",
+        "Incremental evolution",
+        "Behavioral verification",
+        "Fix root causes",
     ):
-        assert f"**{name}:**" in prompt
-    for name in ("Incremental evolution", "Behavioral verification", "Fix root causes"):
-        assert f"**{name}:**" in implement
-    assert "**Incremental evolution:** Redesign from first principles; subtract before adding." in scrap
+        assert f"**{name}" not in combined
