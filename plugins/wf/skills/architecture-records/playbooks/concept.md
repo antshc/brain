@@ -132,6 +132,7 @@ State only chosen approaches. A variant actually in use is a `Forks` row, its qu
 
 - **Allowed:** class, interface, and type names that carry a rule or seed a search (e.g. `IssueFilter`, `ExecutionLog`, `AIAgent`); governed contract names (e.g. skill command `/ralph:dev`).
 - **Not allowed:** file paths, directories, modules or namespaces, line numbers; method and function names — name the class and describe the behavior.
+- **Links:** never link a skill, instruction file or KB; name skill guidance in prose, because it loads when needed.
 - **Greenfield:** name a class only when a decision fixed that name; otherwise describe its role ("the actionable-issue filter") and add the name once the code exists.
 
 ## Terminology
