@@ -57,7 +57,7 @@ Save JSON only: `{ id(string), title(string), blockedBy(string[]), spec(string),
 - `id`: stable slice ID. `title`: short, glossary vocabulary. `blockedBy`: `[]` for roots.
 - `spec`: qualified spec ref and URL.
 - `load`: read first: spec, comments, relevant artifacts and sketch files, each with source/anchor.
-- `concepts`: Concepts/ADRs, each rule as it applies here, with record path.
+- `concepts`: Concepts/ADRs with record path; each rule or `How it works` statement as it applies here, and each `Forks` answer.
 - `decisions`: decisions, producer contracts, assumptions (unverified marked), sketch deviations.
 - `files`: repository-relative `path`, one-line `role`; unknown → `null`, never guess.
 - `body`: markdown per *Task body*. `coverage`: requirement, rule, edge-case IDs.

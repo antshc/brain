@@ -6,7 +6,7 @@ A described concern or request to discover candidates, repository/docs root, and
 
 ## Evidence
 
-Every fact in a suggestion, a question, or the recorded Concept is either a cited inspection result or a user answer from this session. A fact inspection cannot settle becomes a question to the user, carrying the evidence that left it open. A recommended answer cites its evidence or is labelled `proposal`. Return control to the router for **Select and load**, route `concept-body`, to load the Concept procedure; apply its **Evidence**, **Terminology**, and, for `str` candidates, **Trail body** before continuing candidate work. Do not render yet.
+Every fact in a suggestion, a question, or the recorded Concept is either a cited inspection result or a user answer from this session. A fact inspection cannot settle becomes a question to the user, carrying the evidence that left it open. A recommended answer cites its evidence or is labelled `proposal`. Return control to the router for **Select and load**, route `concept-body`, to load the Concept procedure; apply its **Evidence**, **Terminology**, and **Trail body** before continuing candidate work. Do not render yet.
 
 ## Inspection
 
@@ -65,7 +65,7 @@ Done when the user has picked one candidate and `extend | create`. The user reje
 
 ### Frame the decision tree
 
-Map the chosen candidate's decisions: scope, applicable contexts, shared behavior and invariants, `default`, exceptions, verification. For `str`, also pick a Seed and trace it through Inspection: slots and registrations it reaches, governed slots it misses, places it or its neighbours contradict the intended behavior. A single feature choice is not a crosscutting concept. Mark as **blurry** every branch where evidence shows variation, conflicting implementations, missing tests, undocumented intent, or an unverified claim. Done when every branch is settled by cited evidence or listed as a decision.
+Map the chosen candidate's decisions: scope, applicable contexts, shared behavior and invariants, `default`, exceptions, verification. Pick a Seed and trace it through Inspection: slots and registrations it reaches, governed slots it misses, places it or its neighbours contradict the intended behavior. A single feature choice is not a crosscutting concept. Mark as **blurry** every branch where evidence shows variation, conflicting implementations, missing tests, undocumented intent, or an unverified claim. Done when every branch is settled by cited evidence or listed as a decision.
 
 ### Resolve through questioning and inspection
 
@@ -77,7 +77,7 @@ Resolve conflicting reports with targeted reads. Separate documented intent, obs
 
 ### Evidence sweep
 
-List every planned `Rules` bullet, `str` `Forks`, `Blind spots`, and `Traps` entry, and scenario, plus each default clause, condition, and exception. Map each to a citation or a user answer. Resolve each unmapped item to exactly one of: ask the user (return to item 5), drop it, or mark it `not verified`. Default clauses, conditions, and exceptions MUST be user-confirmed; `not verified` cannot substitute for settling them. Done when no item is unmapped.
+List every planned `How it works` statement and table row, `Forks` row, `Blind spots` and `Traps` entry, plus each default clause, condition, and exception. Map each to a citation or a user answer. Resolve each unmapped item to exactly one of: ask the user (return to item 5), drop it, or mark it `not verified`. Default clauses, conditions, and exceptions MUST be user-confirmed; `not verified` cannot substitute for settling them. Done when no item is unmapped.
 
 ### Document and record
 

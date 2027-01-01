@@ -8,7 +8,7 @@ The prose that ships alongside the type sketch, as `synthesis/rationale.md`. One
 
 ## Docs basis
 
-*One line per repo doc the shape builds on, as `path:line` plus title and how: architecture, Concepts, ADRs, services, deployables. Then each undocumented placement as an explicit decision, and each docs vs code drift with the side the design follows. Write "No repository docs found" when none exist.*
+*One line per repo doc the shape builds on, as `path:line` plus title and how: architecture, Concepts, ADRs, services, deployables. Under each applied Concept with a `Forks` section, record the answer to each question and its evidence; list unanswered ones in Open questions and risks. Then each undocumented placement as an explicit decision, and each docs vs code drift with the side the design follows. Write "No repository docs found" when none exist.*
 
 ## Usage (caller's view)
 

@@ -73,9 +73,8 @@ Read selected resources fully; all links resolve from this skill's base director
 | [Building block format](templates/BUILDING-BLOCK-FORMAT.md) | `building-block` writes a full record |
 | [Deployment format](templates/DEPLOYMENT-VIEW-FORMAT.md) | `deployment-view` creates or updates topology |
 | [Glossary format](templates/GLOSSARY-FORMAT.md) | `initialize` finds GLOSSARY.md missing or `term` captures a resolved term |
-| [Domain body](templates/domain-business-process.md) | Concept Body selects `dom`, business capabilities and processes |
-| [Structure body](templates/structure-implementation.md) | Concept Body selects `str`, structural patterns and implementation rules |
-| [Operations body](templates/ops-policy.md) | Concept Body selects `ops`, operational policies |
+| [Domain body](templates/domain-business-process.md) | Concept Body selects `dom`, business capabilities and actions |
+| [Structure body](templates/structure-implementation.md) | Concept Body selects `str`, structural patterns and implementation rules, or `ops`, operational policies |
 | [Index loader](scripts/load_index.py) | Execute for Load index; preserve its JSON, options, exit codes, and completeness checks |
 
 Select the Concept kind using Body before loading exactly one body template; skip rendering resources when reusing a compliant body. For conditional resource needs, return control to the router for **Resource map**, load the required resource, then resume the named action. A route change returns to **Select and load**.

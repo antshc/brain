@@ -38,7 +38,7 @@ Apply `SKILL.md` Step numbering and Layout order. Prefix every process, decision
 
 ## Grouping
 
-- `subgraph Name ... end` — group related existing nodes without redeclaring them.
+- Do not group a `TD` flowchart with `subgraph`. Steps or nodes grouped by owner, location or module → use a Swimlane Diagram, one lane per group.
 
 ## Relationships
 

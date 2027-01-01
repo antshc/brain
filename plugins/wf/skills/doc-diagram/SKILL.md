@@ -19,6 +19,6 @@ argument-hint: "[diagram type] [current | delta] [scope]"
 | Component Diagram | Responsibilities within one deployable | Architecture | [Component](templates/component-diagram-template.md) |
 | Deployment View | Hosting topology and runtime placement | Architecture | [Deployment](templates/deployment-view-template.md) |
 | Flowchart | Process, decisions, branching, or wiring | [Behavior](tactics/behavior.md) | [Flowchart](templates/flowchart-template.md) |
-| Swimlane Diagram | Step ownership and responsibility handoffs | Behavior | [Swimlane](templates/swimlane-diagram-template.md) |
+| Swimlane Diagram | Step ownership and responsibility handoffs, or nodes grouped by owner, location, or module; prefer over a `TD` flowchart with `subgraph` | Behavior | [Swimlane](templates/swimlane-diagram-template.md) |
 | Sequence Diagram | Call order, responses, and interactions | Behavior | [Sequence](templates/sequence-diagram-template.md) |
 | Class Diagram | Types, interfaces, members, and relationships | [Code](tactics/code.md) | [Class](templates/class-diagram-template.md) |

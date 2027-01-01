@@ -81,57 +81,56 @@ Choose by the shared concern, not the component where it was found; return contr
 
 | Concern | Kind | Template |
 |---|---|---|
-| Business capabilities — the processes that deliver them, and the scenarios each process handles | `dom` | `domain-business-process.md` already selected and loaded by the router |
+| Business capabilities — the actions that deliver them, and how each ends | `dom` | `domain-business-process.md` already selected and loaded by the router |
 | Architecture/design patterns (including codebase-specific patterns), domain rules, user-facing validation, transactions, persistence, caching, concurrency, integration | `str` | `structure-implementation.md` already selected and loaded by the router |
-| Security, error handling, testing, configuration, migration, installation, logging, disaster recovery, domain safety, runtime safety or batch operations | `ops` | `ops-policy.md` already selected and loaded by the router |
+| Security, error handling, testing, configuration, migration, installation, logging, disaster recovery, domain safety, runtime safety or batch operations | `ops` | `structure-implementation.md` already selected and loaded by the router |
 
 Keep one concept per page and aim for one page. Describe a shared approach that governs multiple building blocks; name the affected scope and the conditions under which it applies. If the subject crosses categories, select the template that explains its governing rule best; link related concepts instead of duplicating obligations. Show **how** it works with one representative scenario, code or test anchor where useful. Omit optional sections and inapplicable template prompts.
 
-Each kind fixes its required `##` headings in order — `dom`: `Purpose`, `Definition`, `Business Processes`, `Relationships`; `str`: `Seed`, `Forks`, `Rules`, `Blind spots`, `Traps`; `ops`: `Purpose`, `Approach`, `Rules`. `ops` takes an optional tail, in order: `Responsibilities`, `Operational Flow`, `Failure Handling`, `Monitoring and Alerting`, `Security / Safety Controls`, `Procedures`, `Validation / Testing`, `Example`, `References`. `dom` takes no optional tail, since its scenario rows already carry conditions, outcomes, and failure behavior. Preserve a `dom` or `ops` record's headings when extending it; do not bulk-rewrite old records merely to choose another template.
+Every kind has the same `##` headings in order: `Why`, `How it works`, `Seed`, `Forks`, `Blind spots`, `Traps`.
 
-Extending a `str` record in an older format converts the whole record to the trail structure. Every existing obligation lands in a section, or is reported as dropped because the Seed trace reveals it; never drop one silently. Repair index row anchors that pointed to removed headings. Do not convert records that are not being extended.
-
-For `ops`, write one independently checkable obligation per `Rules` bullet, using MUST, MUST NOT, or SHOULD. Put the reason and application criteria in `Approach`, self-contained without following a link. Keep volatile commands and growing inventories in a linked runbook or code, not in the concept.
+Extending a record in an older format converts the whole record to the trail structure. Every existing explanation and obligation lands in a section; report anything dropped and why, never drop one silently. Recover explanation from the record's history when an earlier conversion dropped it. Repair index row anchors and links that pointed to removed headings. Do not convert records that are not being extended.
 
 ## Trail body
 
-Applies to `str`. The record holds only what the code cannot teach; the reader explores the code for the rest. Aim for at most 350 words.
+Applies to every kind. The record first explains the concept, then guides code exploration; the reader fills the gaps from code. Aim for at most 650 words, diagram source excluded. This budget replaces the one-page aim.
 
-- **Admission:** keep a line only if an agent tracing the Seed would miss or misjudge it, and a rename, move, or refactor would not change it.
-- **Banned:** paths, line numbers, method names, member lists, tunable values, code samples, diagrams, drift lists.
+- **Why:** the force in this system that created the concept and what breaks without it.
+- **How it works:** the intended design (`dom`: behaviour; `ops`: policy) as present-tense facts: the idea, boundaries and lifecycle, one fact per bullet. Use `never` for a boundary and `because` when the reason is not obvious; no `MUST` or `SHOULD` lists. Put decisions in `Forks` and non-code places in `Blind spots`, not here.
+- **Exceptions:** an approved exception sits next to the statement it overrides; an unapproved difference is a Trap.
+- **Explanation test:** a reader understands the concept from `Why` and `How it works` alone. Keep them even where code shows *what*, because code does not show why or which parts are intended.
+- **Admission, `Seed` onwards:** keep a line only if an agent tracing the Seed would miss or misjudge it.
+- **Stability:** keep a line only if a rename, move, or refactor would not change it; prefer role words to type names.
+- **Banned:** paths, line numbers, method names, member lists, tunable values, code samples, commands, drift lists. Keep commands, procedures and growing inventories in a linked runbook or code.
 - **Seed:** a living type whose references reach the slots the concept governs. Trace it and its registrations before writing; include that trace in the **Grounding** lookup.
 - **Forks:** decisions the reader must make from the task; each answer names its consequence.
-- **Rules:** one independently checkable obligation per bullet, using MUST, MUST NOT, NEVER, or SHOULD. State it about the new code ("the new delegate accepts a cancellation token"), not only about what existing callees accept. Reason inline only when non-obvious.
 - **Blind spots:** governed slots the trace does not reach, such as non-code files, other branches, deliberate absences. Put operational consequences as an action ("flag it"), not a description.
-- **Traps:** where the Seed or its neighbours contradict a rule, or carry quirks not to copy. Name the quirk, not a list of offenders.
+- **Traps:** where the Seed or its neighbours differ from the intended design, or carry quirks not to copy. Name the quirk, not a list of offenders.
+- **Diagrams:** optional, in `How it works` only, where flow, order, or handoffs read better drawn than told; `Forks` stays a table. A diagram replaces the text it expresses; boundaries, reasons, fixed sentences and links stay text. *Use `doc-diagram` skill: select the Mermaid diagram type that best represents the concept, then create it.*
 - **Search tokens:** backticked text is literal and resolves in the codebase, or is a decided name.
 
 ## Record the house variant
 
-- `ops`: name the general pattern in one sentence, with at most one link to an external reference. Do not explain it further. `str`: do not explain it.
+- Name the general pattern in at most one sentence, with at most one link to an external reference. Do not explain it further.
 - Every other paragraph or line states something this system decided: a bound, a trigger, a state store, a signal, a naming scheme, or an owner.
 - **Test:** a sentence that could appear unchanged in a blog post about the pattern → cut it.
 
 ## Decisions, not parameters
 
-For `str`, `Rules` and `Forks` state each decision that shapes the design and leave out values that can change without changing it. Test each candidate: *would changing it require changing the design?*
+`How it works` and `Forks` state each decision that shapes the design and leave out values that can change without changing it. Test each candidate: *would changing it require changing the design?*
 
-- **Yes → decision, belongs in `Rules` or `Forks`.** E.g. the loop is driven by orchestrator code, not the prompt or a self-looping agent; code, not an agent signal, decides when to stop (spec has no actionable issues); one unit of work is one spec; attempts are bounded per spec by a persisted counter that resets when the spec's issues resolve; the agent is invoked through a skill command.
+- **Yes → decision, belongs in `How it works` or `Forks`.** E.g. the loop is driven by orchestrator code, not the prompt or a self-looping agent; code, not an agent signal, decides when to stop (spec has no actionable issues); one unit of work is one spec; attempts are bounded per spec by a persisted counter that resets when the spec's issues resolve; the agent is invoked through a skill command.
 - **No → parameter, stays in code or config.** E.g. `max_executions = 3`, alias `yolo`, a log path, a commit prefix.
 
-Rules cite the decision, not the value: "MUST run the loop in orchestrator code; the prompt MUST NOT contain loop or retry logic", "MUST bound attempts per spec with a configurable counter persisted across runs" — never "MUST stop after 3 iterations".
+Cite the decision, not the value: "the loop runs in orchestrator code, never in the prompt", "attempts per spec are bounded by a configurable counter persisted across runs" — never "stops after 3 iterations".
 
 ## Variants
 
-State only chosen approaches. A variant actually in use is a `Forks` row in `str`, its question the selection condition; in `ops` it goes under `Rules` as `### Variant: <name>`, with its own rules and a selection condition. An option not chosen belongs in an ADR, which links to the Concept; never write "the strategy is replaceable".
-
-## Example
-
-`ops` only. Take `Example` from the actual implementation, trimmed to rule-relevant lines; a diagram MAY accompany or replace the code and MUST depict the actual implementation. An invented sketch is allowed only labelled `Sketch — not the implementation`, and it MUST NOT contradict the rules or verified implementation.
+State only chosen approaches. A variant actually in use is a `Forks` row, its question the selection condition. An option not chosen belongs in an ADR, which links to the Concept; never write "the strategy is replaceable".
 
 ## Naming
 
-- **Allowed** in `str` bodies and `ops` `Approach` and `Rules`: class, interface, and type names that carry a rule or seed a search (e.g. `IssueFilter`, `ExecutionLog`, `AIAgent`); governed contract names (e.g. skill command `/ralph:dev`).
+- **Allowed:** class, interface, and type names that carry a rule or seed a search (e.g. `IssueFilter`, `ExecutionLog`, `AIAgent`); governed contract names (e.g. skill command `/ralph:dev`).
 - **Not allowed:** file paths, directories, modules or namespaces, line numbers; method and function names — name the class and describe the behavior.
 - **Greenfield:** name a class only when a decision fixed that name; otherwise describe its role ("the actionable-issue filter") and add the name once the code exists.
 
@@ -147,20 +146,17 @@ Verify every Implemented claim against current contracts, source, and tests; a D
 
 ## Quality gate
 
-- Every `str` or `ops` `Rules` bullet is one checkable obligation, shared across the governed scope.
-- `At stake` (`str`) and `Purpose` (`ops`) name the problem in this system, not the problem in general.
-- `ops` `Approach` has at most one sentence of general pattern definition.
-- Every `Rules` bullet relies on at least one decision of this system (bound, trigger, state store, signal, naming scheme, owner) or a governed name.
-- Every `Rules` bullet, `Forks` row, and `Blind spots` bullet has supporting implementation evidence, reads `not verified`, or is Decided for code that does not exist yet.
-- No `Rules` bullet states a tunable value; no unchosen option or variant without a selection condition remains.
-- `ops` `Example` is the real implementation or carries the `Sketch — not the implementation` label.
-- A `str` Seed was traced, or reads `No seed yet`; every backticked search token resolves in the codebase or is a decided name.
-- A converted record loses no obligation silently.
+- Every `How it works` bullet and table row is one checkable statement, shared across the governed scope.
+- `Why` names the problem in this system, not the problem in general.
+- The record is understood from `Why` and `How it works` alone.
+- Every such statement relies on at least one decision of this system (bound, trigger, state store, signal, naming scheme, owner) or a governed name.
+- Every such statement, `Forks` row, and `Blind spots` bullet has supporting implementation evidence, reads `not verified`, or is Decided for code that does not exist yet.
+- No such statement states a tunable value; no unchosen option or variant without a selection condition remains.
+- The Seed was traced, or reads `No seed yet`; every backticked search token resolves in the codebase or is a decided name.
+- A diagram duplicates no text and passes the `doc-diagram` checks.
+- A converted record loses no explanation or obligation silently.
 - No file path, directory, namespace, line number, or method name appears in the body.
-- A `dom` page covers one business capability, and every `###` process under it carries the `Actor; Trigger; Action; Outcome` descriptor line.
-- A scenario table appears only where the user asked for one, and every row it carries names a concrete business situation and fills `Input`, `Rule/Condition`, and `Output/Expected`.
-- Every scenario row is anchored on a business term that survives a refactor, not on a class, method, field, table, or endpoint name.
-- A situation with its own actor, trigger, and business outcome is promoted to its own `###` process.
+- A `dom` page covers one business capability; each action has its own trigger and business outcome, named by a term that survives a refactor.
 - Process, state, and operation names match project terminology exactly.
 - Unverified coverage reads `not verified`; nothing claims an absence the search did not establish.
 - No placeholder, open question, contradictory transition, or speculative claim remains.
