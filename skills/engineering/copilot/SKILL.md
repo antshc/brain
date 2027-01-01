@@ -46,6 +46,8 @@ The sharpened task and grounding findings go straight into Phase B.
 
 ## Phase B: Sketch
 
+*Use `principles` skill: load and apply all applicable engineering principles, architecture profiles and language conventions throughout design, implementation and verification.* Reassess when scope or phase changes.
+
 Follow the [Sketch prompt](sketch-prompt.md) with the sharpened task, grounding
 findings and evidence links (including
 constraints, reusable code, and attention points), the repository root, the
@@ -75,7 +77,7 @@ paths, open questions, and risks; then wait for the human before Phase D. Skip
 the checkpoint only when the caller explicitly requests autonomous mode. In
 autonomous mode, take each recommended option and record why.
 
-The sketch can ship as its own verifiable scaffold commit. Planned and scoped breakage during fill-in is fine, per **Incremental evolution**.
+**Incremental evolution:** The sketch may ship as a verifiable scaffold commit; planned, scoped breakage during fill-in is acceptable.
 
 If the human pushes back on the shape, treat that as Phase A evidence. Re-ground
 and re-run Phase B before writing more code.
@@ -90,8 +92,11 @@ or return without this.
 Implement in the target checkout's current branch. **MUST NOT** create or switch
 branches or worktrees unless the user asks.
 
-Apply configured architecture and language conventions for affected components. Apply **Domain modeling**, **Incremental evolution**, **Behavioral verification**, and **Fix root causes**. Replace
-`not implemented` bodies with code, and pseudocode with logic. The sketch is the
+- **Incremental evolution:** Implement against the sketch in verifiable units.
+- **Behavioral verification:** Verify observable outcomes.
+- **Fix root causes:** Diagnose repeated deviations; do not patch symptoms.
+
+Replace `not implemented` bodies with code, and pseudocode with logic. The sketch is the
 contract. Deviations from it are signal to surface, not friction to absorb
 silently. If a function needs a parameter the sketch didn't anticipate, ask
 whether the sketch was wrong, the requirement was missed, or the implementation
@@ -121,11 +126,8 @@ When you scrap:
 
 1. Trace what's been built; repeat the Phase A grounding with the friction
    evidence.
-2. Redesign as if the new constraints had been day-one assumptions, per
-   **Incremental evolution**.
-3. Subtract before adding, per **Incremental evolution**. The new sketch
-   should be smaller than the old one before it grows.
-4. Return to Phase B and create a revised sketch.
+2. **Incremental evolution:** Redesign from first principles; subtract before adding. Make the revised sketch smaller before it grows.
+3. Return to Phase B and create a revised sketch.
 
 ## Outputs
 
