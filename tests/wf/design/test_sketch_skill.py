@@ -72,6 +72,16 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "architecture profiles and language conventions" in brainy
     assert "`Incremental evolution`" in brainy
     assert "Never spawn subagents" in brainy
+    for requirement in (
+        "types, classes, method and function signatures",
+        "`not implemented` bodies",
+        "module boundaries",
+        "Caller's usage first",
+        "`// TODO` pseudocode",
+        "module-map.md",
+        "rationale.md",
+    ):
+        assert requirement in brainy
     combined = "\n".join((skill, brainy, rationale))
     assert "Generate exactly one complete whole-shape design" in skill
     assert "Generate exactly one complete whole-shape design" in brainy

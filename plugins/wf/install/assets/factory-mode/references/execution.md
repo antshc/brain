@@ -8,7 +8,7 @@ Vague or layered request within a route → *Use `sharpen` skill: clarify and de
 
 ## Practices
 
-*Use `practices` skill: apply the playbook's named practices and matching architecture profiles and language conventions.* Reassess at phase changes. Fresh workers load applicable practices. Missing dependency → report and block the dependent decision.
+*Use `practices` skill: guide orchestration decisions.* Reuse loaded guidance in downstream workflows; fresh workers invoke practices independently.
 
 ## Design preferences
 
