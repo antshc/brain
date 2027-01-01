@@ -67,8 +67,8 @@ def test_sketch_is_one_brainy_call_with_model_from_subagents_only():
     assert "select `reasoner` profile for `brainy`" in sketch
     assert "How findings and evidence links" in sketch
     assert "at most twice" in sketch
-    assert brainy.count("`principles` skill") == 1
-    assert "`practices` skill" not in brainy
+    assert brainy.count("`practices` skill") == 1
+    assert "`principles` skill" not in brainy
     assert "architecture profiles and language conventions" in brainy
     assert "`Incremental evolution`" in brainy
     assert "Never spawn subagents" in brainy
@@ -91,7 +91,7 @@ def test_sketch_screens_one_candidate_before_synthesis_without_execution():
 
     for principle in ("Incremental evolution", "Reuse before reinventing", "Module design"):
         assert f"`{principle}`" in sketch and f"`{principle}`" in brainy
-    assert "`principles` skill" in sketch
+    assert "`practices` skill" in sketch
     assert "before writing the Synthesis decision" in brainy
     assert "Do not invoke Challenge or run code in Phase B" in sketch
     assert "`challenge` skill" not in sketch
@@ -127,7 +127,7 @@ def test_agree_is_opt_in():
     assert "`design` skill" not in skill
     assert "design-only" not in skill
     implement = phase(skill, "## Phase D")
-    assert "architecture profiles and language conventions" in implement and "`principles` skill" in implement
+    assert "architecture profiles and language conventions" in implement and "`practices` skill" in implement
 
 
 def test_factory_uses_one_autonomous_feature_flow_and_optional_checkpoint():

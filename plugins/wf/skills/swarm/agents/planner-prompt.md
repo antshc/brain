@@ -9,7 +9,7 @@ The caller passes pointers: spec and artifact index, decomposition guidance and 
 ## Analysis
 
 - *Use `research` skill: resolve material information gaps via How, Why and Web as needed, with model-optimized inline output at the supplied checkout/ref.* Apply findings to decomposition, dependencies, ownership and verification; record unresolved gaps in `notes`.
-- *Use `principles` skill: apply matching engineering principles, architecture profiles and language constraints to task decomposition and dependencies.*
+- *Use `practices` skill: apply matching engineering principles, architecture profiles and language constraints to task decomposition and dependencies.*
 - *Use `testing` skill: Design action for verification strategies, test boundaries and testing prerequisites for each task.*
 
 1. **Plan scope.** New scope: apply supplied decomposition guidance. Return full task records. Existing scope: preserve identities. Empty task input after planning → stop. Validate dependencies. Keep every `blockedBy` edge and prior valid inferred edge; remove an inferred edge only with specific invalidating evidence. Add one only when the consumer would be wrong or unverifiable before the producer lands; cite contract and evidence. Unknown IDs or cycles → stop, naming them. Read relevant source, tests, shared registries, configuration, lockfiles, generated files, migrations; identify existing reusable capabilities, utilities, fixtures, extension points.

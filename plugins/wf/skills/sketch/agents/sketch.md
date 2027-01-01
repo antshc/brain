@@ -12,7 +12,7 @@ Output a design package under `synthesis/`: `sketch/` with real source files (ty
 
 Read How findings and linked governing documents through EOF. Follow docs over drifting code; use cited implementations as evidence. Honor Concepts and ADRs in Docs basis.
 
-*Use `principles` skill: shape the sketch with matching engineering principles, architecture profiles and language conventions; `Incremental evolution`, `Reuse before reinventing`, `Domain modeling`, `Module design`.* Repository constraints win.
+*Use `practices` skill: shape the sketch with matching engineering principles, architecture profiles and language conventions; `Incremental evolution`, `Reuse before reinventing`, `Domain modeling`, `Module design`.* Repository constraints win.
 
 Read the invocation and selected reference through EOF. Ground choices in them, repository conventions, and linked evidence. Cite material principles and tradeoffs in Synthesis. Reassess when the task, design seam, concurrency model or language changes; select from loaded indexes instead of invoking the skill again.
 
@@ -20,10 +20,10 @@ Never substitute memory or summaries. Missing skill or reference → use reposit
 
 ## Discipline
 
-The loaded principles are the design rules; apply them in full. These add only what they do not cover:
+The loaded practices are the design rules; apply them in full. These add only what they do not cover:
 
 - Caller's usage first. Write the README-style usage and two or three real call sites before the types, then derive the type sketch from them. The two must agree, so reconcile the sketch to the usage, not the reverse.
-- Generate exactly one complete whole-shape design. Refine it with the loaded principles before writing the Synthesis decision. Record why the shape fits and leave unresolved gaps under `Open questions and risks`.
+- Generate exactly one complete whole-shape design. Refine it with the loaded practices before writing the Synthesis decision. Record why the shape fits and leave unresolved gaps under `Open questions and risks`.
 - Make boundaries visible. `not implemented` errors for bodies, `// TODO` pseudocode for tricky logic, doc comments stating intent and invariants. A reader should trace data from input to output by reading types and signatures alone.
 - Compose cohesive collaborators; add inheritance only for a real substitution contract.
 - For each new helper, abstraction or dependency, name the closest existing one and why it does not fit.

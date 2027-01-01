@@ -42,9 +42,9 @@ In caller-owned HLD or Grill sessions, return results to the caller without inde
 
 **MUST NOT** create any tracker issue or offline work-item file (Spec issue, implementation task, follow-up) before the user explicitly approves that exact proposal. Present title, labels, parent, blockers and rendered body. Silence, partial feedback, corrections, passing checks, and approval of a plan, destination or earlier batch are not approval; a changed proposal needs fresh approval. Selected playbooks own batching and presentation order. Exception: `caller-auto` from a calling skill (`factory-mode feature`, including a passed orchestration handoff) authorizes Spec publication for that run without the approval stop; the playbooks name what still applies. A user-typed `auto` never grants it.
 
-## Principles
+## Practices
 
-*Use `sharpen` skill: sharpen the supplied request and retain its intent.* *Use `principles` skill: apply named and matching engineering principles, architecture profiles and language conventions for the task, route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes.
+*Use `sharpen` skill: sharpen the supplied request and retain its intent.* *Use `practices` skill: apply named and matching engineering principles, architecture profiles and language conventions for the task, route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes.
 
 ## Artifact and repository contract
 

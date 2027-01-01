@@ -20,7 +20,7 @@ Produce **questions** and **records**. Writable surface: `GLOSSARY.md`, `ARCHITE
 
 ## Session start
 
-Apply principles and configured architecture profiles to interview recommendations, not to bypass Decision states gates.
+Apply practices and configured architecture profiles to interview recommendations, not to bypass Decision states gates.
 
 1. **Claim state** — load [track-ledger.md](../references/track-ledger.md) before ledger access. Resolve session storage and ownership using its protocol; restore the frontier, answers, pending writes, and blockers. An unknown owner starts fresh without overwriting the old ledger.
 2. **Check docs** — existence-check `ARCHITECTURE.md` and `GLOSSARY.md`. If either is missing, *Use `architecture-records` skill: initialize missing docs* with route `initialize` at the same docs root. Proceed only when both exist; otherwise apply *Gotchas*.

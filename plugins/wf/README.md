@@ -184,7 +184,7 @@ swimlane-beta TB
 
 ## Skills
 
-[Principles](install/assets/principles/SKILL.md) is installed at project scope and loads matching engineering principles, architecture profiles and language conventions.
+[Practices](install/assets/practices/SKILL.md) is installed at project scope and loads matching engineering principles, architecture profiles and language conventions.
 
 [Lovable](skills/lovable/README.md) provides one interactive workflow for reference-driven React design, component and architecture selection, optional prototypes and approved bootstrap.
 

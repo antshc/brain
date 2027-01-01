@@ -23,7 +23,7 @@ Unknown route → list available routes. No suitable runnable experiment → rep
 
 ## Shared workflow
 
-*Use `principles` skill: apply `Behavioral verification` and, for Deep module/UI, `Design it twice`.*
+*Use `practices` skill: apply `Behavioral verification` and, for Deep module/UI, `Design it twice`.*
 
 - Use caller-owned worktree; otherwise *Use `git` skill: create owned worktree from current revision.* Mark prototype code; keep it near the relevant module/page unless caller assigns an output location.
 - Keep scope minimal. Use in-memory state by default; persistence/cloud questions use isolated test resources. Skip production hardening, generalized abstractions and new test suites.

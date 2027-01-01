@@ -1,10 +1,10 @@
 ---
-name: principles
+name: practices
 description: >-
   Apply engineering principles, architecture profiles and language-specific conventions. Use when designing, implementing, reviewing, refactoring, debugging or testing software, or when cited. Not for test execution → `testing`; diagnosis procedure → `diagnosing-bugs`.
 ---
 
-# Principles
+# Practices
 
 Engineering guidance adapted in part from [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack/skills), including [2f87c854](https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7), and interface design adapted from mattpocock/skills. Change safety and .NET compatibility draw on Microsoft's [breaking changes](https://github.com/dotnet/skills/tree/main/plugins/dotnet/skills/dotnet-breaking-changes) and [C# refactoring](https://github.com/dotnet/skills/tree/main/plugins/dotnet/skills/csharp-refactoring).
 
@@ -22,7 +22,8 @@ Configure repository-relative scopes during installation. A component without an
 
 | Scope | Architecture | Language |
 |---|---|---|
-| Not configured | Repository conventions | Detect from affected files |
+| `**/*.py` | DDD | Python |
+| `**/*.js`, `**/*.mjs`, `**/*.ts`, `**/*.tsx` | Repository conventions | JavaScript / TypeScript |
 
 ## Engineering index
 
@@ -53,12 +54,6 @@ Apply the repository's formatter, linter and compiler configuration. For TypeScr
 
 | Language / profile | Load when | File |
 |---|---|---|
-| .NET | writing, reviewing or simplifying C# | [code.md](languages/dotnet/code.md) |
-| .NET tests | C# tests, fakes or test data | [tests.md](languages/dotnet/tests.md) |
-| .NET API contracts | serialized types, REST controllers, facades, API enums or response models | [api-contracts.md](languages/dotnet/api-contracts.md) |
-| .NET configuration | adding, reading or changing configuration or result ceilings | [configuration.md](languages/dotnet/configuration.md) |
-| .NET binary compatibility | shipped or independently consumed symbols, baselines or friend assemblies | [binary-compatibility.md](languages/dotnet/binary-compatibility.md) |
-| .NET IDesign / anemic | configured component, new types or responsibility changes | [architecture.md](languages/dotnet/architecture.md) |
 | Python | writing, reviewing or simplifying Python | [code.md](languages/python/code.md) |
 | Python DDD | configured component, domain design or business workflows | [ddd.md](languages/python/ddd.md) |
 
