@@ -63,15 +63,17 @@ def test_review_and_testing_no_longer_own_exploration_routes():
     assert "\n## Explore\n" not in testing
 
 
-def test_factory_mode_delegates_to_exploratory_testing_in_both_routes():
+def test_factory_mode_proves_review_claims_without_automatic_exploration():
     auto = read(FACTORY / "references/automated-review.md")
-    assert "Use `break-it` skill" in auto
-    assert "Charters" not in auto
     review = read(FACTORY / "playbooks/review.md")
-    handoff = "**Exploratory testing handoff**"
-    assert handoff in review
-    assert review.index("**Prove once with `challenge`.**") < review.index(handoff)
-    assert handoff in read(FACTORY / "playbooks/feature.md")
+    feature = read(FACTORY / "playbooks/feature.md")
+
+    for route in (auto, review, feature):
+        assert "Use `break-it` skill" not in route
+        assert "Exploratory testing handoff" not in route
+        assert "Frame and prove published claims" in route
+    assert "Charters" not in auto
+    assert "**Prove once with `challenge`.**" in review
 
 
 def test_challenge_accepts_caller_method_skills():
