@@ -51,7 +51,7 @@ Italicize executable calls: *Use `skill-name` skill: \<3–5 context words\>.* C
 - **Items:** Name indexed items (principles, rules, checks) after a semicolon only for explicit emphasis, using exact backticked names. Use contextual keywords to select other matching items. For explicit conditional items, use a When → item table.
 - **Guidance skills:** Invoke once at the first relevant decision. Reuse their guidance across phases with natural, contextual references; reassess matching items as the task or phase changes. Reinvoke for independent workers or materially different scope. Keep distinct executable skill calls where their actions are needed.
 
-**Example:** *Use `principles` skill: guide engineering decisions.* Later: "Apply principles to module boundaries and interface design." At diagnosis: "Apply principles to regression diagnosis." Before completion: "Apply principles to behavioral verification."
+**Example:** *Use `practices` skill: guide engineering decisions.* Later: "Apply practices to module boundaries and interface design." At diagnosis: "Apply practices to regression diagnosis." Before completion: "Apply practices to behavioral verification."
 
 - **User choice:** Honor a valid procedure explicitly requested by the user. Report unknown choices and available options; never substitute.
 - **Loading:** Load the full skill through the runtime. Read its applicable procedure, selected items and required resources before acting. Names, descriptions and summaries do not count. Reuse complete content from the same revision; reload after context loss or file changes. Report missing content; block only dependent work.

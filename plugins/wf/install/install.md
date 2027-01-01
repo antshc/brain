@@ -71,16 +71,16 @@ gh skill install antshc/brain plugins/wf/install/assets/runtime/SKILL.md --agent
 
 Already installed → skip; never overwrite (no `-f`). Tell the user to add a runtime facts file (`<repo>-runtime.md`) and `features/` maps beside it (start commands, safety rules, feature obligations), and to run `/sync-skill` for upstream improvements.
 
-## 7. Install principles
+## 7. Install practices
 
-Install the project-scoped `principles` skill; WF design, implementation, review and verification callers depend on it. If the user declines, report that dependent workflows will be unavailable.
+Install the project-scoped `practices` skill; WF design, implementation, review and verification callers depend on it. If the user declines, report that dependent workflows will be unavailable.
 
 - Already installed → preserve local files and overrides; do not overwrite (no `-f`). Configure missing component scopes.
-- Existing project `practices` or `coding` → propose a migration to `principles`, retaining intentional architecture, styles and overrides. Obtain approval before replacing the old skill or merging with an existing `principles` copy. Update local invocations and upstream paths, then remove the superseded skill only after checking the new copy.
+- Existing project `principles` or `coding` → propose a migration to `practices`, retaining intentional architecture, styles and overrides. Obtain approval before replacing the old skill or merging with an existing `practices` copy. Update local invocations and upstream paths, then remove the superseded skill only after checking the new copy.
 - Otherwise run from the reporoot:
 
 ```bash
-gh skill install antshc/brain plugins/wf/install/assets/principles/SKILL.md --agent github-copilot --scope project
+gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
 ```
 
 Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign/anemic or Python DDD only where appropriate. Remove unused language and architecture profile files and their index rows; keep engineering principles and shared test conventions. Preserve repository-specific differences in `overrides/` beside the skill, and migrate existing style instructions into overrides with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
@@ -93,6 +93,6 @@ Configure `SKILL.md` component scopes with the user, using actual repository-rel
 - All nine GitHub baseline labels exist; labels-only mode requires only this condition.
 - User asked about `factory-mode`; if accepted, it is installed at project scope.
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
-- Project-scoped `principles` installed and configured, or the user's decline and resulting workflow blockers reported.
+- Project-scoped `practices` installed and configured, or the user's decline and resulting workflow blockers reported.
 
 Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.

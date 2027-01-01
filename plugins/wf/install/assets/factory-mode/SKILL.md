@@ -29,7 +29,7 @@ Installed by the [WF installer](https://github.com/antshc/brain/blob/main/plugin
 
 ## Load shared instructions
 
-Read [Execution](references/execution.md) with the selected executable playbook. Apply scope, authority, and Principles. Copy workflow steps into the todo list before adding task-specific steps. Keep skipped steps and reasons.
+Read [Execution](references/execution.md) with the selected executable playbook. Apply scope, authority, and Practices. Copy workflow steps into the todo list before adding task-specific steps. Keep skipped steps and reasons.
 
 Read bundled files in full relative to the installed skill before their step. Missing file → report path and block dependent work.
 

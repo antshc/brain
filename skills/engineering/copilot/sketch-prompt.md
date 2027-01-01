@@ -20,7 +20,7 @@ Read grounding findings and linked governing documents through EOF. Follow docs
 over drifting code; use cited implementations as evidence. Honor Concepts and
 ADRs in Docs basis.
 
-Ground choices in the loaded principles, repository conventions and linked evidence. Cite material principles and tradeoffs in Synthesis. Reassess when the task, design seam, concurrency model or language changes.
+Ground choices in the loaded practices, repository conventions and linked evidence. Cite material principles and tradeoffs in Synthesis. Reassess when the task, design seam, concurrency model or language changes.
 
 ## Discipline
 

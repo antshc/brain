@@ -6,9 +6,9 @@ State the goal, problem, and smallest expected change up front and carry the goa
 
 Vague or layered request within a route → *Use `sharpen` skill: clarify and deepen the task without expanding scope.* Broken skill → report the blocker, continue independent work, and fix the skill separately.
 
-## Principles
+## Practices
 
-*Use `principles` skill: apply the playbook's named principles and matching architecture profiles and language conventions.* Reassess at phase changes. Fresh workers load applicable principles. Missing dependency → report and block the dependent decision.
+*Use `practices` skill: apply the playbook's named practices and matching architecture profiles and language conventions.* Reassess at phase changes. Fresh workers load applicable practices. Missing dependency → report and block the dependent decision.
 
 ## Design preferences
 

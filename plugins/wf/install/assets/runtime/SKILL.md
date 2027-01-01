@@ -10,7 +10,7 @@ Run the product the repo ships and prove outcomes on it. Installed per repo: dis
 
 ## Actions
 
-*Use `principles` skill: apply `Behavioral verification` to every outcome and `State management` to arrange, teardown and resume.* Load conditional principles only when their triggers apply.
+*Use `practices` skill: apply `Behavioral verification` to every outcome and `State management` to arrange, teardown and resume.* Load conditional practices only when their triggers apply.
 
 | Action | Trigger | Does |
 |---|---|---|

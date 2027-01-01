@@ -96,8 +96,8 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     launch = IMPLEMENTER
     analysis = ANALYSIS
     chore = CHORE
-    assert 'Apply principles to implementation and reuse.' in agent
-    reuse = (ROOT.parent.parent / 'install/assets/principles/engineering/reuse-before-reinventing.md').read_text()
+    assert 'Apply practices to implementation and reuse.' in agent
+    reuse = (ROOT.parent.parent / 'install/assets/practices/engineering/reuse-before-reinventing.md').read_text()
     assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
     assert 'semantically compatible candidate' not in launch
@@ -106,34 +106,34 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     assert '`Reuse before reinventing`' in chore
 
 
-def test_codey_loads_contextual_principles_index():
+def test_codey_loads_contextual_practices_index():
     agent = CODEY.read_text()
-    assert agent.count('Use `principles` skill:') == 1
+    assert agent.count('Use `practices` skill:') == 1
     prepare = agent.split('**Prepare.**', 1)[1].split('\n', 1)[0]
-    assert prepare.index('Use `principles` skill:') < prepare.index('already satisfied')
+    assert prepare.index('Use `practices` skill:') < prepare.index('already satisfied')
     implement = agent.split('**Implement.**', 1)[1].split('\n', 1)[0]
-    assert 'Apply principles to implementation and reuse.' in implement
-    assert 'apply principles to regression diagnosis' in implement
+    assert 'Apply practices to implementation and reuse.' in implement
+    assert 'apply practices to regression diagnosis' in implement
     verify = agent.split('**Verify.**', 1)[1].split('\n', 1)[0]
-    assert 'Apply principles to behavioral verification.' in verify
+    assert 'Apply practices to behavioral verification.' in verify
     loading = agent.split('## Guidance', 1)[1].split('## Workflow', 1)[0]
     for rule in ('through EOF', 'every applicable repository instruction and index entry',
                  'Never substitute summaries or memory'):
         assert rule in loading
-    assert '`practices` skill' not in agent
+    assert '`principles` skill' not in agent
     assert 'matching engineering principles, architecture profiles and language conventions' in agent
     assert '`coding` skill' not in agent
     assert 'Design sketch' not in agent
-    fix_root_causes = (ROOT.parent.parent / 'install/assets/principles/engineering/fix-root-causes.md').read_text()
+    fix_root_causes = (ROOT.parent.parent / 'install/assets/practices/engineering/fix-root-causes.md').read_text()
     assert 'Do not bypass quality gates to hide defects.' in fix_root_causes
 
 
-def test_project_principles_preserve_indexed_languages_and_architecture():
-    upstream = REPO / 'plugins/wf/install/assets/principles'
-    local = REPO / '.github/skills/principles'
+def test_project_practices_preserve_indexed_languages_and_architecture():
+    upstream = REPO / 'plugins/wf/install/assets/practices'
+    local = REPO / '.github/skills/practices'
     for root in (upstream, local):
         index = (root / 'SKILL.md').read_text()
-        assert 'name: principles' in index.split('---', 2)[1]
+        assert 'name: practices' in index.split('---', 2)[1]
         assert len(list((root / 'engineering').glob('*.md'))) == 14
         assert 'Python DDD' in index
         assert 'A component without an architecture profile uses repository conventions.' in index
@@ -143,8 +143,8 @@ def test_project_principles_preserve_indexed_languages_and_architecture():
         assert 'Do not substitute memory or load unrelated profiles' not in index
         for target in re.findall(r'\]\(([^)]+\.md)\)', index):
             assert (root / target).is_file()
-        assert not root.with_name('practices').exists()
-    assert not (REPO / 'plugins/wf/skills/principles').exists()
+        assert not root.with_name('principles').exists()
+    assert not (REPO / 'plugins/wf/skills/practices').exists()
     for path in (upstream / 'engineering').glob('*.md'):
         assert path.read_text() == (local / 'engineering' / path.name).read_text()
     verification = (upstream / 'engineering/behavioral-verification.md').read_text()
@@ -155,14 +155,14 @@ def test_project_principles_preserve_indexed_languages_and_architecture():
     assert 'IDesign / anemic' in (upstream / 'SKILL.md').read_text()
     assert 'IDesign / anemic' not in (local / 'SKILL.md').read_text()
     installer = (REPO / 'plugins/wf/install/install.md').read_text()
-    assert 'assets/principles/SKILL.md' in installer
+    assert 'assets/practices/SKILL.md' in installer
     assert 'Preserve repository-specific differences' in installer
     assert '--scope project' in installer
 
 
 def test_behavioral_verification_selects_minimal_effective_coverage():
-    upstream = REPO / 'plugins/wf/install/assets/principles'
-    local = REPO / '.github/skills/principles'
+    upstream = REPO / 'plugins/wf/install/assets/practices'
+    local = REPO / '.github/skills/practices'
     for root in (upstream, local):
         index = (root / 'SKILL.md').read_text()
         assert '| Scope | Architecture | Language |' in index
@@ -188,8 +188,8 @@ def test_behavioral_verification_selects_minimal_effective_coverage():
 
 
 def test_shared_test_conventions_are_language_independent():
-    upstream = REPO / 'plugins/wf/install/assets/principles'
-    local = REPO / '.github/skills/principles'
+    upstream = REPO / 'plugins/wf/install/assets/practices'
+    local = REPO / '.github/skills/practices'
     shared = (upstream / 'test-conventions.md').read_text()
     assert shared == (local / 'test-conventions.md').read_text()
     assert 'parameterize two or more distinct cases of the same behavior' in shared
@@ -367,7 +367,7 @@ def test_graph_analysis_runs_in_planner_subagent_without_publication_authority()
 
 def test_planner_loads_skills_before_breakdown_and_remains_read_only():
     grounding = PLANNER_PROMPT.split('## Analysis\n', 1)[1].split('1. **Plan scope.**', 1)[0]
-    for skill in ('research', 'principles', 'testing'):
+    for skill in ('research', 'practices', 'testing'):
         assert f'Use `{skill}` skill:' in grounding
     assert 'How, Why and Web' in grounding
     assert 'model-optimized inline output' in grounding
