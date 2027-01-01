@@ -96,7 +96,7 @@ def test_implementation_paths_require_reuse_search_before_custom_code():
     launch = IMPLEMENTER
     analysis = ANALYSIS
     chore = CHORE
-    assert 'Apply practices to implementation and reuse.' in agent
+    assert 'Use `practices` skill:' in agent
     reuse = (ROOT.parent.parent / 'install/assets/practices/engineering/reuse-before-reinventing.md').read_text()
     assert 'Verify semantic compatibility' in reuse
     assert 'closest candidate and its incompatibility' in agent
@@ -111,15 +111,8 @@ def test_codey_loads_contextual_practices_index():
     assert agent.count('Use `practices` skill:') == 1
     prepare = agent.split('**Prepare.**', 1)[1].split('\n', 1)[0]
     assert prepare.index('Use `practices` skill:') < prepare.index('already satisfied')
-    implement = agent.split('**Implement.**', 1)[1].split('\n', 1)[0]
-    assert 'Apply practices to implementation and reuse.' in implement
-    assert 'apply practices to regression diagnosis' in implement
-    verify = agent.split('**Verify.**', 1)[1].split('\n', 1)[0]
-    assert 'Apply practices to behavioral verification.' in verify
-    loading = agent.split('## Guidance', 1)[1].split('## Workflow', 1)[0]
-    for rule in ('through EOF', 'every applicable repository instruction and index entry',
-                 'Never substitute summaries or memory'):
-        assert rule in loading
+    assert 'throughout design, implementation and verification' in prepare
+    assert 'Repeated failed fixes → challenge failed assumptions.' in agent
     assert '`principles` skill' not in agent
     assert 'matching engineering principles, architecture profiles and language conventions' in agent
     assert '`coding` skill' not in agent
@@ -139,6 +132,8 @@ def test_project_practices_preserve_indexed_languages_and_architecture():
         assert 'A component without an architecture profile uses repository conventions.' in index
         assert index.count('through EOF') == 1
         assert 'Read this index and selected references through EOF.' in index
+        assert 'Reuse loaded guidance within the current session' in index
+        assert 'select additional references when scope, phase or language changes' in index
         assert 'do not recursively load them' not in index
         assert 'Do not substitute memory or load unrelated profiles' not in index
         for target in re.findall(r'\]\(([^)]+\.md)\)', index):

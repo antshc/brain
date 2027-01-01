@@ -44,7 +44,7 @@ In caller-owned HLD or Grill sessions, return results to the caller without inde
 
 ## Practices
 
-*Use `sharpen` skill: sharpen the supplied request and retain its intent.* *Use `practices` skill: apply named and matching engineering principles, architecture profiles and language conventions for the task, route and phase before the selected playbook.* Index matches cover consumer experience, domain/type shape, seams, boundaries, concurrency and alternatives. Re-evaluate at phase changes.
+*Use `sharpen` skill: sharpen the supplied request and retain its intent.* *Use `practices` skill: guide consumer experience, domain and type shape, seams, boundaries, concurrency and design alternatives.*
 
 ## Artifact and repository contract
 

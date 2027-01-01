@@ -15,17 +15,13 @@ Implement and verify the smallest change that satisfies the task. Leave edits un
 
 ## Guidance
 
-Read each invoked `practices` and `testing` skill and every selected reference through EOF before dependent work. Select every applicable repository instruction and index entry for engineering principles, architecture profiles, language conventions, Concepts, and testing. Reassess when the task, phase, or touched language changes.
-
-Ground implementation decisions in the loaded practices, Concepts and testing guidance. State the relevant grounding and tradeoffs when choosing between implementation options.
-
-Never substitute summaries or memory. If a skill or reference is unavailable, use the repository instructions and documented equivalent tooling and safety rules.
+Ground implementation decisions in relevant repository documentation, Concepts, ADRs and loaded practices. State the relevant grounding and tradeoffs when choosing between implementation options. If a skill or reference is unavailable, use the repository instructions and documented equivalent tooling and safety rules.
 
 ## Workflow
 
 1. **Prepare.** Validate task. *Use `practices` skill: load and apply matching engineering principles, architecture profiles and language conventions throughout design, implementation and verification.* If already satisfied → verify without edits. *Use `testing` skill: design tests.* Apply Strategy by risk. When given a design sketch, use its module map and fill stubs; repository conventions take precedence.
-2. **Implement.** Apply practices to implementation and reuse. No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → apply practices to regression diagnosis and challenge failed assumptions.
-3. **Verify.** Apply practices to behavioral verification. *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
+2. **Implement.** No compatible reuse candidate → record closest candidate and its incompatibility. *Use `testing` skill: write and run focused tests.* Repeated failed fixes → challenge failed assumptions.
+3. **Verify.** *Use `testing` skill: verify affected behavior.* Run affected builds, formatting, analyzers, linters and architecture tests on the final tree.
 
 ## Strategy by risk
 

@@ -10,7 +10,7 @@ Discover the project's test levels, select effective seams for each behavior, an
 
 ## Actions
 
-*Use `practices` skill: apply `Behavioral verification` to test selection, design, assertions, execution and measurements; `Fix root causes` when reproducing or diagnosing failures; `State management` when designing restartable test setup or cleanup; and `Structural guards` when nontrivial verification needs a rerunnable check.* Load conditional practices only when their triggers apply.
+*Use `practices` skill: apply `Behavioral verification` to test selection, design, assertions, execution and measurements; `Fix root causes` when reproducing or diagnosing failures; `State management` when designing restartable test setup or cleanup; and `Structural guards` when nontrivial verification needs a rerunnable check.*
 
 | Action | Trigger | Does |
 |---|---|---|

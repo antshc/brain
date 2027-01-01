@@ -10,7 +10,7 @@ Engineering guidance adapted in part from [cursor/plugins pstack](https://github
 
 ## Load
 
-Read this index and selected references through EOF. Select named or matching engineering principles, architecture profiles, test and language conventions for the affected component and task. Resolve paths from this installed skill; reassess on scope, phase or language changes.
+Read this index and selected references through EOF. Select named or matching engineering principles, architecture profiles, test and language conventions for the affected component and task. Resolve paths from this installed skill. Reuse loaded guidance within the current session; select additional references when scope, phase or language changes.
 
 Precedence: direct user instructions → repository instructions and Concepts, configured architecture and local conventions → generic principles. **MUST** apply styles to the code a change adds; statements it edits keep their naming and layout. Report missing material guidance and block only dependent decisions.
 
