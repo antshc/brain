@@ -19,6 +19,20 @@ Open a todolist with one entry per phase before starting.
 
 Artifacts live in `<repo-root>/tmp/design-<slug>/` (kebab-case slug; never system `/tmp`): `synthesis/` with `sketch/`, `module-map.md`, `rationale.md`. Pass absolute paths across every agent and skill boundary.
 
+## Questions
+
+Every phase and mode: **MUST NOT** use question or input tools (e.g. `ask_user`), even if the harness prefers them. Print a question batch as reply text, end the turn and wait. Any option can be recommended:
+
+```markdown
+❓ **Q1** - **<title>**: <question phrased so yes accepts the recommendation>
+
+- **A** (Recommended) <option>
+- **B** <option>
+- **C** <option>
+
+➡️ <recommended answer and reason>
+```
+
 ## Fast path
 
 For potentially simple changes, follow [Simple design](simple-design.md). If eligible, complete A–C there and proceed to Phase D; otherwise use the full flow.

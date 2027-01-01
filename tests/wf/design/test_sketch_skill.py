@@ -107,9 +107,11 @@ def test_open_questions_resolved_without_ask_user_tool():
     resolve = (ARCHITECT / "resolve-open-questions.md").read_text()
 
     assert "Run identically in both modes, before any human answer" in resolve
-    assert "**MUST NOT** use question or input tools" in resolve
-    assert "[Question batch](#question-batch)" in resolve
-    assert "❓ **Q1**" in resolve.split("## Question batch", 1)[1]
+    questions = phase(skill, "## Questions")
+    assert "Every phase and mode: **MUST NOT** use question or input tools" in questions
+    assert "❓ **Q1**" in questions
+    assert "print a question batch and wait for the human" in resolve
+    assert "SKILL.md" not in resolve
     assert "mark the best one `(recommended)`" in resolve
     assert "Take each `(recommended)` option" in resolve
     assert "Hard-to-reverse choices" in resolve
