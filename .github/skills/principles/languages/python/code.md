@@ -44,7 +44,7 @@ Follow neighboring conventions for unspecified style.
 
 ## Tests
 
-- MUST NOT add boolean test parameters when an enum, domain value, collection or named helper expresses the case, unless boolean is the contract input.
+- MUST NOT add boolean parameters to test functions, parametrized cases or test helpers when an enum, a domain value, a collection or a separately named helper can express the case. Allowed: the boolean is the input of the contract under test.
 
 ## Scope discipline
 

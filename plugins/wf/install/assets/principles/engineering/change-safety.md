@@ -1,6 +1,6 @@
 # Change safety
 
-Apply the matching sections.
+Apply the sections that match the change.
 
 ## Semantic refactoring
 

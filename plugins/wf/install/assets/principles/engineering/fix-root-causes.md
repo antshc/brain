@@ -10,7 +10,7 @@ Fix the fault, not the place where it surfaced. The root cause is the first plac
 
 For restart-only failures, inspect persisted config, caches and locks first. Fix a workaround's cause rather than explaining it in a long comment.
 
-## Challenge a failed premise
+## Attack the premise
 
 When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
 

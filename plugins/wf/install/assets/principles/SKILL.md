@@ -12,7 +12,9 @@ Engineering guidance adapted in part from [cursor/plugins pstack](https://github
 
 Read this index through EOF. Load every named or matching engineering principle and the architecture profile and language conventions matching the affected component and task. Resolve paths from this installed skill, read selected files through EOF, and reassess on scope, phase or language changes. Named subsections are contextual; do not recursively load them. Do not substitute memory or load unrelated profiles.
 
-Precedence: direct user instructions → repository instructions and Concepts, configured architecture and local conventions → generic principles. Apply language styles to new code; preserve unrelated existing formatting and tests. Report missing material guidance and block only dependent decisions. Fresh workers load for themselves.
+Precedence: direct user instructions → repository instructions and Concepts, configured architecture and local conventions → generic principles. **MUST** apply styles to the code a change adds; statements it edits keep their naming and layout. Report missing material guidance and block only dependent decisions. Fresh workers load for themselves.
+
+When a user correction names one instance, **MUST** fix every instance the change added, including same-named members in other projects.
 
 ## Components
 

@@ -33,7 +33,9 @@ Only Research spawns route workers; callers invoke Research in their own session
 
 Include this boundary in each brief: read-only investigation; no nested workers or Research/Challenge invocation. Follow-ups receive original brief, prior evidence and exact gap. Spawn unavailable → blocked with consequence; continue independent work.
 
-Large fan-out → size evidence phases, cap files and turn budgets, and account for tool and context costs. Material measurement → *Use `principles` skill: substantiate measurement; `Behavioral verification`.*
+Large fan-out → **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs. Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.
+
+Material measurement → *Use `principles` skill: substantiate measurement; `Behavioral verification`.*
 
 ## Delivery
 

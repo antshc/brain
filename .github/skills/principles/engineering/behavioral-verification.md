@@ -1,5 +1,3 @@
-<!-- skill-dependency: benchmark-checklist; host-provided optional skill, discover its current description in the installed roster and report unavailable dependencies -->
-
 # Behavioral verification
 
 ## Test behavior, not implementation
@@ -28,4 +26,4 @@ Script the check when you can. A deterministic script that reruns the comparison
 - **List what else the number could be measuring** (errors, skipped or cached work, code that never ran, an untuned side, noise, a piece too small to matter) and rule out each one with evidence.
 - **Keep the run count, the spread, and the limiter with the number.**
 
-For a performance number, *Use `benchmark-checklist` skill: vet perf measurement, limiter, repeatability, and relevance*. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.
+For a performance number, vet perf measurement, limiter, repeatability, and relevance. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.

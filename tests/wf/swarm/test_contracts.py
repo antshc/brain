@@ -137,6 +137,10 @@ def test_project_principles_preserve_indexed_languages_and_architecture():
             assert (root / target).is_file()
         assert not root.with_name('practices').exists()
     assert not (REPO / 'plugins/wf/skills/principles').exists()
+    for path in (upstream / 'engineering').glob('*.md'):
+        assert path.read_text() == (local / 'engineering' / path.name).read_text()
+    verification = (upstream / 'engineering/behavioral-verification.md').read_text()
+    assert 'For a performance number, vet perf measurement, limiter, repeatability, and relevance.' in verification
     assert (upstream / 'languages/dotnet/architecture.md').is_file()
     assert (upstream / 'languages/python/ddd.md').is_file()
     assert not (local / 'languages/dotnet').exists()

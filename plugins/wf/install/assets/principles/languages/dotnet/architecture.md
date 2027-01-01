@@ -8,10 +8,6 @@ Decompose around volatility; introduce a role only where a responsibility warran
 - MUST keep a `*Manager` to orchestrating the use case.
 - MUST reach a repository or other resource from a Manager through an `*Accessor`.
 
-## Application orchestration and policy
-
-Managers coordinate use-case ordering, transaction boundaries and progress; Engines own business decisions; Accessors own resource interactions.
-
 ## Policy and mechanism
 
 Separate what should happen from how. Policies own business rules, selection criteria and conditions; mechanisms provide reusable execution. Keep policies free of infrastructure and side effects where possible.

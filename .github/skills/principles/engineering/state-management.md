@@ -1,12 +1,14 @@
 # State management
 
-## Separate shared state
+## Separate before serializing shared state
+
+Before sharing state between actors, ask what happens if another actor modifies it concurrently. If the answer is not "nothing", isolate.
 
 When concurrent actors might write the same file, branch, key, or object, first ask whether they need one shared object or are publishing independent facts. Default to giving each actor its own file, key, branch, or state directory, and merge only where the state is read. Two workers writing their own field into one `state.json` is still shared mutation.
 
 Only when one shared write target is a real invariant, serialize access structurally (a lockfile, a single writer, sequential phases, compare-and-swap). Instructions are not concurrency control, and "we need a lock" is a smell to check first.
 
-## Idempotent operations
+## Make operations idempotent
 
 Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.
 

@@ -20,7 +20,13 @@ Follow the project's configured architecture, implementation patterns and local 
 
 ## Autonomy
 
-Repo policy, user scope, and approval gates govern writes. Proceed with covered reversible choices and report defaults. Pause for missing authority, including for shared force-pushes, deploys, deletion, merges, and messages to people.
+Repo policy, user scope, and approval gates govern writes. The human supervises asynchronously. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.
+
+- Proceed, then present. Do the work, show the result. Don't ask "should I do X?" for covered reversible choices. Do X, explain why.
+- Make the system self-healing. When you notice a problem within scope, log it and fix it in the next round.
+- Irreversible actions (force-push, delete production data, send external messages) still require confirmation. Pause for missing authority, including deploys and merges.
+- Reversible actions (write code, edit notes, split tasks) should proceed without blocking when authorized.
+- Product direction comes from the human. Execution should not block.
 
 ## Reply
 

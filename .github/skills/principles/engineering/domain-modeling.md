@@ -10,4 +10,10 @@ Do not force it. Keep boring code when the shape is clear, local, and unlikely t
 
 The sign that you skipped this: a feature that grows an if/else chain by one more branch, or a second boolean that must stay in sync with the first.
 
-Choose core data shapes before writing logic. Trace dominant access patterns and encode lifecycle transitions explicitly. Keep domain knowledge and invariants together; follow the configured architecture's ownership of behavior (domain objects or services). Prefer explicit code over premature abstractions.
+## Foundational thinking
+
+Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line. Prefer explicit code and a few repeated statements over premature abstractions; test behavior and edge cases. Each increment deepens a coherent abstraction rather than distributing coordination across callers.
+
+## Explicit state modeling
+
+Represent lifecycle states and valid transitions through types rather than flags.

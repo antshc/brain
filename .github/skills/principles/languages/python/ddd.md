@@ -1,6 +1,6 @@
 # Python DDD
 
-Favor these practices where the configured component uses DDD; use matching sections rather than introducing unnecessary patterns.
+Favor these practices when multiple valid designs exist. Explicit project constraints win.
 
 ## Domain-centric architecture
 

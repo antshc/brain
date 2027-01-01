@@ -56,6 +56,19 @@ Two or more places list the same items, and adding an item means editing every l
 
 Keep one list and derive the others from it. If a list cannot be derived, fail the build when the lists disagree.
 
-## Reader load
+## Minimize reader load
 
-Minimize layers to trace and mutable state to remember. Prefer return values to mutations, locals to fields, and derived state to synchronization. Keep a layer only if it removes at least as much complexity elsewhere. Compose cohesive collaborators; use inheritance for genuine substitutability or required framework extension points, not code reuse alone.
+Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
+
+- Collapse replaceable forwarding layers: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
+- Prefer interfaces that hide meaningful decisions. Add a layer or state only when it removes at least as much reader load elsewhere.
+- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
+- Name an invariant once at the boundary, not in every consumer.
+
+The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+
+## Composition over inheritance
+
+Compose independent business operations through explicit inputs and outputs. Delegate to cohesive collaborators rather than building rigid inheritance hierarchies.
+
+Favor inheritance for genuine substitutable subtype relationships, required framework extension points, or stable shared lifecycles with controlled extension points (Template Method). Preserve the base contract; do not inherit merely to reuse implementation.
