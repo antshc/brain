@@ -83,7 +83,7 @@ Install the project-scoped `practices` skill; WF design, implementation, review 
 gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
 ```
 
-Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign/anemic or Python DDD only where appropriate. Remove unused language and architecture profile files and their index rows; keep engineering principles and shared test conventions. Preserve repository-specific differences in `overrides/` beside the skill, and migrate existing style instructions into overrides with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
+Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign, .NET anemic or Python DDD only where appropriate. Remove unused language and architecture profile files and their index rows; keep engineering principles and shared test conventions. Preserve repository-specific differences in `overrides/` beside the skill, and migrate existing style instructions into overrides with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
 
 ## Completion criteria
 

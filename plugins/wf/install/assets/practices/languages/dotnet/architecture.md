@@ -1,13 +1,5 @@
 # .NET architecture
 
-## Layers (IDesign)
-
-Decompose around volatility; introduce a role only where a responsibility warrants it.
-
-- MUST put a new business rule in an `*Engine`.
-- MUST keep a `*Manager` to orchestrating the use case.
-- MUST reach a repository or other resource from a Manager through an `*Accessor`.
-
 ## Policy and mechanism
 
 Separate what should happen from how. Policies own business rules, selection criteria and conditions; mechanisms provide reusable execution. Keep policies free of infrastructure and side effects where possible.

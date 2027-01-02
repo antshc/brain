@@ -147,8 +147,9 @@ def test_project_practices_preserve_indexed_languages_and_architecture():
     assert (upstream / 'languages/dotnet/architecture.md').is_file()
     assert (upstream / 'languages/python/ddd.md').is_file()
     assert not (local / 'languages/dotnet').exists()
-    assert 'IDesign / anemic' in (upstream / 'SKILL.md').read_text()
-    assert 'IDesign / anemic' not in (local / 'SKILL.md').read_text()
+    assert (upstream / 'languages/dotnet/idesign.md').is_file()
+    assert '.NET IDesign' in (upstream / 'SKILL.md').read_text()
+    assert '.NET IDesign' not in (local / 'SKILL.md').read_text()
     installer = (REPO / 'plugins/wf/install/install.md').read_text()
     assert 'assets/practices/SKILL.md' in installer
     assert 'Preserve repository-specific differences' in installer
