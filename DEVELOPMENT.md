@@ -16,6 +16,8 @@ Runs [gitleaks](https://github.com/gitleaks/gitleaks) on staged changes and bloc
 v=8.30.1; curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v$v/gitleaks_${v}_linux_x64.tar.gz" | tar -xz -C ~/.local/bin gitleaks
 ```
 
+The hook looks for gitleaks in `git config hooks.gitleaks`, then `PATH`, `~/.local/bin`, `~/go/bin`, `/usr/local/bin` and Homebrew directories. For any other location run `git config --global hooks.gitleaks /path/to/gitleaks`. Setting `GITLEAKS=/path/to/gitleaks` overrides all of these, without fallback.
+
 Rules live in `.gitleaks.toml` (default ruleset plus path allowlist). Suppress a confirmed false positive by adding its fingerprint to `.gitleaksignore` or a `gitleaks:allow` comment on the line. CI re-scans every push and pull request (`.github/workflows/gitleaks.yml`); GitHub push protection is also enabled.
 
 ### commit-msg

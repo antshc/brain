@@ -127,7 +127,7 @@ def test_project_practices_preserve_indexed_languages_and_architecture():
     for root in (upstream, local):
         index = (root / 'SKILL.md').read_text()
         assert 'name: practices' in index.split('---', 2)[1]
-        assert len(list((root / 'engineering').glob('*.md'))) == 14
+        assert len(list((root / 'engineering').glob('*.md'))) == 15
         assert 'Python DDD' in index
         assert 'A component without an architecture profile uses repository conventions.' in index
         assert index.count('through EOF') == 1
@@ -187,9 +187,8 @@ def test_shared_test_conventions_are_language_independent():
     local = REPO / '.github/skills/practices'
     shared = (upstream / 'engineering/test-conventions.md').read_text()
     assert shared == (local / 'engineering/test-conventions.md').read_text()
-    assert 'parameterize two or more distinct cases of the same behavior' in shared
-    assert 'Use boolean parameters when the boolean is an input of the contract under test.' in shared
-    assert 'select collaborators according to Behavioral verification' in shared
+    assert 'Parameterize two or more cases of the same behavior.' in shared
+    assert 'No boolean parameters or conditions in setup helpers or tests' in shared
     for root in (upstream, local):
         index = (root / 'SKILL.md').read_text()
         assert 'Load [Test conventions](engineering/test-conventions.md) when writing or reviewing tests' in index

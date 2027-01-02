@@ -4,8 +4,7 @@
 
 - MUST use strict mocks for substituted behavioral interfaces.
 - MUST give the SUT `NullLogger<T>.Instance` (or a test-output logger when test output needs the logs); MUST NOT mock or capture loggers, or assert log messages.
-- MUST use `// Arrange`, `// Act`, `// Assert` sections; in an existing class, follow its layout.
-- MUST read each checked value into a named `actual...` local and assert it in its own statement; never pack values into an array, tuple, anonymous object or chained collection assertion.
+- MUST assert each checked value in its own statement, directly on the result (`actualReceipt.OrderId.Should().Be("order-1")`); MUST NOT copy it into a local first, or pack values into an array, tuple, anonymous object or chained collection assertion.
 - MUST NOT call `.Should()` after `?.`: a null value skips the assertion.
 - MUST create the SUT in the test constructor via `new`.
 - MUST use `It.IsAny` only for a value the test cannot construct or reach.
@@ -15,7 +14,8 @@
 - MUST use plain English test names `MethodOrBehavior_Condition_ExpectedResult` (for example `Read_WhenNoData_ReturnsEmpty`).
 - MUST use `[Fact]` for standalone tests and `[Theory]`/`[InlineData]` for parameterized tests.
 - MUST NOT use switch expressions inside `Mock.Setup()` when `.ReturnsAsync()` is required; use switch statements or per-branch setup calls.
-- MUST name helpers that arrange state with a `Setup` prefix (`SetupExistingOrder`), and reusable mock setup helpers also with a `Mock` suffix (`SetupConfigurationMock`).
+- MUST configure mocks through `Setup*Mock` helper methods (`SetupExistingOrderMock`) reusable across tests. Pass the values to stub (inputs, result, `Task`) as arguments, so one helper serves success and failure cases. MUST NOT add boolean parameters or conditions to them.
+- SHOULD take `params` when the number of stubbed items or sequential results varies between tests (`SetupClockMock(params DateTime[] times)`), so one helper serves one or many.
 - MUST cover real config-file reload in exactly one test per mechanism; keep its directory, because the watcher outlives the test and fails on a missing file.
 
 ## Test idioms

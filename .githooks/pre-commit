@@ -2,12 +2,35 @@
 # Block commits containing secrets; auto-fix and lint staged Markdown.
 set -euo pipefail
 
-if ! command -v gitleaks >/dev/null 2>&1; then
+# VS Code windows and GUI clients often run hooks with a PATH that lacks user install dirs.
+find_gitleaks() {
+  local candidate
+  if [ -n "${GITLEAKS:-}" ]; then
+    set -- "$GITLEAKS"
+  else
+    set -- "$(git config --type=path --get hooks.gitleaks)" \
+      "$(command -v gitleaks)" \
+      "${HOME:-}/.local/bin/gitleaks" \
+      "${HOME:-}/go/bin/gitleaks" \
+      /usr/local/bin/gitleaks \
+      /opt/homebrew/bin/gitleaks \
+      /home/linuxbrew/.linuxbrew/bin/gitleaks
+  fi
+  for candidate; do
+    if [ -f "$candidate" ] && [ -x "$candidate" ]; then
+      printf '%s\n' "$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+if ! gitleaks=$(find_gitleaks); then
   echo "pre-commit: gitleaks not found; install it (see DEVELOPMENT.md) or bypass with --no-verify." >&2
   exit 1
 fi
 
-gitleaks git --staged --redact --no-banner --verbose
+"$gitleaks" git --staged --redact --no-banner --verbose
 
 mapfile -d '' staged < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.md' '*.markdown')
 [ ${#staged[@]} -eq 0 ] && exit 0
