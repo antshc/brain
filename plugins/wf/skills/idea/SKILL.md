@@ -5,7 +5,9 @@ description: Explore and clarify an idea, problem, or desired outcome through an
 
 # Idea
 
-*Use `interview` skill: clarify the problem, desired outcome, affected users and systems, scope, constraints, and success criteria; use `research` for factual investigation.*
+*Use `interview` skill: clarify the problem, desired outcome, affected users and systems, scope, constraints, and success criteria.*
+
+*Use `research` skill: investigate factual uncertainties during the interview.*
 
 Focus on what and why, not technical design or implementation.
 
