@@ -42,7 +42,9 @@ Integrate lookup evidence into the frontier and touched surface; log How's consu
 
 ## Interview
 
-*Use `interview` skill: resolve domain behavior, architectural decisions, boundaries, invariants, and technical trade-offs; use `research` to establish facts and `challenge` to verify material assumptions.* Ground recommendations in applicable Concepts, ADRs, architecture records and code evidence. Follow the Fact lookup contract for Research; invoke Challenge selectively for claims with material uncertainty and reproducible verification criteria. Treat its findings as evidence, not decisions; inconclusive findings remain fact gaps. Challenge may use throwaway probes in isolated worktrees; the interviewed checkout remains read-only except the permitted records.
+*Use `interview` skill: resolve domain behavior, architectural decisions, boundaries, invariants, and technical trade-offs.* Ground recommendations in applicable Concepts, ADRs, architecture records and code evidence. Establish facts through the Fact lookup contract.
+
+*Use `challenge` skill: verify material assumptions with reproducible criteria when evidence is inconclusive.* Treat its findings as evidence, not decisions; inconclusive findings remain fact gaps. Challenge may use throwaway probes in isolated worktrees; the interviewed checkout remains read-only except the permitted records.
 
 **Ask one ready question at a time in ordinary conversation, not through question/input tools.** Apply *Decision states* before questioning: only a checklist-backed Feature Assumption can automatically settle a design decision. Preserve stable question IDs and record the gate miss for each unresolved decision key.
 
