@@ -62,5 +62,3 @@ Apply the repository's formatter, linter and compiler configuration. For TypeScr
 | .NET IDesign | configured component, new types, layers or cross-layer dependencies | [idesign.md](languages/dotnet/idesign.md) |
 | Python | writing, reviewing or simplifying Python | [code.md](languages/python/code.md) |
 | Python DDD | configured component, domain design or business workflows | [ddd.md](languages/python/ddd.md) |
-
-Apply corresponding repository overrides from `overrides/<file name>.md`, if present, after the selected guidance.

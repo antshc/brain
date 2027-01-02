@@ -75,15 +75,20 @@ Already installed → skip; never overwrite (no `-f`). Tell the user to add a ru
 
 Install the project-scoped `practices` skill; WF design, implementation, review and verification callers depend on it. If the user declines, report that dependent workflows will be unavailable.
 
-- Already installed → preserve local files and overrides; do not overwrite (no `-f`). Configure missing component scopes.
-- Existing project `principles` or `coding` → propose a migration to `practices`, retaining intentional architecture, styles and overrides. Obtain approval before replacing the old skill or merging with an existing `practices` copy. Update local invocations and upstream paths, then remove the superseded skill only after checking the new copy.
+- Already installed → preserve local files and edits; do not overwrite (no `-f`). Configure missing component scopes.
+- Existing project `principles` or `coding` → propose a migration to `practices`, retaining intentional architecture and styles. Obtain approval before replacing the old skill or merging with an existing `practices` copy. Update local invocations and upstream paths, then remove the superseded skill only after checking the new copy.
 - Otherwise run from the reporoot:
 
 ```bash
 gh skill install antshc/brain plugins/wf/install/assets/practices/SKILL.md --agent github-copilot --scope project
 ```
 
-Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign, .NET anemic or Python DDD only where appropriate. Remove unused language and architecture profile files and their index rows; keep engineering principles and shared test conventions. Preserve repository-specific differences in `overrides/` beside the skill, and migrate existing style instructions into overrides with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
+Configure `SKILL.md` component scopes with the user, using actual repository-relative paths (including `workspace/` in wrapping repos). Select .NET IDesign, .NET anemic or Python DDD only where appropriate. Remove unused language and architecture profile files and their index rows; keep engineering principles and shared test conventions. Preserve repository-specific differences directly in the installed files: edit the matching rule in place, replacing the upstream rule it conflicts with; a topic with no upstream file gets its own file and index row. **MUST NOT** create an `overrides/` folder. Move existing style instructions into those files with a pointer from their original location. Use `/sync-skill` for upstream updates without overwriting local customization.
+
+**Migrating existing style files** (`principles`, `coding`, an older `practices` or its `overrides/`) takes two commits, so history follows each file. Migration approval covers both; do not push.
+
+1. `git mv` each existing file to its matching new path, content unchanged. Commit.
+2. Write the upstream content, apply repository differences directly in those files, delete superseded files, and update links and invocations. Commit.
 
 ## Completion criteria
 
@@ -95,4 +100,4 @@ Configure `SKILL.md` component scopes with the user, using actual repository-rel
 - User asked about `runtime` when the repo ships a runnable product; if accepted, it is installed at project scope.
 - Project-scoped `practices` installed and configured, or the user's decline and resulting workflow blockers reported.
 
-Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted.
+Report plugin status, created, merged and skipped files, label check results, and missing prerequisites. Leave target changes uncommitted, apart from the two migration commits.

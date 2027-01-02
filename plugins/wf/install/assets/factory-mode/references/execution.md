@@ -12,7 +12,7 @@ Vague or layered request within a route → *Use `sharpen` skill: clarify and de
 
 ## Design preferences
 
-Follow the project's configured architecture, implementation patterns and local overrides.
+Follow the project's configured architecture, implementation patterns and local conventions.
 
 - Function boundary → *Use `sketch` skill: ground, sketch and screen types, signatures and module boundaries.*
 - Interface, seam, or testability choice → *Use `prototype` skill: compare radically different runnable interfaces and recommend one, using route `deep-module`.*

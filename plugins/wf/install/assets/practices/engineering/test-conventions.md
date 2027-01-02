@@ -2,7 +2,7 @@
 
 - Parameterize two or more cases of the same behavior.
 - Group repeated mock setups into a setup helper and reuse it across tests; shape its parameters for clean calls.
-- No boolean parameters or conditions in setup helpers or tests; pass the value itself or add a named helper.
+- No boolean parameters or conditions in setup helpers or tests; pass the value itself or add a named helper instead. An `if` is fine when it removes significant duplication, mostly in integration, component and e2e tests: for example, when one test wraps another's flow, or to avoid repeating a complex infrastructure setup.
 - Mark test sections with `Arrange`, `Act`, `Assert` comments (`Act & Assert` when one statement does both); in an existing suite, follow its layout.
 - Assert each relevant value individually.
 - Extract asserts shared by multiple tests into reusable assert helpers.

@@ -14,7 +14,7 @@
 - MUST use plain English test names `MethodOrBehavior_Condition_ExpectedResult` (for example `Read_WhenNoData_ReturnsEmpty`).
 - MUST use `[Fact]` for standalone tests and `[Theory]`/`[InlineData]` for parameterized tests.
 - MUST NOT use switch expressions inside `Mock.Setup()` when `.ReturnsAsync()` is required; use switch statements or per-branch setup calls.
-- MUST configure mocks through `Setup*Mock` helper methods (`SetupExistingOrderMock`) reusable across tests. Pass the values to stub (inputs, result, `Task`) as arguments, so one helper serves success and failure cases. MUST NOT add boolean parameters or conditions to them.
+- MUST configure mocks through `Setup*Mock` helper methods (`SetupExistingOrderMock`) reusable across tests. Pass the values to stub (inputs, result, `Task`) as arguments, so one helper serves success and failure cases.
 - SHOULD take `params` when the number of stubbed items or sequential results varies between tests (`SetupClockMock(params DateTime[] times)`), so one helper serves one or many.
 - MUST cover real config-file reload in exactly one test per mechanism; keep its directory, because the watcher outlives the test and fails on a missing file.
 
