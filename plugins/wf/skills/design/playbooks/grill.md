@@ -1,6 +1,6 @@
 # Grill Design
 
-Own the interview and session design state: when to look up, log, ask, or write. Delegate mechanics through the skill contracts below; apply their procedures without restating them.
+Own design decisions and session design state. Delegate generic interviewing and investigation through the skill contracts below.
 
 ## Caller dispatch
 
@@ -26,7 +26,7 @@ Apply practices and configured architecture profiles to interview recommendation
 2. **Check docs** — existence-check `ARCHITECTURE.md` and `GLOSSARY.md`. If either is missing, *Use `architecture-records` skill: initialize missing docs* with route `initialize` at the same docs root. Proceed only when both exist; otherwise apply *Gotchas*.
 3. **Load the index** — *Use `architecture-records` skill: load an index and maintain architecture indexes*, route `index`, action `load` on `ARCHITECTURE.md` with `Summary` omitted (visible text only; each row's hidden trigger and default remain); this covers every row of `Deployables`, `Architecture Decision Records`, and `Crosscutting Concepts`. MUST use that operation's Python loader and consume every returned row; MUST NOT substitute manual reads, search, or counts-only output, even if simpler. Rationale: script counts and validation make completeness observable. Log per-table total/loaded counts and source in the ledger's `Index loaded` header. MUST NOT scan/match until every row is loaded; script unavailable or incomplete output → Index failure. Missing sections are optional, not gaps.
 4. **Seed the surface** — extract terms and concrete file/folder paths from the initial request; use Fact lookup (`how`) for bounded architecture and code grounding, then run *Scan and match*. On resume, apply only newly surfaced inputs; retain same-session match history, reloading needed evidence absent from context.
-5. **Interview** — restore or construct the dependency tree and its ready questions; apply *Decision states*, persist the ledger, and use the pre-question status below.
+5. **Interview** — restore the saved design state, then use *Interview* below.
 
 ## Skill contracts
 
@@ -42,31 +42,17 @@ Integrate lookup evidence into the frontier and touched surface; log How's consu
 
 ## Interview
 
-Grill the design until the user confirms shared understanding. Maintain the full **decision tree** and **frontier** internally: every unresolved question whose prerequisites are settled. Hold questions with pending prerequisites.
+*Use `interview` skill: resolve domain behavior, architectural decisions, boundaries, invariants, and technical trade-offs.* Ground recommendations in applicable Concepts, ADRs, architecture records and code evidence. Establish facts through the Fact lookup contract.
 
-Before selecting the next question, look up facts available from the environment and apply *Decision states*: a checklist-backed Feature Assumption leaves the frontier. Select one ready question with its stable ID, descriptive title, and recommended answer with reasoning. Phrase it so **"yes" accepts its recommendation**; allow disagreement or another choice without treating silence as approval.
+*Use `challenge` skill: verify material assumptions with reproducible criteria when evidence is inconclusive.* Treat its findings as evidence, not decisions; inconclusive findings remain fact gaps. Challenge may use throwaway probes in isolated worktrees; the interviewed checkout remains read-only except the permitted records.
 
-Before **every question**, including fact-gap, term, ADR-scope, and close questions, persist updated state and print Concept/ADR index coverage (loaded/total rows), opened Deployable/Concept/ADR record counts, and a clickable ledger link. Example: `Index: Concepts 42/42, ADRs 18/18 rows loaded. Opened records: Deployables 2, Concepts 7, ADRs 3. [Assumptions and feature decisions](<ledger-location>)`. Index coverage is per source when block indexes are loaded; opened counts follow the ledger's deduplicated body-read history. Print known partial counts as incomplete on failure; never claim full coverage. Reuse confirmed counts/history without reloading unchanged indexes or bodies merely to print status. Use the host-supported clickable link for the actual persisted ledger; missing storage follows its failure protocol. MUST NOT reproduce assumptions or feature decisions before questions; the ledger is their review surface.
+**Ask one ready question at a time in ordinary conversation, not through question/input tools.** Apply *Decision states* before questioning: only a checklist-backed Feature Assumption can automatically settle a design decision. Preserve stable question IDs and record the gate miss for each unresolved decision key.
 
-**MUST ask one question at a time in ordinary conversation; MUST NOT use question/input tools.** Keep the current format:
+Before every question, including fact-gap, term, ADR-scope and close questions, persist updated state and print Concept/ADR index coverage (loaded/total rows), opened Deployable/Concept/ADR record counts, and a clickable ledger link. Example: `Index: Concepts 42/42, ADRs 18/18 rows loaded. Opened records: Deployables 2, Concepts 7, ADRs 3. [Assumptions and feature decisions](<ledger-location>)`. Index coverage is per source; opened counts follow the ledger's deduplicated body-read history. Print partial counts as incomplete and use the actual persisted ledger link. The ledger, not the pre-question message, is the assumption and decision review surface.
 
-```markdown
-❓ **Q1** - **<title>**: <question phrased so yes accepts the recommendation>
+After every answer, record it and perform required inline writes; run *Every turn*, apply *Tactics*, and update the ledger and affected decision keys. When a lookup fails or is inconclusive, apply *Gotchas*. Persist frontier changes, evidence, blockers and next action before ending each turn; if only running prerequisites remain, report the wait without claiming resolution.
 
-- **A** (Recommended) <option>
-- **B** <option>
-- **C** <option>
-
-➡️ <recommended answer and reason>
-```
-
-After every answer, record it and perform required inline writes; run *Every turn*, re-check *Tactics* triggers and affected decision keys. When the answer changes evidence or dependencies, rebuild assumptions and the frontier before selecting the next question. Withdraw obsolete questions, defer blocked ones, and preserve stable IDs. Unanswered questions remain pending, never implicitly accepted. Newly unblocked dependents become eligible immediately; do not wait for other frontier questions to be answered.
-
-Use Fact lookup to obtain environmental facts rather than asking the user to research them. Running lookups are unsettled prerequisites: hold their dependent questions and select one other ready question without waiting. If a lookup fails or stays inconclusive, follow *Gotchas* rather than inventing a fact. Index loading, lookups, and ledger/record writes still use their required tools.
-
-Before ending each turn, persist frontier changes, answers, evidence, blockers, and next action. During an active interview, end on the next question or explicit request to close; after a write, name the affected branches and return to questioning. If only running prerequisites remain, persist and report the wait without claiming the tree is resolved. An empty frontier is resolved only when no blocked prerequisites or unanswered questions remain.
-
-At closure, report every Feature Decision, ADR decision, and Feature Assumption: one bullet each, 1–3 sentences explaining what and why, tagged `[decided]` or `[assumed]`. Include model-authored Concept repairs as assumptions. This report adds no approval gate; identify pending writes explicitly instead of implying everything is on disk. `git diff` is the record review surface.
+At closure, report every Feature Decision, ADR decision and Feature Assumption in 1–3 sentences each, tagged `[decided]` or `[assumed]`. Include model-authored Concept repairs as assumptions and identify pending writes. `git diff` is the record review surface.
 
 ## Decision states
 
@@ -100,15 +86,12 @@ Unknown applicability alone creates a fact-gap prerequisite, not a policy decisi
 
 ## Context economy
 
-- Communicate primarily through **context pointers**: linked record paths/anchors, code locations, source URLs, and ledger question/decision IDs.
-- Do not duplicate information already available through those pointers. In questions, reports, lookup briefs, and handoffs, link the source and state only the new question, decision, change, or uncertainty; keep required recommendations and decision summaries concise.
-- Prefer Fact lookup for broad code/test searches; use direct reads for a known evidence location.
-- Re-fetch an artifact when first needed or when its required evidence is no longer available in context. Prefer reuse after a confirmed write; re-read when verification or a detected change requires it, not on a schedule.
+- Communicate through **context pointers**: linked record paths/anchors, code locations, source URLs, and ledger question/decision IDs.
 - Authority: `GLOSSARY.md` / `ARCHITECTURE.md` / ADR / Concept > code > external sources. Surface unresolved conflicts, including conflicts within the same rank; apply only explicit recorded overrides, otherwise ask rather than silently choosing an authority.
 
 ## Every turn
 
-Run in order after every user answer or new fact, before the next question; each step no-ops when it has nothing new.
+Run in order after every user answer or new fact, before the next question.
 
 **Scan and match** — append newly surfaced terms and repo-relative verbatim file/folder paths to the ledger, including lookup results.
 
@@ -138,19 +121,13 @@ Existing Concept repairs belong to closing; other reusable rules remain ledger-o
 
 ## Tactics
 
-Re-check each tactic's trigger after every user answer or new fact. A later answer can invalidate an earlier interpretation.
-
 **Glossary conflict** — when the user's term clashes with `GLOSSARY.md`, cite the definition and ask which meaning applies.
-
-**Fuzzy language** — when a term is vague or overloaded, propose a precise canonical term and resolve it with the user.
-
-**Concrete scenarios** — when a domain relationship, boundary, or invariant is asserted as fact, invent edge cases that expose its limits.
 
 **Code cross-reference** — when the user states how something works, use Fact lookup to check user-facing, application, integration, and persistence boundaries: validation, constraints, models, schemas, contracts, relationships, and logic. Surface contradictions with both the claim/record anchor and code `path:line` or symbol evidence. A contradiction against a Concept/ADR is Drift; log both sources. Missing proof → label `unverified`, retain the fact gap, and avoid presenting it as an established contradiction.
 
 **Rationale probe** — when the user or a record asks why existing code, a constraint or a workaround exists, or a decision would remove it, run Fact lookup via Why before proposing the change. Report Why confidence as returned; low confidence or missing sources stay a fact gap.
 
-**External fact check** — when a decision depends on a provider limit, service behavior, public spec or third-party API, run Fact lookup via Web (including AWS/Azure). Rank findings per the Authority rule; a conflict with a record or code becomes a question, never a silent override.
+**External fact check** — when a decision depends on a provider limit, service behavior, public spec or third-party API, run Fact lookup. Rank findings per the Authority rule; a conflict with a record or code becomes a question, never a silent override.
 
 **Verification scope** — when the design changes behavior, persistence, or an integration boundary, load [tactics-verification.md](../references/tactics-verification.md) and apply the coverage-category check.
 

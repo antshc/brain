@@ -23,6 +23,8 @@ flowchart TD
 
 ### Interview first
 
+For an unformed idea, use [`/idea`](../idea/SKILL.md) to capture business intent first. Grill uses [`interview`](../interview/SKILL.md) for technical and domain decisions, Research for facts, and Challenge selectively for empirical verification.
+
 ```mermaid
 %% diagram-id: design-interview-to-implementation-flow
 flowchart TD

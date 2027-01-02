@@ -10,7 +10,7 @@ Everyday workflow automation skills that carry an Initiative from an open-ended 
 
 [`/design grill`](skills/design/SKILL.md) owns session-ledger operations through its [track-ledger reference](skills/design/references/track-ledger.md), including ownership, resumable questions, and pending writes. It loads closing, verification, and external-source procedures on demand from its bundled references. To configure a `grill!` shortcut, point it to `/design grill`.
 
-Its interview asks one ready question at a time, with a recommendation phrased for "yes" to accept, then waits for the answer. Dependent questions wait for settled prerequisites. Wayfinder separates destination discovery from breadth-first frontier coverage. Inline recording and user-controlled closure remain unchanged.
+[`/interview`](skills/interview/SKILL.md) owns generic dependency-driven questioning and autonomous investigation. [`/idea`](skills/idea/SKILL.md) uses Interview and Research to capture business intent before design. Design Grill uses Interview, Research and selective Challenge verification, retaining one ready question at a time, decision gates, the ledger, inline recording and user-controlled closure. Wayfinder separates destination discovery from breadth-first frontier coverage.
 
 [architecture-records](skills/architecture-records/SKILL.md) owns architecture records, rendering, initialization, and index mechanics. Routes are `define-concept`, `doctor`, `adr`, `building-block`, `deployment-view`, `term`, `concept-body`, `concept-record`, `decision-bullet`, `initialize`, and `index`. The index route takes `load`, `scan`, `trigger`, `ensure-section`, `sync-row`, or `sync-deployment`; row mutations use `rowAction`. The two render-only routes never save files or update indexes. Explicit routes take precedence; existing record mode inputs remain aliases, clear natural-language requests route automatically, and ambiguous requests prompt for the intended artifact. [`define-concept`](skills/architecture-records/README.md) owns Concept discovery and questioning; `doctor` checks ADRs, Concepts, building blocks, and indexes against evidence; recording settled knowledge does not repeat the interview.
 
@@ -207,7 +207,7 @@ Diagram examples: [architecture](skills/doc-diagram/examples/architecture.md), [
 | Group | Skills |
 |---|---|
 | Discovery and research | `architecture-records` (`define-concept`), `prototype`, `challenge`, `research` (route roles `how`, `why`, `web`) |
-| Design and backlog | `sketch`; `design` (`grill`, `hld`, `publish-hld`, `spec`, `tasks`, `review`); `wayfinder` (`hld`, `research`); `factory-mode` Stories playbook (repo-level) |
+| Design and backlog | `interview`; `idea`; `sketch`; `design` (`grill`, `hld`, `publish-hld`, `spec`, `tasks`, `review`); `wayfinder` (`hld`, `research`); `factory-mode` Stories playbook (repo-level) |
 | Documentation and drafting | `doc-contracts`, `doc-diagram`, `polish`, `sharpen`, `architecture-records`, `suggest` |
 | Implementation and tooling | `diagnosing-bugs`, `github`, `swarm`, `show-me-your-work`, `subagents` |
 
