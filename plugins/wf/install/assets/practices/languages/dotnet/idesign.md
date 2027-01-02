@@ -27,6 +27,10 @@ Group code into layers by how likely it is to change, most volatile logic apart 
 - MUST consume a layer through its `.Abstractions` interfaces. Exception: module registration and composition roots reference implementations to bind them.
 - Existing upward or implementation references are not precedent, even when they compile and pass tests.
 
+## Data and behavior
+
+Models hold state; services own behavior and state transitions. A model may expose methods over its own data (derived values, copies, simple marks). Prefer immutable models; allow setters on a record that a service fills across the steps of one operation.
+
 ## Choose the role
 
 Settle before writing code, from task and code evidence, and record the answer with the work. Unsettled → ask or report; never guess.

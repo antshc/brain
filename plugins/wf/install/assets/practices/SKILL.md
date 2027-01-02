@@ -58,7 +58,6 @@ Apply the repository's formatter, linter and compiler configuration. For TypeScr
 | .NET API contracts | serialized types, REST controllers, facades, API enums or response models | [api-contracts.md](languages/dotnet/api-contracts.md) |
 | .NET configuration | adding, reading or changing configuration or result ceilings | [configuration.md](languages/dotnet/configuration.md) |
 | .NET binary compatibility | shipped or independently consumed symbols, baselines or friend assemblies | [binary-compatibility.md](languages/dotnet/binary-compatibility.md) |
-| .NET anemic | configured component, new types or responsibility changes | [architecture.md](languages/dotnet/architecture.md) |
-| .NET IDesign | configured component, new types, layers or cross-layer dependencies | [idesign.md](languages/dotnet/idesign.md) |
+| .NET IDesign | configured component, new types, responsibility changes, layers or cross-layer dependencies | [idesign.md](languages/dotnet/idesign.md) |
 | Python | writing, reviewing or simplifying Python | [code.md](languages/python/code.md) |
 | Python DDD | configured component, domain design or business workflows | [ddd.md](languages/python/ddd.md) |

@@ -72,3 +72,7 @@ The test: can a new reader answer "where does X come from?" and "what can change
 Compose independent business operations through explicit inputs and outputs. Delegate to cohesive collaborators rather than building rigid inheritance hierarchies.
 
 Favor inheritance for genuine substitutable subtype relationships, required framework extension points, or stable shared lifecycles with controlled extension points (Template Method). Preserve the base contract; do not inherit merely to reuse implementation.
+
+## Policy and mechanism
+
+Separate what should happen from how. Policies own business rules, selection criteria and conditions; mechanisms provide reusable execution. Keep policies free of infrastructure and side effects where possible.
