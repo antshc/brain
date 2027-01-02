@@ -45,7 +45,7 @@ Configure repository-relative scopes during installation. A component without an
 
 ## Test conventions
 
-Load [Test conventions](test-conventions.md) when writing or reviewing tests, fakes or test data, regardless of language.
+Load [Test conventions](engineering/test-conventions.md) when writing or reviewing tests, fakes or test data, regardless of language.
 
 ## Language index
 
